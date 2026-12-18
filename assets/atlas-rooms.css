@@ -44,3 +44,59 @@ html :focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radi
 
 /* print stays plain ink on white */
 @media print{html,html body{background:#fff!important;color:#000!important}}
+
+/* ======================================================================
+   Batch D2. The top of a room, the cards of the hub rooms, the sponsor band.
+   ---------------------------------------------------------------------- */
+
+/* The top of every old room is the Home ground. Two things stood between a
+   room and it. (1) The sponsor band (sponsor.js, hung under the masthead on
+   every room that carries #site-header) paints itself with inline styles: a
+   gradient of the ink at 4% (a grey green slab at the very top of the page),
+   a gold mark and a gold-brown link where a room did not define --gold-hi.
+   Inline styles can only be answered with !important. The band keeps its
+   words and its link; it loses its tint and its gold. (2) The hero of a room
+   was its own white to mint slab, so the Home wash stopped at its top edge;
+   a hero now lets the page's ground show through, and the hub rooms' fade
+   (which faded the hero into white) goes with it. */
+html body [data-noor-sponsor]{background:transparent!important;border-bottom:1px solid var(--line)!important}
+html body [data-noor-sponsor]>div>span[aria-hidden]{color:var(--teal)!important}
+html body [data-noor-sponsor] a{color:var(--teal)!important}
+html body :is(.rhero,#chero,#ahero,#bhero,#gh,#th-hero,#lhero,#mhero,#phero,#qhero,#shero,#thero,.kit-top,.hero){background:transparent}
+html body #chero .hero-fade{display:none}
+
+/* the hub rooms (the Words, the Companions, the Characters, the Places): a
+   tile is one white content card with the card shadow. The Arabic that used
+   to sit behind the card's own text as a large watermark (and made the text
+   busy: the glyph ran through the title and the line under it) is the card's
+   first line now, a heading in Amiri, with its own line box; the painted
+   pattern, the veil, the frame and the shine are gone. The "Its page" pill is
+   kept clear of the Arabic line by the room the seal leaves it. */
+html body .tile-inner{background:var(--surface);box-shadow:var(--sh-card);border-radius:var(--r-l);min-height:0;display:flex;flex-direction:column}
+html body .tile-bg,html body .tile-overlay,html body .tile-frame,html body .tile-shine{display:none}
+html body .tile-seal,html body .tile-seal.seal-sm{position:static;inset:auto;display:block;padding:18px 18px 0;padding-inline-end:6.75rem;text-align:start;pointer-events:auto}
+html body .tile-seal span,html body .tile-seal.seal-sm span{display:block;font-family:var(--ar);font-size:2.25rem;line-height:1.9;color:var(--teal);text-shadow:none;transform:none}
+html body .tile-seal.seal-sm span{font-size:1.625rem;line-height:1.85}
+html body .tile:hover .tile-seal span{transform:none}
+html body .tile-content{min-height:0;height:auto;padding:4px 18px 18px;text-shadow:none;justify-content:flex-start}
+html body .tile{min-height:0}
+/* the section gate above each group: white, the card shadow, no inner frame */
+html body .sgate{background:var(--surface);box-shadow:var(--sh-card);border-radius:var(--r-l)}
+html body .sgate::after{display:none}
+
+/* a card is white with the card shadow. The rooms' own cards were white at
+   .7 (a translucent lift over the ground, so the edge was a hairline against
+   a ground nearly its own colour) or a white to mint gradient (the door
+   cards). Solid white, the one shadow; a room's own border and radius stay. */
+html body :is(article.card,.card.mo,.zc.card,.ncol:not(.nright),.hb,.case,details.chp,.hero-hadith,button.name){background-color:var(--surface);box-shadow:var(--sh-card)}
+html body :is(a.door,a.ec,a.tool){background:var(--surface);box-shadow:var(--sh-card)}
+html body a.ec.near{box-shadow:0 10px 30px rgba(0,104,99,.16)}
+html body .fig.mo-pop{background-color:var(--surface)}
+
+/* The grey green at the very top of a hero: noor-ink.js lays three layers of
+   drawn ink over the first screen of a room (.ink-paper, a paper grain;
+   .ink-wisp, smoke; .ink-edge, a vignette whose rim is the ink colour). On the
+   night they were a texture; on the light ground they are a haze the Home
+   page does not have. Atlas draws nothing of its own over a ground, so the
+   three layers are not shown; the script still runs and finds its nodes. */
+html body :is(.ink-paper,.ink-wisp,.ink-edge){display:none!important}

@@ -673,7 +673,7 @@ ${o.noindex ? '<meta name="robots" content="noindex"/>' : ""}<meta name="theme-c
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&family=DM+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap"/>
 <link rel="stylesheet" href="/assets/noor2.css?v=${V}"/>
-<link rel="stylesheet" href="/assets/atlas.css?v=2"/>
+<link rel="stylesheet" href="/assets/atlas.css?v=3"/>
 <script src="/assets/noor2.js?v=${V}" defer></script>
 <script src="/noor-fx.js" defer></script>
 ${jsonld(ld)}

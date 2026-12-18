@@ -95,7 +95,7 @@ HUB_CSS = """
 .door .note{font-size:.74rem;line-height:1.75;font-style:italic;color:rgba(72,96,103,1);margin:.55rem 0 0}
 .door .foot{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:auto;padding-top:.85rem}
 .door .wc{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:rgba(72,96,103,1)}
-.door .go{font-size:.68rem;font-weight:800;color:#006863;opacity:.75;transition:opacity .18s ease}
+.door .go{font-size:.68rem;font-weight:800;color:#006863;transition:opacity .18s ease}
 .door:hover .go{opacity:1}
 .door .pill{align-self:flex-start;margin-bottom:.45rem}
 .close{border-top:1px solid rgba(12,50,59,0.1);margin-top:2.6rem;padding-top:1.7rem;text-align:center}

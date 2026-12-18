@@ -1,17 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" class="noor-day">
 <head>
 <meta charset="UTF-8"/>
-<!-- Day is the Mushaf's own default, agreed with the owner: parchment and ink
-     until a reader asks for the evening. This runs before the room's own
-     dark-by-default styles a few characters below ever get to paint, so the
-     class is already on <html> the first time anything is drawn -- no flash
-     of night before Day takes it back. Night is opt-in only: the room reads
-     the one flag the reading settings sheet already writes, noor-quran-night,
-     and anything other than the literal "1" (absent, "0", a stray value) is
-     Day. Keep this in step with the fuller check further down the page that
-     the same flag drives once the room's own script has loaded. -->
-<script>try{if(localStorage.getItem("noor-quran-night")!=="1")document.documentElement.classList.add("noor-day")}catch(e){document.documentElement.classList.add("noor-day")}</script>
+<!-- There is one reading ground, Day: html.noor-day is carried by <html> itself, so every rule
+     that begins html.noor-day applies from the first paint. (The Night toggle, and the flag it
+     wrote, noor-quran-night, were removed in December 2026 when Atlas made every theme light.) -->
 <!--oldrooms-v1--><style>html,body{background:#EDF5F5;color:#0C323B}#site-header{display:none}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap"/><link rel="stylesheet" href="/assets/noor2.css?v=14"/><link rel="stylesheet" href="/assets/noor2-skin.css?v=14"/><link rel="stylesheet" href="/assets/atlas.css?v=1"/><link rel="stylesheet" href="/assets/atlas-rooms.css?v=1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <meta name="description" content="The NOOR Mushaf: read, listen, translate and understand the Qur'an, an illuminated reading room. Uthmani script, eighteen reciters, translations in nineteen languages, surah gates and guided context."/>
@@ -167,15 +160,10 @@ body{background:transparent;color:var(--ink);font-family:DM Sans,system-ui,sans-
 .qp-nm{min-width:0;flex:1}
 .qp-nm b{display:block;font-family:DM Sans,system-ui,sans-serif;font-weight:500;font-size:1.02rem;line-height:1.2;
   color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* the meta line's own .58 alpha read at 3.91:1 in Day, under this size's
-   4.5:1 floor, and carried no Night value of its own at all -- the top
-   bar's meta line was the room's own report of it, nearly unreadable in
-   the dark. */
+/* the meta line's own .58 alpha read at 3.91:1, under this size's 4.5:1 floor */
 .qp-nm span{display:block;font-size:.71rem;color:rgba(12,50,59,0.68);line-height:1.35;margin-top:1px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html:not(.noor-day) .qp-nm span{color:rgba(12,50,59,0.68)}
 .qp-caret{flex:none;color:rgba(72,96,103,1)}
-html:not(.noor-day) .qp-caret{color:rgba(72,96,103,1)}
 /* a small, quiet way to step one surah at a time, beside the surah's own
    name rather than boxed apart from it */
 .navarrow{width:44px;height:44px;flex:none;border:0;border-radius:var(--r);background:none!important;
@@ -183,14 +171,6 @@ html:not(.noor-day) .qp-caret{color:rgba(72,96,103,1)}
   display:grid;place-items:center}
 .navarrow:hover:not(:disabled){background:rgba(12,50,59,0.06)!important;color:var(--ink)}
 .navarrow:disabled{opacity:.3;cursor:default}
-/* #qnav itself follows the reading Day/Night toggle (white in Day, the
-   room's own dark in Night, see html.noor-day #qnav below) -- the arrow's
-   ink was left a literal Day brown and read at 1.09:1 on the Night bar.
-   html.noor-day is written synchronously before paint (top of <head>), so
-   :not(.noor-day) is Night here with no flash while noor2.js still has to
-   measure the page to know it. */
-html:not(.noor-day) .navarrow{color:rgba(12,50,59,0.68)}
-html:not(.noor-day) .navarrow:hover:not(:disabled){color:#0C323B}
 /* the shared night sheet (assets/noor2-night.css) still draws this button
    the old, boxed way -- a 1px border, scoped to this room by id so it
    cannot be dropped from here -- which read as one arrow boxed and the
@@ -205,9 +185,6 @@ html:not(.noor-day) .navarrow:hover:not(:disabled){color:#0C323B}
   border-radius:var(--r);color:rgba(72,96,103,1);cursor:pointer;transition:background-color .18s,color .18s}
 .qicon:hover,.qicon:focus-visible{background:rgba(12,50,59,0.06);color:var(--ink)}
 .qicon[hidden]{display:none}
-html:not(.noor-day) .qicon{color:rgba(12,50,59,0.68)}
-html:not(.noor-day) .qicon:hover,html:not(.noor-day) .qicon:focus-visible{background:rgba(255,255,255,0.7);color:#0C323B}
-html:not(.noor-day) .qp-caret{color:rgba(72,96,103,1)}
 /* the surah <select> still exists and still drives openSurah on change --
    assistive tech and anything else that reaches for a plain form control
    can still use it -- it is only no longer the thing a sighted reader sees:
@@ -790,23 +767,9 @@ body.qscrolled #qnav>div{padding-top:.25rem;padding-bottom:.25rem}
 .srow .st span{display:block;font-size:.68rem;color:rgba(72,96,103,1)}
 .srow .sa{font-family:Amiri,serif;font-size:1.15rem;color:var(--gold);direction:rtl;flex:none}
 .snone{font-size:.8rem;color:rgba(72,96,103,1);padding:1rem .6rem}
-/* the current surah's own row is cream in Day -- the day toggle below
-   forces that light gradient on it -- so dark ink is right there. In
-   Night it is not: the room's own always-on legacy rule (line 4, never
-   scoped to either mode) paints this same row with a gradient that
-   starts navy and only turns cream at its far edge, and the row's own
-   name and translation sit far enough into that navy stretch that the
-   same dark ink, written here unconditionally, once read at about
-   1.3:1 on it: ink printed on ink. Night is given its own background
-   instead of that gradient -- the same warm gold wash the room already
-   wears for a chosen state elsewhere (the player's own toggled tools) --
-   so one light ink reads on it end to end, not only at its lit edge. */
+/* the current surah's own row is light, so dark ink is right there */
 html.noor-day .srow.on .st b,html.noor-day .srow.on .st span{color:#0C323B!important}
 html.noor-day .srow.on .sa{color:#006863!important}
-html:not(.noor-day) .srow.on{background:rgba(0,104,99,0.16)!important}
-html:not(.noor-day) .srow.on .st b{color:#006863!important}
-html:not(.noor-day) .srow.on .st span{color:rgba(12,50,59,0.72)!important}
-html:not(.noor-day) .srow.on .sa{color:#006863!important}
 /* ======================================================================
    THE ARRIVAL, ON A PHONE  (17 September 2026)
    The owner: "the quran page doesn't make sense visually ... adapted for
@@ -1346,7 +1309,7 @@ g("vl-play").addEventListener("click",function(){ if(window.playAyah)playAyah(RE
 <p class="wref" id="w-ref">.</p>
 </div>
 
-<!-- "HOW YOU READ": one sheet for size, translation, transliteration, day and night -->
+<!-- "HOW YOU READ": one sheet for size, translation, transliteration and the reciter -->
 <div id="rsheet" class="n2-sheet-wrap" role="dialog" aria-modal="true" aria-labelledby="rs-ttl" hidden>
 <div class="rgrip" aria-hidden="true"></div>
 <h3 id="rs-ttl">How you read</h3>
@@ -1376,13 +1339,6 @@ g("vl-play").addEventListener("click",function(){ if(window.playAyah)playAyah(RE
 <div class="row">
 <span class="lbl" id="rs-recite-lbl">Reciter<small>Eighteen voices, every one of them checked</small></span>
 <select id="t-recite" class="tool" style="appearance:auto" aria-label="Reciter"></select>
-</div>
-<div class="row">
-<span class="lbl" id="rs-theme-lbl">Day / Night<small>the ground the Qur'an rests on</small></span>
-<span class="seg" id="rs-theme" role="group" aria-labelledby="rs-theme-lbl">
-<button type="button" data-v="day" aria-pressed="true">Day</button>
-<button type="button" data-v="night" aria-pressed="false">Night</button>
-</span>
 </div>
 </div>
 
@@ -2825,25 +2781,6 @@ function setTl(on){
 }
 document.body.classList.toggle("no-tl",!tlOn);
 
-/* ---- Day / Night on the reading surface: Day by default, agreed with the
-   owner 25 September 2026. html.noor-day is declared with the room's own
-   parchment colours, each one copied from this same stylesheet's own
-   declaration for it a few hundred lines above where the room darkens
-   every one of them again for the night a reader asks for. No second theme
-   system: one room, one set of tokens. A tiny script at the very top of
-   <head> already set html.noor-day before the first paint, from the same
-   flag read the same way, so a reload never flashes dark before this line
-   runs; nightOn is kept in step with it rather than re-deciding on its own. */
-let nightOn=false;
-try{if(localStorage.getItem("noor-quran-night")==="1")nightOn=true;}catch(e){}
-function setNight(on){
- nightOn=on;
- document.documentElement.classList.toggle("noor-day",!on);
- try{localStorage.setItem("noor-quran-night",on?"1":"0");}catch(e){}
- paintRsheet();
-}
-document.documentElement.classList.toggle("noor-day",!nightOn);
-
 /* ---- "How you read": one sheet, four rows, the same state every other
    control on the page already reads and writes -- so a change here and a
    change in the player's own sheet can never disagree. ---- */
@@ -2852,8 +2789,6 @@ function paintRsheet(){
   const on=+b.dataset.k===fontStep;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));});
  $("rs-trans").setAttribute("aria-checked",String(transOn));
  $("rs-tl").setAttribute("aria-checked",String(tlOn));
- $("rs-theme").querySelectorAll("button").forEach(b=>{
-  const on=(b.dataset.v==="night")===nightOn;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));});
 }
 $("t-settings").addEventListener("click",e=>{paintRsheet();openReadSheet("rsheet",e.currentTarget);});
 $("rs-size").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;
@@ -2862,8 +2797,6 @@ $("rs-size").addEventListener("click",e=>{const b=e.target.closest("button[data-
    disagree about whether the translation is showing */
 $("rs-trans").addEventListener("click",()=>$("t-trans").click());
 $("rs-tl").addEventListener("click",()=>{setTl(!tlOn);paintRsheet();});
-$("rs-theme").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;
- setNight(b.dataset.v==="night");});
 
 /* ---- the chrome leaves when a reader is reading ----
    Hiding is decided from the reader's own gesture and nothing else, on the
@@ -3019,7 +2952,7 @@ window.NOOR_MUSHAF={
  get chromeHidden(){return document.body.classList.contains("chrome-hidden")},
  get sounding(){return document.body.classList.contains("sounding")},
  get pActive(){return document.body.classList.contains("p-active")},
- get tlOn(){return tlOn}, get nightOn(){return nightOn},
+ get tlOn(){return tlOn},
  get readSheet(){const o=document.querySelector("#wordsheet.on,#rsheet.on,#studysheet.on");return o?o.id:null}};
 })();
 </script>

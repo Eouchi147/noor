@@ -21,12 +21,23 @@ const slugify = s => String(s || "").toLowerCase()
   .replace(/[‘’']/g, "").replace(/[^a-z0-9]+/g, "-")
   .replace(/^-+|-+$/g, "").slice(0, 70);
 
+/* The masthead's mark, the same one the library draws everywhere (api/page.js). */
+const ROSETTE = '<svg viewBox="0 0 28 28" width="36" height="36" aria-hidden="true"><polygon points="14,1.8 15.97,6.66 20.1,3.43 19.37,8.63 24.57,7.9 21.34,12.03 26.2,14 21.34,15.97 24.57,20.1 19.37,19.37 20.1,24.57 15.97,21.34 14,26.2 12.03,21.34 7.9,24.57 8.63,19.37 3.43,20.1 6.66,15.97 1.8,14 6.66,12.03 3.43,7.9 8.63,8.63 7.9,3.43 12.03,6.66" fill="#d8f1ec" stroke="#006863" stroke-width="1.3" stroke-linejoin="round"/><circle cx="14" cy="14" r="6.3" fill="none" stroke="#006863" stroke-width=".9"/><polygon points="14,9.6 14.8,12.06 17.11,10.89 15.94,13.2 18.4,14 15.94,14.8 17.11,17.11 14.8,15.94 14,18.4 13.2,15.94 10.89,17.11 12.06,14.8 9.6,14 12.06,13.2 10.89,10.89 13.2,12.06" fill="#006863"/></svg>';
+
+/* December 2026, Atlas: a journal entry is a public page like any other, so it
+   wears the shell: the masthead (the brand, and the language and menu doors
+   that noor-fx.js adds), the dock, the Atlas page ground. The look of the entry
+   itself lives in assets/journal.css (the vocabulary of the notebook) and in
+   assets/atlas.css under body.jpub (what turns it into an Atlas card). What
+   this used to carry here, a parchment ground, a gold mark and gold links in a
+   <style> block, is gone; nothing on the page is a colour of its own now. */
 function page({ title, desc, canonical, body, status }) {
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-n2="">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#EDF5F5"/>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}"/>
 <link rel="canonical" href="${esc(canonical)}"/>
@@ -38,38 +49,28 @@ function page({ title, desc, canonical, body, status }) {
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="icon" href="/assets/icon-192.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap"/>
+<link rel="stylesheet" href="/assets/noor2.css?v=15"/>
 <link rel="stylesheet" href="/assets/journal.css?v=89"/>
-<style>
-  html,body{margin:0;background:#F5EEDC}
-  .jtop{max-width:44rem;margin:0 auto;padding:1.1rem 1.15rem .2rem;display:flex;align-items:center;
-    justify-content:space-between;gap:1rem;font-family:Inter,system-ui,sans-serif}
-  .jtop a{text-decoration:none;color:#3A2E1C}
-  .jtop .jmark{display:flex;align-items:center;gap:.55rem;font-size:.72rem;letter-spacing:.2em;
-    text-transform:uppercase;font-weight:700;color:rgba(58,46,28,.6)}
-  .jtop .jmark i{width:1.7rem;height:1.7rem;border-radius:50%;background:#2C2416;color:#F4D46A;
-    display:grid;place-items:center;font-style:normal;font-family:Amiri,serif;font-size:.9rem}
-  .jtop .jto{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#A9812B;font-weight:700}
-  .jfooter{border-top:1px solid rgba(169,129,43,.25);margin-top:2.4rem;padding:1.6rem 1.15rem 2.6rem;text-align:center}
-  .jfooter p{font-family:Inter,system-ui,sans-serif;font-size:.72rem;line-height:1.9;color:rgba(58,46,28,.5);margin:0}
-  .jfooter a{color:rgba(58,46,28,.68)}
-  .jup{background:none;border:1px solid rgba(169,129,43,.35);border-radius:999px;color:#7A5B12;
-    font-family:inherit;font-size:.68rem;padding:.16rem .5rem;cursor:pointer;line-height:1.4}
-  .jup:hover{background:rgba(169,129,43,.1)}
-  .jup[disabled]{opacity:.5;cursor:default}
-</style>
+<link rel="stylesheet" href="/assets/atlas.css?v=3"/>
+<script src="/assets/noor2.js?v=15" defer></script>
+<script src="/noor-fx.js" defer></script>
 </head>
-<body>
+<body class="atlas jpub">
+<header class="n2-top">
+<a class="n2-brand" href="/">${ROSETTE}<span class="n2-bt"><b>NOOR</b><span class="n2-en">Codex of Light</span></span></a>
+</header>
 <div class="jwrap">
 <div class="jtop">
-  <a class="jmark" href="/"><i aria-hidden="true">&#1606;</i><span>Codex of Light</span></a>
   <a class="jto" href="/journal">The Journal</a>
 </div>
 ${body}
-<div class="jfooter">
+<footer class="n2-foot jfooter">
   <p><a href="/journal">All entries</a> &middot; <a href="/">The Codex</a> &middot;
      <a href="/journal-rules">How replies are handled</a> &middot; <a href="/donate">Keep it lit</a></p>
-  <p style="margin-top:.5rem">Opinion, offered openly. The teaching rooms of the Codex carry their evidence; this one carries a name.</p>
-</div>
+  <p class="jfnote">Opinion, offered openly. The teaching rooms of the Codex carry their evidence; this one carries a name.</p>
+</footer>
 </div>
 </body>
 </html>`;
@@ -85,7 +86,7 @@ function notFound(res) {
     body: `<div class="jhead"><p class="jorn">The Guardian&rsquo;s Journal</p>
 <h1>That entry is not here</h1>
 <p class="jsub">It may have been renamed, or it may never have existed. The shelf itself is one step away.</p>
-<p style="margin-top:1.2rem"><a href="/journal" style="color:#7A5B12">Open the journal &rarr;</a></p></div>`
+<p class="jgo"><a href="/journal">Open the journal &rarr;</a></p></div>`
   }));
 }
 
@@ -129,10 +130,10 @@ export default async function handler(req, res) {
 
   const commentHtml = comments.length
     ? comments.map(c => `<div class="jc"><p class="jw"><b>${esc(c.name)}</b> &middot; ${esc(String(c.at || "").slice(0, 10))}` +
-        (c.rank >= 7 ? ` &middot; <span style="color:#7A5B12">worth reading</span>` : "") +
+        (c.rank >= 7 ? ` &middot; <span class="jworth">worth reading</span>` : "") +
         `</p><p>${esc(c.body)}</p>` +
-        `<p class="jw" style="margin-top:.45rem"><button class="jup" data-cid="${esc(c.cid)}" type="button" aria-label="This reply helped">&#9650; <span>${c.votes || 0}</span></button></p></div>`).join("")
-    : `<p class="jsay" style="margin-top:1.4rem">No replies yet. Yours would be the first.</p>`;
+        `<p class="jw jvote"><button class="jup" data-cid="${esc(c.cid)}" type="button" aria-label="This reply helped">&#9650; <span>${c.votes || 0}</span></button></p></div>`).join("")
+    : `<p class="jsay jnone">No replies yet. Yours would be the first.</p>`;
 
   const jsonld = {
     "@context": "https://schema.org", "@type": "BlogPosting",
@@ -149,7 +150,7 @@ export default async function handler(req, res) {
   <p class="jmeta">${esc(when)} &middot; ${mins} min</p>
   <h1>${esc(entry.title)}</h1>
   ${entry.dek ? `<p class="jdek">${esc(entry.dek)}</p>` : ""}
-  <p style="text-align:center;margin:1.15rem 0 0">
+  <p class="jsealrow">
     <span class="jseal"><i aria-hidden="true">&#1606;</i><span>One reader&rsquo;s opinion, not a ruling</span></span>
   </p>
   <div class="jbody">${render(entry.body)}</div>
