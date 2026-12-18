@@ -1,0 +1,20 @@
+/* NOOR · atlas.css · the Atlas system. One light theme for the whole house.
+   Every page is built from these tokens, one type scale, one glass recipe
+   for floating controls, three card patterns (cover tile, content card,
+   list row), one image rule (painted art only; code draws type, lines,
+   pills and glass) and one motion style. Loaded after every other sheet. */
+:root{
+  --ink:#0C323B;--teal:#006863;--muted:#5A747B;--faint:#8AA0A6;
+  --ground:#EDF5F5;--mint:#BAE6DE;--mint-wash:rgba(0,104,99,.08);
+  --surface:#FFFFFF;--line:rgba(12,50,59,.08);
+  --r-xl:28px;--r-l:22px;--r-m:16px;--r-s:12px;--r-pill:999px;
+  --sh-card:0 1px 2px rgba(12,50,59,.06),0 10px 28px -16px rgba(12,50,59,.28);
+  --sh-float:0 12px 32px -12px rgba(12,50,59,.3);
+  --glass-bg:rgba(255,255,255,.72);--glass-line:rgba(255,255,255,.92);--glass-fx:blur(18px) saturate(1.5);
+  --ease:cubic-bezier(.2,.8,.2,1);--t-fast:.18s;--t-med:.32s;
+  --sans:'DM Sans',ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --read:'Literata',Georgia,serif;
+  --ar:'Amiri',"Scheherazade New","Noto Naskh Arabic",serif;
+  --page-bg:radial-gradient(130% 34% at 88% -2%,rgba(186,230,222,.95),rgba(186,230,222,0) 72%),radial-gradient(90% 26% at -6% 14%,rgba(196,226,248,.8),rgba(196,226,248,0) 72%),var(--ground);
+  color-scheme:light;
+}
