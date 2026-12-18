@@ -1,93 +1,31 @@
-/* NOOR · noor2.js · the second cut's shell, for any page that wants it.
-   The reels' night on a fixed canvas (half resolution, 30 fps, paused when
-   hidden, one frame under reduced motion, the CSS still beneath without
-   WebGL2); each .n2-idea revealed as it enters; the top line hidden while
-   reading down; the bar's door lit, its pill slid; the phone's own share or
-   the clipboard; the home screen offered once after the second visit. The
-   physics: buttons lean to a pointer and press on a spring; sheets rise and
-   are pulled shut; the glow and a soft vignette ease behind the words being
-   read; a hairline at the very top shows how far down the page the reader
-   is; marks at the right edge, one per screen, carry a gold pill that moves
-   as a liquid; each screen's eyebrow is numbered. All off under reduced
-   motion. No dependency, no build. Runs by itself when <html> or <body>
-   carries data-n2 (empty: everything; or the parts wanted). NOOR2.inject()
-   dresses a page that is not in the shell (the older rooms, via noor-fx.js):
-   the bar, the share in the footer, the home-screen offer, and the classes
-   noor2-skin.css dresses by (n2-skin; n2-dark or n2-parch by the page's own
-   background; n2-bar-away while a player or sheet of its own holds the
-   bottom edge). window.NOOR2 = { night, reveal, share, bar, sheet,
-   homePrompt, hideNotice, toast, dots, inject }. */
+/* NOOR · noor2.js · the shell's script, in the Atlas light.
+   The shell is the page's masthead, its dock, its sheets and its share. This
+   file draws the dock (five doors: Home, Ask, Qur'an at the centre, Path,
+   Kids; outline at rest, solid when lit, a lens sliding under the lit door),
+   reveals each .n2-idea as it enters (a short fade, no blur), offers the home
+   screen once after the second visit, shares through the phone's own sheet or
+   the clipboard, and draws a sheet that rises, takes focus, keeps Tab inside
+   and is pulled shut. The night of the reels is gone: no shader, no glow, no
+   vignette, no marks at the edge. Everything is off under reduced motion.
+   No dependency, no build. Runs by itself when <html> or <body> carries
+   data-n2 (empty: everything; or the parts wanted). NOOR2.inject() dresses a
+   page that is not in the shell (the older rooms, via noor-fx.js): the dock,
+   the share in the footer, the home-screen offer, and the classes
+   noor2-skin.css dresses by (n2-skin; n2-bar-away while a player or sheet of
+   its own holds the bottom edge). window.NOOR2 = { night, reveal, share, bar,
+   sheet, homePrompt, hideNotice, toast, dots, inject }; night and dots are
+   kept as no-ops so a caller written for the old shell does not throw. */
 (function () {
   "use strict";
   var doc = document, W = window;
   var reduce = W.matchMedia && W.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var bloom = 0, focus = 0.46, focusTo = 0.46;
 
   function q(s, r) { return (r || doc).querySelector(s); }
   function all(s, r) { return [].slice.call((r || doc).querySelectorAll(s)); }
   function el(tag, cls, html) { var e = doc.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
-
-  /* the night */
-  var VS = "#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
-  var FS = "#version 300 es\nprecision mediump float;out vec4 O;uniform vec2 R;uniform float t,bloom,focus;" +
-    "const vec3 skyA=vec3(.016,.024,.059),skyB=vec3(.039,.063,.141),gold=vec3(.788,.635,.153),goldHi=vec3(.914,.784,.416);" +
-    "float hash(vec2 p){uvec2 q=uvec2(ivec2(floor(p*64.)))*uvec2(1597334677u,3812015801u);uint h=(q.x^q.y^7000u)*1597334677u;h^=h>>15u;h*=2246822519u;h^=h>>13u;return float(h)*(1./4294967296.);}" +
-    "float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}" +
-    "float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<3;i++){v+=a*noise(p);p=p*2.03+7.1;a*=.5;}return v;}" +
-    "float starD(vec2 p,float r,float nn,float kk,float ph){float a=atan(p.y,p.x)+ph;float L=length(p);float inner=r*cos(3.14159265*kk/nn)/cos(3.14159265*(kk-1.)/nn);float seg=6.2831853/nn;float m=mod(a,seg);vec2 A=vec2(r,0.);vec2 B=vec2(inner*cos(seg*.5),inner*sin(seg*.5));vec2 C=vec2(r*cos(seg),r*sin(seg));vec2 q=vec2(L*cos(m),L*sin(m));vec2 e1=B-A,e2=C-B;float d1=length(q-A-e1*clamp(dot(q-A,e1)/dot(e1,e1),0.,1.));float d2=length(q-B-e2*clamp(dot(q-B,e2)/dot(e2,e2),0.,1.));return min(d1,d2);}" +
-    "void main(){vec2 fc=gl_FragCoord.xy;vec2 uv=(fc-.5*R)/R.y;vec2 centre=vec2(0.,.5-focus);" +
-    "float v=clamp(uv.y+.55,0.,1.);vec3 col=mix(skyB,skyA,v*.82+.10);" +
-    "float breath=.62+.16*sin(t*.42)+.10*sin(t*.17+1.3);float amt=breath*(.74+.55*bloom);" +
-    "vec2 g=(uv-centre)*vec2(1.,.86);float L=length(g);" +
-    "col+=goldHi*exp(-L*L*6.)*.16*amt;col+=gold*exp(-L*2.8)*.055*amt;" +
-    "float hz=fbm(uv*1.7+vec2(t*.013,-t*.008));col+=gold*hz*.018*(.5+.5*amt)*(1.-smoothstep(.25,.85,L));" +
-    /* the hairline star behind the hook, .07 at rest */
-    "float d1=starD(uv-centre*.55,.88,8.,3.,-1.5708+t*.017);col+=gold*exp(-d1*d1/(.0019*.0019))*(.07+.05*bloom);" +
-    "for(int i=0;i<2;i++){float sc=15.+float(i)*11.;vec2 p=uv*sc+vec2(t*.004*(1.+float(i)),t*.006);vec2 cell=floor(p),f=fract(p)-.5;float h=hash(cell+float(i)*31.7);" +
-    "if(h>.972){vec2 o=vec2(hash(cell+1.3),hash(cell+2.7))-.5;float tw=.55+.45*sin(t*(.5+1.4*hash(cell+5.1))+h*40.);col+=.22*tw*exp(-dot(f-o*.6,f-o*.6)*300.)*vec3(1.,.985,.94);}}" +
-    "col=1.-exp(-col*1.25);col=pow(max(col,0.),vec3(.96));col*=1.-.62*pow(length(uv*vec2(.80,.58)),2.1);" +
-    "col+=(hash(fc+floor(t*30.)*.37)-.5)*.02;O=vec4(clamp(col,0.,1.),1.);}";
-
-  function night(canvas) {
-    if (!canvas) {
-      canvas = q("#n2-gl");
-      if (!canvas) { canvas = el("canvas"); canvas.id = "n2-gl"; canvas.setAttribute("aria-hidden", "true"); doc.body.insertBefore(canvas, doc.body.firstChild); }
-    }
-    var gl = null;
-    try { gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "low-power" }); } catch (e) {}
-    if (!gl) return null;
-    function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
-    var prog;
-    try {
-      prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
-      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
-    } catch (e) { return null; }
-    gl.useProgram(prog);
-    var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    var loc = gl.getAttribLocation(prog, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    var U = { R: gl.getUniformLocation(prog, "R"), t: gl.getUniformLocation(prog, "t"), bloom: gl.getUniformLocation(prog, "bloom"), focus: gl.getUniformLocation(prog, "focus") };
-    function size() {
-      var s = Math.min(W.devicePixelRatio || 1, 2) * 0.5;
-      canvas.width = Math.max(1, Math.round(W.innerWidth * s)); canvas.height = Math.max(1, Math.round(W.innerHeight * s));
-      gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform2f(U.R, canvas.width, canvas.height);
-    }
-    size(); W.addEventListener("resize", size);
-    var t0 = performance.now(), last = 0, running = true, stopped = false;
-    function frame(now) {
-      if (!running || stopped) return;
-      if (now - last >= 33) {
-        last = now; bloom *= 0.965; focus += (focusTo - focus) * (reduce ? 1 : 0.06);
-        gl.uniform1f(U.t, (now - t0) / 1000); gl.uniform1f(U.bloom, bloom); gl.uniform1f(U.focus, focus);
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-      }
-      if (!reduce) requestAnimationFrame(frame);
-    }
-    canvas.classList.add("n2-on");
-    requestAnimationFrame(frame);
-    doc.addEventListener("visibilitychange", function () { running = !doc.hidden; if (running && !reduce) requestAnimationFrame(frame); });
-    return { stop: function () { stopped = true; }, bloom: function () { bloom = 1; }, focus: function (f) { focusTo = f; } };
-  }
+  function night() { return null; }
+  function dots() { return null; }
 
   /* the arrivals */
   function reveal(root) {
@@ -107,104 +45,31 @@
         if (t.classList.contains("n2-in")) return;
         if (e.isIntersecting && e.intersectionRect.height >=
             Math.min(e.boundingClientRect.height, W.innerHeight) * 0.18) {
-          t.classList.add("n2-in"); bloom = 1; io.unobserve(t);
+          t.classList.add("n2-in"); io.unobserve(t);
         }
       });
     }, { threshold: [0, 0.02, 0.06, 0.18] });
     ideas.forEach(function (s) { io.observe(s); });
   }
 
-  /* the marks: one per screen (two to twelve; forty groups are a list), the
-     read one under a gold pill that stretches over both and settles. */
-  var marks = null, pill = null, curIdx = -1, pillT, hold = 0;
-  function dots(root) {
-    var ideas = all(".n2-idea", root);
-    if (ideas.length < 2 || ideas.length > 12 || q(".n2-dots")) return null;
-    var box = el("div", "n2-dots"); box.setAttribute("aria-hidden", "true");
-    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
-    ideas.forEach(function (s, i) {
-      var m = el("i"); m.addEventListener("click", function () { mark(i); hold = Date.now() + 900; s.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); bloom = 1; });
-      box.appendChild(m);
-      var e = s.firstElementChild;
-      if (e && e.classList.contains("n2-eyebrow") && !q(".n2-of", e)) { e.classList.add("n2-numbered"); e.insertBefore(el("span", "n2-of", pad(i + 1) + " / " + pad(ideas.length)), e.firstChild); }
-    });
-    pill = el("b", "n2-dots-pill"); box.appendChild(pill);
-    doc.body.appendChild(box); marks = all("i", box);
-    return box;
-  }
-  function mark(i) {
-    if (!marks || i === curIdx || !marks[i]) return;
-    var from = curIdx; curIdx = i;
-    marks.forEach(function (m, k) { m.classList.toggle("n2-on", k === i); });
-    var t = marks[i].offsetTop - 1, h = marks[i].offsetHeight + 2;
-    var settle = function () { pill.classList.remove("n2-stretch"); pill.style.top = t + "px"; pill.style.height = h + "px"; };
-    clearTimeout(pillT);
-    if (from < 0 || reduce) return settle();
-    var f = marks[from].offsetTop - 1;
-    pill.classList.add("n2-stretch");
-    pill.style.top = Math.min(f, t) + "px"; pill.style.height = (Math.abs(t - f) + h) + "px";
-    pillT = setTimeout(settle, 240);
-  }
-
-  /* the read, once a frame: the screen under the viewport's centre is the
-     one being read; the light, the vignette and the mark follow it. */
-  var lastY = 0, ticking = false;
+  /* the sweep, once a frame while the page scrolls: a screen the observer
+     was never given a chance to fire for is the one thing a reader can see,
+     so anything a fifth in view is shown. */
+  var ticking = false;
   function onRead() {
     ticking = false;
-    var y = W.scrollY || 0, vh = W.innerHeight, top = q(".n2-top"), prog = q(".n2-prog"), vig = q(".n2-vig");
-    if (top) top.classList.toggle("n2-hide", y > lastY && y > 60);
-    lastY = y;
-    var room = doc.documentElement.scrollHeight - vh;
-    if (prog) prog.style.setProperty("--n2-p", room > 40 ? Math.max(0, Math.min(1, y / room)) : 0);
-    var cur = null, idx = -1, ideas = all(".n2-idea");
-    /* and a sweep, because an observer that was never given a chance to fire
-       is the one thing a reader can see */
+    var vh = W.innerHeight, ideas = all(".n2-idea");
     for (var si = 0; si < ideas.length; si++) {
       var s2 = ideas[si];
       if (s2.classList.contains("n2-in")) continue;
       var r2 = s2.getBoundingClientRect();
       if (Math.min(r2.bottom, vh) - Math.max(r2.top, 0) >= Math.min(r2.height, vh) * 0.18) s2.classList.add("n2-in");
     }
-    ideas.some(function (s, i) { var r = s.getBoundingClientRect(); if (r.top <= vh * 0.5 && r.bottom > vh * 0.5) { cur = s; idx = i; return true; } });
-    if (!cur) return;
-    if (Date.now() > hold) mark(idx);
-    var hook = q(".n2-h1,.n2-h2,.n2-quran,.n2-word-ar,.n2-reel,.n2-h3", cur);
-    if (hook) {
-      var b = hook.getBoundingClientRect(), c = b.top + b.height / 2;
-      focusTo = Math.max(0.12, Math.min(0.88, c / vh));
-      if (vig) vig.style.setProperty("--n2-vy", Math.round(Math.max(vh * 0.15, Math.min(vh * 0.85, c))) + "px");
-    }
   }
   function topLine() {
-    if (!q(".n2-prog")) { var p = el("i", "n2-prog"); p.setAttribute("aria-hidden", "true"); doc.body.appendChild(p); }
-    if (!q(".n2-vig")) { var v = el("i", "n2-vig"); v.setAttribute("aria-hidden", "true"); doc.body.insertBefore(v, q(".n2-main") || doc.body.firstChild); }
     W.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onRead); } }, { passive: true });
     W.addEventListener("resize", onRead);
     onRead();
-  }
-
-  /* the touch: a lean to the pointer by 6 px at most; a press to .96 */
-  function physics() {
-    if (reduce || doc.n2phys) return;
-    doc.n2phys = 1;
-    var sel = ".n2-btn,.n2-bar a,.n2-pill", fine = W.matchMedia && W.matchMedia("(hover: hover) and (pointer: fine)").matches, raf = 0;
-    if (fine) doc.addEventListener("pointermove", function (e) {
-      if (raf) return;
-      raf = requestAnimationFrame(function () {
-        raf = 0;
-        all(".n2-btn,.n2-bar a").forEach(function (b) {
-          var r = b.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-          var near = Math.abs(dx) < r.width / 2 + 28 && Math.abs(dy) < r.height / 2 + 28;
-          if (near || b.classList.contains("n2-mag")) { b.classList.toggle("n2-mag", near); b.style.setProperty("--mx", (near ? dx / (r.width / 2 + 28) * 6 : 0).toFixed(1) + "px"); b.style.setProperty("--my", (near ? dy / (r.height / 2 + 28) * 6 : 0).toFixed(1) + "px"); }
-        });
-      });
-    }, { passive: true });
-    doc.addEventListener("pointerdown", function (e) {
-      var b = e.target.closest && e.target.closest(sel); if (!b) return;
-      b.classList.add("n2-press"); bloom = 1;
-      var up = function () { b.classList.remove("n2-press"); b.classList.add("n2-release"); setTimeout(function () { b.classList.remove("n2-release"); }, 180); doc.removeEventListener("pointerup", up); };
-      doc.addEventListener("pointerup", up, { once: true });
-    }, { passive: true });
   }
 
   /* the share */
@@ -233,19 +98,33 @@
     });
   }
 
-  /* the bar: five doors, no two alike. Today: the day's light, word and
-     chapter. Qur'an: the Mushaf, read and heard in one room. Story: the Path
-     in order. Words: the dictionary. Search: the page's own search, else the
-     words. A verse or surah lights Qur'an, a chapter Story, a Light lights
-     Today only when it is the day's (the page says so). */
-  var LINKS = [
-    ["Today", "/today", '<circle cx="12" cy="12" r="3.6"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>'],
-    ["Qur'an", "/quran", '<path d="M12 6.4C10.4 4.9 8 4.4 3 4.7v13.8c5-.3 7.4.2 9 1.8 1.6-1.6 4-2.1 9-1.8V4.7c-5-.3-7.4.2-9 1.7z"/><path d="M12 6.4v13.9"/>'],
-    ["Story", "/path", '<path d="M4.5 19.5c6.5 0 3.5-9 8-9s2-6 7-6"/><circle cx="4.5" cy="19.5" r="1.6"/><circle cx="19.5" cy="4.5" r="1.6"/>'],
-    ["Words", "/dictionary", '<path d="M4 18h16M4 6h16M4 12h10"/>'],
-    ["More", "/#search", '<circle cx="5.5" cy="6" r="1.6"/><circle cx="5.5" cy="12" r="1.6"/><circle cx="5.5" cy="18" r="1.6"/><path d="M11 6h8M11 12h8M11 18h8"/>']
-  ];
-  var ALIAS = { "/verse": "/quran", "/verses": "/quran", "/surah": "/quran", "/words": "/dictionary" };
+  /* the dock: five doors in this order, the same on every page. Home is the
+     library; Ask answers in the Codex's own words; the Qur'an is the Mushaf,
+     in the centre; the Path is the Story in order; Kids is the Little Codex.
+     The icons are drawn on a 24 grid with 1.6 px strokes: an outline at rest,
+     a solid shape when the door is lit, so the lit door is told by shape as
+     well as by colour. */
+  var DK = {
+    home: { o: '<path d="M4.25 10.6 12 4.2l7.75 6.4v8.15c0 .97-.78 1.75-1.75 1.75h-3.5v-4.6a2.5 2.5 0 0 0-5 0v4.6H6c-.97 0-1.75-.78-1.75-1.75Z"/>',
+      f: '<path d="M11.36 3.42a1 1 0 0 1 1.28 0l7.75 6.4c.23.19.36.47.36.77v8.16A2.75 2.75 0 0 1 18 21.5h-3.5a1 1 0 0 1-1-1v-4.35a1.5 1.5 0 0 0-3 0v4.35a1 1 0 0 1-1 1H6a2.75 2.75 0 0 1-2.75-2.75v-8.16c0-.3.13-.58.36-.77Z"/>' },
+    ask: { o: '<path d="M12 4C7.3 4 3.75 7.15 3.75 11c0 2 1 3.8 2.6 5.05L5.6 19.6l3.9-1.85c.8.2 1.63.3 2.5.3 4.7 0 8.25-3.15 8.25-7.05S16.7 4 12 4Z"/><path d="M12 7.6c.3 1.7 1.1 2.5 2.8 2.8-1.7.3-2.5 1.1-2.8 2.8-.3-1.7-1.1-2.5-2.8-2.8 1.7-.3 2.5-1.1 2.8-2.8Z" fill="currentColor" stroke-width="1"/>',
+      f: '<path d="M12 3.25c-5.05 0-9 3.45-9 7.75 0 2.12.97 4.04 2.55 5.43l-.68 3a.75.75 0 0 0 1.05.85l3.68-1.75c.77.17 1.57.27 2.4.27 5.05 0 9-3.45 9-7.8s-3.95-7.75-9-7.75Z"/><path d="M12 7.6c.3 1.7 1.1 2.5 2.8 2.8-1.7.3-2.5 1.1-2.8 2.8-.3-1.7-1.1-2.5-2.8-2.8 1.7-.3 2.5-1.1 2.8-2.8Z" fill="#fff"/>' },
+    quran: { o: '<path d="M12 6.9C10.1 5.5 7.3 5 4 5.35v10.9c3.3-.35 6.1.15 8 1.55 1.9-1.4 4.7-1.9 8-1.55V5.35C16.7 5 13.9 5.5 12 6.9Z"/><path d="M12 6.9v10.9"/><path d="M7.5 21.25 12 18l4.5 3.25"/>',
+      f: '<path d="M11.25 6.5v10.6c-1.95-1.15-4.55-1.55-7.35-1.3a.9.9 0 0 1-.98-.9V5.4c0-.46.35-.85.8-.9 2.95-.3 5.6.1 7.53 1.99Zm1.5 0c1.93-1.9 4.58-2.3 7.53-2a.9.9 0 0 1 .8.9v9.5c0 .53-.45.95-.98.9-2.8-.25-5.4.15-7.35 1.3Z"/><path d="M7.5 21.25 12 18l4.5 3.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' },
+    path: { o: '<circle cx="6" cy="18" r="2.25"/><path d="M8.25 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h5.75"/><path d="M18 3.2l2.3 2.8L18 8.8 15.7 6Z"/>',
+      f: '<circle cx="6" cy="18" r="2.6" fill="currentColor"/><path d="M8.6 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h5.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M18 2.6l2.8 3.4L18 9.4 15.2 6Z" fill="currentColor"/>' },
+    kids: { o: '<path d="M12 2.9 18.2 9 12 16.6 5.8 9Z"/><path d="M5.8 9h12.4M12 2.9v13.7"/><path d="M12 16.6c-.9 1.4.9 2.2 0 3.6-.6.9-.2 1.4.4 1.6"/>',
+      f: '<path d="M12.6 2.3 18.9 8.5a.75.75 0 0 1 .05 1L12.6 17.2a.75.75 0 0 1-1.2 0L5.05 9.5a.75.75 0 0 1 .05-1L11.4 2.3a.86.86 0 0 1 1.2 0Z"/><path d="M5.8 9h12.4M12 3v13.6" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.2"/><path d="M12 16.6c-.9 1.4.9 2.2 0 3.6-.6.9-.2 1.4.4 1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' }
+  };
+  function dic(n) {
+    return '<svg class="dic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g class="o" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+      DK[n].o + '</g><g class="f" fill="currentColor">' + DK[n].f + "</g></svg>";
+  }
+  var LINKS = [["Home", "/", "home"], ["Ask", "/ask", "ask"], ["Qur'an", "/quran", "quran"], ["Path", "/path", "path"], ["Kids", "/kids", "kids"]];
+  /* which door a page lights: a verse or a surah lights Qur'an, a chapter of
+     the Path lights Path (by prefix), the Kids' pages and the Hall of Stories
+     light Kids, and the front page lights Home */
+  var ALIAS = { "/index": "/", "/verse": "/quran", "/verses": "/quran", "/surah": "/quran", "/stories": "/kids" };
   /* two links first in the page, shown only while focused: to the content and
      to the bar, which is last in the document and from a keyboard came after
      every link on the page (Tab 70 on the home, 551 on the dictionary) */
@@ -266,33 +145,41 @@
     });
   }
   function bar(active) {
-    var nav = q(".n2-bar");
-    if (!nav) {
-      nav = el("nav", "n2-bar"); nav.setAttribute("aria-label", "Rooms");
-      nav.innerHTML = LINKS.map(function (l) {
-        /* The fifth door is the map of the house and the search, one sheet,
-           drawn by noor-fx.js. Five doors cannot reach forty-two rooms, and
-           until this door existed the other thirty-seven were behind a dial
-           that only the arrival carried: on a phone, standing in a room,
-           there was no way to the Prophets at all. Without any script it is
-           a link to /#search, which the arrival answers. */
-        return '<a href="' + l[1] + '"' + (l[0] === "More" ? ' data-n2-more' : "") + '><svg viewBox="0 0 24 24" aria-hidden="true">' + l[2] + "</svg>" + l[0] + "</a>";
+    var nav = q(".n2-bar"), fresh = !nav;
+    /* a page that ships its own bar (api/page.js, the 523 word pages) has
+       the old five doors written in it; the dock is redrawn over them so the
+       house has one */
+    if (fresh || !nav.hasAttribute("data-dock")) {
+      if (fresh) { nav = el("nav", "n2-bar"); nav.setAttribute("aria-label", "Rooms"); }
+      nav.setAttribute("data-dock", "5");
+      nav.innerHTML = '<i class="n2-pill-bg" aria-hidden="true"></i>' + LINKS.map(function (l) {
+        return '<a href="' + l[1] + '"><span class="n2-di">' + dic(l[2]) + '</span><span class="n2-dl">' + l[0] + "</span></a>";
       }).join("");
-      doc.body.appendChild(nav);
+      if (fresh) doc.body.appendChild(nav);
     }
     var here = String(active || location.pathname).replace(/\.html$/, "").replace(/\/+$/, "") || "/";
     Object.keys(ALIAS).forEach(function (k) { if (here === k || here.indexOf(k + "/") === 0) here = ALIAS[k]; });
-    var links = all("a", nav), hit = null;
-    links.forEach(function (a) {
-      var p = a.getAttribute("href").split("#")[0].replace(/\/+$/, "") || "/";
-      if (!hit && !a.hasAttribute("data-n2-more") && (p === here || (p !== "/" && here.indexOf(p + "/") === 0))) hit = a;
+    var hit = null;
+    all("a", nav).forEach(function (a) {
+      var p = a.getAttribute("href").replace(/\/+$/, "") || "/";
+      if (!hit && (p === here || (p !== "/" && here.indexOf(p + "/") === 0))) hit = a;
     });
-    if (hit || !q(".n2-on", nav)) links.forEach(function (a) { a.classList.toggle("n2-on", a === hit); });
-    var pb = q(".n2-pill-bg", nav) || nav.insertBefore(el("i", "n2-pill-bg"), nav.firstChild), on = q(".n2-on", nav);
-    if (on) { var r = on.getBoundingClientRect(), n = nav.getBoundingClientRect(); pb.style.width = r.width + "px"; pb.style.transform = "translateX(" + (r.left - n.left) + "px)"; pb.classList.add("n2-show"); }
-    else pb.classList.remove("n2-show");
+    all("a", nav).forEach(function (a) {
+      a.classList.toggle("n2-on", a === hit);
+      if (a === hit) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    var pb = q(".n2-pill-bg", nav);
+    function lens() {
+      var on = q(".n2-on", nav);
+      if (!on) { pb.classList.remove("n2-show"); return; }
+      var r = on.getBoundingClientRect(), n = nav.getBoundingClientRect();
+      pb.style.width = r.width + "px"; pb.style.height = r.height + "px";
+      pb.style.transform = "translate(" + (r.left - n.left - 1) + "px," + (r.top - n.top - 1) + "px)";
+      pb.classList.add("n2-show");
+    }
+    lens();
     if (!nav.n2wired) {
-      nav.n2wired = 1; W.addEventListener("resize", function () { bar(active); });
+      nav.n2wired = 1; W.addEventListener("resize", lens);
       skips();
     }
     return nav;
@@ -317,7 +204,7 @@
       if (e.shiftKey && (a === f[0] || a === box || !box.contains(a))) { e.preventDefault(); f[f.length - 1].focus(); }
       else if (!e.shiftKey && (a === f[f.length - 1] || !box.contains(a))) { e.preventDefault(); f[0].focus(); }
     }
-    function open() { requestAnimationFrame(function () { wrap.classList.add("n2-show"); }); doc.documentElement.classList.add("n2-sheet-open"); doc.addEventListener("keydown", keys); bloom = 1;
+    function open() { requestAnimationFrame(function () { wrap.classList.add("n2-show"); }); doc.documentElement.classList.add("n2-sheet-open"); doc.addEventListener("keydown", keys);
       setTimeout(function () { if (wrap.parentNode) (ctl()[0] || box).focus({ preventScroll: true }); }, 30); }
     function close() { doc.removeEventListener("keydown", keys); wrap.classList.remove("n2-show"); doc.documentElement.classList.remove("n2-sheet-open"); setTimeout(function () { wrap.remove(); }, reduce ? 0 : 500);
       if (from && from.focus && doc.contains(from) && from !== doc.body) { try { from.focus({ preventScroll: true }); } catch (e) {} } }
@@ -360,53 +247,17 @@
 
   function hideNotice() { var n = q("#noor-notice"); if (n && n.parentNode) n.parentNode.removeChild(n); }
 
-  /* THE GROUND IS NOT ONE READ OF background-color.
-     A floor that is a gradient computes background-color as rgba(0, 0, 0, 0), so
-     that read came back empty, fell through to white, and called the night
-     parchment. build-night.py writes such floors (/madrasa: linear-gradient(
-     180deg,#0A1024,#0A1024 20rem)), and /madrasa has worn n2-parch on the night
-     ever since. A room with a <footer> gets .n2-ink on its share row from the
-     same misread: the parchment's #2C2416 on #0B1123, 1.23:1, the word gone from
-     its own button. Reproduced on /health at exactly that.
-     Not a race: noor-fx.js holds inject() until all four sheets have loaded, and
-     the body already reads #0A1024 at the call under delayed CSS, delayed script
-     and an 8x CPU -- the read was blind, not early. So a gradient's stops count
-     as ground, a layer too faint to be one is walked past rather than given up
-     on, the walk ends at the canvas (white), and the tone scale is the one this
-     file already used, so nothing classified rightly moves. */
-  function tone(c) {
-    c = (c || "").trim();
-    if (!/^(rgba?\(|color\(\s*srgb)/i.test(c)) return -1;
-    var m = c.match(/[\d.]+/g);
-    if (!m || m.length < 3 || (m[3] !== undefined && +m[3] < 0.5)) return -1;
-    var u = /^color/i.test(c) ? 255 : 1;        /* color(srgb) is 0-1 */
-    return (0.2126 * m[0] * u + 0.7152 * m[1] * u + 0.0722 * m[2] * u) / 255;
-  }
-  /* what one element paints: its gradient's stops, meaned, else its colour */
-  function paints(cs) {
-    var i = cs.backgroundImage, m = (i && i !== "none" && !/url\(/i.test(i)) ? i.match(/(?:rgba?|color)\([^)]*\)/gi) : null;
-    var l = m || [cs.backgroundColor], t = 0, n = 0, j, v;
-    for (j = 0; j < l.length; j++) { v = tone(l[j]); if (v >= 0) { t += v; n++; } }
-    return n ? t / n : -1;
-  }
-  function lum(el) {
-    for (var n = el; n; n = n.parentElement) { var v = paints(getComputedStyle(n)); if (v >= 0) return v; }
-    return 1;                                   /* the canvas is white */
-  }
-
   /* the skin: a wide fixed thing of the page's own at the bottom edge (a
      player) sends the bar away while it shows; a small one is lifted */
   function inject() {
     var H = doc.documentElement, B = doc.body;
     if (!B || H.hasAttribute("data-n2") || B.hasAttribute("data-n2") || H.classList.contains("n2-skin")) return;
-    var bg = lum(B);
     H.style.setProperty("--n2-skin-pad", getComputedStyle(B).paddingBottom || "0px");
-    H.classList.add("n2-skin", bg < 0.5 ? "n2-dark" : "n2-parch");
-    var nav = bar(); wireShare(); physics();
+    H.classList.add("n2-skin");
+    var nav = bar(); wireShare();
     var foot = q("footer");
     if (foot && !q("[data-n2-share]", foot)) {
-      var fl = lum(foot);
-      var row = el("div", "n2-row n2-skin-share" + (fl >= 0.5 ? " n2-ink" : ""));
+      var row = el("div", "n2-row n2-skin-share");
       var btn = el("button", "n2-btn", 'Share <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg>');
       btn.type = "button"; btn.setAttribute("data-n2-share", doc.title); row.appendChild(btn);
       var soc = q("[data-noor-social]", foot); if (soc) foot.insertBefore(row, soc); else foot.appendChild(row);
@@ -416,9 +267,9 @@
     function scan() { scanned = Date.now(); cand = all("body *").filter(function (e) { return getComputedStyle(e).position === "fixed"; }); }
     function check() {
       raf = 0;
-      var vh = W.innerHeight, vw = W.innerWidth, barH = nav.offsetHeight || 72, away = false;
+      var vh = W.innerHeight, vw = W.innerWidth, barH = (nav.offsetHeight || 70) + 14, away = false;
       cand.forEach(function (e) {
-        if (e === nav || e.n2lift || (e.closest && e.closest(".n2-bar,.n2-toast,.n2-sheet-wrap,.n2-dots,#noor-translate-hint"))) return;
+        if (e === nav || e.n2lift || (e.closest && e.closest(".n2-bar,.n2-toast,.n2-sheet-wrap,#noor-translate-hint"))) return;
         var cs = getComputedStyle(e), r = e.getBoundingClientRect();
         if (cs.display === "none" || cs.visibility === "hidden" || +cs.opacity < 0.05 || cs.pointerEvents === "none" || +cs.zIndex < 0 || r.height < 1 || r.top >= vh - 1 || r.bottom <= vh - barH) return;
         if (r.width >= vw * 0.8 && r.height >= 40) away = true;
@@ -447,14 +298,10 @@
     var want = (root.getAttribute("data-n2") || "").trim().split(/\s+/).filter(Boolean);
     var has = function (k) { return !want.length || want.indexOf(k) >= 0; };
     doc.documentElement.classList.add("n2-live");
-    if (has("night") && !q(".n2-still")) doc.body.insertBefore(el("div", "n2-still"), doc.body.firstChild);
-    if (has("night")) night();
     if (has("reveal")) reveal();
-    if (has("reveal")) dots();
     if (has("top")) topLine();
     if (has("share")) wireShare();
     if (has("bar")) bar();
-    physics();
     if (has("home")) homePrompt();
     hideNotice();
   }
