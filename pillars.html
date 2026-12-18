@@ -92,34 +92,6 @@ section.pillar{padding:3rem 0 .6rem}
 .fact{background:#fff;border:1px solid rgba(0,104,99,0.35);border-radius:14px;text-align:center;padding:.7rem .4rem}
 .fact .n{font-size:1.3rem;font-weight:800;color:var(--gold)}
 .fact .l{font-size:.62rem;color:rgba(72,96,103,1);font-weight:700;margin-top:.15rem;line-height:1.4}
-/* ---------- salah day arc ---------- */
-/* The sky opened at #F4D46A, which is the brightest gold in the house, and the
-   five prayer names are painted on it in cream. Fajr, Maghrib and Isha came out
-   at 1.44:1 -- three of the five times of prayer, unreadable on the picture
-   that exists to name them. Dhuhr and Asr were given dark ink instead, which
-   reads, but that only splits the group in two and leaves the sun, its dashed
-   path and the horizon line competing with a sky brighter than they are.
-   One panel cannot take both inks: the card also runs down into #101527 behind
-   the caption, and any ink dark enough for the top is lost at the bottom. So
-   the sky comes down to a depth that carries the one cream ink everywhere on
-   it -- 4.7:1 at its lightest point -- and stays gold the whole way. The sun
-   and the arc it travels read better on it too. */
-.dayarc{position:relative;background:linear-gradient(180deg,#006863 0%,#006863 30%,#F3F9F8 72%,#FFFFFF 100%);border-radius:18px;padding:1rem .9rem 1.1rem;border:1px solid rgba(0,104,99,0.3);overflow:hidden}
-.dayarc svg{display:block;width:100%;height:auto}
-/* The labels are painted with fill="currentColor" so that the ink a reader
-   sees and the ink a contrast walk reads off them are the same one thing. That
-   makes the sky's ink inheritable, and what it would otherwise inherit is the
-   room's: parchment ink before the night lands, cream after. The sky is the
-   same colour in both, so its ink is said here and inherits from nothing. */
-.dayarc svg{color:#0C323B}
-.sunDot{animation:sunmove 14s linear infinite}
-@keyframes sunmove{from{offset-distance:0%}to{offset-distance:100%}}
-@media (prefers-reduced-motion:reduce){.sunDot{animation:none;offset-distance:50%}}
-.ptimes{display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem;margin-top:.7rem}
-.ptime{background:rgba(255,255,255,0.9);border-radius:12px;text-align:center;padding:.5rem .15rem;border:1px solid rgba(0,104,99,0.4)}
-.ptime .nm{font-size:.68rem;font-weight:800;color:#0C323B}
-.ptime .ra{font-size:.6rem;color:#006863;font-weight:700}
-.ptime .tm{font-size:.56rem;color:rgba(72,96,103,1);line-height:1.35;margin-top:.1rem}
 /* ---------- zakat coins ---------- */
 .coingrid{display:grid;grid-template-columns:repeat(10,1fr);gap:.3rem;margin-top:.3rem}
 .coin{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 30%,#FFFFFFB2,transparent 55%),#F3F9F8;border:1px solid rgba(12,50,59,0.15);opacity:0;animation:coinin .4s ease-out forwards}
@@ -291,33 +263,72 @@ section.pillar{padding:3rem 0 .6rem}
 </div>
 <div class="pgrid">
 <div>
-<div class="dayarc">
-<svg viewBox="0 0 400 150" aria-hidden="true">
-<line x1="6" y1="130" x2="394" y2="130" stroke="rgba(255,255,255,0.7)" stroke-width="1" stroke-dasharray="2 4"/>
-<path id="sunpath" d="M 18 138 Q 200 -55 382 138" fill="none" stroke="rgba(0,104,99,0.16)" stroke-width="1.6" stroke-dasharray="5 6"/>
-<circle r="9" fill="#BAE6DE" class="sunDot" style="offset-path:path('M 18 138 Q 200 -55 382 138');filter:drop-shadow(0 0 10px rgba(0,104,99,0.3))"/>
-<!-- fill="currentColor" so the ink a contrast walk reads off these labels is
-     the ink they are actually painted in. Per-label fills said one thing and
-     the inherited colour said another, and the two dark ones were dark for a
-     sky that is no longer that bright. The two midday dots were #8a6a14, which
-     is now the colour of the sky behind them, so they take the light gold. -->
-<g font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="currentColor" text-anchor="middle">
-<circle cx="34" cy="137" r="4.5" fill="#7FA3D8"/><text x="34" y="122">Fajr</text>
-<circle cx="200" cy="49" r="4.5" fill="#BAE6DE"/><text x="200" y="36">Dhuhr</text>
-<circle cx="291" cy="83" r="4.5" fill="#BAE6DE"/><text x="291" y="70">Asr</text>
-<circle cx="370" cy="122" r="4.5" fill="#006863"/><text x="370" y="108">Maghrib</text>
-<circle cx="352" cy="141" r="4.5" fill="#8A9BD8"/><text x="330" y="147" font-size="10">Isha</text>
-</g>
-</svg>
-<p class="ih-fe5a3e6f" style="margin:.45rem 0 0;font-size:.62rem;text-align:center;line-height:1.5">Fajr and Isha are the twilight prayers: their windows open while the sun is below the horizon line.</p>
-<div class="ptimes">
-<div class="ptime"><div class="nm">Fajr</div><div class="ra">2 rak'ah</div><div class="tm">dawn, before sunrise</div></div>
-<div class="ptime"><div class="nm">Dhuhr</div><div class="ra">4 rak'ah</div><div class="tm">after the sun's peak</div></div>
-<div class="ptime"><div class="nm">Asr</div><div class="ra">4 rak'ah</div><div class="tm">mid-afternoon</div></div>
-<div class="ptime"><div class="nm">Maghrib</div><div class="ra">3 rak'ah</div><div class="tm">just after sunset</div></div>
-<div class="ptime"><div class="nm">Isha</div><div class="ra">4 rak'ah</div><div class="tm">night</div></div>
+<div class="dayarc sal" id="salarc">
+<div class="sal-sky painted" id="sal-sky" aria-hidden="true">
+<img class="sk" src="/assets/atlas/sky-dawn.webp" width="1080" height="600" alt="" decoding="async"/>
+<img class="sk" src="/assets/atlas/sky-noon.webp" width="1080" height="600" alt="" decoding="async" style="opacity:1"/>
+<img class="sk" src="/assets/atlas/sky-late.webp" width="1080" height="600" alt="" decoding="async"/>
+<img class="sk" src="/assets/atlas/sky-set.webp" width="1080" height="600" alt="" decoding="async"/>
+<img class="sk" src="/assets/atlas/sky-night.webp" width="1080" height="600" alt="" decoding="async"/>
+<svg viewBox="0 0 360 200" preserveAspectRatio="none"><path id="sunpath" d="M14.0 182.0 L19.5 173.9 L25.1 166.1 L30.6 158.6 L36.1 151.4 L41.7 144.4 L47.2 137.7 L52.7 131.3 L58.3 125.1 L63.8 119.3 L69.3 113.7 L74.9 108.3 L80.4 103.3 L85.9 98.5 L91.5 94.0 L97.0 89.8 L102.5 85.8 L108.1 82.1 L113.6 78.7 L119.1 75.5 L124.7 72.7 L130.2 70.1 L135.7 67.7 L141.3 65.7 L146.8 63.9 L152.3 62.4 L157.9 61.2 L163.4 60.2 L168.9 59.5 L174.5 59.1 L180.0 59.0 L185.5 59.1 L191.1 59.5 L196.6 60.2 L202.1 61.2 L207.7 62.4 L213.2 63.9 L218.7 65.7 L224.3 67.7 L229.8 70.1 L235.3 72.7 L240.9 75.5 L246.4 78.7 L251.9 82.1 L257.5 85.8 L263.0 89.8 L268.5 94.0 L274.1 98.5 L279.6 103.3 L285.1 108.3 L290.7 113.7 L296.2 119.3 L301.7 125.1 L307.3 131.3 L312.8 137.7 L318.3 144.4 L323.9 151.4 L329.4 158.6 L334.9 166.1 L340.5 173.9 L346.0 182.0"/></svg>
+<div class="sal-sun" id="sal-sun" style="left:59.22%;top:31.96%"></div>
+<i class="sal-dot d0" style="left:8.22%;top:80.00%"></i><span class="sal-pill low l" data-i="0" style="left:8.22%;top:80.00%">Fajr</span>
+<i class="sal-dot d1" style="left:54.61%;top:30.11%"></i><span class="sal-pill  on" data-i="1" style="left:54.61%;top:30.11%">Dhuhr</span>
+<i class="sal-dot d2" style="left:72.13%;top:43.67%"></i><span class="sal-pill " data-i="2" style="left:72.13%;top:43.67%">Asr</span>
+<i class="sal-dot d3" style="left:88.78%;top:73.00%"></i><span class="sal-pill ml" data-i="3" style="left:88.78%;top:73.00%">Maghrib</span>
+<i class="sal-dot d4" style="left:94.97%;top:88.00%"></i><span class="sal-pill low r" data-i="4" style="left:94.97%;top:88.00%">Isha</span>
 </div>
+<div class="sal-now" aria-live="off"><small id="sal-k">Prayer time</small><div class="sal-big"><b id="sal-n">Dhuhr</b><span id="sal-r">4 rak'ah</span></div><p id="sal-t">after the sun's peak</p></div>
+<p class="sal-cap">Fajr and Isha are the twilight prayers: their windows open while the sun is below the horizon line.</p>
 </div>
+<ul class="x-list sal-l2" id="sal-list">
+<li class="x-row" data-i="0"><i class="x-dot d0"></i><span class="x-rt"><b>Fajr</b><small>dawn, before sunrise</small></span><span class="x-val">2 rak'ah</span></li>
+<li class="x-row on" data-i="1"><i class="x-dot d1"></i><span class="x-rt"><b>Dhuhr</b><small>after the sun's peak</small></span><span class="x-val">4 rak'ah</span></li>
+<li class="x-row" data-i="2"><i class="x-dot d2"></i><span class="x-rt"><b>Asr</b><small>mid-afternoon</small></span><span class="x-val">4 rak'ah</span></li>
+<li class="x-row" data-i="3"><i class="x-dot d3"></i><span class="x-rt"><b>Maghrib</b><small>just after sunset</small></span><span class="x-val">3 rak'ah</span></li>
+<li class="x-row" data-i="4"><i class="x-dot d4"></i><span class="x-rt"><b>Isha</b><small>night</small></span><span class="x-val">4 rak'ah</span></li>
+</ul>
+<script>
+/* The salah sun arc: the live page's loop, restyled. The sun crosses the curve in 14 seconds, as it
+   always did (the loop is 16.8 s, the rest is night), and the painted sky beneath it cross fades
+   through the day by opacity. No controls. Under reduced motion it stands still at noon, which is
+   how the markup above is already drawn. The constants (AW, AH, HZ, AP, PT, SKYS, LOOP, TMAP and
+   the choice of prayer) are the ones the Atlas preview was approved with. */
+(function(){
+  "use strict";
+  var AW=360,AH=200,HZ=140,AP=[[14,182],[180,-64],[346,182]];
+  function ARC(t){var a=1-t;return {x:a*a*AP[0][0]+2*a*t*AP[1][0]+t*t*AP[2][0],y:a*a*AP[0][1]+2*a*t*AP[1][1]+t*t*AP[2][1]}}
+  function tAtY(y,lo,hi){for(var k=0;k<50;k++){var m=(lo+hi)/2,v=ARC(m).y;if((v>y)===(lo<.5))lo=m;else hi=m}return (lo+hi)/2}
+  var T_RISE=tAtY(HZ,0,.5);
+  var PT=[tAtY(160,0,.5),.55,.74,tAtY(146,.5,1),tAtY(176,.5,1)];
+  var SKYS=[[-.1,4],[-.02,4],[.08,0],[.22,1],[.6,1],[.77,2],[.9,3],[.975,3],[1.04,4],[1.1,4]];
+  var LOOP=16800;
+  function TMAP(f){return -.1+1.2*f}
+  var NAMES=["Fajr","Dhuhr","Asr","Maghrib","Isha"],RA=["2 rak'ah","4 rak'ah","4 rak'ah","3 rak'ah","4 rak'ah"],TM=["dawn, before sunrise","after the sun's peak","mid-afternoon","just after sunset","night"];
+  function salCur(t){if(t<-.02)return [4,"Prayer time"];if(t<T_RISE)return [0,"Prayer time"];if(t<PT[1])return [1,"Next prayer"];if(t<PT[2])return [1,"Prayer time"];if(t<PT[3])return [2,"Prayer time"];if(t<PT[4])return [3,"Prayer time"];return [4,"Prayer time"]}
+  var root=document.getElementById("salarc");if(!root)return;
+  var sky=root.querySelector("#sal-sky"),sun=root.querySelector("#sal-sun"),imgs=[].slice.call(sky.querySelectorAll(".sk")),
+      box=root.querySelector(".sal-now"),pills=[].slice.call(root.querySelectorAll(".sal-pill")),rows=[].slice.call(document.querySelectorAll("#sal-list li")),
+      K=root.querySelector("#sal-k"),N=root.querySelector("#sal-n"),R=root.querySelector("#sal-r"),T=root.querySelector("#sal-t"),cur=-1,raf=0;
+  function frame(t){
+    var a=SKYS[0],b=SKYS[1];
+    for(var i=0;i<SKYS.length-1;i++)if(t>=SKYS[i][0]&&t<=SKYS[i+1][0]){a=SKYS[i];b=SKYS[i+1];break}
+    var u=b[0]>a[0]?(t-a[0])/(b[0]-a[0]):0;u=u*u*(3-2*u);
+    imgs.forEach(function(im,i){if(i===a[1]){im.style.opacity=1;im.style.zIndex=1}else if(i===b[1]){im.style.opacity=u;im.style.zIndex=2}else{im.style.opacity=0;im.style.zIndex=0}});
+    var p=ARC(t);sun.style.left=(p.x/AW*100).toFixed(3)+"%";sun.style.top=(p.y/AH*100).toFixed(3)+"%";sun.style.opacity=p.y>HZ?Math.max(0,1-(p.y-HZ)/10):1;
+    var c=salCur(t);K.textContent=c[1];
+    if(c[0]!==cur){cur=c[0];box.classList.remove("sw");void box.offsetWidth;box.classList.add("sw");
+      N.textContent=NAMES[cur];R.textContent=RA[cur];T.textContent=TM[cur];
+      pills.forEach(function(e){e.classList.toggle("on",+e.getAttribute("data-i")===cur)});rows.forEach(function(e){e.classList.toggle("on",+e.getAttribute("data-i")===cur)})}
+    root.setAttribute("data-t",t.toFixed(3));
+  }
+  var still=false;try{still=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+  if(still){frame(.6);return}
+  var t0=performance.now()-LOOP*.5;
+  function step(n){frame(TMAP(((n-t0)%LOOP)/LOOP));raf=requestAnimationFrame(step)}
+  raf=requestAnimationFrame(step);
+})();
+</script>
 <div class="pcard" style="margin-top:1rem">
 <h3>What a prayer is</h3>
 <p><b>A cycle of light.</b> Each prayer is built of rak'ahs: standing with Al-Fatiha, bowing (ruku), two prostrations (sujud), sitting. Seventeen obligatory rak'ahs a day, preceded by wudu, faced toward the Kaaba in Makkah.</p>
@@ -555,5 +566,5 @@ try{
 .ih-1274b372.ih-1274b372.ih-1274b372{color:color-mix(in srgb, #0C323B 70%, transparent)}
 .ih-bdcef76c.ih-bdcef76c.ih-bdcef76c{color:color-mix(in srgb, var(--ink,#0C323B) 60%, transparent)}
 .ih-d5859949.ih-d5859949.ih-d5859949{color:#006863}
-.ih-fe5a3e6f.ih-fe5a3e6f.ih-fe5a3e6f{color:color-mix(in srgb, #0C323B 70%, transparent)}</style></body>
+</style></body>
 </html>
