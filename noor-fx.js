@@ -907,7 +907,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     mark.target = "_blank"; mark.rel = "noopener";
     mark.textContent = "✦ NOOR";
     mark.title = "NOOR · Codex of Light · noorcodex.com";
-    mark.style.cssText = "position:fixed;right:.55rem;bottom:.55rem;z-index:95;font:700 10px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;color:#C9A227;background:rgba(20,16,10,.78);border:1px solid rgba(201,162,39,.45);border-radius:999px;padding:.32rem .6rem;text-decoration:none;opacity:.85";
+    mark.style.cssText = "position:fixed;right:.55rem;bottom:.55rem;z-index:95;font:700 10px/1 'DM Sans',system-ui,sans-serif;letter-spacing:.08em;color:#006863;background:rgba(255,255,255,.85);border:1px solid rgba(0,104,99,.3);border-radius:999px;padding:.32rem .6rem;text-decoration:none;opacity:.85";
     document.body.appendChild(mark);
     /* height reports for host auto-sizing */
     function report() {
@@ -1103,7 +1103,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   var CSS =
     ".noor-social{margin:1.5rem auto 0;padding:0 1rem;text-align:center;max-width:100%}" +
     ".noor-social p.noor-social-label{margin:0 0 .1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;" +
-      "font-size:12px;font-weight:600;line-height:1.6;letter-spacing:.2em;text-transform:uppercase;color:#5A747B}" +
+      "font-size:12px;font-weight:600;line-height:1.6;letter-spacing:.2em;text-transform:uppercase;color:#486067}" +
     ".noor-social ul.noor-social-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.1rem;margin:0;padding:0;list-style:none}" +
     ".noor-social ul.noor-social-row>li{margin:0;padding:0;list-style:none;line-height:0}" +
     ".noor-social a.noor-social-link{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;" +
@@ -1408,11 +1408,15 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     var rp = location.pathname.replace(/\/+$/, "").replace(/\.html$/, "");
     if (/\/index$/.test(rp)) rp = rp.slice(0, -6);
     H.setAttribute("data-room", rp.replace(/^\/+/, "") || "home");
-    var SHEETS = ["/assets/noor2.css", "/assets/noor2-skin.css", "/assets/noor2-legible.css"];
+    var SHEETS = ["/assets/noor2.css", "/assets/noor2-skin.css"];
     waitFor(SHEETS.length + 1);            /* the sheets, and noor2.js */
     started = true;
     for (var i = 0; i < SHEETS.length; i++) css(SHEETS[i] + "?v=" + V);
-    /* noor2-legible.css is last in that list on purpose: it is the legibility
+    /* (December 2026: noor2-legible.css is no longer loaded. It was measured on
+       the night and lifted colours to be read on a dark ground; on Atlas it
+       would lift them off the light one. The rooms are turned in place by
+       scripts/atlas-turn.py and audited on the light ground instead.)
+       It used to be last in that list on purpose: it is the legibility
        floor, generated the same way the night is -- by walking the real pages
        and measuring what the browser actually paints -- and it says only two
        things. Every piece of text reaches 4.5:1 against the ground genuinely

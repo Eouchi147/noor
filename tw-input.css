@@ -7,12 +7,22 @@
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
-  ::selection { background: rgba(201,162,39,.3); color: #1A160F; }
-  :focus-visible { outline: 2px solid rgba(201,162,39,.85); outline-offset: 2px; border-radius: 4px; }
-  * { scrollbar-width: thin; scrollbar-color: rgba(201,162,39,.45) transparent; }
+  ::selection { background: rgba(0,104,99,0.16); color: #0C323B; }
+  :focus-visible { outline: 2px solid rgba(0,104,99,0.85); outline-offset: 2px; border-radius: 4px; }
+  * { scrollbar-width: thin; scrollbar-color: rgba(0,104,99,0.45) transparent; }
   ::-webkit-scrollbar { width: 10px; height: 10px; }
-  ::-webkit-scrollbar-thumb { background: rgba(201,162,39,.38); border-radius: 999px; border: 3px solid #FFFEF7; }
-  ::-webkit-scrollbar-thumb:hover { background: rgba(201,162,39,.6); }
+  ::-webkit-scrollbar-thumb { background: rgba(0,104,99,.38); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(0,104,99,0.6); }
   ::-webkit-scrollbar-track { background: transparent; }
   img { image-rendering: auto; }
 }
+
+/* Atlas: a teal ground carries white words, whatever the element's own class
+   says about its ink. bg-gold was the gold button with dark ink; the colour is
+   the Atlas teal now (tailwind.config.cjs) and dark ink on it is 1.7:1. After
+   the utilities so a tie goes here; the hover form is !important because
+   hover:text-ink is two classes deep. The ground is restated so the turn
+   sees what the white words stand on. scripts/atlas-turn.py turns the built
+   file (npm run css, then python3 scripts/atlas-turn.py assets/tw.css). */
+.bg-gold,.bg-gold.text-ink,.bg-gold.text-parchment{background-color:#006863;color:#fff}
+.hover\:bg-gold:hover{background-color:#006863;color:#fff!important}

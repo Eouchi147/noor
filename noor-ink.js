@@ -71,14 +71,14 @@
     var x = c.getContext("2d");
     x.globalCompositeOperation = "destination-in";
     var g = x.createRadialGradient(size / 2, size / 2, size * .12, size / 2, size / 2, size / 2);
-    g.addColorStop(0, "rgba(0,0,0,1)");
-    g.addColorStop(.75, "rgba(0,0,0,.55)");
+    g.addColorStop(0, "rgba(12,50,59,1)");
+    g.addColorStop(.75, "rgba(12,50,59,0.55)");
     g.addColorStop(1, "rgba(0,0,0,0)");
     x.fillStyle = g;
     x.fillRect(0, 0, size, size);
     /* tint: moonlit gold-grey */
     x.globalCompositeOperation = "source-in";
-    x.fillStyle = "rgb(214,201,164)";
+    x.fillStyle = "rgb(186,230,222)";
     x.fillRect(0, 0, size, size);
     return c.toDataURL("image/png");
   }
@@ -119,7 +119,10 @@
     x.putImageData(img, 0, 0);
     return c.toDataURL("image/png");
   }
-  /* The edge is a vignette, and a vignette is a gradient.
+  /* The edge is a vignette, and a vignette is a gradient. (December 2026, Atlas:
+     the vignette was rgba(4,6,15,.92), the dark edge of a night hero. It is a
+     faint teal wash now: no dark surface is left on the site.)
+
 
      It used to be a 512-square canvas of fractal ink with a hole carved out of
      it, laid down at background-size:100% 100%. A hero is about 1800 by 500,
@@ -129,7 +132,7 @@
      element's real aspect ratio, with no texture to distort, in no bytes, and
      it cannot band because the grain above it dithers it. */
   var EDGE = "radial-gradient(ellipse 62% 66% at 50% 46%," +
-             "transparent 0%,transparent 62%,rgba(4,6,15,.55) 84%,rgba(4,6,15,.92) 100%)";
+             "transparent 0%,transparent 62%,rgba(0,104,99,.05) 84%,rgba(0,104,99,.12) 100%)";
 
   var S = CFG.size;
   /* the grain is measured in device pixels and laid down divided by the ratio,
@@ -145,7 +148,7 @@
   "#ink-stage{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}" +
   ".ink-paper{position:absolute;inset:0;background-image:url(" + grainURL + ");background-size:" + (GP / DPR).toFixed(3) + "px;opacity:" + CFG.grainOp + "}" +
   ".ink-edge{position:absolute;inset:0;background-image:" + EDGE + ";opacity:" + CFG.edgeOp + ";transform-origin:50% 46%}" +
-  ".ink-wisp{position:absolute;width:170%;height:170%;left:-35%;background-image:url(" + smokeURL + ");background-size:" + Math.round(S * 1.6) + "px;background-repeat:repeat;mix-blend-mode:soft-light;opacity:calc(" + CFG.wispOp + " * (1 - var(--dp,0) * .85));-webkit-mask-image:radial-gradient(70% 60% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(70% 60% at 50% 50%,#000 55%,transparent 100%)}" +
+  ".ink-wisp{position:absolute;width:170%;height:170%;left:-35%;background-image:url(" + smokeURL + ");background-size:" + Math.round(S * 1.6) + "px;background-repeat:repeat;mix-blend-mode:soft-light;opacity:calc(" + CFG.wispOp + " * (1 - var(--dp,0) * .85));-webkit-mask-image:radial-gradient(70% 60% at 50% 50%,#0C323B 55%,transparent 100%);mask-image:radial-gradient(70% 60% at 50% 50%,#0C323B 55%,transparent 100%)}" +
   ".ink-wisp.w1{top:-42%;animation:inkdrift1 120s linear infinite}" +
   ".ink-wisp.w2{top:-16%;animation:inkdrift2 170s linear infinite;transform:rotate(180deg)}" +
   ".ink-wisp.w3{top:6%;animation:inkdrift3 210s linear infinite}" +

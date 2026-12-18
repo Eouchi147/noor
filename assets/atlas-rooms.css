@@ -1,0 +1,46 @@
+/* NOOR · atlas-rooms.css · the adapter that lets an old room stand on Atlas.
+   The 51 old rooms (the pages that carry <!--oldrooms-v1-->) keep their own
+   markup and their own classes. scripts/atlas-turn.py has already rewritten
+   their colours in place, so this file does not repaint anything: it gives
+   them what a page needs from the system and could not have been written into
+   fifty files by a colour pass. The Atlas page background, DM Sans, the
+   heading rhythm, the radius and shadow of a card, the pill of a button, the
+   focus ring, and the slim line the room's header is drawn as.
+   It defines no value of its own: every colour, radius, shadow and face is a
+   token of assets/atlas.css, which is linked before it. It is linked last in
+   the head (scripts/oldrooms.py) so a tie goes to it. Selectors lead with
+   :where() wherever a room's own rule should still be able to win. */
+
+html{background:var(--ground);color-scheme:light;-webkit-text-size-adjust:100%}
+/* the page: the Home gradient on the ground. [class] and [id] lift it over a
+   room that styles body.something */
+html body,html body[class],html body[id]{background:var(--page-bg);background-repeat:no-repeat;color:var(--ink);font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+/* Arabic stays Amiri, whatever the body says */
+:where([lang=ar],.font-amiri,.amiri,.ar){font-family:var(--ar)}
+:where(h1,h2,h3,h4,h5,h6){font-family:var(--sans);letter-spacing:-.015em;text-wrap:balance}
+:where(h1){letter-spacing:-.028em}
+:where(.font-inter){font-family:var(--sans)}
+/* the long reading column is Literata, only where a room marks one */
+:where(.sread,.reader,.prose){font-family:var(--read)}
+
+/* the room's header: the shell's slim masthead (noor-fx.js draws it in place of
+   #site-header). Nothing of the old bar is shown; the stub stays for the
+   scripts that reach for its ids */
+html body #site-header[hidden]{display:none}
+
+/* a focus ring that matches the system */
+html :focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:var(--r-s)}
+
+/* links in running text read as teal, without an underline fight */
+:where(main p a,main li a,.wrap p a){color:var(--teal)}
+
+/* the surfaces rooms call cards: radius and the one card shadow */
+:where(.card,.cd,.panel,.box,.tile,.tcard,.opt,.stat){border-radius:var(--r-l);box-shadow:var(--sh-card)}
+
+/* a button: the pill */
+:where(button,.btn,.n2-btn){font-family:var(--sans)}
+:where(.btn,a.btn,button.btn){border-radius:var(--r-pill)}
+
+/* print stays plain ink on white */
+@media print{html,html body{background:#fff!important;color:#000!important}}

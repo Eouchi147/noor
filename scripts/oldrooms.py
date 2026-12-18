@@ -1,5 +1,15 @@
 # NOOR · the diet of the 52 old rooms (audit batch 6: arch-004, arch-005, perf-003)
 # ---------------------------------------------------------------------------
+# December 2026, Atlas: the notes below describe the September night, and the
+# parts that painted it are gone. What this writes now: the baked first paint
+# is the Atlas ground and ink (html,body{background:#EDF5F5;color:#0C323B}),
+# the head links DM Sans and Literata, the shell's two sheets, atlas.css and
+# last atlas-rooms.css; no night sheet and no legibility floor are linked, the
+# per-room !important ink overrides read back out of noor2-night.css are
+# gone (scripts/atlas-turn.py turns the rooms' own colours in place), and the
+# noscript menu is the slim masthead in the shell's own classes. The run order
+# is: gen-<room>.py, nav49.py, oldrooms.py, atlas-turn.py.
+# ---------------------------------------------------------------------------
 # One pass over the 51 pages the scout's map names (36 root, 6 masjid/, 9
 # stories/; the map's own header count of 52 does not match its own list,
 # which sums to 51 -- see /root/audit/handoff/oldrooms-map.md and the
@@ -97,167 +107,54 @@ PAGES = [
 ]
 
 V = "14"  # the shell's cache-buster; must match api/page.js's V and noor-fx.js's V
-SHEETS = ["noor2.css", "noor2-skin.css", "noor2-night.css", "noor2-legible.css"]
-
+#  December 2026: Atlas. The head these rooms were given in September painted a
+#  night before any sheet landed and linked the generated night and the
+#  legibility floor over the room's own styles. There is no night now. The
+#  rooms are turned in place by scripts/atlas-turn.py, so the head says only
+#  what the page is: a light ground and the ink on it before the sheets
+#  arrive (no flash), the type (DM Sans for everything, Literata for long
+#  chapter text, Amiri stays in each room's own link), then the shell's own
+#  sheet, Atlas, and last the small adapter that gives an old room the Atlas
+#  page background, the heading scale, the card and the focus ring.
+#  Nothing here is !important: there is no dark left to out-shout.
+SHEETS = [("noor2.css", V), ("noor2-skin.css", V), ("atlas.css", "1"), ("atlas-rooms.css", "1")]
+FONTS = ("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700"
+         "&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap")
 MARKER = "<!--oldrooms-v1-->"
-# !important, and on body as well as html: every old room's own <style>
-# carries a plain body{background:var(--parchment);color:var(--ink)} rule,
-# later in <head> than this one, of the same specificity -- without
-# !important that rule wins the very first paint and the flash this exists
-# to cut stays. noor2-night.css's own rule for the same property, once
-# noor-fx.js adds html.n2-night, is html.n2-night body{background:#0A1024}
-# -- the identical colour, just reached by a class instead of an
-# exclamation mark -- so this never fights the shell once it lands; it only
-# ever stands in for it.
-#  --n2-parchment-room is the room saying out loud what it is. The stub
-#  below paints the floor dark so there is no white flash before the
-#  sheets land, and noor-fx.js decides whether to turn a room's palette
-#  over by looking at that same floor. A stub-darkened floor read as a
-#  room written dark, so noor-fx withheld html.n2-room and the whole
-#  generated night sheet stopped applying: on 17 September that left the
-#  Qur'an page's 114 surah names at 1.23:1, ink #2C2416 on #0A1024. The
-#  room now declares itself and the guess is only a fallback.
-BASE_STYLE = ("html,body{background:#0A1024!important;color:#FFFEF7!important}"
-              ":root{--n2-parchment-room:1}"
-              "#site-header{display:none}")
-SHEET_LINKS = "".join('<link rel="stylesheet" href="/assets/%s?v=%s"/>' % (s, V) for s in SHEETS)
+BASE_STYLE = "html,body{background:#EDF5F5;color:#0C323B}#site-header{display:none}"
+SHEET_LINKS = ('<link rel="stylesheet" href="%s"/>' % FONTS) + "".join(
+    '<link rel="stylesheet" href="/assets/%s?v=%s"/>' % (n, v) for n, v in SHEETS)
 # the head insert is recomputed and replaced whole on every run, marker and
-# all, rather than left alone once seen: the ink overrides below are read
-# out of the page fresh each time, so a page fixed under an older shape of
-# this script is brought forward the same as one seeing it for the first
+# all, rather than left alone once seen, so a page fixed under an older shape
+# of this script is brought forward the same as one seeing it for the first
 # time, and a page already current comes back byte for byte, unchanged.
 HEAD_INSERT_RE = re.compile(re.escape(MARKER) + r"<style>.*?</style>(?:<link[^>]*/>)*", re.S)
 
-# the refuter's review (D1): html,body{color:...} only ever reaches an
-# element with no color rule of its own, and a room's own <style> gives
-# nearly every heading, paragraph and card its own -- some of them (.card,
-# .before, .wgo-c, .snav a) a light background too, not just dark text on
-# nothing. noor2-night.css's own generator already worked all of this out,
-# room by room, gated behind html.n2-night.n2-room[data-room="<room>"]; the
-# room's own values are read back out of it rather than guessed a second
-# time, stripped of the class gate that would otherwise need a script to
-# ever apply, and set !important so no rule of the room's own (never itself
-# !important) outweighs them.
-_NIGHT_GATE_RE = re.compile(r'^html\.n2-night\.n2-room\[data-room="[^"]*"\]\s+')
-_NIGHT_PROP_RE = re.compile(r"(background(?:-color)?|color)\s*:\s*([^;]+?)\s*(?:;|$)")
-# the two pages with the sixth header shape (allah.html, muhammad.html)
-# carry no data-room of their own in noor2-night.css -- the generator never
-# saw them, being built off the ordinary head-of-page kit these two do not
-# carry either. Answered instead straight off their own <style>, the same
-# discipline in miniature: an ink color rule to the night's own #FFFEF7,
-# alpha kept, and a plain white card background (the one shape this pair
-# happens to carry, the "Where to go from here" widget every room shares)
-# to the night's own #0A1024.
-_INK_RE = re.compile(r"(?<![\w-])color\s*:\s*(#2[Cc]2416|rgba?\(\s*44\s*,\s*36\s*,\s*22\s*(?:,\s*([\d.]+)\s*)?\))\s*(?:!important)?\s*(?:;|$)")
-_WHITE_BG_RE = re.compile(r"(?<![\w-])background\s*:\s*(#fff|#ffffff)\s*(?:!important)?\s*(?:;|$)", re.I)
-
-
-def _iter_rules(css):
-    """Yields (selector, declarations) for every plain rule in a <style>
-    block's text (a room's own, or noor2-night.css's), including a rule
-    nested one level inside an @media block (nothing here nests deeper).
-    @font-face, @keyframes and the like are walked the same way and simply
-    never match a property this file looks for."""
-    i, n = 0, len(css)
-    while i < n:
-        brace = css.find("{", i)
-        if brace == -1:
-            break
-        head = css[i:brace].strip()
-        depth, j = 1, brace + 1
-        while j < n and depth:
-            if css[j] == "{":
-                depth += 1
-            elif css[j] == "}":
-                depth -= 1
-            j += 1
-        body = css[brace + 1:j - 1]
-        if head.startswith("@media"):
-            for r in _iter_rules(body):
-                yield r
-        elif head and not head.startswith("@"):
-            yield head, body
-        i = j
-
-
-def _data_room_for(rel):
-    key = rel[:-len(".html")] if rel.endswith(".html") else rel
-    if key.endswith("/index"):
-        key = key[:-len("/index")]
-    return key
-
-
-_NIGHT_RULES = None  # lazily parsed once; assets/noor2-night.css does not change mid-run
-
-
-def _night_rules():
-    global _NIGHT_RULES
-    if _NIGHT_RULES is None:
-        css = _read(os.path.join(ROOT, "assets", "noor2-night.css"))
-        _NIGHT_RULES = list(_iter_rules(css))
-    return _NIGHT_RULES
-
-
-def _room_overrides(rel, html_src):
-    room = _data_room_for(rel)
-    gate = 'html.n2-night.n2-room[data-room="%s"] ' % room
-    merged, order = {}, []
-    for sel_list, decls in _night_rules():
-        props = _NIGHT_PROP_RE.findall(decls)
-        if not props:
-            continue
-        for member in sel_list.split(","):
-            member = member.strip()
-            if not member.startswith(gate):
-                continue
-            rest = member[len(gate):].strip()
-            if not rest:
-                continue
-            if rest not in merged:
-                merged[rest] = {}
-                order.append(rest)
-            for p, v in props:
-                merged[rest][p] = v.strip()  # last one in source order wins, same as the cascade would
-    if order:
-        return ["%s{%s}" % (r, ";".join("%s:%s!important" % (p, v) for p, v in merged[r].items())) for r in order]
-
-    # the fallback, for the two pages noor2-night.css never saw
-    overrides, seen = [], set()
-    for block in re.findall(r"<style>(.*?)</style>", html_src, re.S):
-        for sel, decls in _iter_rules(block):
-            sel = sel.strip()
-            m = _INK_RE.search(decls)
-            if m and (sel, "color") not in seen:
-                seen.add((sel, "color"))
-                val = "#FFFEF7" if m.group(1)[0] == "#" else ("rgba(255,254,247,%s)" % m.group(2) if m.group(2) else "#FFFEF7")
-                overrides.append("%s{color:%s!important}" % (sel, val))
-            if _WHITE_BG_RE.search(decls) and (sel, "background") not in seen:
-                seen.add((sel, "background"))
-                overrides.append("%s{background:#0A1024!important}" % sel)
-    return overrides
-
+#  tw.css is rebuilt for Atlas (assets/tw.css, npm run css then atlas-turn.py),
+#  and /assets/*.css is served stale-while-revalidate, so its own ?v= moves by
+#  one. A fixed table, not "plus one", so a second run changes nothing.
+TW_BUMP = {"49": "50", "16": "17"}
+TW_RE = re.compile(r"(tw\.css\?v=)(\d+)")
 
 def head_insert(rel, html_src):
-    style = "<style>" + BASE_STYLE + "".join(_room_overrides(rel, html_src)) + "</style>"
-    return MARKER + style + SHEET_LINKS
+    return MARKER + "<style>" + BASE_STYLE + "</style>" + SHEET_LINKS
 
 
 # the noscript menu: a browser only ever builds a <noscript>'s children into
 # real elements when it has no script to run, so this is inert weight (an
-# inert text node) the moment scripting is on, and the <style> inside it
-# never enters the cascade then either. #site-header{display:block!important}
-# answers both the CSS above and noor-fx.js's own JS-set
-# #site-header{display:none!important}: without a script neither of those
-# ever reaches the page, and importance beats the plain "hidden" attribute's
-# own UA default either way. #site-header a{color:...!important} answers the
-# browser's own link colour, which a bare <a> carries regardless of what its
-# ancestors say (inheritance is only ever a fallback for a property nothing
-# else set on the element itself).
+# inert text node) the moment scripting is on. Without a script nothing draws
+# the masthead noor-fx.js draws, so this is the same slim line in the shell's
+# own classes (n2-top, n2-pill from noor2.css, which the head links): the five
+# links as glass pills on the Atlas page. With a script, noor-fx.js hides the
+# whole header and draws the real one, so the two never show together.
+# #site-header{display:block!important} answers the plain "hidden" attribute
+# and the CSS above. The block is held under 500 bytes (tests/rooms.mjs).
 NOSCRIPT_NAV = (
-    '<noscript><style>#site-header{display:block!important}#site-header a{color:#FFFEF7!important}</style>'
-    '<nav aria-label="Menu" style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;padding:.9rem 1rem">'
-    '<a href="/">Home</a><a href="/today">Today</a><a href="/light">The Lights</a>'
-    '<a href="/verses">The Verses</a><a href="/#search">Search</a>'
+    '<noscript><style>#site-header{display:block!important}.n2-top{flex-wrap:wrap}</style>'
+    '<nav class="n2-top" aria-label="Menu">'
+    '<a class="n2-pill" href="/">Home</a><a class="n2-pill" href="/today">Today</a>'
+    '<a class="n2-pill" href="/light">The Lights</a><a class="n2-pill" href="/verses">The Verses</a>'
+    '<a class="n2-pill" href="/#search">Search</a>'
     '</nav></noscript>'
 )
 
@@ -361,6 +258,12 @@ def process(rel, write=True):
         if not m:
             return {"page": rel, "status": "REFUSED", "why": "no <meta charset> to anchor the head insert"}
         s = s[:m.end()] + new_insert + s[m.end():]
+        changed = True
+
+    # ---- the Atlas tw.css cache buster ----
+    s2 = TW_RE.sub(lambda m: m.group(1) + TW_BUMP.get(m.group(2), m.group(2)), s)
+    if s2 != s:
+        s = s2
         changed = True
 
     # ---- arch-004: the header block, stubbed (recomputed and replaced) ----

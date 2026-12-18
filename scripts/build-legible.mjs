@@ -1,4 +1,8 @@
-/* NOOR · generate assets/noor2-legible.css from what the browser actually paints
+/* RETIRED in December 2026 (Atlas): noor-fx.js no longer loads noor2-legible.css, which
+   lifted colours to be read on the night. Run only with --legacy. The light ground is
+   audited by the Playwright pass in the batch B detail file instead.
+
+   NOOR · generate assets/noor2-legible.css from what the browser actually paints
    ------------------------------------------------------------------------------
    The house is 600 pages written over months, and its small print drifted: the
    same secondary label is 8.8px on one page and 11.9 on another, and the ink was
@@ -35,6 +39,7 @@ const EXE = process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium-1194/chrome-
 const BASE = process.env.NOOR_BASE || 'http://127.0.0.1:8231';
 const OUT = 'assets/noor2-legible.css';
 const DRY = process.argv.includes('--dry');
+if (!process.argv.includes('--legacy')) { console.log('retired: noor2-legible.css is no longer loaded (use --legacy to rebuild it anyway)'); process.exit(2); }
 
 const MIN_PX = 12;        /* nothing meant to be read is smaller than this */
 const AA = 4.5, AA_BIG = 3.0;

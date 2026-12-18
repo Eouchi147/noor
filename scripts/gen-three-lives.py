@@ -35,44 +35,44 @@ from room import shell
 from synergy import band
 
 CSS = """
-.qv{background:linear-gradient(170deg,#14100A,#1b2440);border:1px solid rgba(244,212,106,.28);border-radius:18px;padding:1.15rem 1.2rem;margin:.95rem 0;color:#FFFEF7}
-.qv .a{font-family:Amiri,serif;font-size:1.42rem;line-height:2.05;color:#F4D46A;direction:rtl;text-align:center;margin:0}
-.qv .e{font-size:.86rem;line-height:1.85;color:rgba(255,254,247,.84);margin:.7rem 0 0}
-.qv .r{font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,212,106,.7);font-weight:800;margin:.6rem 0 0}
-.hon{border-inline-start:3px solid rgba(201,162,39,.55);background:rgba(201,162,39,.06);border-radius:0 14px 14px 0;padding:.9rem 1rem;margin:1rem 0}
-.hon b{color:#8a6d13}
-.hon p{margin:.4rem 0 0;font-size:.85rem;line-height:1.85;color:rgba(44,36,22,.8)}
-.care{border:1px solid rgba(123,45,38,.3);background:rgba(123,45,38,.05);border-radius:14px;padding:1rem 1.1rem;margin:1.1rem 0}
+.qv{background:linear-gradient(170deg,#FFFFFF,#F3F9F8);border:1px solid rgba(0,104,99,0.28);border-radius:18px;padding:1.15rem 1.2rem;margin:.95rem 0;color:#0C323B}
+.qv .a{font-family:Amiri,serif;font-size:1.42rem;line-height:2.05;color:#006863;direction:rtl;text-align:center;margin:0}
+.qv .e{font-size:.86rem;line-height:1.85;color:rgba(12,50,59,0.84);margin:.7rem 0 0}
+.qv .r{font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(0,104,99,1);font-weight:800;margin:.6rem 0 0}
+.hon{border-inline-start:3px solid rgba(0,104,99,0.55);background:rgba(0,104,99,0.06);border-radius:0 14px 14px 0;padding:.9rem 1rem;margin:1rem 0}
+.hon b{color:#006863}
+.hon p{margin:.4rem 0 0;font-size:.85rem;line-height:1.85;color:rgba(12,50,59,0.8)}
+.care{border:1px solid rgba(123,45,38,.3);background:rgba(12,50,59,0.05);border-radius:14px;padding:1rem 1.1rem;margin:1.1rem 0}
 .care p.k{font-size:.63rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#7B2D26;margin:0}
-.care p{font-size:.85rem;line-height:1.85;color:rgba(44,36,22,.82);margin:.55rem 0 0}
-.raw{font-size:.92rem;line-height:1.95;color:rgba(44,36,22,.88);margin:.9rem 0}
-.raw b{color:#2C2416;font-weight:700}
-.dark{background:linear-gradient(172deg,#14100A,#1a1410);color:#FFFEF7;border-radius:20px;padding:1.4rem 1.25rem;margin:1.1rem 0;border:1px solid rgba(123,45,38,.4)}
-.dark p{font-size:.9rem;line-height:1.95;color:rgba(255,254,247,.86);margin:0 0 .85rem}
+.care p{font-size:.85rem;line-height:1.85;color:rgba(12,50,59,0.82);margin:.55rem 0 0}
+.raw{font-size:.92rem;line-height:1.95;color:rgba(12,50,59,0.88);margin:.9rem 0}
+.raw b{color:#0C323B;font-weight:700}
+.dark{background:linear-gradient(172deg,#FFFFFF,#FFFFFF);color:#0C323B;border-radius:20px;padding:1.4rem 1.25rem;margin:1.1rem 0;border:1px solid rgba(123,45,38,.4)}
+.dark p{font-size:.9rem;line-height:1.95;color:rgba(12,50,59,0.86);margin:0 0 .85rem}
 .dark p:last-child{margin-bottom:0}
-.dark b{color:#F4D46A;font-weight:700}
-.dark .k{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:rgba(214,120,100,.9);margin:0 0 .7rem}
-.door{background:linear-gradient(170deg,#14100A,#1b2440);border:1px solid rgba(244,212,106,.4);border-radius:20px;padding:1.4rem 1.25rem;margin:1.1rem 0;color:#FFFEF7}
-.door .k{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:rgba(244,212,106,.85);margin:0 0 .7rem}
-.door p{font-size:.9rem;line-height:1.95;color:rgba(255,254,247,.88);margin:0 0 .8rem}
+.dark b{color:#006863;font-weight:700}
+.dark .k{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:rgba(158,89,74,0.9);margin:0 0 .7rem}
+.door{background:linear-gradient(170deg,#FFFFFF,#F3F9F8);border:1px solid rgba(0,104,99,0.4);border-radius:20px;padding:1.4rem 1.25rem;margin:1.1rem 0;color:#0C323B}
+.door .k{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:rgba(0,104,99,1);margin:0 0 .7rem}
+.door p{font-size:.9rem;line-height:1.95;color:rgba(12,50,59,0.88);margin:0 0 .8rem}
 .door p:last-child{margin-bottom:0}
-.door b{color:#F4D46A;font-weight:700}
+.door b{color:#006863;font-weight:700}
 /* the ledger: every box the day can hold, obligatory and voluntary apart */
 .tick{display:grid;grid-template-columns:1fr;gap:.42rem;margin:.35rem 0 0}
 @media(min-width:30rem){.tick{grid-template-columns:1fr 1fr;gap:.42rem .9rem}}
-.tick span{display:flex;align-items:flex-start;gap:.55rem;font-size:.755rem;line-height:1.55;color:rgba(255,254,247,.85)}
+.tick span{display:flex;align-items:flex-start;gap:.55rem;font-size:.755rem;line-height:1.55;color:rgba(12,50,59,0.85)}
 .tick i{font-style:normal;width:1.05rem;height:1.05rem;flex:none;border-radius:5px;display:grid;place-items:center;font-size:.6rem;font-weight:800;margin-top:.1rem;
-  border:1px solid rgba(244,212,106,.55);background:rgba(244,212,106,.16);color:#F4D46A}
-.tick span.nf i{border-color:rgba(255,254,247,.3);background:rgba(255,254,247,.06);color:rgba(255,254,247,.75)}
-.tkh{font-size:.6rem;letter-spacing:.17em;text-transform:uppercase;font-weight:800;color:rgba(244,212,106,.8);margin:1.05rem 0 .1rem}
+  border:1px solid rgba(0,104,99,0.55);background:rgba(0,104,99,0.16);color:#005854}
+.tick span.nf i{border-color:rgba(12,50,59,0.3);background:rgba(255,255,255,0.7);color:rgba(12,50,59,0.75)}
+.tkh{font-size:.6rem;letter-spacing:.17em;text-transform:uppercase;font-weight:800;color:rgba(0,104,99,1);margin:1.05rem 0 .1rem}
 .tkh:first-of-type{margin-top:.2rem}
-.tkh.v{color:rgba(255,254,247,.5)}
+.tkh.v{color:rgba(72,96,103,1)}
 /* the covering heart */
 .heart svg{width:100%;max-width:15rem;height:auto;display:block;margin:.2rem auto 0;overflow:visible}
 .floor{list-style:none;padding:0;margin:.9rem 0 0}
-.floor li{position:relative;padding-inline-start:1.6rem;font-size:.87rem;line-height:1.9;color:rgba(44,36,22,.84);margin:0 0 .55rem}
-.floor li::before{content:"";position:absolute;inset-inline-start:0;top:.72rem;width:.5rem;height:.5rem;border-radius:999px;background:#C9A227}
-.floor li b{color:#2C2416}
+.floor li{position:relative;padding-inline-start:1.6rem;font-size:.87rem;line-height:1.9;color:rgba(12,50,59,0.84);margin:0 0 .55rem}
+.floor li::before{content:"";position:absolute;inset-inline-start:0;top:.72rem;width:.5rem;height:.5rem;border-radius:999px;background:#006863}
+.floor li b{color:#0C323B}
 
 /* ===================== the room's own motion =========================
    The kit in assets/anim.css covers bars, fields, arcs and columns. These
@@ -83,19 +83,19 @@ CSS = """
 @media(min-width:36rem){.nthree{grid-template-columns:repeat(3,1fr);gap:.6rem}}
 .pdraw{stroke-dasharray:var(--len,340);stroke-dashoffset:0}
 .yr{display:grid;grid-template-columns:repeat(26,1fr);gap:2.5px;margin:.4rem 0 0}
-.yr i{aspect-ratio:1;border-radius:50%;display:block;background:rgba(255,254,247,.09)}
-.yr i.on{background:rgba(244,212,106,.85)}
-.yrl{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:rgba(255,254,247,.5);margin:1rem 0 .1rem}
+.yr i{aspect-ratio:1;border-radius:50%;display:block;background:rgba(255,255,255,0.7)}
+.yr i.on{background:rgba(186,230,222,0.85)}
+.yrl{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:rgba(72,96,103,1);margin:1rem 0 .1rem}
 .yrl:first-of-type{margin-top:.2rem}
-.yrn{font-size:.72rem;font-weight:800;color:rgba(244,212,106,.9);margin:.5rem 0 0}
+.yrn{font-size:.72rem;font-weight:800;color:rgba(0,104,99,0.9);margin:.5rem 0 0}
 .polish{opacity:0;transform-box:fill-box;transform-origin:center}
 .gbar{transform-box:fill-box;transform-origin:bottom}
 .beam{transform-origin:150px 34px;transform:rotate(-9deg)}
 .svgw svg{width:100%;height:auto;display:block;overflow:visible;margin:.3rem 0 0}
-.slbl{font:800 7.2px Inter,system-ui,sans-serif;letter-spacing:.1em;fill:rgba(255,254,247,.62)}
-.slbl.on{fill:rgba(244,212,106,.95)}
+.slbl{font:800 7.2px DM Sans,system-ui,sans-serif;letter-spacing:.1em;fill:rgba(12,50,59,0.62)}
+.slbl.on{fill:rgba(0,104,99,0.95)}
 .slbl.bad{fill:rgba(214,120,100,.92)}
-.ssub{font:700 6.2px Inter,system-ui,sans-serif;letter-spacing:.05em;fill:rgba(255,254,247,.42)}
+.ssub{font:700 6.2px DM Sans,system-ui,sans-serif;letter-spacing:.05em;fill:rgba(12,50,59,0.42)}
 
 @media (prefers-reduced-motion:no-preference){
   /* paths that draw themselves, one after the other */
@@ -286,18 +286,18 @@ FIG_RUST = (
   'is the rust the Qur&rsquo;an mentions.</p>'
   '<svg viewBox="0 0 120 132" role="img" aria-label="A heart covered point by point, with one part left uncovered">'
     '<defs><linearGradient id="nhrt" x1="0" y1="0" x2="0" y2="1">'
-      '<stop offset="0%" stop-color="rgba(244,212,106,.42)"/>'
-      '<stop offset="100%" stop-color="rgba(201,162,39,.24)"/>'
+      '<stop offset="0%" stop-color="rgba(0,104,99,0.16)"/>'
+      '<stop offset="100%" stop-color="rgba(0,104,99,0.16)"/>'
     '</linearGradient></defs>'
     '<path d="M60 100 C20 72 8 48 8 33 C8 17 20 8 32 8 C44 8 54 16 60 27 C66 16 76 8 88 8 '
     'C100 8 112 17 112 33 C112 48 100 72 60 100 Z" fill="url(#nhrt)" '
-    'stroke="rgba(244,212,106,.65)" stroke-width="2"/>'
-    + "".join('<circle class="nmark" style="--i:%d" cx="%d" cy="%d" r="%d" fill="rgba(16,13,8,.93)"/>'
+    'stroke="rgba(186,230,222,0.7)" stroke-width="2"/>'
+    + "".join('<circle class="nmark" style="--i:%d" cx="%d" cy="%d" r="%d" fill="rgba(12,50,59,0.93)"/>'
               % (i, x, y, r) for i, (x, y, r) in enumerate(SPOTS))
-    + '<circle cx="29" cy="28" r="8.5" fill="#F4D46A"/>'
-      '<circle cx="29" cy="28" r="12.5" fill="none" stroke="rgba(244,212,106,.5)" stroke-width="1.2"/>'
+    + '<circle cx="29" cy="28" r="8.5" fill="#BAE6DE"/>'
+      '<circle cx="29" cy="28" r="12.5" fill="none" stroke="rgba(186,230,222,0.7)" stroke-width="1.2"/>'
       '<text x="60" y="120" text-anchor="middle" '
-      'style="font:800 7px Inter,system-ui,sans-serif;fill:rgba(244,212,106,.95);'
+      'style="font:800 7px DM Sans,system-ui,sans-serif;fill:rgba(0,104,99,0.95);'
       'letter-spacing:.06em">NEVER COVERED</text>'
   '</svg>'
   '<figcaption class="ncap">The covering is the hadith of the black point, graded <b>hasan sahih</b> '
@@ -361,12 +361,12 @@ FIG_THREE = (
   '<svg viewBox="0 0 300 132" role="img" aria-label="Three roads leaving one point: the foremost, the right, the left">'
     '<defs>'
     '<linearGradient id="n3a" gradientUnits="userSpaceOnUse" x1="23" y1="0" x2="282" y2="0">'
-    '<stop offset="0%" stop-color="rgba(201,162,39,.35)"/><stop offset="100%" stop-color="#F4D46A"/></linearGradient>'
+    '<stop offset="0%" stop-color="rgba(0,104,99,0.16)"/><stop offset="100%" stop-color="#BAE6DE"/></linearGradient>'
     '<linearGradient id="n3b" gradientUnits="userSpaceOnUse" x1="23" y1="0" x2="282" y2="0">'
-    '<stop offset="0%" stop-color="rgba(201,162,39,.3)"/><stop offset="100%" stop-color="rgba(233,200,106,.95)"/></linearGradient>'
+    '<stop offset="0%" stop-color="rgba(0,104,99,0.16)"/><stop offset="100%" stop-color="rgba(186,230,222,0.95)"/></linearGradient>'
     '<linearGradient id="n3c" gradientUnits="userSpaceOnUse" x1="23" y1="0" x2="282" y2="0">'
     '<stop offset="0%" stop-color="rgba(214,120,100,.25)"/><stop offset="100%" stop-color="rgba(190,80,64,.85)"/></linearGradient></defs>'
-    '<circle cx="18" cy="66" r="5" fill="#FFFEF7"/>'
+    '<circle cx="18" cy="66" r="5" fill="#FFFFFF"/>'
     '<text x="18" y="84" text-anchor="middle" class="ssub">TODAY</text>'
     '<path class="pdraw" style="--i:0;--len:300" d="M23 66 C110 66 150 30 282 20" fill="none" stroke="url(#n3a)" stroke-width="2.6" stroke-linecap="round"/>'
     '<path class="pdraw" style="--i:1;--len:270" d="M23 66 C120 66 170 66 282 66" fill="none" stroke="url(#n3b)" stroke-width="2.6" stroke-linecap="round"/>'
@@ -387,14 +387,14 @@ FIG_INTENT = (
   'It is the rule that decides what everything else is worth: actions are but by intentions, and '
   'every man has only what he intended.</p>'
   '<svg viewBox="0 0 300 128" role="img" aria-label="One act splitting into two destinations by intention">'
-    '<rect x="8" y="52" width="62" height="26" rx="8" fill="rgba(244,212,106,.16)" stroke="rgba(244,212,106,.6)" stroke-width="1.6"/>'
+    '<rect x="8" y="52" width="62" height="26" rx="8" fill="rgba(0,104,99,0.16)" stroke="rgba(244,212,106,.6)" stroke-width="1.6"/>'
     '<text x="39" y="69" text-anchor="middle" class="slbl on">ONE ACT</text>'
-    '<path class="pdraw" style="--i:0;--len:220" d="M72 62 C140 62 160 30 214 28" fill="none" stroke="#F4D46A" stroke-width="2.4" stroke-linecap="round"/>'
+    '<path class="pdraw" style="--i:0;--len:220" d="M72 62 C140 62 160 30 214 28" fill="none" stroke="#BAE6DE" stroke-width="2.4" stroke-linecap="round"/>'
     '<path class="pdraw" style="--i:1;--len:220" d="M72 68 C140 68 160 100 214 102" fill="none" stroke="rgba(190,80,64,.8)" stroke-width="2.4" stroke-linecap="round"/>'
     '<text x="150" y="34" text-anchor="middle" class="ssub">FOR HIM</text>'
     '<text x="150" y="116" text-anchor="middle" class="ssub">TO BE SEEN</text>'
     '<g class="nmark" style="--i:2">'
-      '<rect x="218" y="14" width="74" height="28" rx="8" fill="rgba(244,212,106,.18)" stroke="rgba(244,212,106,.65)" stroke-width="1.6"/>'
+      '<rect x="218" y="14" width="74" height="28" rx="8" fill="rgba(0,104,99,0.16)" stroke="rgba(244,212,106,.65)" stroke-width="1.6"/>'
       '<text x="255" y="32" text-anchor="middle" class="slbl on">IT WEIGHS</text></g>'
     '<g class="nmark" style="--i:4">'
       '<rect x="218" y="88" width="74" height="28" rx="8" fill="rgba(190,80,64,.14)" stroke="rgba(190,80,64,.55)" stroke-width="1.6"/>'
@@ -435,13 +435,13 @@ FIG_NARROWING = (
   'small, and nothing pushes the walls except the man in it.</p>'
   '<svg viewBox="0 0 300 150" role="img" aria-label="A man seated before a screen in a room whose walls have closed in">'
     '<rect x="0" y="0" width="300" height="150" fill="none"/>'
-    '<line x1="20" y1="128" x2="280" y2="128" stroke="rgba(255,254,247,.16)" stroke-width="1.6"/>'
-    '<g class="wl"><rect x="86" y="16" width="7" height="112" rx="3" fill="rgba(244,212,106,.42)"/></g>'
-    '<g class="wr"><rect x="207" y="16" width="7" height="112" rx="3" fill="rgba(244,212,106,.42)"/></g>'
+    '<line x1="20" y1="128" x2="280" y2="128" stroke="rgba(255,255,255,0.7)" stroke-width="1.6"/>'
+    '<g class="wl"><rect x="86" y="16" width="7" height="112" rx="3" fill="rgba(0,104,99,0.16)"/></g>'
+    '<g class="wr"><rect x="207" y="16" width="7" height="112" rx="3" fill="rgba(0,104,99,0.16)"/></g>'
     '<ellipse class="glow" cx="150" cy="66" rx="46" ry="30" fill="rgba(120,170,220,.5)"/>'
     '<rect x="127" y="46" width="46" height="30" rx="3" fill="rgba(180,215,245,.85)"/>'
-    '<circle cx="150" cy="98" r="10" fill="rgba(255,254,247,.82)"/>'
-    '<path d="M136 128 C136 112 143 106 150 106 C157 106 164 112 164 128 Z" fill="rgba(255,254,247,.82)"/>'
+    '<circle cx="150" cy="98" r="10" fill="rgba(255,255,255,0.82)"/>'
+    '<path d="M136 128 C136 112 143 106 150 106 C157 106 164 112 164 128 Z" fill="rgba(255,255,255,0.82)"/>'
     '<text x="150" y="144" text-anchor="middle" class="slbl bad">MA&rsquo;ISHATAN DANKA</text>'
     '<text x="44" y="70" text-anchor="middle" class="ssub">HE BUILT</text>'
     '<text x="44" y="80" text-anchor="middle" class="ssub">THESE</text>'
@@ -460,7 +460,7 @@ FIG_TAKATHUR = (
   'of the man above. Rivalry in increase distracted you, <i>until you visited the graves</i>. Not '
   'until you were stopped. Until you simply arrived.</p>'
   '<svg viewBox="0 0 300 124" role="img" aria-label="A rising column of increase that stops at a grave">'
-    '<line x1="10" y1="104" x2="290" y2="104" stroke="rgba(255,254,247,.16)" stroke-width="1.6"/>'
+    '<line x1="10" y1="104" x2="290" y2="104" stroke="rgba(255,255,255,0.7)" stroke-width="1.6"/>'
     + "".join(
         '<rect class="gbar" style="--i:%d" x="%d" y="%d" width="13" height="%d" rx="2.5" '
         'fill="rgba(244,212,106,%s)"/>' % (i, 16 + i * 18, 104 - h, h, op)
@@ -474,10 +474,10 @@ FIG_TAKATHUR = (
     # The first version of this figure carried a cross, which is a Christian
     # marker and had no business anywhere on this site.
     + '<g class="nmark" style="--i:14">'
-      '<path d="M224 104 H298" stroke="rgba(255,254,247,.3)" stroke-width="1.5" stroke-linecap="round"/>'
-      '<path d="M242 104 Q266 70 290 104 Z" fill="rgba(255,254,247,.15)" '
+      '<path d="M224 104 H298" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" stroke-linecap="round"/>'
+      '<path d="M242 104 Q266 70 290 104 Z" fill="rgba(255,255,255,0.7)" '
       'stroke="rgba(255,254,247,.42)" stroke-width="1.7" stroke-linejoin="round"/>'
-      '<path d="M229 104 V90 q0 -5 5.5 -5 q5.5 0 5.5 5 V104 Z" fill="rgba(255,254,247,.32)"/>'
+      '<path d="M229 104 V90 q0 -5 5.5 -5 q5.5 0 5.5 5 V104 Z" fill="rgba(255,255,255,0.7)"/>'
       '<text x="264" y="118" text-anchor="middle" class="slbl">THE GRAVE</text></g>'
     + '<text x="120" y="120" text-anchor="middle" class="ssub">MORE. AND THEN MORE. AND THEN MORE.</text>'
   '</svg>'
@@ -495,16 +495,16 @@ FIG_VEIL = (
   'built into it.</p>'
   '<svg viewBox="0 0 300 162" role="img" aria-label="A supplication rising through seven layers with nothing stopping it">'
     + "".join(
-        '<line x1="34" y1="%d" x2="266" y2="%d" stroke="rgba(255,254,247,.13)" stroke-width="1.4" '
+        '<line x1="34" y1="%d" x2="266" y2="%d" stroke="rgba(255,255,255,0.7)" stroke-width="1.4" '
         'stroke-dasharray="5 6"/>' % (18 + i * 17, 18 + i * 17) for i in range(7))
     + '<g class="rise">'
       '<path d="M150 140 L150 14" stroke="url(#nvg)" stroke-width="2.6" stroke-linecap="round"/>'
-      '<circle cx="150" cy="14" r="5.5" fill="#F4D46A"/>'
+      '<circle cx="150" cy="14" r="5.5" fill="#BAE6DE"/>'
       '</g>'
       '<defs><linearGradient id="nvg" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="14">'
-      '<stop offset="0%" stop-color="rgba(244,212,106,.2)"/><stop offset="100%" stop-color="#F4D46A"/>'
+      '<stop offset="0%" stop-color="rgba(0,104,99,0.16)"/><stop offset="100%" stop-color="#BAE6DE"/>'
       '</linearGradient></defs>'
-      '<circle cx="150" cy="142" r="4" fill="rgba(255,254,247,.7)"/>'
+      '<circle cx="150" cy="142" r="4" fill="rgba(255,255,255,0.7)"/>'
       '<text x="150" y="152" text-anchor="middle" class="ssub">THE ONE YOU WRONGED</text>'
       '<text x="292" y="8" text-anchor="end" class="slbl on">NO VEIL</text>'
   '</svg>'
@@ -521,15 +521,15 @@ FIG_RETURN = (
   'his heart is polished.</i> The covering is only what happens when that step is skipped.</p>'
   '<svg viewBox="0 0 120 132" role="img" aria-label="A heart being polished clean, with the marks lifting away">'
     '<defs><linearGradient id="nhr2" x1="0" y1="0" x2="0" y2="1">'
-      '<stop offset="0%" stop-color="rgba(244,212,106,.55)"/>'
-      '<stop offset="100%" stop-color="rgba(201,162,39,.3)"/></linearGradient></defs>'
+      '<stop offset="0%" stop-color="rgba(186,230,222,0.7)"/>'
+      '<stop offset="100%" stop-color="rgba(0,104,99,0.16)"/></linearGradient></defs>'
     '<path d="M60 100 C20 72 8 48 8 33 C8 17 20 8 32 8 C44 8 54 16 60 27 C66 16 76 8 88 8 '
     'C100 8 112 17 112 33 C112 48 100 72 60 100 Z" fill="url(#nhr2)" '
-    'stroke="rgba(244,212,106,.8)" stroke-width="2"/>'
-    + "".join('<circle class="polish" style="--i:%d" cx="%d" cy="%d" r="%d" fill="rgba(16,13,8,.9)"/>'
+    'stroke="rgba(186,230,222,0.8)" stroke-width="2"/>'
+    + "".join('<circle class="polish" style="--i:%d" cx="%d" cy="%d" r="%d" fill="rgba(12,50,59,0.9)"/>'
               % (i, x, y, r) for i, (x, y, r) in enumerate(SPOTS))
     + '<text x="60" y="120" text-anchor="middle" '
-      'style="font:800 7px Inter,system-ui,sans-serif;fill:rgba(244,212,106,.95);'
+      'style="font:800 7px DM Sans,system-ui,sans-serif;fill:rgba(0,104,99,0.95);'
       'letter-spacing:.06em">POLISHED</text>'
   '</svg>'
   '<figcaption class="ncap">This is the same heart as the figure above it, in the other direction. '
@@ -555,10 +555,10 @@ FIG_PASS = (
         for i, (op, top, bot) in enumerate([
             (".30", "FREE", "A NECK"), (".45", "FEED", "THE ORPHAN"),
             (".62", "FEED", "THE POOR"), (".85", "BELIEVE", "AND COUNSEL")]))
-    + '<circle class="climber" cx="40" cy="119" r="6" fill="#FFFEF7" '
+    + '<circle class="climber" cx="40" cy="119" r="6" fill="#FFFFFF" '
       'transform="translate(168,-57)"/>'
       '<text x="292" y="10" text-anchor="end" class="slbl on">THE RIGHT HAND</text>'
-      '<line x1="14" y1="140" x2="286" y2="140" stroke="rgba(255,254,247,.16)" stroke-width="1.6"/>'
+      '<line x1="14" y1="140" x2="286" y2="140" stroke="rgba(255,255,255,0.7)" stroke-width="1.6"/>'
   '</svg>'
   '<figcaption class="ncap">&ldquo;And what can make you know what the steep pass is? The freeing '
   'of a neck, or feeding on a day of severe hunger an orphan of near relationship, or a needy '
@@ -595,17 +595,17 @@ FIG_MIZAN = (
   'Nothing is rounded. Nothing is lost in the noise. A thing the weight of a mustard seed is '
   'brought and put on the pan.</p>'
   '<svg viewBox="0 0 300 152" role="img" aria-label="A balance settling, weighed to the mustard seed">'
-    '<line x1="150" y1="34" x2="150" y2="132" stroke="rgba(244,212,106,.6)" stroke-width="3" stroke-linecap="round"/>'
-    '<path d="M118 138 L150 122 L182 138 Z" fill="rgba(244,212,106,.45)"/>'
+    '<line x1="150" y1="34" x2="150" y2="132" stroke="rgba(186,230,222,0.7)" stroke-width="3" stroke-linecap="round"/>'
+    '<path d="M118 138 L150 122 L182 138 Z" fill="rgba(0,104,99,0.16)"/>'
     '<g class="beam">'
-      '<line x1="48" y1="34" x2="252" y2="34" stroke="#F4D46A" stroke-width="3.4" stroke-linecap="round"/>'
-      '<circle cx="150" cy="34" r="5.5" fill="#FFFEF7"/>'
-      '<line x1="48" y1="34" x2="48" y2="66" stroke="rgba(244,212,106,.6)" stroke-width="1.6"/>'
-      '<line x1="252" y1="34" x2="252" y2="66" stroke="rgba(244,212,106,.6)" stroke-width="1.6"/>'
-      '<path d="M22 66 A26 26 0 0 0 74 66 Z" fill="rgba(244,212,106,.3)" stroke="rgba(244,212,106,.8)" stroke-width="1.6"/>'
+      '<line x1="48" y1="34" x2="252" y2="34" stroke="#BAE6DE" stroke-width="3.4" stroke-linecap="round"/>'
+      '<circle cx="150" cy="34" r="5.5" fill="#FFFFFF"/>'
+      '<line x1="48" y1="34" x2="48" y2="66" stroke="rgba(186,230,222,0.7)" stroke-width="1.6"/>'
+      '<line x1="252" y1="34" x2="252" y2="66" stroke="rgba(186,230,222,0.7)" stroke-width="1.6"/>'
+      '<path d="M22 66 A26 26 0 0 0 74 66 Z" fill="rgba(0,104,99,0.16)" stroke="rgba(244,212,106,.8)" stroke-width="1.6"/>'
       '<path d="M226 66 A26 26 0 0 0 278 66 Z" fill="rgba(190,80,64,.16)" stroke="rgba(190,80,64,.6)" stroke-width="1.6"/>'
-      '<circle cx="40" cy="72" r="5" fill="#F4D46A"/><circle cx="54" cy="74" r="4" fill="#F4D46A"/>'
-      '<circle cx="47" cy="62" r="3.4" fill="#F4D46A"/>'
+      '<circle cx="40" cy="72" r="5" fill="#BAE6DE"/><circle cx="54" cy="74" r="4" fill="#BAE6DE"/>'
+      '<circle cx="47" cy="62" r="3.4" fill="#BAE6DE"/>'
       '<circle cx="250" cy="73" r="3" fill="rgba(190,80,64,.8)"/>'
     '</g>'
     '<text x="48" y="112" text-anchor="middle" class="slbl on">HEAVY</text>'
@@ -907,7 +907,7 @@ M.append(sec("place", "الْمِيزَان", "Where you actually are",
   'off anyone who tries. The useful question is smaller and it has an answer you already know:</p>'
   + '<div class="qv"><p class="e" style="font-size:1rem;margin:0">If a person you have wronged and '
     'a person you have helped were both asked to describe you this evening, and neither knew you '
-    'would hear it, <b style="color:#F4D46A">which of the two would take longer to speak?</b></p>'
+    'would hear it, <b style="color:#006863">which of the two would take longer to speak?</b></p>'
     '<p class="r">A question, not a ruling</p></div>'
   + '<p class="raw">If that question landed somewhere, it landed for a reason, and the thing to do '
     'with it is not to feel it more strongly. It is the one call, the one repayment, the one '

@@ -19,8 +19,8 @@ MAIN = """
 </div>
 
 <div class="jlist" style="padding-bottom:0">
-<div style="border:1px solid rgba(123,45,38,.3);background:rgba(123,45,38,.05);border-radius:6px;padding:1.05rem 1.15rem">
-<p style="font-family:Inter,system-ui,sans-serif;font-size:.63rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--jseal);margin:0">Read this before anything else</p>
+<div style="border:1px solid rgba(123,45,38,.3);background:rgba(12,50,59,0.05);border-radius:6px;padding:1.05rem 1.15rem">
+<p style="font-family:DM Sans,system-ui,sans-serif;font-size:.63rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--jseal);margin:0">Read this before anything else</p>
 <p style="font-size:.92rem;line-height:1.9;color:var(--jink);margin:.6rem 0 0">
 I am <b>not a scholar</b>. I hold no ijazah, no chain and no licence to rule on anything, and nothing written here is
 a fatwa, a ruling, or teaching. These are reflections that have been turning in my head for years with nowhere to go,
@@ -29,7 +29,7 @@ wrong.</b></p>
 <p style="font-size:.92rem;line-height:1.9;color:var(--jink);margin:.6rem 0 0">
 If you are qualified, correct me plainly in the replies and bring the evidence. Where a correction lands I will change
 the entry itself rather than leave the objection buried underneath it. If you want to know what Islam actually
-teaches on a subject, do not read me: read <a href="/" style="color:#7A5B12">the Codex</a>, where every line carries
+teaches on a subject, do not read me: read <a href="/" style="color:#006863">the Codex</a>, where every line carries
 its evidence, or ask a scholar you can see and question.</p>
 </div>
 </div>
@@ -43,7 +43,7 @@ its evidence, or ask a scholar you can see and question.</p>
 <div class="jback" style="text-align:center;padding-bottom:3rem">
 <p style="font-size:.82rem;line-height:1.85;color:var(--jink-soft);margin:0 auto;max-width:32rem">
 Every entry is open for reply, with no account and no login. Disagreement is welcome here and is never removed for being disagreement.
-<a href="/journal-rules" style="color:#7A5B12">How replies are handled &rarr;</a></p>
+<a href="/journal-rules" style="color:#006863">How replies are handled &rarr;</a></p>
 </div>
 </div>
 
@@ -99,7 +99,7 @@ html = shell(
     h1="",
     lead="",
     extra_head='<link rel="stylesheet" href="/assets/journal.css?v=89"/>',
-    css='.rhero{display:none}\nmain{background:#F5EEDC}\nbody{background:#F5EEDC}',
+    css='.rhero{display:none}\nmain{background:#F3F9F8}\nbody{background:#F3F9F8}',
     jsonld=JSONLD,
     main=MAIN,
     footline="Opinion, offered openly. The teaching rooms of the Codex carry their evidence; this one carries a name.")

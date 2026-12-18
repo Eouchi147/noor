@@ -22,7 +22,7 @@ MAIN = """
 
 <article class="card"><p class="pill">What is refused</p>
 <h3 style="margin-top:.5rem">A short list, and nothing outside it</h3>
-<ul style="font-size:.87rem;line-height:1.95;color:rgba(44,36,22,.8);padding-inline-start:1.15rem;margin:.4rem 0 0">
+<ul style="font-size:.87rem;line-height:1.95;color:rgba(12,50,59,0.8);padding-inline-start:1.15rem;margin:.4rem 0 0">
 <li>spam, scams and selling of any kind</li>
 <li>coarse or sexual language, because children read this library</li>
 <li>anything unlawful</li>

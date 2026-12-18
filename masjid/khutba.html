@@ -1,25 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/><!--oldrooms-v1--><style>html,body{background:#0A1024!important;color:#FFFEF7!important}:root{--n2-parchment-room:1}#site-header{display:none}.wgo>h2{color:#FFFEF7!important}.wgo>.wgo-s{color:rgba(255,254,247,.6)!important}.wgo-c{background:#0A1024!important}.wgo-c b{color:#FFFEF7!important}.wgo-c span{color:rgba(255,254,247,.68)!important}#timebar{background:rgba(10,16,36,.94)!important}.part{background:#0A1024!important}.part .guide{color:rgba(255,254,247,.66)!important}.check{color:rgba(255,254,247,.82)!important}.srule p{color:rgba(255,254,247,.7)!important}</style><link rel="stylesheet" href="/assets/noor2.css?v=14"/><link rel="stylesheet" href="/assets/noor2-skin.css?v=14"/><link rel="stylesheet" href="/assets/noor2-night.css?v=14"/><link rel="stylesheet" href="/assets/noor2-legible.css?v=14"/>
+<meta charset="UTF-8"/><!--oldrooms-v1--><style>html,body{background:#EDF5F5;color:#0C323B}#site-header{display:none}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap"/><link rel="stylesheet" href="/assets/noor2.css?v=14"/><link rel="stylesheet" href="/assets/noor2-skin.css?v=14"/><link rel="stylesheet" href="/assets/atlas.css?v=1"/><link rel="stylesheet" href="/assets/atlas-rooms.css?v=1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="description" content="A free khutba builder for the khatib: four structures, twelve sourced themes, the khutbat al-hajah in Arabic, and a print sheet for the minbar."/>
 <meta property="og:title" content="The khutba builder · NOOR Codex of Light"/>
 <meta property="og:description" content="Four structures, twelve sourced themes, the khutbat al-hajah, the second khutba and its duas, a running time total, and a print sheet made for the minbar. Free, no account."/>
 <meta property="og:image" content="https://noorcodex.com/assets/brand/og.png"/>
-<meta name="theme-color" content="#14100A"/>
+<meta name="theme-color" content="#EDF5F5"/>
 <title>The khutba builder · NOOR Codex of Light</title>
 <link rel="canonical" href="https://noorcodex.com/masjid/khutba"/>
 <link rel="icon" type="image/svg+xml" href="/assets/brand/mark.svg"/>
 <link rel="manifest" href="/manifest.webmanifest"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="../assets/tw.css?v=49"/>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/tw.css?v=50"/>
 <link rel="stylesheet" href="kit.css"/>
 <script src="../noor-fx.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"NOOR Khutba Builder","url":"https://noorcodex.com/masjid/khutba","applicationCategory":"ReligiousApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"NOOR · Codex of Light"}}</script>
 <style>
-#timebar{position:sticky;top:3.5rem;z-index:20;background:rgba(255,254,247,.94);
+#timebar{position:sticky;top:3.5rem;z-index:20;background:rgba(255,255,255,0.94);
   backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 #timebar .in{max-width:54rem;margin:0 auto;padding:.6rem 1rem;display:flex;
   align-items:center;gap:.6rem;flex-wrap:wrap}
@@ -27,52 +27,52 @@
 #timebar .lab{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
 #timebar .state{font-size:.72rem;font-weight:800;border-radius:999px;padding:.25rem .65rem;border:1px solid}
 #timebar.ok .state{color:var(--ok);border-color:rgba(47,107,70,.4);background:rgba(47,107,70,.08)}
-#timebar.long .state{color:var(--warn);border-color:rgba(201,162,39,.5);background:rgba(201,162,39,.13)}
+#timebar.long .state{color:var(--warn);border-color:rgba(0,104,99,0.5);background:rgba(0,104,99,0.13)}
 #timebar.long .tot{color:var(--warn)}
-.part{border:1px solid var(--line);border-radius:14px;padding:.8rem .85rem;margin-top:.75rem;background:#FFFDF9}
+.part{border:1px solid var(--line);border-radius:14px;padding:.8rem .85rem;margin-top:.75rem;background:#FFFFFF}
 .part.flash{animation:flash 1.1s ease}
-@keyframes flash{0%{background:#FFF3CE}100%{background:#FFFDF9}}
+@keyframes flash{0%{background:#F3F9F8}100%{background:#FFFFFF}}
 .part .ph{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
-.part .pn{font-size:.66rem;font-weight:900;color:#fff;background:var(--gold);
+.part .pn{font-size:.66rem;font-weight:900;color:#0C323B;background:var(--gold);
   border-radius:999px;min-width:1.25rem;height:1.25rem;display:inline-flex;
   align-items:center;justify-content:center;padding:0 .35rem}
 .part h3{font-size:.9rem;font-weight:800;margin:0;flex:1;min-width:9rem}
 .part .mins{display:flex;align-items:center;gap:.3rem;font-size:.66rem;
   font-weight:800;text-transform:uppercase;color:var(--soft)}
 .part .mins input{width:3.6rem;margin:0;padding:.28rem .35rem;text-align:center;font-size:.9rem;font-weight:800}
-.part .guide{font-size:.76rem;line-height:1.75;color:rgba(44,36,22,.66);margin:.45rem 0 0}
+.part .guide{font-size:.76rem;line-height:1.75;color:rgba(72,96,103,1);margin:.45rem 0 0}
 .part textarea{margin-top:.5rem}
 .check{display:flex;gap:.55rem;align-items:flex-start;font-size:.8rem;
-  line-height:1.7;color:rgba(44,36,22,.82);padding:.4rem 0;border-bottom:1px solid rgba(44,36,22,.06)}
-.check input{width:1.05rem;height:1.05rem;margin:.28rem 0 0;flex:0 0 auto;accent-color:#C9A227}
+  line-height:1.7;color:rgba(12,50,59,0.82);padding:.4rem 0;border-bottom:1px solid rgba(12,50,59,0.06)}
+.check input{width:1.05rem;height:1.05rem;margin:.28rem 0 0;flex:0 0 auto;accent-color:#006863}
 .dua{border-top:1px solid var(--line);padding-top:.7rem;margin-top:.9rem}
 .dua:first-of-type{border-top:0;padding-top:0}
-.srule{border-top:1px solid rgba(44,36,22,.07);padding:.7rem 0}
+.srule{border-top:1px solid rgba(12,50,59,0.07);padding:.7rem 0}
 .srule:first-child{border-top:0;padding-top:0}
 .srule h3{margin:0;font-size:.84rem;font-weight:800}
-.srule p{font-size:.76rem;line-height:1.75;color:rgba(44,36,22,.7);margin:.25rem 0 0}
-.srule .s{font-size:.66rem;font-weight:800;color:#8a6d13;margin-top:.25rem}
+.srule p{font-size:.76rem;line-height:1.75;color:rgba(12,50,59,0.7);margin:.25rem 0 0}
+.srule .s{font-size:.66rem;font-weight:800;color:#006863;margin-top:.25rem}
 .saved{font-size:.68rem;color:var(--soft);margin-top:.6rem}
 #sheet{display:none}
 @media print{
   @page{margin:16mm 14mm}
   #timebar,.kp,.kit-top,.kmark,#site-header{display:none !important}
-  body.kit{background:#fff;color:#000;font-size:12pt}
+  body.kit{background:#fff;color:#0C323B;font-size:12pt}
   #sheet{display:block !important}
-  #sheet .top{border-bottom:2px solid #000;padding-bottom:.4rem;margin-bottom:1rem}
+  #sheet .top{border-bottom:2px solid #0C323B;padding-bottom:.4rem;margin-bottom:1rem}
   #sheet h1{font-size:21pt;margin:0;font-weight:800}
   #sheet .meta{font-size:10.5pt;margin:.25rem 0 0}
   #sheet .pt{margin:0 0 1.15rem}
   #sheet .pt h2,#sheet .pt .m{break-after:avoid;page-break-after:avoid}
   #sheet .pt.brk{page-break-before:always;padding-top:.4rem}
   #sheet .pt h2{font-size:15pt;margin:0 0 .15rem;font-weight:800}
-  #sheet .pt .m{font-size:10pt;font-weight:700;color:#444}
+  #sheet .pt .m{font-size:10pt;font-weight:700;color:#0C323B}
   #sheet .pt .body{font-size:13.5pt;line-height:1.7;margin:.4rem 0 0;white-space:pre-wrap}
   #sheet .pt .ar{font-family:Amiri,serif;font-size:19pt;line-height:2.05;
     direction:rtl;text-align:end;display:block;margin:.5rem 0}
-  #sheet .pt .gd{font-size:11pt;color:#555;font-style:italic;line-height:1.55;margin:.35rem 0 0}
-  #sheet .pt .rf{font-size:10pt;color:#333;margin:.35rem 0 0}
-  #sheet .foot{border-top:1px solid #000;margin-top:1.2rem;padding-top:.4rem;font-size:9.5pt}
+  #sheet .pt .gd{font-size:11pt;color:#0C323B;font-style:italic;line-height:1.55;margin:.35rem 0 0}
+  #sheet .pt .rf{font-size:10pt;color:#0C323B;margin:.35rem 0 0}
+  #sheet .foot{border-top:1px solid #0C323B;margin-top:1.2rem;padding-top:.4rem;font-size:9.5pt}
 }
 </style>
 <script src="/assets/noor-overrides.js?v=1" defer></script>
@@ -85,7 +85,7 @@
 <script src="/assets/noor-anime.js?v=1" defer></script>
 </head>
 <body class="kit">
-<header id="site-header" hidden><a id="search-toggle" href="/#search" hidden></a><span id="hm-search" hidden></span><noscript><style>#site-header{display:block!important}#site-header a{color:#FFFEF7!important}</style><nav aria-label="Menu" style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;padding:.9rem 1rem"><a href="/">Home</a><a href="/today">Today</a><a href="/light">The Lights</a><a href="/verses">The Verses</a><a href="/#search">Search</a></nav></noscript></header>
+<header id="site-header" hidden><a id="search-toggle" href="/#search" hidden></a><span id="hm-search" hidden></span><noscript><style>#site-header{display:block!important}.n2-top{flex-wrap:wrap}</style><nav class="n2-top" aria-label="Menu"><a class="n2-pill" href="/">Home</a><a class="n2-pill" href="/today">Today</a><a class="n2-pill" href="/light">The Lights</a><a class="n2-pill" href="/verses">The Verses</a><a class="n2-pill" href="/#search">Search</a></nav></noscript></header>
 
 
 
@@ -206,7 +206,7 @@
 <div id="sheet"></div>
 
 <!--WGO-->
-<style>.wgo{max-width:46rem;margin:2.9rem auto 0;padding:1.75rem 1rem .4rem;border-top:1px solid rgba(44,36,22,.12)}.wgo>h2{font-size:1.06rem;font-weight:800;letter-spacing:-.01em;margin:0;color:#2C2416;font-family:Inter,system-ui,sans-serif;line-height:1.35}.wgo>.wgo-s{font-size:.8rem;line-height:1.8;color:rgba(44,36,22,.6);margin:.35rem 0 0;max-width:34rem}.wgo-g{display:grid;grid-template-columns:1fr;gap:.65rem;margin-top:1.05rem}@media(min-width:38rem){.wgo-g{grid-template-columns:1fr 1fr}}.wgo-c{display:block;text-decoration:none;background:#fff;border:1px solid rgba(44,36,22,.12);border-radius:16px;padding:.85rem .95rem;transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}.wgo-c:hover,.wgo-c:focus-visible{border-color:rgba(201,162,39,.7);transform:translateY(-1px);box-shadow:0 5px 18px rgba(44,36,22,.07)}.wgo-c b{display:block;font-size:.9rem;font-weight:800;color:#2C2416;line-height:1.45;font-family:Inter,system-ui,sans-serif}.wgo-c b::after{content:" \2192";color:#C9A227}.wgo-c span{display:block;font-size:.8rem;line-height:1.8;color:rgba(44,36,22,.68);margin-top:.28rem;font-family:Inter,system-ui,sans-serif}</style>
+<style>.wgo{max-width:46rem;margin:2.9rem auto 0;padding:1.75rem 1rem .4rem;border-top:1px solid rgba(12,50,59,0.12)}.wgo>h2{font-size:1.06rem;font-weight:800;letter-spacing:-.01em;margin:0;color:#0C323B;font-family:DM Sans,system-ui,sans-serif;line-height:1.35}.wgo>.wgo-s{font-size:.8rem;line-height:1.8;color:rgba(72,96,103,1);margin:.35rem 0 0;max-width:34rem}.wgo-g{display:grid;grid-template-columns:1fr;gap:.65rem;margin-top:1.05rem}@media(min-width:38rem){.wgo-g{grid-template-columns:1fr 1fr}}.wgo-c{display:block;text-decoration:none;background:#fff;border:1px solid rgba(12,50,59,0.12);border-radius:16px;padding:.85rem .95rem;transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}.wgo-c:hover,.wgo-c:focus-visible{border-color:rgba(0,104,99,0.7);transform:translateY(-1px);box-shadow:0 5px 18px rgba(12,50,59,0.07)}.wgo-c b{display:block;font-size:.9rem;font-weight:800;color:#0C323B;line-height:1.45;font-family:DM Sans,system-ui,sans-serif}.wgo-c b::after{content:" \2192";color:#006863}.wgo-c span{display:block;font-size:.8rem;line-height:1.8;color:rgba(12,50,59,0.68);margin-top:.28rem;font-family:DM Sans,system-ui,sans-serif}</style>
 <section class="noprint wgo" aria-labelledby="wgo-h">
 <h2 id="wgo-h">Where to go from here</h2>
 <div class="wgo-g">

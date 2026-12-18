@@ -29,21 +29,21 @@ from room import shell
 from synergy import band
 
 CSS = """
-.qv{background:linear-gradient(170deg,#14100A,#1b2440);border:1px solid rgba(244,212,106,.28);border-radius:18px;padding:1.15rem 1.2rem;margin:.95rem 0;color:#FFFEF7}
-.qv .a{font-family:Amiri,serif;font-size:1.42rem;line-height:2.05;color:#F4D46A;direction:rtl;text-align:center;margin:0}
-.qv .e{font-size:.86rem;line-height:1.85;color:rgba(255,254,247,.84);margin:.7rem 0 0}
-.qv .r{font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,212,106,.7);font-weight:800;margin:.6rem 0 0}
-.hon{border-inline-start:3px solid rgba(201,162,39,.55);background:rgba(201,162,39,.06);border-radius:0 14px 14px 0;padding:.9rem 1rem;margin:1rem 0}
-.hon b{color:#8a6d13}
-.hon p{margin:.4rem 0 0;font-size:.85rem;line-height:1.85;color:rgba(44,36,22,.8)}
-.care{border:1px solid rgba(123,45,38,.3);background:rgba(123,45,38,.05);border-radius:14px;padding:1rem 1.1rem;margin:1.1rem 0}
-.care p.k{font-family:Inter,system-ui,sans-serif;font-size:.63rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#7B2D26;margin:0}
-.care p{font-size:.85rem;line-height:1.85;color:rgba(44,36,22,.82);margin:.55rem 0 0}
+.qv{background:linear-gradient(170deg,#FFFFFF,#F3F9F8);border:1px solid rgba(0,104,99,0.28);border-radius:18px;padding:1.15rem 1.2rem;margin:.95rem 0;color:#0C323B}
+.qv .a{font-family:Amiri,serif;font-size:1.42rem;line-height:2.05;color:#006863;direction:rtl;text-align:center;margin:0}
+.qv .e{font-size:.86rem;line-height:1.85;color:rgba(12,50,59,0.84);margin:.7rem 0 0}
+.qv .r{font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(0,104,99,1);font-weight:800;margin:.6rem 0 0}
+.hon{border-inline-start:3px solid rgba(0,104,99,0.55);background:rgba(0,104,99,0.06);border-radius:0 14px 14px 0;padding:.9rem 1rem;margin:1rem 0}
+.hon b{color:#006863}
+.hon p{margin:.4rem 0 0;font-size:.85rem;line-height:1.85;color:rgba(12,50,59,0.8)}
+.care{border:1px solid rgba(123,45,38,.3);background:rgba(12,50,59,0.05);border-radius:14px;padding:1rem 1.1rem;margin:1.1rem 0}
+.care p.k{font-family:DM Sans,system-ui,sans-serif;font-size:.63rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#7B2D26;margin:0}
+.care p{font-size:.85rem;line-height:1.85;color:rgba(12,50,59,0.82);margin:.55rem 0 0}
 .wk{display:grid;grid-template-columns:1fr;gap:.6rem;margin-top:1rem}
 @media(min-width:44rem){.wk{grid-template-columns:1fr 1fr}}
-.wk .d{background:#fff;border:1px solid rgba(44,36,22,.12);border-radius:14px;padding:.85rem .95rem}
-.wk .d h4{margin:0 0 .35rem;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#8a6d13;font-weight:800}
-.wk .d p{margin:0;font-size:.82rem;line-height:1.8;color:rgba(44,36,22,.78)}
+.wk .d{background:#fff;border:1px solid rgba(12,50,59,0.12);border-radius:14px;padding:.85rem .95rem}
+.wk .d h4{margin:0 0 .35rem;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#006863;font-weight:800}
+.wk .d p{margin:0;font-size:.82rem;line-height:1.8;color:rgba(12,50,59,0.78)}
 """
 
 FIG_JS = """<script>
@@ -103,14 +103,14 @@ FIG_DAY = (
   '<div class="narc">'
   '<svg viewBox="0 0 300 108" role="img" aria-label="A waking day divided by five prayers">'
     '<defs><linearGradient id="ngday" gradientUnits="userSpaceOnUse" x1="14" y1="0" x2="286" y2="0">'
-      '<stop offset="0%" stop-color="#C9A227"/><stop offset="100%" stop-color="#F4D46A"/>'
+      '<stop offset="0%" stop-color="#006863"/><stop offset="100%" stop-color="#BAE6DE"/>'
     '</linearGradient></defs>'
-    '<line x1="14" y1="62" x2="286" y2="62" stroke="rgba(255,254,247,.14)" stroke-width="2.5" stroke-linecap="round"/>'
+    '<line x1="14" y1="62" x2="286" y2="62" stroke="rgba(255,255,255,0.7)" stroke-width="2.5" stroke-linecap="round"/>'
     '<line class="nspan" x1="14" y1="62" x2="286" y2="62" stroke="url(#ngday)" stroke-width="2.5" stroke-linecap="round"/>'
     + "".join(
         '<g class="nmark" style="--i:%d">'
-        '<line x1="%d" y1="48" x2="%d" y2="76" stroke="#F4D46A" stroke-width="2.4" stroke-linecap="round"/>'
-        '<circle cx="%d" cy="62" r="4" fill="#F4D46A"/>'
+        '<line x1="%d" y1="48" x2="%d" y2="76" stroke="#BAE6DE" stroke-width="2.4" stroke-linecap="round"/>'
+        '<circle cx="%d" cy="62" r="4" fill="#BAE6DE"/>'
         '<text x="%d" y="40" text-anchor="middle" class="nlbl on">%s</text>'
         '<text x="%d" y="92" text-anchor="middle" class="nsub">%s</text></g>'
         % (i, x, x, x, x, name, x, when)
@@ -140,7 +140,7 @@ FIG_ENOUGH = (
     '<p class="nrl">What the feed shows you</p>'
     '<div class="ntrack nendless"><span class="nbar" style="--w:100%"></span></div>'
     '<p class="nmore"><span>always a little more</span><i aria-hidden="true">&rarr;</i></p>'
-    '<p class="nrv" style="font-weight:400;color:rgba(255,254,247,.7);font-size:.72rem">and it moves again the moment you arrive</p>'
+    '<p class="nrv" style="font-weight:400;color:rgba(12,50,59,0.7);font-size:.72rem">and it moves again the moment you arrive</p>'
   '</div>'
 
   '<figcaption class="ncap">&ldquo;Do not extend your eyes toward that by which We have given enjoyment '

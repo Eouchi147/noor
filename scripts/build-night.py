@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Build assets/noor2-night.css: the 76 parchment rooms, read in the night.
+"""RETIRED in December 2026 (Atlas). No page loads assets/noor2-night.css any more; the
+   rooms are turned in place by scripts/atlas-turn.py, which keeps this script's two
+   questions (chroma, property) and answers them for a light page. Running this
+   writes the old night sheet only with --legacy; it is kept for the history it
+   explains.
+
+   Build assets/noor2-night.css: the 76 parchment rooms, read in the night.
 
    The overhaul of September 2026 put the shell's night on the arrival, the
    523 words and the 1,135 generated rooms, and left every room a person had
@@ -855,6 +861,9 @@ HEAD = """/* NOOR · noor2-night.css · the older rooms, read in the night.
 
 
 def main():
+    if "--legacy" not in sys.argv and "--report" not in sys.argv:
+        print("retired: no page loads noor2-night.css; see scripts/atlas-turn.py (use --legacy to write it anyway)")
+        return 2
     seen, pages = build()
     by_at = collections.OrderedDict()
     shared = set(SHARED)
