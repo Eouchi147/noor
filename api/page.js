@@ -39,7 +39,7 @@ import { manifestHost } from "./_reels.js";
 
 const SITE = "https://noorcodex.com";
 const OG_DEFAULT = SITE + "/assets/brand/og.png";
-const V = "14";                                 /* the shell's cache-buster; noor-fx.js carries the same */
+const V = "15";                                 /* the shell's cache-buster (noor2.css, noor2.js, atlas.css); batch C raised it from 14 */
 const CACHE = "public, s-maxage=86400, stale-while-revalidate=604800";
 const API = "https://api.alquran.cloud/v1";
 const MANIFEST_URL = SITE + "/reels/index.json";
@@ -244,7 +244,7 @@ const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g,
 const attr = esc;
 const clip = (s, n) => { s = String(s || "").replace(/\s+/g, " ").trim(); return s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…"; };
 const fold = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[‘’'ʻʼ`]/g, "").replace(/[^a-z0-9\u0600-\u06ff]+/g, " ").trim();
-const paras = (text, cls = "n2-p") => String(text || "").split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => `<p class="${cls}">${p}</p>`).join("\n");
+const paras = (text, cls = "x-p") => String(text || "").split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => `<p class="${cls}">${p}</p>`).join("\n");
 /* the Path's own cross links: {{n:2|Adam}} is a chapter, {{c:id|Iblis}} a
    character, {{p:id|Makkah}} a place, {{w:id|the shahada}} a du'a of the
    Words page. A chapter, a companion and a place all carry them; each one
@@ -323,18 +323,36 @@ const dedash = (s, colon) => String(s || "").replace(/\s*[\u2014\u2013]\s*/g, co
    when it parses as one, else the Mushaf at its first verse */
 const refHref = ref => { const r = parseRef(ref); if (r) return "/verse/" + r.id; const m = String(ref || "").match(/^(\d{1,3}):(\d{1,3})/); return m ? "/quran?surah=" + m[1] + "&ayah=" + m[2] : "/quran"; };
 const ordinal = n => { const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
+/* the icons the pages draw, on the 24 grid with the 1.7 stroke the Atlas
+   parts use; the chevron at the end of a row is drawn by atlas.css (.x-end) */
 const SVG = {
   share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg>',
-  down: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>',
-  right: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
-  left: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
-  play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l11-7z"/></svg>',
-  sound: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9v6h4l5 4V5L9 9z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg>'
+  right: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 5.5l6.5 6.5-6.5 6.5"/></svg>',
+  back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.8 5.5 8.3 12l6.5 6.5"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l11-7z"/></svg>'
 };
-const shareBtn = (text, url) => `<button class="n2-btn" type="button" data-n2-share="${attr(text)}" data-n2-url="${attr(url)}">Share ${SVG.share}</button>`;
-/* the gold button is the one thing to press on its screen, and it breathes;
-   a screen never carries two */
-const go = (href, label, gold) => `<a class="n2-btn${gold ? " n2-gold n2-glow" : ""}" href="${attr(href)}">${esc(label)} ${SVG.right}</a>`;
+/* THE ATLAS PARTS, as strings (assets/atlas.css draws them). Every page of
+   this file is built from the same few: a page head (xhead), a section head
+   (xsect), a white grouped list of rows (xlist, xrow), a content card (the
+   markup is written where it is used) and the pill buttons (go, shareBtn).
+   Before batch C each page was a column of n2- paragraphs; two pages never
+   agreed on a heading size. */
+const xhead = (kicker, title, back, right, o = {}) => {
+  const t = o.tag || "h1";
+  return `<div class="x-head${o.wrap ? " x-wrap" : ""}"><a class="x-round" href="${attr(back || "/")}" aria-label="Back">${SVG.back}</a><div class="x-ht">${kicker ? `<span class="x-kicker">${kicker}</span>` : ""}<${t} class="x-title">${title}</${t}></div>${right || ""}</div>`;
+};
+const xsect = (title, small) => `<div class="x-sect"><div><h2 class="x-h2">${title}</h2>${small ? `<small>${small}</small>` : ""}</div></div>`;
+const xrow = (href, o) => `<a class="x-row" href="${attr(href)}">${o.lead != null ? `<span class="x-lead${String(o.lead).length > 3 ? " w" : ""}">${o.lead}</span>` : ""}<span class="x-rt">${o.tag ? `<span class="x-tag">${o.tag}</span>` : ""}<b>${o.b}</b>${o.small ? `<small>${o.small}</small>` : ""}</span>${o.ar ? `<span class="x-arv" lang="ar" translate="no">${esc(o.ar)}</span>` : ""}<span class="x-end" aria-hidden="true"></span></a>`;
+const xlist = (rows, cls) => rows.length ? `<ul class="x-list${cls ? " " + cls : ""}">${rows.map(r => `<li>${r}</li>`).join("")}</ul>` : "";
+const shareBtn = (text, url) => `<button class="x-btn soft" type="button" data-n2-share="${attr(text)}" data-n2-url="${attr(url)}">Share ${SVG.share}</button>`;
+/* the same share as a round glass control, for the head of a reader */
+const shareRound = (text, url) => `<button class="x-round" type="button" data-n2-share="${attr(text)}" data-n2-url="${attr(url)}" aria-label="Share">${SVG.share}</button>`;
+/* a pill button: teal when it is the thing to press, soft otherwise */
+const go = (href, label, primary) => `<a class="x-btn${primary ? "" : " soft"}" href="${attr(href)}">${esc(label)}${primary ? " " + SVG.right : ""}</a>`;
+/* a fact, a measure or a step that is not a link: a quiet row of the same list */
+const xstat = (label, value) => `<div class="x-row x-static"><span class="x-rt"><small class="x-lab">${label}</small><b>${value}</b></span></div>`;
+const xnote = (b, p) => `<div class="x-row x-static"><span class="x-rt"><b>${b}</b>${p ? `<span class="x-body">${p}</span>` : ""}</span></div>`;
+const acts = (...btns) => `<div class="x-acts">${btns.filter(Boolean).join("")}</div>`;
 
 /* the key phrase, set in gold: a number with the word after it, else a name
    of two or more capitalised words not opening the line, else the last two
@@ -553,34 +571,52 @@ const shortDate = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { 
 const PERIOD_ORDER = ["bidaya", "qisas", "jahiliyyah", "seerah", "khulafa", "umam", "nihaya"];
 const periodName = p => labels()["period." + p] || p;
 const periodDesc = p => labels()["period." + p + ".desc"] || "";
-const wordList = (ws, eyebrow) => ws.length ? `<p class="n2-eyebrow">${eyebrow}</p><ul class="n2-rooms">` + ws.map(w =>
-  `<li><a href="/dictionary/${attr(w.id)}"><span class="n2-ar" lang="ar">${esc(w.a)}</span><b>${esc(w.t)}</b><span>${esc(w.cat || "")}</span></a></li>`).join("") + "</ul>" : "";
-/* related Lights ride a shelf: one card at a time, under the thumb */
-const lightList = (ls, eyebrow) => ls.length ? `<p class="n2-eyebrow">${eyebrow}</p><ul class="n2-shelf">` + ls.map(L =>
-  `<li><a href="/light/${attr(L.id)}"><b>${esc(L.t)}</b><small>${esc(L.d || L.c)}</small></a></li>`).join("") + "</ul>" : "";
+/* the words a text names, as one white list: its Arabic at the end of the row */
+const wordList = (ws, title) => ws.length ? xsect(title) + xlist(ws.map(w => xrow("/dictionary/" + w.id, { b: esc(w.t), small: esc(w.cat || ""), ar: w.a }))) : "";
+/* related Lights, as rows: the title, then its place and date */
+const lightList = (ls, title) => ls.length ? xsect(title) + xlist(ls.map(L => xrow("/light/" + L.id, { b: esc(L.t), small: esc(L.d || L.c) }))) : "";
 const jsonld = objs => `<script type="application/ld+json">${JSON.stringify(objs).replace(/</g, "\\u003c")}</script>`;
 const crumbs = list => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: list.map(([name, url], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + url })) });
-const walk = (prev, next) => (prev || next) ? `<div class="n2-walk">` +
-  (prev ? `<a href="${attr(prev[0])}">${SVG.left}<span class="n2-walk-t"><small>${esc(prev[2] || "Before")}</small>${esc(prev[1])}</span></a>` : "<i></i>") +
-  (next ? `<a class="n2-next" href="${attr(next[0])}"><span class="n2-walk-t"><small>${esc(next[2] || "After")}</small>${esc(next[1])}</span>${SVG.right}</a>` : "") + "</div>" : "";
+/* before and after: two white cards side by side (the preview's x-pn) */
+const walk = (prev, next) => (prev || next) ? `<div class="x-pn">` +
+  (prev ? `<a class="x-card" href="${attr(prev[0])}"><small>${esc(prev[2] || "Before")}</small><b>${esc(prev[1])}</b></a>` : "<span></span>") +
+  (next ? `<a class="x-card nx" href="${attr(next[0])}"><small>${esc(next[2] || "After")}</small><b>${esc(next[1])}</b></a>` : "") + "</div>" : "";
 
 /* ---------------------------------------------------------------------------
    the shell
 --------------------------------------------------------------------------- */
-/* the bar: five doors, no two alike, the same five assets/noor2.js draws.
-   Today is the day's light, word and chapter; Qur'an is the Mushaf, read and
-   heard in one room; Story is the Path of Creation in order; Words is the
-   dictionary; Search opens the page's own search where it has one, else the
-   words. `active` names the door a room lights: a verse or a surah lights
-   Qur'an, a chapter lights Story, a Light lights Today only when it is the
-   day's, and a shelf lights nothing. */
-const BAR = [
-  ["Today", "/today", '<circle cx="12" cy="12" r="3.6"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>'],
-  ["Qur'an", "/quran", '<path d="M12 6.4C10.4 4.9 8 4.4 3 4.7v13.8c5-.3 7.4.2 9 1.8 1.6-1.6 4-2.1 9-1.8V4.7c-5-.3-7.4.2-9 1.7z"/><path d="M12 6.4v13.9"/>'],
-  ["Story", "/path", '<path d="M4.5 19.5c6.5 0 3.5-9 8-9s2-6 7-6"/><circle cx="4.5" cy="19.5" r="1.6"/><circle cx="19.5" cy="4.5" r="1.6"/>'],
-  ["Words", "/dictionary", '<path d="M4 18h16M4 6h16M4 12h10"/>'],
-  ["More", "/#search", '<circle cx="5.5" cy="6" r="1.6"/><circle cx="5.5" cy="12" r="1.6"/><circle cx="5.5" cy="18" r="1.6"/><path d="M11 6h8M11 12h8M11 18h8"/>']
-];
+/* THE DOCK: five doors, the same five assets/noor2.js draws (Home, Ask,
+   Qur'an at the centre, Path, Kids), written here with the very same markup,
+   icons and classes, so a page that is served whole shows the dock before any
+   script runs and noor2.js finds data-dock and only lights the door and slides
+   the lens. Before batch C this file wrote its own five (Today, Qur'an, Story,
+   Words, More) and noor2.js drew the real ones over them a moment after load:
+   the dock jumped on every room. The icon shapes are copied from noor2.js (DK):
+   an outline at rest, a solid shape when the door is lit. */
+const DK = {
+  home: { o: '<path d="M4.25 10.6 12 4.2l7.75 6.4v8.15c0 .97-.78 1.75-1.75 1.75h-3.5v-4.6a2.5 2.5 0 0 0-5 0v4.6H6c-.97 0-1.75-.78-1.75-1.75Z"/>',
+    f: '<path d="M11.36 3.42a1 1 0 0 1 1.28 0l7.75 6.4c.23.19.36.47.36.77v8.16A2.75 2.75 0 0 1 18 21.5h-3.5a1 1 0 0 1-1-1v-4.35a1.5 1.5 0 0 0-3 0v4.35a1 1 0 0 1-1 1H6a2.75 2.75 0 0 1-2.75-2.75v-8.16c0-.3.13-.58.36-.77Z"/>' },
+  ask: { o: '<path d="M12 4C7.3 4 3.75 7.15 3.75 11c0 2 1 3.8 2.6 5.05L5.6 19.6l3.9-1.85c.8.2 1.63.3 2.5.3 4.7 0 8.25-3.15 8.25-7.05S16.7 4 12 4Z"/><path d="M12 7.6c.3 1.7 1.1 2.5 2.8 2.8-1.7.3-2.5 1.1-2.8 2.8-.3-1.7-1.1-2.5-2.8-2.8 1.7-.3 2.5-1.1 2.8-2.8Z" fill="currentColor" stroke-width="1"/>',
+    f: '<path d="M12 3.25c-5.05 0-9 3.45-9 7.75 0 2.12.97 4.04 2.55 5.43l-.68 3a.75.75 0 0 0 1.05.85l3.68-1.75c.77.17 1.57.27 2.4.27 5.05 0 9-3.45 9-7.8s-3.95-7.75-9-7.75Z"/><path d="M12 7.6c.3 1.7 1.1 2.5 2.8 2.8-1.7.3-2.5 1.1-2.8 2.8-.3-1.7-1.1-2.5-2.8-2.8 1.7-.3 2.5-1.1 2.8-2.8Z" fill="#fff"/>' },
+  quran: { o: '<path d="M12 6.9C10.1 5.5 7.3 5 4 5.35v10.9c3.3-.35 6.1.15 8 1.55 1.9-1.4 4.7-1.9 8-1.55V5.35C16.7 5 13.9 5.5 12 6.9Z"/><path d="M12 6.9v10.9"/><path d="M7.5 21.25 12 18l4.5 3.25"/>',
+    f: '<path d="M11.25 6.5v10.6c-1.95-1.15-4.55-1.55-7.35-1.3a.9.9 0 0 1-.98-.9V5.4c0-.46.35-.85.8-.9 2.95-.3 5.6.1 7.53 1.99Zm1.5 0c1.93-1.9 4.58-2.3 7.53-2a.9.9 0 0 1 .8.9v9.5c0 .53-.45.95-.98.9-2.8-.25-5.4.15-7.35 1.3Z"/><path d="M7.5 21.25 12 18l4.5 3.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' },
+  path: { o: '<circle cx="6" cy="18" r="2.25"/><path d="M8.25 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h5.75"/><path d="M18 3.2l2.3 2.8L18 8.8 15.7 6Z"/>',
+    f: '<circle cx="6" cy="18" r="2.6" fill="currentColor"/><path d="M8.6 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h5.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M18 2.6l2.8 3.4L18 9.4 15.2 6Z" fill="currentColor"/>' },
+  kids: { o: '<path d="M12 2.9 18.2 9 12 16.6 5.8 9Z"/><path d="M5.8 9h12.4M12 2.9v13.7"/><path d="M12 16.6c-.9 1.4.9 2.2 0 3.6-.6.9-.2 1.4.4 1.6"/>',
+    f: '<path d="M12.6 2.3 18.9 8.5a.75.75 0 0 1 .05 1L12.6 17.2a.75.75 0 0 1-1.2 0L5.05 9.5a.75.75 0 0 1 .05-1L11.4 2.3a.86.86 0 0 1 1.2 0Z"/><path d="M5.8 9h12.4M12 3v13.6" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.2"/><path d="M12 16.6c-.9 1.4.9 2.2 0 3.6-.6.9-.2 1.4.4 1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' }
+};
+const dic = n => '<svg class="dic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g class="o" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + DK[n].o + '</g><g class="f" fill="currentColor">' + DK[n].f + "</g></svg>";
+const DOCK = [["Home", "/", "home"], ["Ask", "/ask", "ask"], ["Qur'an", "/quran", "quran"], ["Path", "/path", "path"], ["Kids", "/kids", "kids"]];
+/* which door a page lights, by the rule noor2.js bar() uses: a verse or a
+   surah lights Qur'an, a chapter of the Path lights Path (by prefix), the
+   others light none (the Lights, the day, the people, the places, the Names) */
+const DOCK_ALIAS = { "/verse": "/quran", "/verses": "/quran", "/surah": "/quran" };
+const dockHere = pth => {
+  let here = String(pth || "").split(/[?#]/)[0].replace(/\.html$/, "").replace(/\/+$/, "") || "/";
+  for (const k of Object.keys(DOCK_ALIAS)) if (here === k || here.indexOf(k + "/") === 0) here = DOCK_ALIAS[k];
+  const hit = DOCK.find(l => { const p = l[1].replace(/\/+$/, "") || "/"; return p === here || (p !== "/" && here.indexOf(p + "/") === 0); });
+  return hit ? hit[1] : "";
+};
 /* Audit seo-006: the old suffix, " · NOOR Codex of Light" (22 characters),
    pushed 406 room titles past the 60 characters a result cuts at. The audit
    itself found the sentence titles are the best hooks on the site, so the
@@ -588,6 +624,8 @@ const BAR = [
    never trimmed anywhere, room or static page, since a cut sentence can
    assert the opposite of what it said whole. */
 const TITLE_SUFFIX = " · NOOR";
+/* the house's mark in the masthead: the same rosette the Home page draws */
+const ROSETTE = '<svg viewBox="0 0 28 28" width="36" height="36" aria-hidden="true"><polygon points="14,1.8 15.97,6.66 20.1,3.43 19.37,8.63 24.57,7.9 21.34,12.03 26.2,14 21.34,15.97 24.57,20.1 19.37,19.37 20.1,24.57 15.97,21.34 14,26.2 12.03,21.34 7.9,24.57 8.63,19.37 3.43,20.1 6.66,15.97 1.8,14 6.66,12.03 3.43,7.9 8.63,8.63 7.9,3.43 12.03,6.66" fill="#d8f1ec" stroke="#006863" stroke-width="1.3" stroke-linejoin="round"/><circle cx="14" cy="14" r="6.3" fill="none" stroke="#006863" stroke-width=".9"/><polygon points="14,9.6 14.8,12.06 17.11,10.89 15.94,13.2 18.4,14 15.94,14.8 17.11,17.11 14.8,15.94 14,18.4 13.2,15.94 10.89,17.11 12.06,14.8 9.6,14 12.06,13.2 10.89,10.89 13.2,12.06" fill="#006863"/></svg>';
 export function shell(o) {
   const title = String(o.title || "") + TITLE_SUFFIX;
   const pageUrl = SITE + o.path;
@@ -597,27 +635,18 @@ export function shell(o) {
      that owns the content, while og:url below still names the address the
      reader is actually on, for a share to land where it was opened. */
   const canonical = o.canonical || pageUrl;
-  /* Search opens the sheet (assets/noor-search.js, fetched by noor-fx.js on a
-     room that does not carry it) and nothing else. It used to carry the menu
-     dial's data-nm-open as well, which on a page that loads the dial always
-     won -- so the bar's Search and the field on the arrival opened two
-     different searches. The dial is the Menu's. */
-  /* /noor-fx.js is the house layer: the language door, the beacon, the service
-     worker, the social row, the quiet guide's provider and Friday's card.
-     Every other page in the house loads it -- the 523 word pages of the shell
-     among them -- and these rooms were the one kind that did not, so a chapter
-     could declare its guide topic with nothing listening, and Friday reached
-     every room but these. It knows a page of the shell and leaves it alone. */
-  /* The fifth door is the map of the house and the search in one sheet, drawn
-     by noor-fx.js. Five doors cannot reach forty-two rooms; the other
-     thirty-seven used to be behind a dial that only the arrival carried, so a
-     reader standing in a room on a phone could not get to the Prophets at all.
-     Without any script it is a link to /#search, which the arrival answers. */
-  /* The two skip links are first in the body, off screen until focused: the
-     bar is last in the document, so from a keyboard it came after every link
-     on the page. assets/noor2.js draws the same two on every other page. */
-  const bar = BAR.map(l => `<a href="${l[1]}"${l[0] === "More" ? " data-n2-more" : ""}${l[1] === o.active ? ' class="n2-on"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${l[2]}</svg>${l[0]}</a>`).join("");
+  /* The masthead is the Home page's: the mark and "Codex of Light" at the
+     start. Its right hand (the language pill and the menu) is added by
+     noor-fx.js to any masthead that has none, exactly as on Home, so the
+     house has one of each. /noor-fx.js is the house layer: the language door,
+     the beacon, the service worker, the social row, the quiet guide's
+     provider and Friday's card. */
+  const lit = dockHere(o.path);
+  const dock = DOCK.map(l => `<a href="${l[1]}"${l[1] === lit ? ' class="n2-on" aria-current="page"' : ""}><span class="n2-di">${dic(l[2])}</span><span class="n2-dl">${l[0]}</span></a>`).join("");
   const ld = [crumbs([["NOOR Codex of Light", "/"], ...(o.crumbs || [])]), ...(o.ld || [])];
+  /* The two skip links are first in the body, off screen until focused: the
+     dock is last in the document, so from a keyboard it came after every link
+     on the page. assets/noor2.js draws the same two on every other page. */
   return `<!DOCTYPE html>
 <html lang="en" data-n2="${attr(o.mode || "")}">
 <head>
@@ -626,7 +655,7 @@ export function shell(o) {
 <title>${esc(title)}</title>
 <meta name="description" content="${attr(o.desc)}"/>
 <link rel="canonical" href="${attr(canonical)}"/>
-${o.noindex ? '<meta name="robots" content="noindex"/>' : ""}<meta name="theme-color" content="#04060F"/>
+${o.noindex ? '<meta name="robots" content="noindex"/>' : ""}<meta name="theme-color" content="#EDF5F5"/>
 <meta property="og:type" content="${attr(o.ogType || "article")}"/>
 <meta property="og:site_name" content="NOOR Codex of Light"/>
 <meta property="og:title" content="${attr(o.title)}"/>
@@ -642,45 +671,44 @@ ${o.noindex ? '<meta name="robots" content="noindex"/>' : ""}<meta name="theme-c
 <link rel="manifest" href="/manifest.webmanifest"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&family=Inter:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&family=DM+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap"/>
 <link rel="stylesheet" href="/assets/noor2.css?v=${V}"/>
+<link rel="stylesheet" href="/assets/atlas.css?v=2"/>
 <script src="/assets/noor2.js?v=${V}" defer></script>
 <script src="/noor-fx.js" defer></script>
 ${jsonld(ld)}
 </head>
-<body>
+<body class="atlas">
 <div class="n2-skips"><a class="n2-skip" href="#n2-content">Skip to the content</a><a class="n2-skip" href="#n2-rooms">Skip to the rooms</a></div>
-<div class="n2-still"></div>
-<i class="n2-prog" aria-hidden="true"></i>
 <header class="n2-top">
-  <a class="n2-brand" href="/"><span class="n2-ar" lang="ar">نُور</span><span class="n2-en">Codex of Light</span></a>
-  ${o.pill ? `<a class="n2-pill" href="${attr(o.pill[0])}">${esc(o.pill[1])}</a>` : ""}
+  <a class="n2-brand" href="/">${ROSETTE}<span class="n2-bt"><b>NOOR</b><span class="n2-en">Codex of Light</span></span></a>
 </header>
-<main class="n2-main" id="n2-content" tabindex="-1">
+<main class="n2-main x-main" id="n2-content" tabindex="-1">
 ${o.body}
 </main>
 <footer class="n2-foot">NOOR Codex of Light · free, no ads, no account · <a href="/">the library</a> · <a href="/legal">legal</a></footer>
-<nav class="n2-bar" id="n2-rooms" aria-label="Rooms" tabindex="-1"><i class="n2-pill-bg" aria-hidden="true"></i>${bar}</nav>
+<nav class="n2-bar" id="n2-rooms" aria-label="Rooms" tabindex="-1" data-dock="5"><i class="n2-pill-bg" aria-hidden="true"></i>${dock}</nav>
 ${o.tail || ""}
 </body>
 </html>`;
 }
-const ROOMS = () => `<ul class="n2-rooms">
-<li><a href="/quran"><b>The Mushaf</b><span>114 surahs, recited</span></a></li>
-<li><a href="/path"><b>The Path</b><span>${chapters().length || 71} chapters, in order</span></a></li>
-<li><a href="/dictionary"><b>The Words</b><span>${Object.keys(dictionary()).length || 523} explained</span></a></li>
-<li><a href="/allah"><b>The Names</b><span>the ninety-nine</span></a></li>
-<li><a href="/light"><b>The Lights</b><span>${lights().length || 350} true things</span></a></li>
-<li><a href="/kids"><b>Little Codex</b><span>for children</span></a></li>
-</ul>`;
+/* the library's six main rooms, as one white list (the 404 and the day's page
+   close on it) */
+const ROOMS = () => xlist([
+  xrow("/quran", { b: "The Mushaf", small: "114 surahs, recited" }),
+  xrow("/path", { b: "The Path", small: (chapters().length || 71) + " chapters, in order" }),
+  xrow("/dictionary", { b: "The Words", small: (Object.keys(dictionary()).length || 523) + " explained" }),
+  xrow("/allah", { b: "The Names", small: "the ninety-nine" }),
+  xrow("/light", { b: "The Lights", small: (lights().length || 350) + " true things" }),
+  xrow("/kids", { b: "Little Codex", small: "for children" })
+]);
 
 function notFound(what) {
   return { status: 404, html: shell({
-    title: "Not found", path: "/404", desc: "There is no room at this address.", noindex: true, ogType: "website", mode: "reveal top bar share",
-    body: `<section class="n2-idea n2-in"><p class="n2-eyebrow">404 <small>· ${esc(what || "no such room")}</small></p>
-<h1 class="n2-h1">There is no room <span class="n2-g">at this address</span></h1>
-<p class="n2-p">The address may have changed, or the page it named was never made. The library's rooms are below, and under the thumb.</p>
-${ROOMS()}</section>` }) };
+    title: "Not found", path: "/404", desc: "There is no room at this address.", noindex: true, ogType: "website", mode: "",
+    body: `<div class="x-col">${xhead("404 · " + esc(what || "no such room"), "There is no room at this address", "/", "", { wrap: 1 })}
+<p class="x-body">The address may have changed, or the page it named was never made. The library's rooms are below, and under the thumb.</p>
+${ROOMS()}</div>` }) };
 }
 
 /* ---------------------------------------------------------------------------
@@ -703,23 +731,23 @@ async function lightPage(id, host) {
      was 1.3 s of blank night before the first words on a desktop served from
      the same box that paints the home at 144 ms. The screens below still
      arrive as the reader reaches them. */
-  const body = `<section class="n2-idea n2-in">
-<p class="n2-eyebrow">${esc(L.c || "Light")} <small>· a Light</small></p>
-<h1 class="n2-h1">${keyPhrase(L.t)}</h1>
+  /* a Light is one card: its kicker, its title, its story, its date and its
+     source; what sits beside it follows under one quiet kicker */
+  const body = `<div class="x-col">
+${xhead(esc(L.c || "Light") + " · a Light", esc(L.t), "/light", "", { wrap: 1 })}
+<article class="x-card"><div class="x-cb x-prose">
 ${paras(esc(L.s))}
-${L.d ? `<p class="n2-date">${esc(L.d)}</p>` : ""}
-${L.src ? `<p class="n2-src">Source · ${esc(L.src)}</p>` : ""}
-<div class="n2-row">${go("#beside", "Read beside it", true)}${shareBtn(L.t + " · NOOR Codex of Light", SITE + url)}</div>
-</section>
-<section class="n2-idea n2-short" id="beside">
-<p class="n2-eyebrow">Read beside it</p>
+${L.d ? `<p class="x-small">${esc(L.d)}</p>` : ""}
+${L.src ? `<p class="x-small">Source · ${esc(L.src)}</p>` : ""}
+${acts(go("#beside", "Read beside it", true), shareBtn(L.t + " · NOOR Codex of Light", SITE + url))}
+</div></article>
+<div class="x-beside" id="beside"><span class="x-kicker">Read beside it</span>
 ${wordList(words, "The words")}
 ${lightList(more, "More Lights")}
-<div class="n2-row">${go("/light", "All " + lights().length + " Lights")}${go("/today", "Today's light")}</div>
-</section>`;
+${acts(go("/light", "All " + lights().length + " Lights"), go("/today", "Today's light"))}
+</div></div>`;
   const html = shell({
-    title: L.t, path: url, desc: clip(L.s, 158), active: isToday ? "/today" : "", crumbs: [["The Lights", "/light"], [L.t, url]],
-    pill: ["/light", "All Lights"],
+    title: L.t, path: url, desc: clip(L.s, 158), crumbs: [["The Lights", "/light"], [L.t, url]],
     ld: [{ "@context": "https://schema.org", "@type": "Article", headline: L.t, description: clip(L.s, 200), articleSection: L.c || "",
       url: SITE + url, mainEntityOfPage: SITE + url, image: OG_DEFAULT, inLanguage: "en",
       author: { "@type": "Organization", name: "NOOR Codex of Light", url: SITE },
@@ -733,17 +761,16 @@ function lightsIndex() {
   for (const L of lights()) { const k = groupOf(L); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(L); }
   for (const list of groups.values()) list.sort((a, b) => yearOf(a) - yearOf(b));
   const keys = [...groups.keys()].sort((a, b) => groups.get(b).length - groups.get(a).length || a.localeCompare(b));
-  const body = `<section class="n2-idea n2-short n2-in">
-<p class="n2-eyebrow">The Lights <small>· ${lights().length} true things</small></p>
-<h1 class="n2-h1">Things that <span class="n2-g">happened</span>, one at a time</h1>
-<p class="n2-dim">${lights().length} Lights of history and science, each with its date, and its source where the card names one, in ${keys.length} subjects, the largest first.</p>
-<div class="n2-row">${go("/today", "Today's light", true)}</div>
-</section>` + keys.map(k => `<section class="n2-idea n2-short n2-group" id="${attr(fold(k).replace(/\s+/g, "-"))}">
-<h2 class="n2-h3">${esc(groupLabel(k))} <span class="n2-g">· ${groups.get(k).length}</span></h2>
-<ul class="n2-list">${groups.get(k).map(L => `<li><a href="/light/${attr(L.id)}"><b>${esc(L.t)}<small>${esc(L.d || "")}</small></b></a></li>`).join("")}</ul>
-</section>`).join("\n");
+  const body = `<div class="x-wide">
+${xhead("The Lights · " + lights().length + " true things", "Things that happened, one at a time", "/", "", { wrap: 1 })}
+<div class="x-col"><p class="x-body">${lights().length} Lights of history and science, each with its date, and its source where the card names one, in ${keys.length} subjects, the largest first.</p>
+${acts(go("/today", "Today's light", true))}</div>
+<div class="x-groups">` + keys.map(k => `<section class="x-group" id="${attr(fold(k).replace(/\s+/g, "-"))}">
+${xsect(esc(groupLabel(k)), groups.get(k).length + (groups.get(k).length === 1 ? " Light" : " Lights"))}
+${xlist(groups.get(k).map(L => xrow("/light/" + L.id, { b: esc(L.t), small: esc(L.d || "") })))}
+</section>`).join("\n") + `</div></div>`;
   return { status: 200, html: shell({ title: "The Lights", path: "/light", desc: lights().length + " Lights of history and science, each with its date, and its source where the card names one.",
-    ogType: "website", mode: "reveal top bar share home", active: "", crumbs: [["The Lights", "/light"]],
+    ogType: "website", crumbs: [["The Lights", "/light"]],
     ld: [{ "@context": "https://schema.org", "@type": "CollectionPage", name: "The Lights", url: SITE + "/light", numberOfItems: lights().length }], body }) };
 }
 
@@ -768,18 +795,29 @@ const HELD_BACK = new Set(["assets/manuscripts/adam.jpg"]);
    reader who wants to know whether the Sun rising in the west comes before
    or after the Dajjal is asking exactly what these fields answer, and the
    answer was already written. */
-const seqBand = q => (q && (q.phase || q.position || q.note)) ? `<section class="n2-idea n2-short">
-<p class="n2-eyebrow">Where it falls</p>
-<ul class="n2-facts">${q.phase ? `<li><span>Phase</span><b>${esc(q.phase)}</b></li>` : ""}${q.position ? `<li><span>Position</span><b>${esc(q.position)}</b></li>` : ""}</ul>
-${q.note ? `<p class="n2-dim" style="margin-top:12px">${esc(q.note)}</p>` : ""}
-</section>` : "";
+/* where a chapter of Al-Nihaya falls in the order of the Hour: two facts and
+   a note, as rows of one white list */
+const seqBand = q => (q && (q.phase || q.position || q.note)) ? xsect("Where it falls") +
+  xlist([q.phase ? xstat("Phase", esc(q.phase)) : "", q.position ? xstat("Position", esc(q.position)) : ""].filter(Boolean)) +
+  (q.note ? `<p class="x-body x-gap">${esc(q.note)}</p>` : "") : "";
 /* The label is the event; the line under it is where it is written. Nothing
    is invented here: every detail line in the data already carries its own
-   source, so the spine is the data and not a gloss on it. */
-const timeline = rows => (rows && rows.length) ? `<p class="n2-eyebrow">The order of events</p><ol class="n2-tl">${rows.map(r =>
-  `<li><b>${esc(r.label || "")}</b>${r.detail ? `<small>${esc(r.detail)}</small>` : ""}</li>`).join("")}</ol>` : "";
-const shield = rows => (rows && rows.length) ? `<p class="n2-eyebrow" style="margin-top:26px">The shield</p><ul class="n2-shield">${rows.map(r =>
-  `<li>${esc(r)}</li>`).join("")}</ul>` : "";
+   source, so the spine is the data and not a gloss on it. The spine itself
+   (n2-tl) is the shell's, drawn in teal and mint, inside one white card. */
+const timeline = rows => (rows && rows.length) ? xsect("The order of events") + `<div class="x-card"><div class="x-cb"><ol class="n2-tl">${rows.map(r =>
+  `<li><b>${esc(r.label || "")}</b>${r.detail ? `<small>${esc(r.detail)}</small>` : ""}</li>`).join("")}</ol></div></div>` : "";
+const shield = rows => (rows && rows.length) ? xsect("The shield") + xlist(rows.map(r => xnote(esc(r), ""))) : "";
+/* the people a chapter's own text links ({{c:id|name}}): once each, in the
+   order they appear, as rows that open their rooms */
+const peopleIn = text => {
+  const seen = new Set(), out = [];
+  for (const m of String(text || "").matchAll(/\{\{c:([^|{}]+)\|/g)) {
+    if (seen.has(m[1])) continue; seen.add(m[1]);
+    const c = characterById(m[1]);
+    if (c) out.push(c);
+  }
+  return out;
+};
 function chapterPage(nRaw) {
   const n = Number(nRaw);
   const N = chapter(n);
@@ -788,43 +826,46 @@ function chapterPage(nRaw) {
   const prev = list.find(c => c.id === n - 1), next = list.find(c => c.id === n + 1);
   const url = "/path/" + n;
   const img = (N.image && /^assets\/[\w./-]+\.(jpg|jpeg|png|webp)$/.test(N.image) && !HELD_BACK.has(N.image) && fs.existsSync(fileOf(N.image))) ? "/" + N.image : "";
-  const hook = chapterHook(N.titleEn);
   const words = relatedWords(N.titleEn + " " + N.summary + " " + (N.lessons || []).join(" "));
   const conns = (N.connections || []).map(i => list.find(c => c.id === i)).filter(Boolean);
-  const body = `<section class="n2-idea n2-in">
-<p class="n2-eyebrow">The Path <small>· chapter ${n} of ${list.length} · ${esc(periodName(N.period))}</small></p>
-${N.titleAr ? `<p class="n2-title-ar" lang="ar">${esc(N.titleAr)}</p>` : ""}
-<h1 class="n2-h1">${hook}</h1>
-<p class="n2-meaning">${esc(N.summary || "")}</p>
-${img ? `<div class="n2-image" role="img" aria-label="${attr(N.titleEn)}" style="background-image:url('${attr(img)}')"></div>` : ""}
-<div class="n2-row">${go("#story", "Read on", true)}${shareBtn(N.titleEn + " · The Path of Creation, chapter " + n + " · NOOR", SITE + url)}</div>
-</section>
+  const people = peopleIn(N.details);
+  /* the card's picture is the painted image of the chapter's period (one of
+     seven, assets/atlas/period-1..7.webp); the manuscript plate stays the
+     share image */
+  const pi = PERIOD_ORDER.indexOf(N.period) + 1;
+  const mins = Math.max(1, Math.round(plainMark(N.details || "").split(/\s+/).filter(Boolean).length / 220));
+  const body = `<div class="x-col">
+${xhead("Chapter " + n + " of " + list.length, esc(periodName(N.period)), "/path", shareRound(N.titleEn + " · The Path of Creation, chapter " + n + " · NOOR", SITE + url), { tag: "p" })}
+<header class="x-card x-rh">${pi ? `<img class="x-media" src="/assets/atlas/period-${pi}.webp" alt="" width="640" height="640" decoding="async"/>` : ""}<div class="x-cb">
+<span class="x-kicker">${pi ? "Period " + pi + " · " : ""}${esc(periodName(N.period))}</span>
+${N.titleAr ? `<p class="x-ar-title" lang="ar" translate="no">${esc(N.titleAr)}</p>` : ""}
+<h1 class="x-title">${esc(N.titleEn)}</h1>
+<p class="x-body">${esc(N.summary || "")}</p>
+<small class="x-small">About ${mins} min read</small>
+</div></header>
 ${seqBand(N.sequence)}
-<section class="n2-idea n2-short" id="story"${guideKeys().has("n:" + n) ? ` data-guide="n:${n}"` : ""}>
-<p class="n2-eyebrow">The chapter</p>
+<article class="x-read" id="story" lang="en"${guideKeys().has("n:" + n) ? ` data-guide="n:${n}"` : ""}>
 ${paras(unmark(N.details || ""))}
-</section>
-${(N.quran || []).length ? `<section class="n2-idea n2-short"><p class="n2-eyebrow">The Qur'an on it</p>` + N.quran.map(q => {
+</article>
+<div class="x-after">
+${(N.quran || []).length ? xsect("Qur’anic evidence") + xlist(N.quran.map(q => {
   const r = parseRef(q.ref);
-  return `<div class="n2-quote">${q.ar ? `<p class="n2-quran" lang="ar">${esc(q.ar)}</p>` : ""}<p class="n2-p">${esc(q.en || "")}</p><p class="n2-ref">${r ? `<a href="/verse/${r.id}">Qur'an ${esc(q.ref)}</a>` : "Qur'an " + esc(q.ref)}</p></div>`;
-}).join("") + "</section>" : ""}
-${(N.hadith || []).length ? `<section class="n2-idea n2-short"><p class="n2-eyebrow">The narrations</p>` + N.hadith.map(h =>
-  `<div class="n2-quote"><p class="n2-p">${esc(h.text)}</p><p class="n2-src">${esc(h.source || "")}</p></div>`).join("") + "</section>" : ""}
-${(N.timeline || []).length || (N.protection || []).length ? `<section class="n2-idea n2-short" id="order">` +
-  timeline(N.timeline) + shield(N.protection) + "</section>" : ""}
-${(N.lessons || []).length || (N.facts || []).length ? `<section class="n2-idea n2-short">` +
-  ((N.lessons || []).length ? `<p class="n2-eyebrow">What it teaches</p><ul class="n2-list">${N.lessons.map(l => `<li><a href="#story"><b>${esc(l)}</b></a></li>`).join("")}</ul>` : "") +
-  ((N.facts || []).length ? `<p class="n2-eyebrow" style="margin-top:22px">The facts</p><ul class="n2-facts">${N.facts.map(f => `<li><span>${esc(f.label)}</span><b>${esc(f.value)}</b></li>`).join("")}</ul>` : "") + "</section>" : ""}
-<section class="n2-idea n2-short" id="beside">
-<p class="n2-eyebrow">Read beside it</p>
+  const inner = `<span class="x-kicker">Qur'an ${esc(q.ref)}</span>${q.ar ? `<span class="x-vr" lang="ar" translate="no">${esc(q.ar)}</span>` : ""}<span class="x-ven">${esc(q.en || "")}</span>`;
+  return r ? `<a class="x-verse" href="/verse/${r.id}">${inner}</a>` : `<div class="x-verse">${inner}</div>`;
+})) : ""}
+${(N.hadith || []).length ? xsect("The narrations") + xlist(N.hadith.map(h =>
+  `<div class="x-verse"><span class="x-ven x-ink">${esc(h.text)}</span>${h.source ? `<span class="x-src">${esc(h.source)}</span>` : ""}</div>`)) : ""}
+${timeline(N.timeline)}${shield(N.protection)}
+${(N.lessons || []).length ? xsect("What it teaches") + xlist(N.lessons.map(l => xnote(esc(l), ""))) : ""}
+${(N.facts || []).length ? xsect("The facts") + xlist(N.facts.map(f => xstat(esc(f.label), esc(f.value)))) : ""}
+${people.length ? xsect("People in this chapter") + xlist(people.map(c => xrow(characterRoom(c), { b: esc(c.titleEn), small: esc(c.role || ""), ar: c.titleAr }))) : ""}
 ${wordList(words, "The words")}
-${conns.length ? `<p class="n2-eyebrow">Connected chapters</p><ul class="n2-list">${conns.map(c => `<li><a href="/path/${c.id}"><span class="n2-num">${c.id}</span><b>${esc(c.titleEn)}</b><span class="n2-ar" lang="ar">${esc(c.titleAr || "")}</span></a></li>`).join("")}</ul>` : ""}
-${walk(prev && ["/path/" + prev.id, prev.titleEn, "Chapter " + prev.id], next && ["/path/" + next.id, next.titleEn, "Chapter " + next.id])}
-<div class="n2-row">${go("/path", "All " + list.length + " chapters")}${go("/?node=" + n, "In the Path room")}</div>
-</section>`;
+${conns.length ? xsect("Connected chapters") + xlist(conns.map(c => xrow("/path/" + c.id, { lead: c.id, b: esc(c.titleEn), ar: c.titleAr }))) : ""}
+${walk(prev && ["/path/" + prev.id, prev.titleEn, "Previous"], next && ["/path/" + next.id, next.titleEn, "Next"])}
+</div></div>`;
   return { status: 200, html: shell({
-    title: N.titleEn + " · The Path, chapter " + n, path: url, desc: chapterDesc(N), active: "/path",
-    crumbs: [["The Path of Creation", "/path"], [N.titleEn, url]], pill: ["/path", "The Path"],
+    title: N.titleEn + " · The Path, chapter " + n, path: url, desc: chapterDesc(N),
+    crumbs: [["The Path of Creation", "/path"], [N.titleEn, url]],
     image: img ? SITE + img : "",
     ld: [{ "@context": "https://schema.org", "@type": "Article", headline: N.titleEn, alternativeHeadline: N.titleAr || undefined, description: clip(N.summary, 200),
       url: SITE + url, mainEntityOfPage: SITE + url, image: img ? SITE + img : OG_DEFAULT, inLanguage: "en", position: n,
@@ -856,19 +897,29 @@ function guideKeys() {
   } catch { /* no data file, no pill: attach() would be a no-op anyway */ }
   return GUIDE_KEYS;
 }
+/* the Path: its panorama and its one line, the seven periods as a rail of
+   cards, then every chapter, a period at a time (a native disclosure, so it
+   opens with no script and a rail card's #link opens its own period) */
 function pathIndex() {
   const list = chapters();
-  const body = `<section class="n2-idea n2-short n2-in">
-<p class="n2-eyebrow">The Path of Creation <small>· ${list.length} chapters</small></p>
-<h1 class="n2-h1">The whole story, <span class="n2-g">in order</span></h1>
-<p class="n2-dim">From Kun Fayakun to the Hour, in ${list.length} chapters, each with its verses, its narrations and its facts.</p>
-</section>` + PERIOD_ORDER.filter(p => list.some(c => c.period === p)).map(p => `<section class="n2-idea n2-short n2-group" id="${p}">
-<h2 class="n2-h3">${esc(periodName(p))}</h2>
-${periodDesc(p) ? `<p class="n2-dim">${esc(periodDesc(p))}</p>` : ""}
-<ul class="n2-list">${list.filter(c => c.period === p).map(c => `<li><a href="/path/${c.id}"><span class="n2-num">${c.id}</span><b>${esc(c.titleEn)}${c.metric ? `<small>${esc(c.metric)}</small>` : ""}</b><span class="n2-ar" lang="ar">${esc(c.titleAr || "")}</span></a></li>`).join("")}</ul>
-</section>`).join("\n");
+  const periods = PERIOD_ORDER.filter(p => list.some(c => c.period === p));
+  const cnt = p => list.filter(c => c.period === p).length;
+  const body = `<div class="x-wide">
+${xhead(list.length + " chapters · " + periods.length + " periods", "Path of Creation", "/")}
+<div class="x-col x-lead-card"><div class="x-card"><img class="x-media" src="/assets/atlas/path-panorama.webp" alt="" width="1536" height="1024" decoding="async"/><div class="x-cb">
+<p class="x-body">From Kun Fayakun to the Hour, in ${list.length} chapters, each with its verses, its narrations and its facts.</p>
+<a class="x-btn" href="/path/1">Start at chapter 1 ${SVG.right}</a>
+</div></div></div>
+${xsect("The seven periods", "Each period is a book")}
+<div class="x-rail">${periods.map(p => `<a class="x-card" href="#bk-${p}"><img class="x-media x-sq" src="/assets/atlas/period-${PERIOD_ORDER.indexOf(p) + 1}.webp" alt="" width="640" height="640" decoding="async" loading="lazy"/><span class="x-cb"><span class="x-kicker">Period ${PERIOD_ORDER.indexOf(p) + 1}</span><b class="x-h3">${esc(periodName(p))}</b><small class="x-small">${cnt(p)} chapters</small></span></a>`).join("")}</div>
+<div class="x-col">
+${xsect("All chapters", "Open a period to see its chapters")}
+<ul class="x-list">${periods.map(p => `<li><details class="x-book" id="bk-${p}"><summary class="x-row"><img class="x-lead" src="/assets/atlas/period-${PERIOD_ORDER.indexOf(p) + 1}.webp" alt="" width="44" height="44" decoding="async" loading="lazy"/><span class="x-rt"><b>${esc(periodName(p))}</b><small>Period ${PERIOD_ORDER.indexOf(p) + 1} · ${cnt(p)} chapters</small></span><span class="x-end" aria-hidden="true"></span></summary>
+<div class="bk-c">${periodDesc(p) ? `<p class="x-small x-pdesc">${esc(periodDesc(p))}</p>` : ""}${list.filter(c => c.period === p).map(c => xrow("/path/" + c.id, { lead: c.id, b: esc(c.titleEn), small: c.metric ? esc(c.metric) : "", ar: c.titleAr })).join("")}</div></details></li>`).join("")}</ul>
+</div></div>`;
+  const tail = `<script>(function(){function o(){var h=location.hash.slice(1),d=h&&document.getElementById(h);if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView({block:"start"});}}addEventListener("hashchange",o);o();})();</script>`;
   return { status: 200, html: shell({ title: "The Path of Creation", path: "/path", desc: "The story of Islam told in order, from Kun Fayakun to the Hour, in " + list.length + " chapters.",
-    ogType: "website", mode: "reveal top bar share home", active: "/path", crumbs: [["The Path of Creation", "/path"]],
+    ogType: "website", crumbs: [["The Path of Creation", "/path"]], tail,
     ld: [{ "@context": "https://schema.org", "@type": "CollectionPage", name: "The Path of Creation", url: SITE + "/path", numberOfItems: list.length }], body }) };
 }
 
@@ -906,23 +957,23 @@ async function versePage(refRaw) {
   const english = whole ? texts.map(t => t.en).join(" ") : "";
   const reciter = row && row.reciter ? String(row.reciter) : "";
   const shareText = "Qur'an " + ref.label + (english ? ": " + clip(english, 200) : "") + " · NOOR Codex of Light";
-  /* the reel has a screen of its own after the text: a reader who arrived
-     from the reel wants the words first, and a phone cannot hold both */
-  const reel = row ? `<section class="n2-idea" id="reel">
-<p class="n2-eyebrow">The reel${reciter ? ` <small>· recited by ${esc(reciter)}</small>` : ""}</p>
+  /* the reel is one card under the text: a reader who arrived from the reel
+     wants the words first, and a phone cannot hold both */
+  const reel = row ? `<section id="reel">
+${xsect("The reel", reciter ? "recited by " + esc(reciter) : "")}
 <div class="n2-reel" id="reelbox">
 <video playsinline preload="none"${cover ? ` poster="${attr(cover)}"` : ""} src="${attr(video)}" aria-label="The reel for Qur'an ${attr(ref.label)}"></video>
 <button class="n2-play" type="button" aria-label="Play the reel"><span>${SVG.play}</span></button>
 </div>
-<p class="n2-credit">The recitation alone, nothing under it</p>
+<p class="x-small">The recitation alone, nothing under it</p>
 </section>` : "";
   const textBlock = texts.length
-    ? `<p class="n2-quran" lang="ar" translate="no">${texts.map(t => esc(t.ar)).join(" ")}</p>
-${whole ? `<p class="n2-meaning">${texts.map(t => `<span class="n2-s">${esc(t.en)}</span>`).join("")}</p>
-<p class="n2-credit">Saheeh International</p>` : `<p class="n2-p">Its meaning in English is a moment away on the <a href="${attr(mushaf)}">Mushaf</a>.</p>`}`
-    : `<p class="n2-ref">Qur'an ${esc(ref.label)}${name ? " · " + esc(name) : ""}</p>
-<p class="n2-p">The text of this verse, in the Uthmani script with its meaning, is on the Mushaf.</p>
-${reciter ? `<p class="n2-credit">Recited by ${esc(reciter)}</p>` : ""}`;
+    ? `<p class="x-quran" lang="ar" translate="no">${texts.map(t => esc(t.ar)).join(" ")}</p>
+${whole ? `<p class="x-meaning">${texts.map(t => `<span class="n2-s">${esc(t.en)}</span>`).join("")}</p>
+<p class="x-small">Saheeh International</p>` : `<p class="x-p">Its meaning in English is a moment away on the <a href="${attr(mushaf)}">Mushaf</a>.</p>`}`
+    : `<span class="x-kicker">Qur'an ${esc(ref.label)}${name ? " · " + esc(name) : ""}</span>
+<p class="x-p">The text of this verse, in the Uthmani script with its meaning, is on the Mushaf.</p>
+${reciter ? `<p class="x-small">Recited by ${esc(reciter)}</p>` : ""}`;
   /* WHAT IT SAYS, BEFORE ANYTHING ELSE ASKS. Where the library has already
      written a verse's sense and its words one by one (1,280 verses), the room
      now shows them under the text: the plain answer to "what does this verse
@@ -930,34 +981,34 @@ ${reciter ? `<p class="n2-credit">Recited by ${esc(reciter)}</p>` : ""}`;
      range, the first verse carries the sense. */
   const vn = verseNotes(ref.s, ref.a);
   const gloss = vn && Array.isArray(vn.words) && vn.words.length && ref.a === ref.b
-    ? `<p class="n2-eyebrow">Word by word</p><p class="n2-p">${vn.words.map(w => `<span lang="ar" translate="no">${esc(w.a)}</span> <small>${esc(w.t || "")}</small> ${esc(w.g || "")}`).join(" · ")}</p>` : "";
-  const sense = vn && vn.sense ? `<section class="n2-idea n2-short" id="sense">
-<p class="n2-eyebrow">What it says${ref.b > ref.a ? ` <small>· verse ${ref.a}</small>` : ""}</p>
-<p class="n2-p">${esc(vn.sense)}</p>
+    ? `<span class="x-kicker x-gap">Word by word</span><p class="x-p x-gloss">${vn.words.map(w => `<span lang="ar" translate="no">${esc(w.a)}</span> <small>${esc(w.t || "")}</small> ${esc(w.g || "")}`).join(" · ")}</p>` : "";
+  const sense = vn && vn.sense ? `<section id="sense"><div class="x-card"><div class="x-cb x-prose">
+<span class="x-kicker">What it says${ref.b > ref.a ? ` · verse ${ref.a}` : ""}</span>
+<p class="x-p">${esc(vn.sense)}</p>
 ${gloss}
-</section>` : "";
+</div></div></section>` : "";
   const words = relatedWords((row && row.caption ? row.caption : "") + " " + english + " " + (vn && vn.sense ? vn.sense : ""));
   const others = (await verseRows()).filter(r => r.ref && r.ref.split(":")[0] === String(ref.s) && r.id !== "verse-" + ref.id).slice(0, 8);
-  const body = `<section class="n2-idea n2-in">
-<h1 class="n2-h1">Qur'an ${esc(ref.label)}${name ? ` <span class="n2-g">${esc(name)}</span>` : ""}</h1>
+  const body = `<div class="x-col">
+${xhead(name ? esc(name) : "The Qur'an", "Qur'an " + esc(ref.label), "/verses")}
+<article class="x-card"><div class="x-cb x-prose">
 ${textBlock}
-<div class="n2-row">${row ? go("#reel", "The reel", true) : ""}${go(mushaf, "The Mushaf", !row)}${shareBtn(shareText, SITE + url)}</div>
-</section>
+${acts(row ? go("#reel", "The reel", true) : "", go(mushaf, "The Mushaf", !row), shareBtn(shareText, SITE + url))}
+</div></article>
 ${sense}
 ${reel}
-<section class="n2-idea n2-short" id="beside">
-<p class="n2-eyebrow">Read beside it</p>
+<div class="x-beside" id="beside"><span class="x-kicker">Read beside it</span>
 ${wordList(words, "The words")}
-${others.length ? `<p class="n2-eyebrow">More of ${esc(name || "the surah")} on the shelf</p><ul class="n2-list">${others.map(r => `<li><a href="/verse/${attr(r.ref.replace(":", "-"))}"><span class="n2-num">${esc(r.ref)}</span><b>${esc(r.hook && r.hook !== r.ref ? r.hook : "Qur'an " + r.ref)}</b></a></li>`).join("")}</ul>` : ""}
-<div class="n2-row">${go("/surah/" + ref.s, "Surah " + (name || ref.s))}${go(mushaf, "The Mushaf")}${go("/verses", "Every verse on the shelf")}</div>
-</section>`;
+${others.length ? xsect("More of " + esc(name || "the surah") + " on the shelf") + xlist(others.map(r => xrow("/verse/" + r.ref.replace(":", "-"), { lead: esc(r.ref), b: esc(r.hook && r.hook !== r.ref ? r.hook : "Qur'an " + r.ref) }))) : ""}
+${acts(go("/surah/" + ref.s, "Surah " + (name || ref.s)), go(mushaf, "The Mushaf"), go("/verses", "Every verse on the shelf"))}
+</div></div>`;
   const tail = row ? `<script>(function(){var r=document.getElementById("reelbox"),v=r&&r.querySelector("video"),b=r&&r.querySelector(".n2-play");if(!v||!b)return;
 b.addEventListener("click",function(){v.setAttribute("controls","");v.play().then(function(){r.classList.add("n2-playing")}).catch(function(){})});
 v.addEventListener("pause",function(){r.classList.remove("n2-playing")});v.addEventListener("play",function(){r.classList.add("n2-playing")});})();</script>` : "";
   return { status: 200, html: shell({
     title: "Qur'an " + ref.label + (name ? ", " + name : ""), path: url,
     desc: english ? clip(english, 158) : (vn && vn.sense ? clip(vn.sense, 158) : "Qur'an " + ref.label + (name ? ", Surah " + name : "") + ": the Arabic, its meaning and its recitation."),
-    active: "/quran", crumbs: [["The verses", "/verses"], ["Qur'an " + ref.label, url]], pill: ["/verses", "The shelf"],
+    crumbs: [["The verses", "/verses"], ["Qur'an " + ref.label, url]],
     image: cover && isUrl(cover) ? cover : (cover ? SITE + cover : ""),
     ld: [{ "@context": "https://schema.org", "@type": "CreativeWork", name: "Qur'an " + ref.label + (name ? " · " + name : ""), url: SITE + url,
       description: english ? clip(english, 200) : undefined, inLanguage: ["ar", "en"],
@@ -972,17 +1023,16 @@ async function versesIndex() {
   for (const r of rows) { const s = +r.ref.split(":")[0]; if (!groups.has(s)) groups.set(s, []); groups.get(s).push(r); }
   const keys = [...groups.keys()].sort((a, b) => a - b);
   const fromShelf = rows.length && rows[0].shelf;
-  const body = `<section class="n2-idea n2-short n2-in">
-<p class="n2-eyebrow">One verse <small>· ${rows.length} on the shelf</small></p>
-<h1 class="n2-h1">One verse, <span class="n2-g">one thought</span></h1>
-<p class="n2-dim">${rows.length} verses${fromShelf ? " chosen for the shelf" : ", each with its reel, its recitation and its meaning"}, grouped by surah.</p>
-<div class="n2-row">${go("/quran", "The whole Mushaf", true)}</div>
-</section>` + keys.map(s => { const sr = surahRow(s); return `<section class="n2-idea n2-short n2-group" id="s${s}">
-<h2 class="n2-h3"><a class="n2-list-a" href="/surah/${s}">${sr ? esc(sr.translit) : "Surah " + s} <span class="n2-g">· ${s}</span></a></h2>
-<ul class="n2-list">${groups.get(s).map(r => `<li><a href="/verse/${attr(r.ref.replace(":", "-"))}"><span class="n2-num">${esc(r.ref)}</span><b>${esc(r.hook && r.hook !== r.ref ? r.hook : "Qur'an " + r.ref)}</b></a></li>`).join("")}</ul>
-</section>`; }).join("\n");
+  const body = `<div class="x-wide">
+${xhead("One verse · " + rows.length + " on the shelf", "One verse, one thought", "/quran", "", { wrap: 1 })}
+<div class="x-col"><p class="x-body">${rows.length} verses${fromShelf ? " chosen for the shelf" : ", each with its reel, its recitation and its meaning"}, grouped by surah.</p>
+${acts(go("/quran", "The whole Mushaf", true))}</div>
+<div class="x-groups">` + keys.map(s => { const sr = surahRow(s); return `<section class="x-group" id="s${s}">
+${xsect(`<a class="x-sa" href="/surah/${s}">${sr ? esc(sr.translit) : "Surah " + s}</a>`, "Surah " + s)}
+${xlist(groups.get(s).map(r => xrow("/verse/" + r.ref.replace(":", "-"), { lead: esc(r.ref), b: esc(r.hook && r.hook !== r.ref ? r.hook : "Qur'an " + r.ref) })))}
+</section>`; }).join("\n") + `</div></div>`;
   return { status: 200, html: shell({ title: "The verses", path: "/verses", desc: rows.length + " verses of the Qur'an on the shelf, each with its recitation and its meaning, grouped by surah.",
-    ogType: "website", mode: "reveal top bar share home", active: "/quran", crumbs: [["The verses", "/verses"]],
+    ogType: "website", crumbs: [["The verses", "/verses"]],
     ld: [{ "@context": "https://schema.org", "@type": "CollectionPage", name: "The verses", url: SITE + "/verses", numberOfItems: rows.length }], body }) };
 }
 
@@ -1011,23 +1061,23 @@ const EV = { sunnah: ["n2-ev-sunnah", "Sunnah-confirmed", "established by authen
 const evBadge = level => { const e = EV[level]; return e ? `<span class="n2-ev ${e[0]}" role="img" aria-label="${attr(e[1] + ": " + e[2])}">${esc(e[1])}</span>` : ""; };
 /* A movement is a range of the surah, so it opens the Mushaf at its first
    verse rather than telling the reader to go and find it. */
-const movements = (rows, n) => (rows && rows.length) ? `<section class="n2-idea n2-short"><p class="n2-eyebrow">How it moves</p><ul class="n2-list">${rows.map(m => {
+const movements = (rows, n) => (rows && rows.length) ? xsect("How it moves") + xlist(rows.map(m => {
   const start = String(m.range || "").match(/\d+/);
   const href = start ? "/quran?surah=" + n + "&ayah=" + start[0] : "/quran?surah=" + n;
-  return `<li><a href="${attr(href)}"><span class="n2-num">${esc(m.range || "")}</span><b>${esc(m.h || "")}${m.note ? `<small>${esc(m.note)}</small>` : ""}</b></a></li>`;
-}).join("")}</ul></section>` : "";
-const passages = (rows, n) => (rows && rows.length) ? `<section class="n2-idea n2-short"><p class="n2-eyebrow">Verses worth knowing</p><ul class="n2-list n2-notes">${rows.map(v => {
+  return xrow(href, { lead: esc(m.range || ""), b: esc(m.h || ""), small: m.note ? esc(m.note) : "" });
+})) : "";
+const passages = (rows, n) => (rows && rows.length) ? xsect("Verses worth knowing") + xlist(rows.map(v => {
   const r = parseRef(v.ref);
   const href = r ? "/verse/" + r.id : "/quran?surah=" + n;
-  return `<li><a href="${attr(href)}"><span class="n2-num">${esc(v.ref || "")}</span><b>${esc(v.why || "")}</b></a></li>`;
-}).join("")}</ul></section>` : "";
+  return xrow(href, { lead: esc(v.ref || ""), b: esc(v.why || "") });
+}), "x-notes") : "";
 /* On the fifty-six surahs with no established virtue, src is the sentence
    "no authentic virtue report" -- which is what the badge already says. A
    source line is printed only when it cites something: a book and a number. */
 const cites = src => /\d/.test(String(src || ""));
-const virtue = v => (v && v.text) ? `<section class="n2-idea n2-short"><p class="n2-eyebrow">On reciting it</p>
-<p class="n2-p">${esc(v.text)}</p>
-<p class="n2-src">${evBadge(v.level)}${cites(v.src) ? esc(v.src) : ""}</p></section>` : "";
+const virtue = v => (v && v.text) ? xsect("On reciting it") + `<div class="x-card"><div class="x-cb x-prose">
+<p class="x-p">${esc(v.text)}</p>
+<p class="x-small">${evBadge(v.level)}${cites(v.src) ? esc(v.src) : ""}</p></div></div>` : "";
 async function surahPage(nRaw) {
   const n = Number(nRaw);
   if (!(Number.isInteger(n) && n >= 1 && n <= 114)) return notFound("surah");
@@ -1046,33 +1096,34 @@ async function surahPage(nRaw) {
   const S = study(n) || {};
   const verses = (await verseRows()).filter(r => +r.ref.split(":")[0] === n);
   const prevRow = n > 1 ? surahRow(n - 1) : null, nextRow = n < 114 ? surahRow(n + 1) : null;
-  const body = `<section class="n2-idea n2-in">
-<p class="n2-eyebrow">Surah ${n} of 114${placeName ? ` <small>· ${esc(placeName)}</small>` : ""}</p>
-${ar ? `<p class="n2-title-ar" lang="ar">${esc(ar)}</p>` : ""}
-<h1 class="n2-h1">${esc(name)}${meaning ? ` <span class="n2-g">${esc(meaning)}</span>` : ""}</h1>
-<p class="n2-dim">${count ? count + " verses" : ""}${count && placeName ? " · " : ""}${placeName ? "revealed in " + esc(placeName) : ""}</p>
-<div class="n2-row">${go("/quran?surah=" + n, "Read and listen", true)}${shareBtn("Surah " + name + (meaning ? " (" + meaning + ")" : "") + " · NOOR Codex of Light", SITE + url)}</div>
-</section>
-${(S.context || []).length ? `<section class="n2-idea n2-short"><p class="n2-eyebrow">The context</p>${S.context.map(p => `<p class="n2-p">${esc(p)}</p>`).join("")}</section>` : ""}
-${S.name_story ? `<section class="n2-idea n2-short"><p class="n2-eyebrow">The name</p>${paras(esc(S.name_story))}</section>` : ""}
+  const card = s => `<div class="x-card"><div class="x-cb x-prose">${s}</div></div>`;
+  const body = `<div class="x-col">
+${xhead("Surah " + n + " of 114" + (placeName ? " · " + esc(placeName) : ""), esc(name), "/quran")}
+<article class="x-card"><div class="x-cb">
+${ar ? `<p class="x-ar-title" lang="ar" translate="no">${esc(ar)}</p>` : ""}
+${meaning ? `<p class="x-h3">${esc(meaning)}</p>` : ""}
+<p class="x-body">${count ? count + " verses" : ""}${count && placeName ? " · " : ""}${placeName ? "revealed in " + esc(placeName) : ""}</p>
+${acts(go("/quran?surah=" + n, "Read and listen", true), shareBtn("Surah " + name + (meaning ? " (" + meaning + ")" : "") + " · NOOR Codex of Light", SITE + url))}
+</div></article>
+${(S.context || []).length ? xsect("The context") + card(S.context.map(p => `<p class="x-p">${esc(p)}</p>`).join("")) : ""}
+${S.name_story ? xsect("The name") + card(paras(esc(S.name_story))) : ""}
 ${movements(S.movements, n)}
-${(S.themes || []).length ? `<section class="n2-idea n2-short"><p class="n2-eyebrow">The themes</p>${S.themes.map(t => `<h2 class="n2-h3">${esc(t.t)}</h2><p class="n2-p">${esc(t.d)}</p>`).join("")}</section>` : ""}
-${(S.heart || []).length ? `<section class="n2-idea n2-short"><p class="n2-eyebrow">The heart of it</p>${S.heart.map(p => `<p class="n2-p">${esc(p)}</p>`).join("")}</section>` : ""}
+${(S.themes || []).length ? xsect("The themes") + xlist(S.themes.map(t => xnote(esc(t.t), esc(t.d)))) : ""}
+${(S.heart || []).length ? xsect("The heart of it") + card(S.heart.map(p => `<p class="x-p">${esc(p)}</p>`).join("")) : ""}
 ${passages(S.passages, n)}
 ${virtue(S.virtue)}
-<section class="n2-idea n2-short" id="beside">
-<p class="n2-eyebrow">Read beside it</p>
-${verses.length ? `<p class="n2-eyebrow">On the shelf</p><ul class="n2-list">${verses.map(r => `<li><a href="/verse/${attr(r.ref.replace(":", "-"))}"><span class="n2-num">${esc(r.ref)}</span><b>${esc(r.hook && r.hook !== r.ref ? r.hook : "Qur'an " + r.ref)}</b></a></li>`).join("")}</ul>` : ""}
-${(S.connections || []).length ? `<p class="n2-eyebrow">Surahs it travels with</p><ul class="n2-list">${S.connections.map(c => {
+<div class="x-beside" id="beside"><span class="x-kicker">Read beside it</span>
+${verses.length ? xsect("On the shelf") + xlist(verses.map(r => xrow("/verse/" + r.ref.replace(":", "-"), { lead: esc(r.ref), b: esc(r.hook && r.hook !== r.ref ? r.hook : "Qur'an " + r.ref) }))) : ""}
+${(S.connections || []).length ? xsect("Surahs it travels with") + xlist(S.connections.map(c => {
   const to = surahRow(+c.to);
-  return to ? `<li><a href="/surah/${+c.to}"><span class="n2-num">${+c.to}</span><b>${esc(to.translit)}${c.why ? `<small>${esc(c.why)}</small>` : ""}</b><span class="n2-ar" lang="ar">${esc(to.name || "")}</span></a></li>` : "";
-}).join("")}</ul>` : ""}
+  return to ? xrow("/surah/" + +c.to, { lead: +c.to, b: esc(to.translit), small: c.why ? esc(c.why) : "", ar: to.name }) : "";
+}).filter(Boolean)) : ""}
 ${walk(prevRow && ["/surah/" + (n - 1), prevRow.translit, "Surah " + (n - 1)], nextRow && ["/surah/" + (n + 1), nextRow.translit, "Surah " + (n + 1)])}
-<div class="n2-row">${go("/quran?surah=" + n, "The Mushaf")}${go("/verses", "Every verse on the shelf")}</div>
-</section>`;
+${acts(go("/quran?surah=" + n, "The Mushaf"), go("/verses", "Every verse on the shelf"))}
+</div></div>`;
   const desc = clip((count ? count + " verses" : "") + (placeName ? ", revealed in " + placeName + ". " : ". ") + ((S.context || [])[0] || S.name_story || ""), 158);
   return { status: 200, html: shell({
-    title: "Surah " + name + " (" + n + ")", path: url, desc, active: "/quran", crumbs: [["The Mushaf", "/quran"], ["Surah " + name, url]], pill: ["/quran", "The Mushaf"],
+    title: "Surah " + name + " (" + n + ")", path: url, desc, crumbs: [["The Mushaf", "/quran"], ["Surah " + name, url]],
     ld: [{ "@context": "https://schema.org", "@type": "Chapter", name: "Surah " + name, alternateName: ar || undefined, position: n, url: SITE + url,
       description: desc, inLanguage: ["ar", "en"], publisher: PUBLISHER,
       isPartOf: { "@type": "Book", name: "The Qur'an", inLanguage: "ar", url: SITE + "/quran" } }],
@@ -1130,39 +1181,38 @@ async function todayPage(dateRaw, host) {
      (api/_public.js, lantern.door, kept 30 seconds at the edge), and stays
      hidden when that answer has no door. */
   const doorRow = isToday ? `<div data-noor-door="row" hidden></div>\n` : "";
-  const body = `<section class="n2-idea n2-in">
-<p class="n2-eyebrow">${isToday ? "Today's light" : "The light of the day"} <small>· ${esc(shortDate(date))}</small></p>
-${card ? `<h1 class="n2-h1">${keyPhrase(card.title)}</h1>
+  const pi = node ? PERIOD_ORDER.indexOf(node.period) + 1 : 0;
+  const body = `<div class="x-col">
+${card ? xhead((isToday ? "Today's light" : "The light of the day") + " · " + esc(shortDate(date)), esc(card.title), "/", "", { wrap: 1 })
+  : xhead((isToday ? "Today's light" : "The light of the day") + " · " + esc(shortDate(date)), "The lantern is resting", "/", "", { wrap: 1 })}
+${card ? `<article class="x-card"><div class="x-cb x-prose">
 ${paras(esc(card.story))}
-${card.detail ? `<p class="n2-date">${esc(card.detail)}</p>` : ""}
-${card.src ? `<p class="n2-src">Source · ${esc(card.src)}</p>` : ""}
-<p class="n2-src">${esc(longDate(date))} · ${h.d} ${esc(hijriName(h.m))} ${h.y} AH</p>
-<div class="n2-row">${card.id && lightById(card.id) ? go("/light/" + card.id, "The whole Light", true) : go("/light", "The Lights", true)}${shareBtn(card.title + " · NOOR Codex of Light", SITE + (card.id && lightById(card.id) ? "/light/" + card.id : "/today"))}</div>`
-  : `<h1 class="n2-h1">The lantern is <span class="n2-g">resting</span></h1><p class="n2-p">The day's Light could not be read just now. The rest of the library is open.</p><div class="n2-row">${go("/light", "The Lights", true)}</div>`}
-</section>
-${entry ? `<section class="n2-idea">
-<p class="n2-eyebrow">The word <small>· ${esc(entry.cat || "")}</small></p>
-<p class="n2-word-ar" lang="ar">${esc(entry.a)}</p>
-<p class="n2-translit">${esc(entry.t)}</p>
-<p class="n2-meaning">${esc(entry.s)}</p>
-${entry.l ? `<p class="n2-dim">${esc(clip(entry.l, 420))}</p>` : ""}
-<div class="n2-row">${go("/dictionary/" + entry.id, "The whole entry", true)}${shareBtn(entry.t + ", " + entry.a + ": " + entry.s + " · NOOR Codex of Light", SITE + "/dictionary/" + entry.id)}</div>
-</section>` : ""}
-${node ? `<section class="n2-idea">
-<p class="n2-eyebrow">The Path <small>· chapter ${node.id} of ${chapters().length}</small></p>
-${node.titleAr ? `<p class="n2-title-ar" lang="ar">${esc(node.titleAr)}</p>` : ""}
-<h2 class="n2-h2">${chapterHook(node.titleEn)}</h2>
-<p class="n2-p">${esc(node.summary || "")}</p>
-${(node.lessons || []).length ? `<p class="n2-dim">${esc(node.lessons[0])}</p>` : ""}
-<div class="n2-row">${go("/path/" + node.id, "Read the chapter", true)}</div>
-</section>` : ""}
-<section class="n2-idea n2-short">
-<p class="n2-eyebrow">The library</p>
-<h2 class="n2-h2">The whole library, <span class="n2-g">free</span></h2>
-<p class="n2-dim">No ads, no account, no tracking. Every room on the phone, under the thumb.</p>
+${card.detail ? `<p class="x-small">${esc(card.detail)}</p>` : ""}
+${card.src ? `<p class="x-small">Source · ${esc(card.src)}</p>` : ""}
+<p class="x-small">${esc(longDate(date))} · ${h.d} ${esc(hijriName(h.m))} ${h.y} AH</p>
+${acts(card.id && lightById(card.id) ? go("/light/" + card.id, "The whole Light", true) : go("/light", "The Lights", true), shareBtn(card.title + " · NOOR Codex of Light", SITE + (card.id && lightById(card.id) ? "/light/" + card.id : "/today")))}
+</div></article>`
+  : `<article class="x-card"><div class="x-cb x-prose"><p class="x-p">The day's Light could not be read just now. The rest of the library is open.</p>${acts(go("/light", "The Lights", true))}</div></article>`}
+${entry ? `<article class="x-card x-gap"><div class="x-cb">
+<span class="x-kicker">The word · ${esc(entry.cat || "")}</span>
+<p class="x-wordar" lang="ar" translate="no">${esc(entry.a)}</p>
+<h2 class="x-h2">${esc(entry.t)}</h2>
+<p class="x-meaning">${esc(entry.s)}</p>
+${entry.l ? `<p class="x-body">${esc(clip(entry.l, 420))}</p>` : ""}
+${acts(go("/dictionary/" + entry.id, "The whole entry", true), shareBtn(entry.t + ", " + entry.a + ": " + entry.s + " · NOOR Codex of Light", SITE + "/dictionary/" + entry.id))}
+</div></article>` : ""}
+${node ? `<article class="x-card x-gap">${pi ? `<img class="x-media" src="/assets/atlas/period-${pi}.webp" alt="" width="640" height="640" decoding="async" loading="lazy"/>` : ""}<div class="x-cb">
+<span class="x-kicker">The Path · chapter ${node.id} of ${chapters().length}</span>
+${node.titleAr ? `<p class="x-ar-title" lang="ar" translate="no">${esc(node.titleAr)}</p>` : ""}
+<h2 class="x-h2">${esc(node.titleEn)}</h2>
+<p class="x-body">${esc(node.summary || "")}</p>
+${(node.lessons || []).length ? `<p class="x-small">${esc(node.lessons[0])}</p>` : ""}
+${acts(go("/path/" + node.id, "Read the chapter", true))}
+</div></article>` : ""}
+${xsect("The whole library, free", "No ads, no account, no tracking. Every room on the phone, under the thumb.")}
 ${doorRow}${ROOMS()}
 ${walk(prev, next)}
-</section>`;
+</div>`;
   /* Audit seo-026: a dated day (not /today itself) shows the same Light as
      /light/<id>; its canonical points there rather than at itself, so the
      two are not near-duplicates competing in the index. /today, the day's
@@ -1171,7 +1221,7 @@ ${walk(prev, next)}
   return { status: 200, html: shell({
     title: isToday ? "Today's light" : "The light of " + longDate(date), path: url, ogType: "website", canonical,
     desc: card ? clip(card.title + ". " + card.story, 158) : "One Light, one word and one chapter of the Path, every day.",
-    active: "/today", crumbs: [["Today", "/today"]],
+    crumbs: [["Today", "/today"]],
     ld: [{ "@context": "https://schema.org", "@type": "WebPage", name: "Today's light", url: SITE + url, datePublished: date,
       description: card ? clip(card.story, 200) : undefined, inLanguage: "en" }],
     /* the dials script draws the door (and applies the public dials) */
@@ -1191,11 +1241,14 @@ ${walk(prev, next)}
    the entity to. No room carries a picture of a person; the share image is
    the house's own og.png. */
 const PUBLISHER = { "@type": "Organization", name: "NOOR Codex of Light", url: SITE, logo: { "@type": "ImageObject", url: SITE + "/assets/brand/mark-512.png" } };
-const factsList = rows => (rows && rows.length) ? `<ul class="n2-facts">${rows.filter(f => f && f.label != null && f.value != null).map(f => `<li><span>${esc(f.label)}</span><b>${esc(f.value)}</b></li>`).join("")}</ul>` : "";
-const quranBlock = rows => (rows && rows.length) ? `<section class="n2-idea n2-short"><p class="n2-eyebrow">The Qur'an on it</p>` + rows.filter(q => q && q.ref).map(q =>
-  `<div class="n2-quote">${q.ar ? `<p class="n2-quran" lang="ar">${esc(q.ar)}</p>` : ""}${q.en ? `<p class="n2-p">${esc(q.en)}</p>` : ""}${q.note ? `<p class="n2-p">${esc(q.note)}</p>` : ""}<p class="n2-ref"><a href="${attr(refHref(q.ref))}">Qur'an ${esc(q.ref)}</a></p></div>`).join("") + "</section>" : "";
-const hadithBlock = rows => (rows && rows.length) ? `<section class="n2-idea n2-short"><p class="n2-eyebrow">The narrations</p>` + rows.filter(Boolean).map(h =>
-  `<div class="n2-quote"><p class="n2-p">${esc(typeof h === "string" ? h : h.text)}</p>${(h.source || h.src) ? `<p class="n2-src">${esc(h.source || h.src)}</p>` : ""}</div>`).join("") + "</section>" : "";
+/* facts, as rows of one white list: the label small and teal, the value under it */
+const factsList = rows => (rows && rows.length) ? xlist(rows.filter(f => f && f.label != null && f.value != null).map(f => xstat(esc(f.label), esc(f.value)))) : "";
+/* a spine of steps in one white card (the shell's n2-tl, teal and mint) */
+const tlCard = items => `<div class="x-card"><div class="x-cb"><ol class="n2-tl">${items.join("")}</ol></div></div>`;
+const quranBlock = rows => (rows && rows.length) ? xsect("The Qur'an on it") + xlist(rows.filter(q => q && q.ref).map(q =>
+  `<a class="x-verse" href="${attr(refHref(q.ref))}"><span class="x-kicker">Qur'an ${esc(q.ref)}</span>${q.ar ? `<span class="x-vr" lang="ar" translate="no">${esc(q.ar)}</span>` : ""}${q.en ? `<span class="x-ven">${esc(q.en)}</span>` : ""}${q.note ? `<span class="x-ven">${esc(q.note)}</span>` : ""}</a>`)) : "";
+const hadithBlock = rows => (rows && rows.length) ? xsect("The narrations") + xlist(rows.filter(Boolean).map(h =>
+  `<div class="x-verse"><span class="x-ven x-ink">${esc(typeof h === "string" ? h : h.text)}</span>${(h.source || h.src) ? `<span class="x-src">${esc(h.source || h.src)}</span>` : ""}</div>`)) : "";
 /* a person or a place of the graph as a row: its room, its name, its Arabic */
 function entityRef(key) {
   const [fam, id] = String(key || "").split(":");
@@ -1204,10 +1257,9 @@ function entityRef(key) {
   if (fam === "place") { const p = placeById(id); return p && { href: "/place/" + p.id, t: p.titleEn, ar: p.titleAr || "", s: p.role || "" }; }
   return null;
 }
-const refList = (rows, eyebrow) => rows.length ? `<p class="n2-eyebrow">${eyebrow}</p><ul class="n2-list">${rows.map(r =>
-  `<li><a href="${attr(r.href)}"><b>${esc(r.t)}${r.s ? `<small>${esc(r.s)}</small>` : ""}</b>${r.ar ? `<span class="n2-ar" lang="ar">${esc(r.ar)}</span>` : ""}</a></li>`).join("")}</ul>` : "";
-const chapterList = (ns, eyebrow) => { const rows = ns.map(n => chapters().find(c => c.id === n)).filter(Boolean); return rows.length ? `<p class="n2-eyebrow">${eyebrow}</p><ul class="n2-list">${rows.map(c =>
-  `<li><a href="/path/${c.id}"><span class="n2-num">${c.id}</span><b>${esc(c.titleEn)}</b><span class="n2-ar" lang="ar">${esc(c.titleAr || "")}</span></a></li>`).join("")}</ul>` : ""; };
+const refList = (rows, title) => rows.length ? xsect(title) + xlist(rows.map(r => xrow(r.href, { b: esc(r.t), small: r.s ? esc(r.s) : "", ar: r.ar }))) : "";
+const chapterList = (ns, title) => { const rows = ns.map(n => chapters().find(c => c.id === n)).filter(Boolean); return rows.length ? xsect(title) + xlist(rows.map(c =>
+  xrow("/path/" + c.id, { lead: c.id, b: esc(c.titleEn), ar: c.titleAr }))) : ""; };
 /* the room's own name, for relatedWords()'s self guard: a prophet, a
    companion, a character, a place or one of the Names, by the same key
    besideEntity is called with */
@@ -1240,17 +1292,16 @@ function besideEntity(key, text, extra) {
      their existence cannot be asked of the disk here: the graph's ids were
      read from stories/ itself and are trusted as read */
   const stories = (Array.isArray(E.stories) ? E.stories : []).filter(s => /^[a-z0-9-]+$/.test(s));
-  return `<section class="n2-idea n2-short" id="beside">
-<p class="n2-eyebrow">Read beside it</p>
+  return `<div class="x-beside" id="beside"><span class="x-kicker">Read beside it</span>
 ${wordList(words.slice(0, 8), "The words")}
 ${lightList(lightsL, "Lights that name it")}
 ${chapterList(Array.isArray(E.chapters) ? E.chapters : [], "On the Path")}
 ${refList(people, "People beside it")}
 ${refList(placesL, "Places")}
-${stories.length ? `<p class="n2-eyebrow">A story</p><ul class="n2-list">${stories.map(s => `<li><a href="/stories/${attr(s)}"><b>${esc(s.charAt(0).toUpperCase() + s.slice(1))}<small>one of the eight stories of the Names</small></b></a></li>`).join("")}</ul>` : ""}
-${typeof E.unseen === "string" && /^\/unseen#[\w-]+$/.test(E.unseen) ? `<p class="n2-eyebrow">The Unseen</p><ul class="n2-list"><li><a href="${attr(E.unseen)}"><b>The same figure on the Unseen page</b></a></li></ul>` : ""}
+${stories.length ? xsect("A story") + xlist(stories.map(s => xrow("/stories/" + s, { b: esc(s.charAt(0).toUpperCase() + s.slice(1)), small: "one of the eight stories of the Names" }))) : ""}
+${typeof E.unseen === "string" && /^\/unseen#[\w-]+$/.test(E.unseen) ? xsect("The Unseen") + xlist([xrow(E.unseen, { b: "The same figure on the Unseen page" })]) : ""}
 ${extra || ""}
-</section>`;
+</div>`;
 }
 
 function prophetPage(idRaw) {
@@ -1265,31 +1316,31 @@ function prophetPage(idRaw) {
   const facts = [P.era && { label: "Era", value: P.era }, P.place && { label: "Place", value: P.place },
     Number.isFinite(P.mentions) && { label: "Named in the Qur'an", value: P.mentions + " times" + (P.id === "muhammad" ? ", once as Ahmad" : "") }].filter(Boolean);
   const split = P.split && P.split.a && P.split.b ? [{ label: P.split.a.label, value: P.split.a.years + " years" }, { label: P.split.b.label, value: P.split.b.years + " years" }] : [];
-  const body = `<section class="n2-idea n2-in">
-<p class="n2-eyebrow">A prophet <small>· link ${i + 1} of ${list.length} in the chain</small></p>
-${P.ar ? `<p class="n2-title-ar" lang="ar" translate="no">${esc(P.ar)}</p>` : ""}
-<h1 class="n2-h1">${esc(P.en)}</h1>
-<p class="n2-meaning">${esc(P.epithet || "")}${P.azm ? (P.epithet ? " · " : "") + "one of the five of firm resolve" : ""}</p>
-${P.blurb ? `<p class="n2-p">${esc(P.blurb)}</p>` : ""}
-${factsList(facts)}
-<div class="n2-row">${go("#story", "The story", true)}${shareBtn(P.en + ", " + (P.epithet || "a prophet") + " · NOOR Codex of Light", SITE + url)}</div>
-</section>
-<section class="n2-idea n2-short" id="story">
-<p class="n2-eyebrow">The story</p>
-${story.map(t => `<p class="n2-p">${esc(t)}</p>`).join("\n")}
-</section>
-${split.length ? `<section class="n2-idea n2-short"><p class="n2-eyebrow">Twenty-three years, two cities</p>${factsList(split)}</section>` : ""}
-${Array.isArray(P.seerah) && P.seerah.length ? `<section class="n2-idea n2-short"><p class="n2-eyebrow">The Seerah at a glance</p><ol class="n2-tl">${P.seerah.map(e => `<li><b>${esc(e.t)}</b>${e.y ? `<small>${esc(e.y)}</small>` : ""}</li>`).join("")}</ol></section>` : ""}
+  const body = `<div class="x-col">
+${xhead("A prophet · link " + (i + 1) + " of " + list.length + " in the chain", esc(P.en), "/prophets")}
+<article class="x-card"><div class="x-cb">
+${P.ar ? `<p class="x-ar-title" lang="ar" translate="no">${esc(P.ar)}</p>` : ""}
+<p class="x-meaning">${esc(P.epithet || "")}${P.azm ? (P.epithet ? " · " : "") + "one of the five of firm resolve" : ""}</p>
+${P.blurb ? `<p class="x-body">${esc(P.blurb)}</p>` : ""}
+${acts(go("#story", "The story", true), shareBtn(P.en + ", " + (P.epithet || "a prophet") + " · NOOR Codex of Light", SITE + url))}
+</div></article>
+${facts.length ? `<div class="x-gap">${factsList(facts)}</div>` : ""}
+${xsect("The story")}<div class="x-card" id="story"><div class="x-cb x-prose">
+${story.map(t => `<p class="x-p">${esc(t)}</p>`).join("\n")}
+</div></div>
+${split.length ? xsect("Twenty-three years, two cities") + factsList(split) : ""}
+${Array.isArray(P.seerah) && P.seerah.length ? xsect("The Seerah at a glance") + tlCard(P.seerah.map(e => `<li><b>${esc(e.t)}</b>${e.y ? `<small>${esc(e.y)}</small>` : ""}</li>`)) : ""}
 ${quranBlock(Array.isArray(P.verses) ? P.verses : [])}
 ${hadithBlock(Array.isArray(P.hadith) ? P.hadith : [])}
-${Array.isArray(P.figures) && P.figures.length ? `<section class="n2-idea n2-short"><p class="n2-eyebrow">In numbers</p>${factsList(P.figures)}</section>` : ""}
-${Array.isArray(P.journey) && P.journey.length ? `<section class="n2-idea n2-short"><p class="n2-eyebrow">The journey</p><ol class="n2-tl">${P.journey.map(s => `<li><b>${esc(s)}</b></li>`).join("")}</ol></section>` : ""}
+${Array.isArray(P.figures) && P.figures.length ? xsect("In numbers") + factsList(P.figures) : ""}
+${Array.isArray(P.journey) && P.journey.length ? xsect("The journey") + tlCard(P.journey.map(s => `<li><b>${esc(s)}</b></li>`)) : ""}
 ${besideEntity("prophet:" + P.id, text,
   walk(prev && ["/prophet/" + prev.id, prev.en, "Link " + i], next && ["/prophet/" + next.id, next.en, "Link " + (i + 2)]) +
-  `<div class="n2-row">${go("/prophets#" + P.id, "On the chain of " + list.length)}${P.id === "muhammad" ? go("/muhammad", "The Seerah, at length") : ""}${go("/path", "The Path")}</div>`)}`;
+  acts(go("/prophets#" + P.id, "On the chain of " + list.length), P.id === "muhammad" ? go("/muhammad", "The Seerah, at length") : "", go("/path", "The Path")))}
+</div>`;
   return { status: 200, html: shell({
-    title: P.en + " · " + (P.epithet || "a prophet"), path: url, desc: clip(P.blurb || story[0] || P.epithet, 158), active: "",
-    crumbs: [["The Prophets", "/prophets"], [P.en, url]], pill: ["/prophets", "All prophets"],
+    title: P.en + " · " + (P.epithet || "a prophet"), path: url, desc: clip(P.blurb || story[0] || P.epithet, 158),
+    crumbs: [["The Prophets", "/prophets"], [P.en, url]],
     ld: [{ "@context": "https://schema.org", "@type": "Person", name: P.en, alternateName: P.ar || undefined, description: clip(P.blurb || story[0], 200),
       url: SITE + url, mainEntityOfPage: SITE + url, subjectOf: { "@type": "Article", headline: P.en + " · " + (P.epithet || ""), url: SITE + url, inLanguage: "en", publisher: PUBLISHER } }],
     body }) };
@@ -1320,26 +1371,26 @@ function placePage(idRaw) {
 function entityRoom(o) {
   const E = o.E, url = o.url;
   const text = [E.titleEn, E.role, E.summary, String(E.details || "").replace(/\{\{[a-z]+:[^|{}]+\|([^{}]*)\}\}/g, "$1")].join(" ");
-  const body = `<section class="n2-idea n2-in">
-<p class="n2-eyebrow">${esc(o.label)}${E.role ? ` <small>· ${esc(E.role)}</small>` : ""}</p>
-${E.titleAr ? `<p class="n2-title-ar" lang="ar" translate="no">${esc(E.titleAr)}</p>` : ""}
-<h1 class="n2-h1">${esc(E.titleEn)}</h1>
-<p class="n2-meaning">${esc(E.summary || "")}</p>
-<div class="n2-row">${go("#account", "The whole account", true)}${shareBtn(E.titleEn + (E.summary ? ": " + clip(E.summary, 160) : "") + " · NOOR Codex of Light", SITE + url)}</div>
-</section>
-<section class="n2-idea n2-short" id="account">
-<p class="n2-eyebrow">The account</p>
+  const body = `<div class="x-col">
+${xhead(esc(o.label) + (E.role ? " · " + esc(E.role) : ""), esc(E.titleEn), o.hub, "", { wrap: 1 })}
+<article class="x-card"><div class="x-cb">
+${E.titleAr ? `<p class="x-ar-title" lang="ar" translate="no">${esc(E.titleAr)}</p>` : ""}
+<p class="x-meaning">${esc(E.summary || "")}</p>
+${acts(go("#account", "The whole account", true), shareBtn(E.titleEn + (E.summary ? ": " + clip(E.summary, 160) : "") + " · NOOR Codex of Light", SITE + url))}
+</div></article>
+${xsect("The account")}<div class="x-card" id="account"><div class="x-cb x-prose">
 ${paras(unmark(E.details || E.summary || ""))}
-</section>
-${Array.isArray(E.facts) && E.facts.length ? `<section class="n2-idea n2-short"><p class="n2-eyebrow">The facts</p>${factsList(E.facts)}</section>` : ""}
+</div></div>
+${Array.isArray(E.facts) && E.facts.length ? xsect("The facts") + factsList(E.facts) : ""}
 ${quranBlock(Array.isArray(E.quran) ? E.quran : [])}
 ${hadithBlock(Array.isArray(E.hadith) ? E.hadith : [])}
 ${besideEntity(o.key, text,
   walk(o.prev && [o.roomOf(o.prev), o.prev.titleEn], o.next && [o.roomOf(o.next), o.next.titleEn]) +
-  `<div class="n2-row">${go(o.hub + "?open=" + encodeURIComponent(E.id), "On the " + o.hubLabel.replace(/^The /, "") + " page")}${go("/path", "The Path")}</div>`)}`;
+  acts(go(o.hub + "?open=" + encodeURIComponent(E.id), "On the " + o.hubLabel.replace(/^The /, "") + " page"), go("/path", "The Path")))}
+</div>`;
   return { status: 200, html: shell({
-    title: E.titleEn, path: url, desc: clip(E.summary || E.role, 158), active: "",
-    crumbs: [[o.hubLabel, o.hub], [E.titleEn, url]], pill: o.pill,
+    title: E.titleEn, path: url, desc: clip(E.summary || E.role, 158),
+    crumbs: [[o.hubLabel, o.hub], [E.titleEn, url]],
     ld: [{ "@context": "https://schema.org", "@type": o.type, name: E.titleEn, alternateName: E.titleAr || undefined, description: clip(E.summary, 200),
       url: SITE + url, mainEntityOfPage: SITE + url, subjectOf: { "@type": "Article", headline: E.titleEn + (E.role ? " · " + E.role : ""), url: SITE + url, inLanguage: "en", publisher: PUBLISHER } }],
     body }) };
@@ -1358,27 +1409,24 @@ function namePage(nRaw) {
      Qur'an as written, or comes from the enumeration with the verse that
      carries its meaning */
   const where = N.fromList ? "from the enumeration · the verse carries the meaning" : "this Name is in the Qur’an";
-  const body = `<section class="n2-idea n2-in">
-<p class="n2-eyebrow">The Ninety-Nine Names <small>· the ${ordinal(n)} name</small></p>
-<p class="n2-word-ar" lang="ar" translate="no">${esc(N.ar)}</p>
-<h1 class="n2-h1">${esc(N.translit)}</h1>
-<p class="n2-meaning">${esc(N.meaning)}</p>
-${N.root ? `<ul class="n2-facts"><li><span>The root</span><b lang="ar">${esc(N.root)}</b></li>${gloss ? `<li><span>From the root</span><b>${esc(gloss)}</b></li>` : ""}</ul>` : ""}
-<div class="n2-row">${go("#essay", "The essay", true)}${shareBtn(N.translit + ", " + N.ar + ": " + N.meaning + " · NOOR Codex of Light", SITE + url)}</div>
-</section>
-${essay ? `<section class="n2-idea n2-short" id="essay">
-<p class="n2-eyebrow">The essay</p>
-${paras(esc(essay))}
-</section>` : ""}
-${N.ref ? `<section class="n2-idea n2-short"><p class="n2-eyebrow">In the Qur'an</p>
-<div class="n2-quote">${N.verseAr ? `<p class="n2-quran" lang="ar">${esc(N.verseAr)}</p>` : ""}${N.verseEn ? `<p class="n2-p">${esc(N.verseEn)}</p>` : ""}<p class="n2-ref"><a href="${attr(refHref(N.ref))}">Qur'an ${esc(N.ref)}</a></p><p class="n2-credit">${esc(where)}</p></div></section>` : ""}
-${practice ? `<section class="n2-idea n2-short"><p class="n2-eyebrow">What it asks of you</p><p class="n2-p">${esc(practice)}</p></section>` : ""}
+  const body = `<div class="x-col">
+${xhead("The Ninety-Nine Names · the " + ordinal(n) + " name", esc(N.translit), "/allah")}
+<article class="x-card"><div class="x-cb">
+<p class="x-wordar" lang="ar" translate="no">${esc(N.ar)}</p>
+<p class="x-meaning">${esc(N.meaning)}</p>
+${acts(go("#essay", "The essay", true), shareBtn(N.translit + ", " + N.ar + ": " + N.meaning + " · NOOR Codex of Light", SITE + url))}
+</div></article>
+${N.root ? `<div class="x-gap">${xlist([xstat("The root", `<span class="x-arv" lang="ar" translate="no">${esc(N.root)}</span>`), gloss ? xstat("From the root", esc(gloss)) : ""].filter(Boolean))}</div>` : ""}
+${essay ? xsect("The essay") + `<div class="x-card" id="essay"><div class="x-cb x-prose">${paras(esc(essay))}</div></div>` : ""}
+${N.ref ? xsect("In the Qur'an") + xlist([`<a class="x-verse" href="${attr(refHref(N.ref))}"><span class="x-kicker">Qur'an ${esc(N.ref)}</span>${N.verseAr ? `<span class="x-vr" lang="ar" translate="no">${esc(N.verseAr)}</span>` : ""}${N.verseEn ? `<span class="x-ven">${esc(N.verseEn)}</span>` : ""}<span class="x-src">${esc(where)}</span></a>`]) : ""}
+${practice ? xsect("What it asks of you") + `<div class="x-card"><div class="x-cb x-prose"><p class="x-p">${esc(practice)}</p></div></div>` : ""}
 ${besideEntity("name:" + n, [N.translit, N.meaning, essay].join(" "),
   walk(prev && ["/name/" + (n - 1), prev.translit, "Name " + (n - 1)], next && ["/name/" + (n + 1), next.translit, "Name " + (n + 1)]) +
-  `<div class="n2-row">${go("/allah#" + n, "All " + count + " Names")}</div>`)}`;
+  acts(go("/allah#" + n, "All " + count + " Names")))}
+</div>`;
   return { status: 200, html: shell({
-    title: N.translit + (head ? ", " + head : ""), path: url, desc: clip(N.meaning + ". " + essay, 158), active: "",
-    crumbs: [["The Ninety-Nine Names", "/allah"], [N.translit, url]], pill: ["/allah", "The Names"],
+    title: N.translit + (head ? ", " + head : ""), path: url, desc: clip(N.meaning + ". " + essay, 158),
+    crumbs: [["The Ninety-Nine Names", "/allah"], [N.translit, url]],
     ld: [{ "@context": "https://schema.org", "@type": "DefinedTerm", name: N.translit, alternateName: N.ar, description: clip(N.meaning + (gloss ? ". " + gloss : ""), 200),
       termCode: String(n), url: SITE + url, inLanguage: ["ar", "en"],
       inDefinedTermSet: { "@type": "DefinedTermSet", name: "The Ninety-Nine Names of Allah", url: SITE + "/allah" } }],

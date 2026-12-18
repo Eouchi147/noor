@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-n2="night reveal top bar">
+<html lang="en" dir="ltr" data-n2="top share bar">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <title>Ask anything · NOOR Codex of Light</title>
 <meta name="description" content="51 questions about Islam, each answered in the words of the room that answers it, with its evidence named. Free, complete, no account. Ask in your own words and the whole library answers."/>
 <link rel="canonical" href="https://noorcodex.com/ask"/>
-<meta name="theme-color" content="#04060F"/>
+<meta name="theme-color" content="#EDF5F5"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="NOOR · Codex of Light"/>
 <meta property="og:title" content="Ask anything · NOOR Codex of Light"/>
@@ -23,102 +23,125 @@
 <link rel="manifest" href="/manifest.webmanifest"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap"/>
-<link rel="stylesheet" href="/assets/noor2.css?v=14"/>
-<link rel="stylesheet" href="/assets/noor-ask.css?v=1"/>
-<script src="/assets/noor2.js?v=14" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&family=DM+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap"/>
+<link rel="stylesheet" href="/assets/noor2.css?v=15"/>
+<link rel="stylesheet" href="/assets/noor-ask.css?v=2"/>
+<link rel="stylesheet" href="/assets/atlas.css?v=2"/>
+<script>document.documentElement.classList.add("ask-js")</script>
+<script src="/assets/noor2.js?v=15" defer></script>
 <script src="/noor-fx.js" defer></script>
 <script src="/assets/noor-text.js?v=86" defer></script>
 <script src="/assets/noor-search.js" defer></script>
-<script src="/assets/noor-ask.js?v=1" defer></script>
-<style>
-/* The room is the block and nothing else. Its look lives in
-   assets/noor-ask.css, which the arrival wears too. */
-#ask{padding-top:calc(var(--n2-safe-top) + 88px);padding-bottom:40px;justify-content:flex-start}
-@media (max-width:379px){#ask{padding-top:calc(var(--n2-safe-top) + 70px)}}
-#ask .ask-list{margin-top:22px}
-</style>
+<script src="/assets/noor-ask.js?v=2" defer></script>
 </head>
-<body>
-<div class="n2-still"></div>
-<i class="n2-prog" aria-hidden="true"></i>
+<body class="atlas">
 <header class="n2-top">
-<a class="n2-brand" href="/"><span class="n2-ar notranslate" lang="ar" translate="no">نُور</span><span class="n2-en">Codex of Light</span></a>
-<a class="n2-pill" href="/">Home</a>
+  <a class="n2-brand" href="/"><svg viewBox="0 0 28 28" width="36" height="36" aria-hidden="true"><polygon points="14,1.8 15.97,6.66 20.1,3.43 19.37,8.63 24.57,7.9 21.34,12.03 26.2,14 21.34,15.97 24.57,20.1 19.37,19.37 20.1,24.57 15.97,21.34 14,26.2 12.03,21.34 7.9,24.57 8.63,19.37 3.43,20.1 6.66,15.97 1.8,14 6.66,12.03 3.43,7.9 8.63,8.63 7.9,3.43 12.03,6.66" fill="#d8f1ec" stroke="#006863" stroke-width="1.3" stroke-linejoin="round"/><circle cx="14" cy="14" r="6.3" fill="none" stroke="#006863" stroke-width=".9"/><polygon points="14,9.6 14.8,12.06 17.11,10.89 15.94,13.2 18.4,14 15.94,14.8 17.11,17.11 14.8,15.94 14,18.4 13.2,15.94 10.89,17.11 12.06,14.8 9.6,14 12.06,13.2 10.89,10.89 13.2,12.06" fill="#006863"/></svg><span class="n2-bt"><b>NOOR</b><span class="n2-en">Codex of Light</span></span></a>
 </header>
 
-<main class="n2-main">
+<main class="n2-main x-main" id="n2-content">
 <!-- Every question the library can answer, and the field that answers the rest.
-     The list ships as links: with no JavaScript this page is a plain index of
-     51 questions and the rooms that answer them, which is a perfectly good
-     page. assets/noor-ask.js turns each one into an answer that opens in place,
-     lifted verbatim out of its room by scripts/build-questions.py. -->
-<section class="n2-idea n2-in ask" id="ask" data-noor-ask>
-<p class="n2-eyebrow ask-eyebrow">Free · No ads · No account</p>
-<h1 class="n2-h1 ask-h1">Ask anything <span class="g">at all</span></h1>
-<p class="ask-lead">51 questions, each answered in the words of the room that answers it, with the evidence that room names. Or type your own and the whole library answers.</p>
-<form class="ask-field" role="search" action="/ask" method="get">
-<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3"/></svg>
+     The questions ship as links, grouped by topic: with no JavaScript this page
+     is a plain index of 51 questions and the rooms that answer them.
+     assets/noor-ask.js turns each into an answer that opens in place, lifted
+     verbatim out of its room by scripts/build-questions.py, and picks the
+     question of the day from the date. Written by a generator from
+     assets/questions.json, so the count and the list cannot drift. -->
+<div class="ask-page" data-noor-ask-page>
+<h1 class="x-display">Ask</h1>
+<p class="x-body ask-sub">51 answers to the questions people ask most.</p>
+<div class="ask-top" data-noor-ask>
+<form class="x-search ask-field" role="search" action="/ask" method="get">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.3"/><path d="M15.4 15.4 20.5 20.5"/></svg>
 <label class="notranslate" for="ask-in" hidden>Ask anything</label>
 <input id="ask-in" name="q" type="search" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Ask anything, or type a word…"/>
-<kbd aria-hidden="true">/</kbd>
 </form>
 <p class="ask-sr notranslate" data-ask-live aria-live="polite" role="status"></p>
-<ul class="ask-list" data-ask-list>
-<li><a class="ask-q" href="/dictionary/islam"><span>What is Islam, actually?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/tawhid"><span>Is Allah the same as God?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/allah"><span>What is Allah like? Does He have a form?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/aqidah"><span>What do Muslims actually believe?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/shahadah"><span>How do I become a Muslim?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/begin"><span>I just said the shahada. What now?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/quran"><span>What is the Qur&#x27;an?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/jam-al-quran"><span>Has the Qur&#x27;an been changed?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/kutub"><span>Do Muslims believe in the Bible and the Torah?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/hadith"><span>What is a hadith?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/sunnah"><span>What is the Sunnah?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/salah"><span>How do Muslims pray?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/wudu"><span>Why do Muslims wash before praying?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/adhan"><span>What is that call you hear from mosques?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/qiblah"><span>Which way do Muslims face, and why?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/kabah"><span>Do Muslims worship the Kaaba?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/jumuah"><span>What happens at Friday prayer?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/zakat"><span>What is zakat?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/sawm"><span>Why do Muslims fast?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/ramadan"><span>What is Ramadan?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/laylat-al-qadr"><span>What is the Night of Power?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/eid"><span>What is Eid?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/hajj"><span>What is Hajj?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/haram"><span>What is actually forbidden in Islam?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/halal"><span>What does halal really mean?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/khamr"><span>Why is alcohol forbidden?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/riba"><span>Is interest really forbidden?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/hijab"><span>Why do Muslim women wear hijab?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/theology#women"><span>What does Islam say about women?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/shariah"><span>What is sharia law?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/marriage"><span>What is marriage in Islam?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/tawbah"><span>What if I have done something terrible?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/shirk"><span>What is the one sin that isn&#x27;t forgiven?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/qadr"><span>Is everything already decided? Do I have a choice?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/dua"><span>Does God actually answer prayers?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/malaikah"><span>Do Muslims believe in angels?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/jinn"><span>What are jinn?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/shaytan"><span>How much power does the devil have?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/protection"><span>Is magic real? Is the evil eye real?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/soul"><span>What happens when you die?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/jannah"><span>What is Paradise like?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/jahannam"><span>Is Hell forever?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/qiyamah"><span>What is the Day of Judgement?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/ashrat-al-saah"><span>What are the signs before the end?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/prophets"><span>How many prophets are there in Islam?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/nuzul-isa"><span>Do Muslims believe in Jesus? Was he crucified?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/sermon"><span>What did the Prophet ﷺ say at the end of his life?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/theology"><span>What is the difference between Sunni and Shia?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/madhhab"><span>What are the four schools of law?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/tasawwuf"><span>What is Sufism?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/ahl-al-fatrah"><span>What happens to people who never heard of Islam?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-</ul>
-<p class="ask-more"><a href="/dictionary">All 523 words →</a><span aria-hidden="true">·</span><a href="/">The whole library →</a></p>
+<ul class="ask-list" data-ask-list></ul>
+</div>
+<div class="ask-browse" data-ask-browse>
+<article class="x-card ask-feat" data-feat><img class="x-media" src="/assets/atlas/cover-story.webp" alt="" width="900" height="900" decoding="async"/><div class="x-cb"><span class="x-kicker">Question of the day</span><h2 class="x-h2" data-feat-q>What is Islam, actually?</h2><p class="x-body x-clamp2" data-feat-a>Submission to Allah: outwardly the five pillars, inwardly the handing over of the whole self.</p><a class="x-btn" href="/dictionary/islam" data-feat-go>Read the answer <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 5.5l6.5 6.5-6.5 6.5"/></svg></a></div></article>
+<div class="x-chips ask-chips" data-ask-chips role="group" aria-label="Pick a starting point"></div>
+<div class="ask-groups">
+<section class="ask-g" data-n="6">
+<div class="x-sect"><img class="x-sthumb" src="/assets/atlas/cover-story.webp" alt="" width="44" height="44" loading="lazy" decoding="async"/><div><h2 class="x-h2">New to Islam</h2><small>6 questions</small></div></div>
+<ul class="x-list"><li data-i="0" data-cover="cover-story"><a class="ask-q" href="/dictionary/islam"><i class="x-dot" style="--c:#2b5c9e"></i><span>What is Islam, actually?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="1" data-cover="cover-story"><a class="ask-q" href="/dictionary/tawhid"><i class="x-dot" style="--c:#2b5c9e"></i><span>Is Allah the same as God?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="2" data-cover="cover-story"><a class="ask-q" href="/allah"><i class="x-dot" style="--c:#2b5c9e"></i><span>What is Allah like? Does He have a form?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="3" data-cover="cover-story" class="qx"><a class="ask-q" href="/dictionary/aqidah"><i class="x-dot" style="--c:#2b5c9e"></i><span>What do Muslims actually believe?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="4" data-cover="cover-story" class="qx"><a class="ask-q" href="/dictionary/shahadah"><i class="x-dot" style="--c:#2b5c9e"></i><span>How do I become a Muslim?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="5" data-cover="cover-story" class="qx"><a class="ask-q" href="/begin"><i class="x-dot" style="--c:#2b5c9e"></i><span>I just said the shahada. What now?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li></ul>
 </section>
+<section class="ask-g" data-n="5">
+<div class="x-sect"><img class="x-sthumb" src="/assets/atlas/cover-quran.webp" alt="" width="44" height="44" loading="lazy" decoding="async"/><div><h2 class="x-h2">The Qur’an and Sunnah</h2><small>5 questions</small></div></div>
+<ul class="x-list"><li data-i="6" data-cover="cover-quran"><a class="ask-q" href="/dictionary/quran"><i class="x-dot" style="--c:#0b5a63"></i><span>What is the Qur&#x27;an?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="7" data-cover="cover-quran"><a class="ask-q" href="/dictionary/jam-al-quran"><i class="x-dot" style="--c:#0b5a63"></i><span>Has the Qur&#x27;an been changed?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="8" data-cover="cover-quran"><a class="ask-q" href="/dictionary/kutub"><i class="x-dot" style="--c:#0b5a63"></i><span>Do Muslims believe in the Bible and the Torah?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="9" data-cover="cover-quran" class="qx"><a class="ask-q" href="/dictionary/hadith"><i class="x-dot" style="--c:#0b5a63"></i><span>What is a hadith?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="10" data-cover="cover-quran" class="qx"><a class="ask-q" href="/dictionary/sunnah"><i class="x-dot" style="--c:#0b5a63"></i><span>What is the Sunnah?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li></ul>
+</section>
+<section class="ask-g" data-n="12">
+<div class="x-sect"><img class="x-sthumb" src="/assets/atlas/cover-worship.webp" alt="" width="44" height="44" loading="lazy" decoding="async"/><div><h2 class="x-h2">Prayer, fasting and Hajj</h2><small>12 questions</small></div></div>
+<ul class="x-list"><li data-i="11" data-cover="cover-worship"><a class="ask-q" href="/dictionary/salah"><i class="x-dot" style="--c:#b4562a"></i><span>How do Muslims pray?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="12" data-cover="cover-worship"><a class="ask-q" href="/dictionary/wudu"><i class="x-dot" style="--c:#b4562a"></i><span>Why do Muslims wash before praying?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="13" data-cover="cover-worship"><a class="ask-q" href="/dictionary/adhan"><i class="x-dot" style="--c:#b4562a"></i><span>What is that call you hear from mosques?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="14" data-cover="cover-worship" class="qx"><a class="ask-q" href="/dictionary/qiblah"><i class="x-dot" style="--c:#b4562a"></i><span>Which way do Muslims face, and why?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="15" data-cover="cover-worship" class="qx"><a class="ask-q" href="/dictionary/kabah"><i class="x-dot" style="--c:#b4562a"></i><span>Do Muslims worship the Kaaba?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="16" data-cover="cover-worship" class="qx"><a class="ask-q" href="/dictionary/jumuah"><i class="x-dot" style="--c:#b4562a"></i><span>What happens at Friday prayer?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="17" data-cover="cover-worship" class="qx"><a class="ask-q" href="/dictionary/zakat"><i class="x-dot" style="--c:#b4562a"></i><span>What is zakat?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="18" data-cover="cover-worship" class="qx"><a class="ask-q" href="/dictionary/sawm"><i class="x-dot" style="--c:#b4562a"></i><span>Why do Muslims fast?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="19" data-cover="cover-worship" class="qx"><a class="ask-q" href="/ramadan"><i class="x-dot" style="--c:#b4562a"></i><span>What is Ramadan?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="20" data-cover="cover-worship" class="qx"><a class="ask-q" href="/dictionary/laylat-al-qadr"><i class="x-dot" style="--c:#b4562a"></i><span>What is the Night of Power?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="21" data-cover="cover-worship" class="qx"><a class="ask-q" href="/eid"><i class="x-dot" style="--c:#b4562a"></i><span>What is Eid?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="22" data-cover="cover-worship" class="qx"><a class="ask-q" href="/hajj"><i class="x-dot" style="--c:#b4562a"></i><span>What is Hajj?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li></ul>
+</section>
+<section class="ask-g" data-n="8">
+<div class="x-sect"><img class="x-sthumb" src="/assets/atlas/cover-daily.webp" alt="" width="44" height="44" loading="lazy" decoding="async"/><div><h2 class="x-h2">Halal, haram and daily life</h2><small>8 questions</small></div></div>
+<ul class="x-list"><li data-i="23" data-cover="cover-daily"><a class="ask-q" href="/dictionary/haram"><i class="x-dot" style="--c:#2f7d4f"></i><span>What is actually forbidden in Islam?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="24" data-cover="cover-daily"><a class="ask-q" href="/dictionary/halal"><i class="x-dot" style="--c:#2f7d4f"></i><span>What does halal really mean?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="25" data-cover="cover-daily"><a class="ask-q" href="/dictionary/khamr"><i class="x-dot" style="--c:#2f7d4f"></i><span>Why is alcohol forbidden?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="26" data-cover="cover-daily" class="qx"><a class="ask-q" href="/dictionary/riba"><i class="x-dot" style="--c:#2f7d4f"></i><span>Is interest really forbidden?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="27" data-cover="cover-daily" class="qx"><a class="ask-q" href="/dictionary/hijab"><i class="x-dot" style="--c:#2f7d4f"></i><span>Why do Muslim women wear hijab?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="28" data-cover="cover-daily" class="qx"><a class="ask-q" href="/theology#women"><i class="x-dot" style="--c:#2f7d4f"></i><span>What does Islam say about women?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="29" data-cover="cover-daily" class="qx"><a class="ask-q" href="/dictionary/shariah"><i class="x-dot" style="--c:#2f7d4f"></i><span>What is sharia law?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="30" data-cover="cover-daily" class="qx"><a class="ask-q" href="/marriage"><i class="x-dot" style="--c:#2f7d4f"></i><span>What is marriage in Islam?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li></ul>
+</section>
+<section class="ask-g" data-n="4">
+<div class="x-sect"><img class="x-sthumb" src="/assets/atlas/cover-house.webp" alt="" width="44" height="44" loading="lazy" decoding="async"/><div><h2 class="x-h2">Mercy, fate and du’a</h2><small>4 questions</small></div></div>
+<ul class="x-list"><li data-i="31" data-cover="cover-house"><a class="ask-q" href="/dictionary/tawbah"><i class="x-dot" style="--c:#b0503a"></i><span>What if I have done something terrible?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="32" data-cover="cover-house"><a class="ask-q" href="/dictionary/shirk"><i class="x-dot" style="--c:#b0503a"></i><span>What is the one sin that isn&#x27;t forgiven?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="33" data-cover="cover-house"><a class="ask-q" href="/dictionary/qadr"><i class="x-dot" style="--c:#b0503a"></i><span>Is everything already decided? Do I have a choice?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="34" data-cover="cover-house" class="qx"><a class="ask-q" href="/dictionary/dua"><i class="x-dot" style="--c:#b0503a"></i><span>Does God actually answer prayers?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li></ul>
+</section>
+<section class="ask-g" data-n="4">
+<div class="x-sect"><img class="x-sthumb" src="/assets/atlas/cover-belief.webp" alt="" width="44" height="44" loading="lazy" decoding="async"/><div><h2 class="x-h2">Angels, jinn and the unseen</h2><small>4 questions</small></div></div>
+<ul class="x-list"><li data-i="35" data-cover="cover-belief"><a class="ask-q" href="/dictionary/malaikah"><i class="x-dot" style="--c:#4a3c9a"></i><span>Do Muslims believe in angels?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="36" data-cover="cover-belief"><a class="ask-q" href="/dictionary/jinn"><i class="x-dot" style="--c:#4a3c9a"></i><span>What are jinn?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="37" data-cover="cover-belief"><a class="ask-q" href="/dictionary/shaytan"><i class="x-dot" style="--c:#4a3c9a"></i><span>How much power does the devil have?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="38" data-cover="cover-belief" class="qx"><a class="ask-q" href="/protection"><i class="x-dot" style="--c:#4a3c9a"></i><span>Is magic real? Is the evil eye real?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li></ul>
+</section>
+<section class="ask-g" data-n="5">
+<div class="x-sect"><img class="x-sthumb" src="/assets/atlas/cover-children.webp" alt="" width="44" height="44" loading="lazy" decoding="async"/><div><h2 class="x-h2">Death and the life to come</h2><small>5 questions</small></div></div>
+<ul class="x-list"><li data-i="39" data-cover="cover-children"><a class="ask-q" href="/soul"><i class="x-dot" style="--c:#1e74d6"></i><span>What happens when you die?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="40" data-cover="cover-children"><a class="ask-q" href="/dictionary/jannah"><i class="x-dot" style="--c:#1e74d6"></i><span>What is Paradise like?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="41" data-cover="cover-children"><a class="ask-q" href="/dictionary/jahannam"><i class="x-dot" style="--c:#1e74d6"></i><span>Is Hell forever?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="42" data-cover="cover-children" class="qx"><a class="ask-q" href="/dictionary/qiyamah"><i class="x-dot" style="--c:#1e74d6"></i><span>What is the Day of Judgement?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="43" data-cover="cover-children" class="qx"><a class="ask-q" href="/dictionary/ashrat-al-saah"><i class="x-dot" style="--c:#1e74d6"></i><span>What are the signs before the end?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li></ul>
+</section>
+<section class="ask-g" data-n="7">
+<div class="x-sect"><img class="x-sthumb" src="/assets/atlas/cover-lookup.webp" alt="" width="44" height="44" loading="lazy" decoding="async"/><div><h2 class="x-h2">Prophets, schools and differences</h2><small>7 questions</small></div></div>
+<ul class="x-list"><li data-i="44" data-cover="cover-lookup"><a class="ask-q" href="/prophets"><i class="x-dot" style="--c:#8b3a6f"></i><span>How many prophets are there in Islam?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="45" data-cover="cover-lookup"><a class="ask-q" href="/dictionary/nuzul-isa"><i class="x-dot" style="--c:#8b3a6f"></i><span>Do Muslims believe in Jesus? Was he crucified?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="46" data-cover="cover-lookup"><a class="ask-q" href="/sermon"><i class="x-dot" style="--c:#8b3a6f"></i><span>What did the Prophet ﷺ say at the end of his life?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="47" data-cover="cover-lookup" class="qx"><a class="ask-q" href="/theology"><i class="x-dot" style="--c:#8b3a6f"></i><span>What is the difference between Sunni and Shia?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="48" data-cover="cover-lookup" class="qx"><a class="ask-q" href="/dictionary/madhhab"><i class="x-dot" style="--c:#8b3a6f"></i><span>What are the four schools of law?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="49" data-cover="cover-lookup" class="qx"><a class="ask-q" href="/dictionary/tasawwuf"><i class="x-dot" style="--c:#8b3a6f"></i><span>What is Sufism?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+<li data-i="50" data-cover="cover-lookup" class="qx"><a class="ask-q" href="/dictionary/ahl-al-fatrah"><i class="x-dot" style="--c:#8b3a6f"></i><span>What happens to people who never heard of Islam?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li></ul>
+</section>
+</div>
+<p class="ask-links"><a class="x-btn soft" href="/dictionary">All 523 words</a><a class="x-btn soft" href="/">The whole library</a></p>
+</div>
+</div>
 </main>
 
 <footer class="n2-foot">

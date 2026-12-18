@@ -226,3 +226,114 @@ a.cv:active,.pbanner:active,.x-today:active,.x-round:active,.x-btn:active,.x-chi
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   a.cv:active,.pbanner:active,.x-today:active,.x-round:active,.x-btn:active,.x-chip:active,.pp-x:active{transform:none}
 }
+
+/* ========================================================================
+   BATCH C. The inner pages: the server rendered rooms (api/page.js), Ask, the
+   dictionary and Mizan. Everything below is built from the parts above (the
+   tokens, the page head, the three card patterns, the pill, the chip) and
+   adds only what a page needs that Home did not: the page frame, the rail,
+   the reader, the quiet rows and the Arabic blocks. One banner per family. */
+
+/* ---- the page frame: every inner page ---- */
+img.x-media{height:auto}
+.n2-main.x-main{max-width:1120px;padding:12px 20px 0}
+.x-col{max-width:720px;margin-inline:auto}
+.x-wide>.x-head,.x-wide>.x-col{max-width:720px;margin-inline:auto}
+.x-head.x-wrap{align-items:flex-start}
+.x-head.x-wrap .x-round{margin-top:2px}
+.x-head.x-wrap .x-ht .x-title{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.x-head .x-ht .x-title{font-size:1.75rem}
+.x-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.x-cb .x-acts .x-btn{margin-top:0}
+.x-gap{margin-top:16px}
+.x-after,.x-beside{margin-top:6px}
+.x-beside>.x-kicker{margin-top:34px}
+.x-p{margin:0 0 12px;font-size:.9375rem;line-height:1.6;color:#1D3A42}
+.x-p:last-child{margin-bottom:0}
+.x-p a{color:var(--teal);text-underline-offset:3px}
+.x-prose{gap:0}
+.x-prose .x-small{margin:4px 0 0}
+.x-meaning{margin:0 0 10px;font-size:1.0625rem;line-height:1.5;font-weight:500;color:#1D3A42}
+.x-meaning .n2-s{display:block;margin-bottom:8px}
+.x-cb .x-title{margin:2px 0 6px}
+.x-cb .x-h2{margin:2px 0 4px}
+.x-cb .x-h3{margin:0}
+/* the Arabic: Amiri on white, generous, in the card's own rail */
+.x-ar-title{margin:2px 0 0;font:400 1.75rem/1.5 var(--ar);color:var(--teal);direction:rtl;text-align:left}
+.x-wordar{margin:0;font:700 clamp(3rem,15vw,4.25rem)/1.25 var(--ar);color:var(--teal);direction:rtl;text-align:left}
+[dir=rtl] .x-ar-title,[dir=rtl] .x-wordar{text-align:right}
+.x-quran{margin:2px 0 14px;font:400 clamp(1.75rem,7vw,2.25rem)/2 'Amiri Quran',var(--ar);color:var(--ink);direction:rtl;text-align:right}
+.x-arv{flex:none;font:400 1.25rem/1.3 var(--ar);color:var(--teal);direction:rtl;unicode-bidi:isolate}
+.x-vr{display:block;margin:0 0 8px;font:400 1.375rem/1.95 'Amiri Quran',var(--ar);color:var(--ink);direction:rtl;text-align:right}
+.x-ven{display:block;font-size:.9375rem;line-height:1.55;color:var(--muted)}
+.x-ven.x-ink{color:#1D3A42}
+.x-src{display:block;margin-top:6px;font-size:.8125rem;line-height:1.4;color:var(--muted)}
+.x-gloss small{color:var(--muted);font-size:.8125rem}
+.x-gloss span[lang=ar]{font-family:var(--ar);font-size:1.125rem;color:var(--ink)}
+/* a verse, a narration: one block of a white list; a link when it has a room */
+a.x-verse,div.x-verse{display:block;padding:16px;text-align:start;color:var(--ink);text-decoration:none}
+a.x-verse:active{background:var(--mint-wash)}
+.x-verse .x-kicker{margin-bottom:8px}
+/* a quiet row: a fact, a lesson, a theme (no link, no chevron) */
+.x-row.x-static{cursor:default;align-items:flex-start}
+.x-row .x-rt .x-lab{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.x-static .x-rt b:only-child{font-weight:400;font-size:.9375rem;line-height:1.5;color:#1D3A42}
+.x-static .x-rt b+.x-body{margin-top:2px}
+.x-lead.w{width:auto;min-width:44px;padding:0 10px;font-size:.8125rem;white-space:nowrap}
+.x-notes .x-rt b{font-weight:400;font-size:.9375rem;line-height:1.5;color:#1D3A42}
+.x-sect a.x-sa{color:inherit;text-decoration:none}
+/* before and after: two white cards side by side */
+.x-pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 8px}
+.x-pn .x-card{padding:14px 16px;gap:2px;min-height:72px;justify-content:center}
+.x-pn .x-card.nx{text-align:end}
+.x-pn small{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.x-pn b{font-size:.9375rem;line-height:1.3;font-weight:600;color:var(--ink)}
+/* the groups of a long list (the Lights, the verses): one column, two on a desk */
+.x-group .x-sect{margin-top:30px}
+@media (min-width:900px){
+  .x-groups{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start}
+  .x-wide>.x-head,.x-wide>.x-col{max-width:1120px;margin-inline:0}
+  .x-wide>.x-col>.x-body{max-width:640px}
+}
+
+/* ---- path: the panorama, the rail of periods, the chapters by period ---- */
+.x-lead-card{margin-bottom:6px}
+.x-rail{display:flex;gap:12px;overflow-x:auto;margin:0 -20px;padding:4px 20px 14px;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none}
+.x-rail::-webkit-scrollbar{display:none}
+.x-rail .x-card{flex:none;width:156px;scroll-snap-align:start}
+.x-rail .x-cb{padding:12px 14px 14px;gap:2px}
+.x-rail .x-card:active{transform:scale(.97)}
+.x-book>summary{list-style:none}
+.x-book>summary::-webkit-details-marker{display:none}
+.x-book>summary .x-end{transition:transform var(--t-med) var(--ease)}
+.x-book[open]>summary .x-end{transform:rotate(90deg)}
+.x-book .bk-c{background:#F6FAF9;border-top:1px solid var(--line)}
+.x-book .bk-c>*+*{border-top:1px solid var(--line)}
+.x-book .bk-c .x-row{padding-inline-start:24px}
+.x-book .bk-c .x-lead{width:36px;height:36px;border-radius:50%;font-size:.8125rem;background:#fff;box-shadow:var(--sh-card)}
+.x-book .bk-c .x-lead.w{width:auto;min-width:36px;border-radius:18px}
+.x-book .x-pdesc{margin:0;padding:12px 24px 10px;border-top:0}
+@media (min-width:900px){
+  .x-rail{display:grid;grid-template-columns:repeat(7,1fr);overflow:visible;margin:0;padding:4px 0 14px}
+  .x-rail .x-card{width:auto}
+}
+
+/* ---- reader: a chapter of the Path. Literata, 680 px, no ground of its own ---- */
+.x-rh .x-title{font-size:1.625rem}
+.x-read{max-width:680px;margin:26px auto 0;padding:0 2px;font-family:var(--read);color:#1D3A42}
+.x-read .x-p{margin:0 0 1.15em;font:400 1.1875rem/1.72 'Literata',Georgia,'Amiri',serif;color:#1D3A42}
+.x-read .x-p a{color:var(--teal);text-decoration:underline;text-decoration-color:rgba(0,104,99,.35);text-underline-offset:4px}
+.x-read .x-p:first-child::first-letter{float:inline-start;margin:.04em .1em 0 0;font:500 3.6em/.8 var(--read);color:var(--teal)}
+@media (min-width:900px){.x-read .x-p{font-size:1.125rem;line-height:1.8}}
+.x-read:focus-visible{outline-offset:6px}
+.x-col>.x-card,.x-col>section,.x-col>article{margin-bottom:14px}
+.x-col>.x-card.x-gap,.x-col>article.x-gap{margin-top:16px}
+/* rows that are not links: a quiet fact or step, and the summary of a period */
+div.x-row,summary.x-row{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:12px 16px;color:var(--ink);font:inherit;cursor:default}
+summary.x-row{cursor:pointer}
+summary.x-row:active{background:var(--mint-wash)}
+div.x-row.x-static{align-items:flex-start}
+/* muted text on the page ground: --muted (#5A747B) is 4.5:1 on white and just
+   under it on the mint ground, so inside the inner pages it is one step darker */
+body.atlas{--muted:#4F686F;--n2-muted:#4F686F}
+body.atlas .n2-foot,body.atlas .n2-foot a,body.atlas .noor-social p.noor-social-label{color:#4F686F}

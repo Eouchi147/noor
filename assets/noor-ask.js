@@ -36,7 +36,8 @@
   var REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var CHEV = '<svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
   var DATA = null, loading = null, open = null, tid = 0, seq = 0;
-  var HOME = list.innerHTML;                 /* the six that shipped in the HTML */
+  var HOME = list.innerHTML;                 /* what shipped in the list (empty on Ask and Home: the topics stand beside it) */
+  var browse = document.querySelector("[data-ask-browse]");   /* the Ask page's topics, outside the results */
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
@@ -138,8 +139,8 @@
      fallback the whole design rests on, so it is not thrown away: its href
      moves into the panel as "read the whole room", and it becomes a button,
      which is what a thing that opens and closes actually is. */
-  function enhance() {
-    var links = list.querySelectorAll("a.ask-q");
+  function enhance(root) {
+    var links = (root || list).querySelectorAll("a.ask-q");
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
       var b = document.createElement("button");
@@ -153,12 +154,14 @@
     }
   }
 
-  list.addEventListener("click", function (e) {
+  function onClick(e) {
     var b = e.target.closest ? e.target.closest("button.ask-q") : null;
-    if (!b || !list.contains(b)) return;
+    if (!b || !(list.contains(b) || (browse && browse.contains(b)))) return;
     e.preventDefault();
     toggle(b);
-  });
+  }
+  list.addEventListener("click", onClick);
+  if (browse) browse.addEventListener("click", onClick);
 
   /* -------------------------------------------------------------- the field */
   /* The index's snippets are cut at 116 characters, and a good third of them
@@ -274,6 +277,69 @@
   });
 
   enhance();
+  if (browse) enhance(browse);
+
+  /* ------------------------------------------------------ the topics (Ask)
+     The Ask page shows the questions by topic, a question of the day and a
+     row of starting points. Everything is read from what the page shipped and
+     from questions.json, nothing is written here:
+       - a topic with more than three questions folds to three and offers
+         "Show all n";
+       - the question of the day is chosen from the date alone (the day of the
+         year modulo the number of questions, moving on to the next question
+         that has an answer), so a given date always gives the same question
+         and there is no randomness. NOOR_QOTD(date) returns its index;
+       - the chips narrow the topics to a short list of questions. */
+  function qotd(d) {
+    d = d || new Date();
+    var doy = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5), n = DATA.length, i = doy % n, k = 0;
+    while (!DATA[i].m && k++ < n) i = (i + 1) % n;
+    return i;
+  }
+  window.NOOR_QOTD = function (d) { return load().then(function () { return qotd(d); }); };
+  var CHIPS = [["All topics", null], ["New here", [0, 1, 3, 6, 11, 44]], ["Just took shahada", [5, 11, 12, 18, 31, 32]],
+               ["Halal and haram", [23, 24, 25, 26, 27, 29]], ["Big questions", [2, 33, 34, 39, 40, 50]]];
+  function topics() {
+    var groups = [].slice.call(browse.querySelectorAll(".ask-g"));
+    groups.forEach(function (g) {
+      var n = +g.getAttribute("data-n");
+      if (n > 3) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "ask-more-btn"; b.textContent = "Show all " + n;
+        b.addEventListener("click", function () { g.classList.toggle("open"); b.textContent = g.classList.contains("open") ? "Show fewer" : "Show all " + n; });
+        g.appendChild(b);
+      }
+    });
+    var chips = browse.querySelector("[data-ask-chips]");
+    if (chips) {
+      chips.innerHTML = CHIPS.map(function (c, j) { return '<button type="button" class="x-chip' + (j ? "" : " on") + '" aria-pressed="' + (j === 0) + '" data-j="' + j + '">' + esc(c[0]) + "</button>"; }).join("");
+      chips.addEventListener("click", function (e) {
+        var c = e.target.closest ? e.target.closest(".x-chip") : null; if (!c) return;
+        var j = +c.getAttribute("data-j"), set = CHIPS[j][1];
+        [].forEach.call(chips.children, function (x) { var on = x === c; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
+        groups.forEach(function (g) {
+          var any = false;
+          [].forEach.call(g.querySelectorAll("li[data-i]"), function (li) {
+            var show = !set || set.indexOf(+li.getAttribute("data-i")) >= 0;
+            li.hidden = !show; if (show) any = true;
+            li.classList.toggle("qx-free", !!set);
+          });
+          g.hidden = !any;
+          g.classList.toggle("open", !!set || g.getAttribute("data-n") <= 3);
+          var mb = g.querySelector(".ask-more-btn"); if (mb) mb.hidden = !!set;
+        });
+      });
+    }
+    load().then(function (qs) {
+      var feat = document.querySelector("[data-feat]");
+      if (!feat || !qs.length) return;
+      var rec = qs[qotd()], li = browse.querySelector('li[data-i="' + qs.indexOf(rec) + '"]');
+      var q = feat.querySelector("[data-feat-q]"), a = feat.querySelector("[data-feat-a]"), go = feat.querySelector("[data-feat-go]"), im = feat.querySelector("img");
+      q.textContent = rec.q; a.textContent = rec.m; go.setAttribute("href", rec.u);
+      if (li && im) im.setAttribute("src", "/assets/atlas/" + li.getAttribute("data-cover") + ".webp");
+    });
+  }
+  if (browse) topics();
   /* Warm the index and the questions on the first sign of intent, so the first
      keystroke answers instantly instead of waiting on 312 KB. */
   var warmed = false;
