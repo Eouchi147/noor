@@ -18,7 +18,7 @@ ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "dictionary.html")
 SITE = "https://noorcodex.com"
 OG = SITE + "/assets/brand/og.png"
-V = "15"                                  # the shell's cache-buster (noor2.css, noor2.js, atlas.css); api/page.js carries the same
+V = "16"                                  # the shell's cache-buster (noor2.css, noor2.js, atlas.css); api/page.js carries the same
 CATS = [("aqidah", "Belief", "العَقِيدَة"), ("ibadah", "Worship", "العِبَادَة"),
         ("quran", "The Qur’an", "القُرْآن"), ("hadith", "Hadith", "الحَدِيث"),
         ("fiqh", "Law & life", "الفِقْه"), ("tazkiyah", "The heart", "التَّزْكِيَة"),
@@ -184,9 +184,9 @@ def shell(title, path, desc, body, mode="", active="", pill=None, ld=None, og_ty
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>\n'
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap"/>\n'
         '<link rel="stylesheet" href="/assets/noor2.css?v=%s"/>\n'
-        '<link rel="stylesheet" href="/assets/atlas.css?v=2"/>\n'
+        '<link rel="stylesheet" href="/assets/atlas.css?v=16"/>\n'
         '<script src="/assets/noor2.js?v=%s" defer></script>\n'
-        '<script src="/noor-fx.js" defer></script>\n'
+        '<script src="/noor-fx.js?v=16" defer></script>\n'
         '%s%s%s'
         '</head>\n<body class="atlas">\n'
         '<header class="n2-top">\n'
@@ -392,7 +392,7 @@ def build():
     html = shell(title="The Encyclopedia of the Path", path="/dictionary", desc=desc, body="\n".join(main),
                  mode="", ld=ld, og_type="website", style=HUB_STYLE, tail=HUB_JS,
                  scripts='<link rel="stylesheet" href="/assets/noor-rtl.css?v=77"/>\n'
-                         '<script src="/assets/noor-search.js?v=78" defer></script>\n')
+                         '<script src="/assets/noor-search.js?v=79" defer></script>\n')
     open(OUT, "w", encoding="utf-8").write(html)
     print("dictionary.html written · %d KB · %d entries · %d domains" % (len(html.encode("utf-8")) / 1024, len(D), len(CATS)))
     lib = {"lights": load_lights(), "chapters": load_chapters(), "surahs": load_surahs(), "names": load_names()}

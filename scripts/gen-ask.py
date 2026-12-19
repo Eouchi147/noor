@@ -44,15 +44,15 @@ tail_head = '''<link rel="icon" type="image/svg+xml" href="/assets/brand/mark.sv
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&family=DM+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap"/>
-<link rel="stylesheet" href="/assets/noor2.css?v=15"/>
-<link rel="stylesheet" href="/assets/noor-ask.css?v=2"/>
-<link rel="stylesheet" href="/assets/atlas.css?v=2"/>
+<link rel="stylesheet" href="/assets/noor2.css?v=16"/>
+<link rel="stylesheet" href="/assets/noor-ask.css?v=3"/>
+<link rel="stylesheet" href="/assets/atlas.css?v=16"/>
 <script>document.documentElement.classList.add("ask-js")</script>
-<script src="/assets/noor2.js?v=15" defer></script>
-<script src="/noor-fx.js" defer></script>
+<script src="/assets/noor2.js?v=16" defer></script>
+<script src="/noor-fx.js?v=16" defer></script>
 <script src="/assets/noor-text.js?v=86" defer></script>
 <script src="/assets/noor-search.js" defer></script>
-<script src="/assets/noor-ask.js?v=2" defer></script>
+<script src="/assets/noor-ask.js?v=3" defer></script>
 </head>
 <body class="atlas">
 '''

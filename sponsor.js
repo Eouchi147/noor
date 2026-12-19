@@ -48,12 +48,13 @@
     href: "/donate",
     cta: "Keep it lit →",
     /* The band paints itself with inline styles, which no stylesheet can
-       answer, so it reads the house's own ink token instead of naming a
-       colour: parchment by default, and the night wherever noor-fx.js has
-       turned the room over. One line, both lights. */
-    tone: "color-mix(in srgb, var(--ink,#2C2416) 62%, transparent)",
-    bg: "linear-gradient(90deg,color-mix(in srgb, var(--ink,#2C2416) 4%, transparent),transparent 70%)",
-    border: "color-mix(in srgb, var(--ink,#2C2416) 8%, transparent)",
+       answer, so it names the Atlas tokens itself (assets/atlas.css): a quiet
+       strip on the page ground, muted words, a hairline, a teal mark and link.
+       It used to carry a gold mark, a gold-brown link and a tinted wash, and
+       assets/atlas-rooms.css had to override each with !important. */
+    tone: "var(--muted,#5A747B)",
+    bg: "transparent",
+    border: "var(--line,rgba(12,50,59,.08))",
   };
 
 
@@ -90,8 +91,8 @@
     var n = document.createElement("div");
     n.id = "noor-notice";
     n.setAttribute("role", "status");
-    n.style.cssText = "position:relative;z-index:36;background:#2C2416;color:#FFF3CC;" +
-      "font:600 .78rem/1.6 Inter,system-ui,sans-serif;text-align:center;padding:.5rem 1rem";
+    n.style.cssText = "position:relative;z-index:36;background:var(--mint,#BAE6DE);color:var(--ink,#0C323B);" +
+      "font:600 .78rem/1.6 \"DM Sans\",system-ui,sans-serif;text-align:center;padding:.5rem 1rem";
     n.textContent = txt;
     hdr.parentNode.insertBefore(n, hdr);
   }
@@ -124,10 +125,10 @@
     d.innerHTML =
       '<div style="max-width:72rem;margin:0 auto;padding:.4rem 1rem;display:flex;' +
       'align-items:center;gap:.55rem;font-size:.79rem;line-height:1.6;color:' + M.tone +
-      ';font-family:Inter,system-ui,sans-serif;flex-wrap:wrap">' +
-      '<span aria-hidden="true" style="color:rgba(201,162,39,.9);font-size:inherit">' + M.mark + "</span>" +
+      ';font-family:DM Sans,system-ui,sans-serif;flex-wrap:wrap">' +
+      '<span aria-hidden="true" style="color:var(--teal,#006863);font-size:inherit">' + M.mark + "</span>" +
       "<span class=\"nsp-t\" style=\"flex:1 1 16rem;min-width:0\">" + lineText() + "</span>" +
-      '<a href="' + M.href + '" style="margin-inline-start:auto;flex:none;color:var(--gold-hi,#8a6d13);font-weight:700;text-decoration:none;white-space:nowrap">' +
+      '<a href="' + M.href + '" style="margin-inline-start:auto;flex:none;color:var(--teal,#006863);font-weight:700;text-decoration:none;white-space:nowrap">' +
       M.cta + "</a></div>";
     hdr.parentNode.insertBefore(d, hdr.nextSibling);
   }

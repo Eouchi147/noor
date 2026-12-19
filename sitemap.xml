@@ -209,6 +209,7 @@
   <url><loc>https://noorcodex.com/kids/yunus</loc><lastmod>2026-09-09</lastmod></url>
   <url><loc>https://noorcodex.com/kids/mushaf</loc><lastmod>2026-09-09</lastmod></url>
   <url><loc>https://noorcodex.com/kids/strong</loc><lastmod>2026-09-09</lastmod></url>
+  <url><loc>https://noorcodex.com/kids/greatest</loc><lastmod>2026-12-18</lastmod></url>
 <url><loc>https://noorcodex.com/fa</loc><lastmod>2026-09-09</lastmod></url>
 <url><loc>https://noorcodex.com/prs</loc><lastmod>2026-09-09</lastmod></url>
 <url><loc>https://noorcodex.com/pa</loc><lastmod>2026-09-09</lastmod></url>
@@ -280,6 +281,12 @@
   <url>
     <loc>https://noorcodex.com/masjid/start</loc>
     <lastmod>2026-09-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://noorcodex.com/masjid/helper</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

@@ -29,8 +29,8 @@ import html, json, os, re, sys
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/"
 DATA = R + "i18n/landing-pages.json"
-V = "15"          # noor2.css / noor2.js, the shell's number (api/page.js V)
-AV = "3"          # atlas.css
+V = "16"          # noor2.css / noor2.js, the shell's number (api/page.js V)
+AV = "16"         # atlas.css
 ARAB = {"ar", "fa", "prs", "ps", "ur", "pa"}   # languages written in the Arabic script
 CJK = {"zh", "ja", "ko"}
 
@@ -124,15 +124,15 @@ def page(rec, BRAND):
 <link rel="stylesheet" href="/assets/noor2.css?v={V}"/>
 <link rel="stylesheet" href="/assets/atlas.css?v={AV}"/>
 <script src="/assets/noor2.js?v={V}" defer></script>
-<script src="/noor-fx.js" defer></script>
-<link rel="stylesheet" href="/assets/noor-ramadan.css?v=1"/>
+<script src="/noor-fx.js?v=16" defer></script>
+<link rel="stylesheet" href="/assets/noor-ramadan.css?v=2"/>
 <script src="/assets/noor-hijri.js?v=1" defer></script>
 <script src="/assets/noor-ramadan.js?v=1" defer></script>
 <script src="/assets/noor-overrides.js?v=1" defer></script>
-<script src="/assets/noor-text.js?v=83" defer></script>
+<script src="/assets/noor-text.js?v=86" defer></script>
 <link rel="stylesheet" href="/assets/noor-rtl.css?v=77"/>
-<script src="/assets/noor-search.js?v=78" defer></script>
-<script src="/sponsor.js?v=83" defer></script>
+<script src="/assets/noor-search.js?v=79" defer></script>
+<script src="/sponsor.js?v=84" defer></script>
 <script src="/assets/noor-anime.js?v=1" defer></script>
 </head>
 <body class="{cls}">
@@ -142,7 +142,7 @@ def page(rec, BRAND):
 <main class="n2-main x-main" id="n2-content" tabindex="-1">
 <div class="x-col">
 <article class="x-card lg-card">
-<img class="x-media lg-pic" src="/assets/atlas/cover-house.webp" alt="" width="900" height="900" decoding="async"/>
+<img class="x-media lg-pic" src="/assets/atlas/path-panorama.webp" alt="" width="1536" height="1024" decoding="async"/>
 <div class="x-cb">
 <p class="lg-name" lang="{wl}" translate="no">{esc(rec["word"])}</p>
 <h1 class="x-title">{esc(rec["h1"])}</h1>

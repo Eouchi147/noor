@@ -98,7 +98,7 @@ html = shell(
     kick="",
     h1="",
     lead="",
-    extra_head='<link rel="stylesheet" href="/assets/journal.css?v=89"/>',
+    extra_head='<link rel="stylesheet" href="/assets/journal.css?v=90"/>',
     css='.rhero{display:none}\nmain{background:#F3F9F8}\nbody{background:#F3F9F8}',
     jsonld=JSONLD,
     main=MAIN,

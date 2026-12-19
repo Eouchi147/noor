@@ -106,7 +106,7 @@ PAGES = [
     "stories/shakur.html", "stories/wadud.html",
 ]
 
-V = "14"  # the shell's cache-buster; must match api/page.js's V and noor-fx.js's V
+V = "16"  # the shell's cache-buster; must match api/page.js's V and noor-fx.js's V
 #  December 2026: Atlas. The head these rooms were given in September painted a
 #  night before any sheet landed and linked the generated night and the
 #  legibility floor over the room's own styles. There is no night now. The

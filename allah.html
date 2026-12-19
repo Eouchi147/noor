@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><!--oldrooms-v1--><style>html,body{background:#EDF5F5;color:#0C323B}#site-header{display:none}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap"/><link rel="stylesheet" href="/assets/noor2.css?v=14"/><link rel="stylesheet" href="/assets/noor2-skin.css?v=14"/><link rel="stylesheet" href="/assets/atlas.css?v=1"/><link rel="stylesheet" href="/assets/atlas-rooms.css?v=1"/>
+<meta charset="utf-8"><!--oldrooms-v1--><style>html,body{background:#EDF5F5;color:#0C323B}#site-header{display:none}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap"/><link rel="stylesheet" href="/assets/noor2.css?v=16"/><link rel="stylesheet" href="/assets/noor2-skin.css?v=16"/><link rel="stylesheet" href="/assets/atlas.css?v=16"/><link rel="stylesheet" href="/assets/atlas-rooms.css?v=16"/>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Ninety-Nine Names · NOOR Codex of Light</title>
 <meta name="description" content="The ninety-nine names of Allah in Arabic and English, the verses that say what He is not, the fourteen names gathered at the end of Surah al-Hashr, Ayat al-Kursi, and the three doors of tawhid.">
@@ -26,7 +26,7 @@
 <meta name="apple-mobile-web-app-title" content="NOOR"/>
 <meta name="twitter:image" content="https://noorcodex.com/assets/brand/og.png"/>
 <meta property="og:image" content="https://noorcodex.com/assets/brand/og.png"/>
-<link rel="stylesheet" href="/assets/tw.css?v=50"/>
+<link rel="stylesheet" href="/assets/tw.css?v=51"/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&amp;family=Amiri:wght@400;700&amp;display=swap">
@@ -113,8 +113,7 @@ h2{
 
 /* ---------------- al-ikhlas ---------------- */
 .ikhlas{
-  background:linear-gradient(180deg,#FFFFFF,#FFFFFF);
-  border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+  background:none;
 }
 .ikhlas-grid{display:grid; gap:3rem; grid-template-columns:1fr; align-items:center}
 @media (min-width:56rem){ .ikhlas-grid{grid-template-columns:1.1fr .9fr; gap:4.5rem} }
@@ -350,8 +349,7 @@ body.reading .draft{opacity:0}
   text-transform:uppercase; color:var(--dim); margin-top:.7rem}
 
 /* ---------- the fourteen ---------- */
-.fourteen{background:linear-gradient(180deg,#FFFFFF,#FFFFFF);
-  border-top:1px solid var(--rule); border-bottom:1px solid var(--rule)}
+.fourteen{background:none}
 .chips{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:2rem}
 .chip{border:1px solid var(--rule); border-radius:2rem; padding:.5rem 1rem; font-size:.9rem;
   background:var(--panel); transition:border-color .3s, background .3s, transform .3s}
@@ -418,7 +416,7 @@ body.reading .draft{opacity:0}
 </head>
 <body>
 
-<script src="/noor-fx.js" defer></script><header id="site-header" hidden><a id="search-toggle" href="/#search" hidden></a><span id="hm-search" hidden></span><noscript><style>#site-header{display:block!important}.n2-top{flex-wrap:wrap}</style><nav class="n2-top" aria-label="Menu"><a class="n2-pill" href="/">Home</a><a class="n2-pill" href="/today">Today</a><a class="n2-pill" href="/light">The Lights</a><a class="n2-pill" href="/verses">The Verses</a><a class="n2-pill" href="/#search">Search</a></nav></noscript></header>
+<script src="/noor-fx.js?v=16" defer></script><header id="site-header" hidden><a id="search-toggle" href="/#search" hidden></a><span id="hm-search" hidden></span><noscript><style>#site-header{display:block!important}.n2-top{flex-wrap:wrap}</style><nav class="n2-top" aria-label="Menu"><a class="n2-pill" href="/">Home</a><a class="n2-pill" href="/today">Today</a><a class="n2-pill" href="/light">The Lights</a><a class="n2-pill" href="/verses">The Verses</a><a class="n2-pill" href="/#search">Search</a></nav></noscript></header>
 
 
 
@@ -550,7 +548,7 @@ body.reading .draft{opacity:0}
   </div>
 </section>
 
-<section style="background:linear-gradient(180deg,transparent,#FFFFFF)">
+<section>
   <div class="wrap">
     <p class="eyebrow">Tawhid &middot; The three doors</p>
     <h2>One, in three ways of saying it</h2>
@@ -1438,6 +1436,6 @@ const HASHR_NAMES = ["Ar-Rahman","Ar-Raheem","Al-Malik","Al-Quddus","As-Salam","
 
 
 <script src="/assets/noor-overrides.js?v=1" defer></script>
-<script src="/assets/noor-dials.js?v=109" defer></script>
+<script src="/assets/noor-dials.js?v=112" defer></script>
 </body>
 </html>

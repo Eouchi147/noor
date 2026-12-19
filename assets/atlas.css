@@ -248,7 +248,7 @@ p.x-ar-title{line-height:1.9;margin-top:.4rem}
 
 /* ---- a language's front door: one content card, the rooms as one list ---- */
 .lg-card{margin-top:12px}
-.lg-pic{aspect-ratio:16/9;object-position:50% 80%}
+.lg-pic{aspect-ratio:16/9;object-position:50% 55%}
 .lg-name{margin:0;font:700 2.5rem/1.75 var(--ar);color:var(--teal);padding-top:.1em;unicode-bidi:isolate}
 .lg-name[lang=zh],.lg-name[lang=ja],.lg-name[lang=ko]{font-family:var(--sans);font-weight:600;line-height:1.4;font-size:2.5rem}
 .lg-card .x-title{margin:2px 0 4px;font-size:1.75rem}

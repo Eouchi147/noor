@@ -74,21 +74,21 @@ HEAD = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="{p}assets/tw.css?v=50"/>
+<link rel="stylesheet" href="{p}assets/tw.css?v=51"/>
 <script src="{p}noor-fx.js" defer></script>
 <script src="{p}noor-ink.js" defer></script>
 <script src="/assets/noor-anime.js?v=1" defer></script>
-<link rel="stylesheet" href="/assets/noor-ramadan.css?v=1"/>
-<link rel="stylesheet" href="/assets/figfit.css?v=106"/>
+<link rel="stylesheet" href="/assets/noor-ramadan.css?v=2"/>
+<link rel="stylesheet" href="/assets/figfit.css?v=107"/>
 <script src="/assets/figfit.js?v=106" defer></script>
-<script src="/assets/noor-dials.js?v=109" defer></script>
+<script src="/assets/noor-dials.js?v=112" defer></script>
 <link rel="stylesheet" href="/assets/noor-rtl.css?v=77"/>
 <script src="/assets/noor-hijri.js?v=1" defer></script>
 <script src="/assets/noor-ramadan.js?v=1" defer></script>
 <script src="/assets/noor-overrides.js?v=1" defer></script>
-<script src="/assets/noor-text.js?v=83" defer></script>
-<script src="/assets/noor-search.js?v=78" defer></script>
-<script src="/sponsor.js" defer></script>
+<script src="/assets/noor-text.js?v=86" defer></script>
+<script src="/assets/noor-search.js?v=79" defer></script>
+<script src="/sponsor.js?v=84" defer></script>
 {jsonld}
 <style>html{{-webkit-text-size-adjust:100%}}html,body{{overflow-x:clip}}*{{-webkit-tap-highlight-color:transparent}}a,button{{touch-action:manipulation}}</style>
 <style>{roomcss}{css}</style>

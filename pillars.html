@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<meta charset="UTF-8"/><!--oldrooms-v1--><style>html,body{background:#EDF5F5;color:#0C323B}#site-header{display:none}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap"/><link rel="stylesheet" href="/assets/noor2.css?v=14"/><link rel="stylesheet" href="/assets/noor2-skin.css?v=14"/><link rel="stylesheet" href="/assets/atlas.css?v=1"/><link rel="stylesheet" href="/assets/atlas-rooms.css?v=1"/>
+<meta charset="UTF-8"/><!--oldrooms-v1--><style>html,body{background:#EDF5F5;color:#0C323B}#site-header{display:none}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap"/><link rel="stylesheet" href="/assets/noor2.css?v=16"/><link rel="stylesheet" href="/assets/noor2-skin.css?v=16"/><link rel="stylesheet" href="/assets/atlas.css?v=16"/><link rel="stylesheet" href="/assets/atlas-rooms.css?v=16"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <meta name="description" content="The Five Pillars of Islam, illuminated: Shahada, Salah, Zakat, Sawm and Hajj with animated infographics, every claim sourced from the Qur'an (with recitation) and authentic Hadith."/>
 <meta property="og:type" content="website"/>
@@ -27,10 +27,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="assets/tw.css?v=50"/>
-<script src="noor-fx.js" defer></script>
-<script src="noor-ink.js" defer></script>
-<script src="sponsor.js" defer></script>
+<link rel="stylesheet" href="assets/tw.css?v=51"/>
+<script src="noor-fx.js?v=16" defer></script>
+<script src="noor-ink.js?v=2" defer></script>
+<script src="sponsor.js?v=84" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The Five Pillars of Islam","url":"https://noorcodex.com/pillars","inLanguage":"en","about":["Shahada","Salah","Zakat","Sawm","Hajj"],"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"NOOR · Codex of Light","url":"https://noorcodex.com"},"author":{"@type":"Organization","name":"NOOR Codex of Light","url":"https://noorcodex.com"},"image":"https://noorcodex.com/assets/brand/og.png"}</script>
 <style>html{-webkit-text-size-adjust:100%}html,body{overflow-x:clip}*{-webkit-tap-highlight-color:transparent}a,button,[role="button"]{touch-action:manipulation}</style>
 <style>
@@ -40,7 +40,7 @@ body{background:transparent;color:var(--ink);font-family:DM Sans,system-ui,sans-
 .wrap{max-width:64rem;margin:0 auto;padding:0 1rem}
 /* ---------- hero: the house rises ---------- */
 #phero{position:relative;overflow:hidden;background:linear-gradient(178deg,#FFFFFF,#FFFFFF 55%,#F3F9F8 100%);color:#0C323B}
-#phero .rays{position:absolute;inset:-15%;background:radial-gradient(ellipse 55% 42% at 50% 0%,rgba(0,104,99,0.16),transparent 65%),radial-gradient(ellipse 40% 30% at 15% 15%,rgba(51,80,124,.35),transparent 70%);pointer-events:none}
+#phero .rays{position:absolute;inset:-15%;background:radial-gradient(ellipse 55% 42% at 50% 0%,rgba(0,104,99,0.16),transparent 65%),radial-gradient(ellipse 40% 30% at 15% 15%,rgba(0,104,99,.12),transparent 70%);pointer-events:none}
 .shimmer{background:linear-gradient(100deg,#006863 15%,#0C323B 50%,#006863 85%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 7s linear infinite}
 @keyframes shim{to{background-position:-200% 0}}
 .house{max-width:24rem;margin:2rem auto 0;position:relative}
@@ -48,10 +48,10 @@ body{background:transparent;color:var(--ink);font-family:DM Sans,system-ui,sans-
 @keyframes beam{to{opacity:1;transform:translateY(0)}}
 .roofword{position:absolute;top:-1.9rem;left:0;right:0;text-align:center;font-family:Amiri,serif;color:#006863;font-size:1.35rem;opacity:0;animation:beam 1s ease-out 2.7s forwards}
 .cols{display:grid;grid-template-columns:repeat(5,1fr);gap:.55rem;margin-top:.55rem}
-.col{position:relative;height:7.2rem;border-radius:12px 12px 8px 8px;background:linear-gradient(180deg,rgba(0,104,99,0.9),rgba(0,104,99,0.75));box-shadow:inset 0 0 18px rgba(0,104,99,0.3),0 10px 24px rgba(12,50,59,0.3);transform-origin:bottom;transform:scaleY(0);animation:rise .7s cubic-bezier(.34,1.3,.5,1) forwards;display:flex;align-items:flex-end;justify-content:center;padding-bottom:.5rem}
+.col{position:relative;height:7.2rem;border-radius:12px 12px 8px 8px;background:linear-gradient(180deg,#FFFFFF,#BAE6DE);border:1.5px solid #006863;box-shadow:0 1px 2px rgba(12,50,59,.06),0 10px 28px -16px rgba(12,50,59,.28);transform-origin:bottom;transform:scaleY(0);animation:rise .7s cubic-bezier(.34,1.3,.5,1) forwards;display:flex;align-items:flex-end;justify-content:center;padding-bottom:.5rem}
 .col:nth-child(1){animation-delay:.2s}.col:nth-child(2){animation-delay:.65s}.col:nth-child(3){animation-delay:1.1s}.col:nth-child(4){animation-delay:1.55s}.col:nth-child(5){animation-delay:2s}
 @keyframes rise{to{transform:scaleY(1)}}
-/* The five names are cut into five gold columns, so they are cut in dark ink.
+/* The five names are written on five mint columns with a teal edge, in ink.
    The generated night sheet lifted them to #FFFEF7 -- `.n2-night .n2-room
    [data-room="pillars"] .col b`, four classes against this rule's one, loaded
    after the room -- because it reads a room's inks and turns them over for the
@@ -99,7 +99,7 @@ section.pillar{padding:3rem 0 .6rem}
 @keyframes coinin{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.coin{animation:none;opacity:1}}
 .zwheel{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-top:.8rem}
-.zcat{display:flex;gap:.5rem;align-items:center;background:#fff;border:1px solid rgba(51,80,124,.25);border-radius:12px;padding:.45rem .6rem;font-size:.7rem;color:rgba(12,50,59,0.75);line-height:1.4}
+.zcat{display:flex;gap:.5rem;align-items:center;background:#fff;border:1px solid rgba(0,104,99,.18);border-radius:12px;padding:.45rem .6rem;font-size:.7rem;color:rgba(12,50,59,0.75);line-height:1.4}
 .zcat .d{width:.55rem;height:.55rem;border-radius:50%;background:var(--lapis);flex:none}
 .zcalc{background:linear-gradient(90deg,rgba(0,104,99,0.12),rgba(0,104,99,0.06));border:1px solid rgba(0,104,99,0.4);border-radius:16px;padding:.9rem 1rem;margin-top:.9rem}
 .zcalc label{font-size:.72rem;font-weight:700;color:#006863}
@@ -152,11 +152,11 @@ section.pillar{padding:3rem 0 .6rem}
 .mnav a{flex:0 0 auto;scroll-snap-align:center;white-space:nowrap}
 </style>
 <script src="/assets/noor-overrides.js?v=1" defer></script>
-<script src="/assets/noor-text.js?v=83" defer></script>
+<script src="/assets/noor-text.js?v=86" defer></script>
 <link rel="stylesheet" href="/assets/noor-rtl.css?v=77"/>
-  <link rel="stylesheet" href="/assets/figfit.css?v=106"/>
+  <link rel="stylesheet" href="/assets/figfit.css?v=107"/>
   <script src="/assets/figfit.js?v=106" defer></script>
-  <script src="/assets/noor-dials.js?v=109" defer></script>
+  <script src="/assets/noor-dials.js?v=112" defer></script>
 <script src="/assets/noor-anime.js?v=1" defer></script>
 
 </head>

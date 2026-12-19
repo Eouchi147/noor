@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <meta name="description" content="A memory game for children: listen to four dhikr medallions, then tap them back in the growing order you heard."/>
-<meta name="theme-color" content="#0d1b45">
+<meta name="theme-color" content="#BFE3FA">
 <title>Echo of Light · Little Codex</title>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="NOOR · Codex of Light"/>
@@ -18,16 +18,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/noor2.css?v=15">
-<link rel="stylesheet" href="/assets/kids-engine.css?v=2">
-<script src="/assets/kids-engine.js?v=2"></script>
+<link rel="stylesheet" href="/assets/noor2.css?v=16">
+<link rel="stylesheet" href="/assets/kids-engine.css?v=3">
+<script src="/assets/kids-engine.js?v=3"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--parchment:#FFFFFF;--ink:#0C323B;--gold:#006863;--gold-hi:#006863;--gold-dk:#006863;--lapis:#1E3A8A;--deep:#0C323B;--accent:#e879f9;--head:"DM Sans",system-ui,sans-serif}
 html{overflow-x:hidden}
 body{min-height:100svh;display:flex;flex-direction:column;overflow-x:hidden;font-family:DM Sans,system-ui,sans-serif;color:var(--ink);background:#FFFFFF}
 /* ---------- the night sky: far stars, near stars, a glowing moon, a horizon ---------- */
-.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:linear-gradient(178deg,#FFFFFF 0%,#FFFFFF 34%,#F3F9F8 72%,#2d4fb3 100%)}
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:linear-gradient(178deg,#FFFFFF 0%,#FFFFFF 34%,#F3F9F8 72%,#A2C5EC 100%)}
 .sky::before{content:"";position:absolute;left:50%;top:30%;width:120vmax;height:120vmax;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(0,104,99,0.16) 0%,rgba(0,104,99,0.06) 22%,rgba(0,0,0,0) 46%)}
 .layer{position:absolute;inset:0}
 .layer.near{animation:drift 70s ease-in-out infinite alternate}
@@ -52,7 +52,7 @@ body{min-height:100svh;display:flex;flex-direction:column;overflow-x:hidden;font
 .chip{font-family:var(--head);font-size:12px;font-weight:600;letter-spacing:.03em;padding:3px 10px;border-radius:999px;border:1px solid rgba(0,104,99,0.55);color:#005854;background:rgba(0,104,99,0.16);white-space:nowrap;box-shadow:inset 0 1px 0 rgba(12,50,59,0.3)}
 .chip.done{border-color:rgba(12,50,59,0.35);color:#0C323B;background:rgba(52,211,153,.22)}
 /* ---------- the stage ---------- */
-main{position:relative;z-index:1;flex:0 0 auto;display:flex;justify-content:center;align-items:flex-start;padding:4px 12px 12px}
+main{position:relative;z-index:1;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:4px 12px 12px}
 .stage{position:relative;width:min(560px,100%);background:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 100%);border:3px solid var(--gold);border-radius:24px;padding:12px clamp(10px,3.4vw,20px) 16px;box-shadow:0 22px 60px rgba(12,50,59,0.3),0 0 0 1px rgba(0,104,99,0.3),0 0 44px rgba(0,104,99,0.14),inset 0 1px 0 rgba(12,50,59,0.3);overflow:hidden}
 .stage::before{content:"";position:absolute;inset:4px;border:1px solid rgba(0,104,99,0.7);border-radius:18px;pointer-events:none;z-index:4}
 .runner{position:absolute;left:6px;top:6px;width:calc(100% - 12px);height:calc(100% - 12px);pointer-events:none;z-index:4;overflow:visible;opacity:0}
@@ -78,9 +78,9 @@ main{position:relative;z-index:1;flex:0 0 auto;display:flex;justify-content:cent
 .beadFill{position:absolute;left:8%;right:8%;top:50%;height:3px;margin-top:-1px;border-radius:2px;background:#006863;box-shadow:0 0 8px rgba(232,121,249,.6);transform:scaleX(0);transform-origin:left center;z-index:0}
 html[dir="rtl"] .beadFill{transform-origin:right center}
 .bead{position:relative;z-index:1;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#F3F9F8 60%,#BAE6DE);border:1.5px solid #006863;box-shadow:inset 0 1px 0 rgba(12,50,59,0.3),0 1px 2px rgba(0,104,99,0.25)}
-.bead.on{background:radial-gradient(circle at 35% 30%,#F3F9F8,var(--accent) 62%,#a63bbc);border-color:#cf6fdf;box-shadow:0 0 10px rgba(232,121,249,.65),inset 0 1px 0 rgba(12,50,59,0.3);animation:bpop .5s cubic-bezier(.34,1.56,.64,1)}
+.bead.on{background:radial-gradient(circle at 35% 30%,#F3F9F8,var(--accent) 62%,#BAC1EE);border-color:#cf6fdf;box-shadow:0 0 10px rgba(232,121,249,.65),inset 0 1px 0 rgba(12,50,59,0.3);animation:bpop .5s cubic-bezier(.34,1.56,.64,1)}
 .bead.on.lap1{background:radial-gradient(circle at 35% 30%,#FFFFFF,var(--gold-hi) 60%,#006863);border-color:#006863;box-shadow:0 0 10px rgba(0,104,99,0.3),inset 0 1px 0 rgba(12,50,59,0.3)}
-.bead.on.lap2{background:radial-gradient(circle at 35% 30%,#FFFFFF,#34d399 60%,#0f9d6a);border-color:#10b981;box-shadow:0 0 10px rgba(52,211,153,.7),inset 0 1px 0 rgba(12,50,59,0.3)}
+.bead.on.lap2{background:radial-gradient(circle at 35% 30%,#FFFFFF,#34d399 60%,#9CD5DD);border-color:#10b981;box-shadow:0 0 10px rgba(52,211,153,.7),inset 0 1px 0 rgba(12,50,59,0.3)}
 .bead.on.lap3{background:radial-gradient(circle at 35% 30%,#F3F9F8,#60a5fa 60%,#F3F9F8);border-color:#3b82f6;box-shadow:0 0 10px rgba(96,165,250,.7),inset 0 1px 0 rgba(12,50,59,0.3)}
 @keyframes bpop{0%{transform:scale(.4)}55%{transform:scale(1.45)}100%{transform:scale(1)}}
 .msg{min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:16px;font-weight:600;color:#006863;padding:2px 6px;line-height:1.4}
@@ -206,14 +206,14 @@ html[dir="rtl"] .beadFill{transform-origin:right center}
 </style>
 <style>html{-webkit-text-size-adjust:100%}html,body{overflow-x:clip}*{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}img,svg{-webkit-user-drag:none}a,button,[role="button"]{touch-action:manipulation}</style>
 <link rel="canonical" href="https://noorcodex.com/kids/echo"/>
-<link rel="stylesheet" href="/assets/noor-ramadan.css?v=1"/>
+<link rel="stylesheet" href="/assets/noor-ramadan.css?v=2"/>
 <script src="/assets/noor-hijri.js?v=1" defer></script>
 <script src="/assets/noor-ramadan.js?v=1" defer></script>
 <script src="/assets/noor-overrides.js?v=1" defer></script>
-<script src="/assets/noor-text.js?v=83" defer></script>
+<script src="/assets/noor-text.js?v=86" defer></script>
 <link rel="stylesheet" href="/assets/noor-rtl.css?v=77"/>
-<script src="/assets/noor-search.js?v=78" defer></script>
-  <link rel="stylesheet" href="/assets/figfit.css?v=106"/>
+<script src="/assets/noor-search.js?v=79" defer></script>
+  <link rel="stylesheet" href="/assets/figfit.css?v=107"/>
   <script src="/assets/figfit.js?v=106" defer></script>
 <script src="/assets/noor-anime.js?v=1" defer></script>
 <style id="kids-skin">h1,.title{font-family:"DM Sans",DM Sans,system-ui,sans-serif;letter-spacing:-.005em}h1 .ar,h1 .font-amiri,h1 [lang="ar"]{font-family:Amiri,serif}</style>
@@ -223,7 +223,7 @@ html[dir="rtl"] .beadFill{transform-origin:right center}
 <defs>
 <linearGradient id="moonG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7E39B"/><stop offset="1" stop-color="#C9A227"/></linearGradient>
 <radialGradient id="cresG" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#FFF6D2"/><stop offset="1" stop-color="#E9C86A"/></radialGradient>
-<linearGradient id="hillG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16307a"/><stop offset="1" stop-color="#0a1440"/></linearGradient>
+<linearGradient id="hillG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9DBFE0"/><stop offset="1" stop-color="#9BBAD5"/></linearGradient>
 <radialGradient id="mdA" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFF6D2"/><stop offset=".55" stop-color="#E9C86A"/><stop offset="1" stop-color="#A8861F"/></radialGradient>
 <linearGradient id="mdR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e879f9"/><stop offset="1" stop-color="#a63bbc"/></linearGradient>
 <symbol id="medalSym" viewBox="0 0 64 64">
@@ -240,14 +240,15 @@ html[dir="rtl"] .beadFill{transform-origin:right center}
 <div class="layer far" id="far"></div>
 <div class="layer near" id="near"></div>
 <div class="moonWrap"><svg class="cres" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="url(#cresG)"/></svg></div>
-<svg class="hills" viewBox="0 0 400 90" preserveAspectRatio="none"><path d="M0 40Q60 26 120 36T240 34T400 38V90H0Z" fill="url(#hillG)"/><path d="M0 40Q60 26 120 36T240 34T400 38" fill="none" stroke="rgba(233,200,106,.4)" stroke-width="1.2"/><path d="M0 64Q80 54 160 62T400 58V90H0Z" fill="#070f2e"/></svg>
-<svg class="mosque" viewBox="0 0 240 90" preserveAspectRatio="xMidYMax meet"><g fill="#0a1440"><rect x="70" y="56" width="100" height="34" rx="2"/><path d="M120 22a30 30 0 0 1 30 30v6H90v-6a30 30 0 0 1 30-30z"/><path d="M118 20l2-8 2 8z"/><path d="M40 60a12 12 0 0 1 24 0v6H40z"/><path d="M176 60a12 12 0 0 1 24 0v6h-24z"/><rect x="18" y="34" width="8" height="56" rx="2"/><path d="M14 34h16l-8-12z"/><rect x="214" y="34" width="8" height="56" rx="2"/><path d="M210 34h16l-8-12z"/><rect x="0" y="66" width="240" height="24"/></g><g fill="#E9C86A" opacity=".85"><path d="M120.5 6.5a4 4 0 1 1-3.9-3.9a3.2 3.2 0 0 0 3.9 3.9z"/></g></svg>
+<svg class="hills" viewBox="0 0 400 90" preserveAspectRatio="none"><path d="M0 40Q60 26 120 36T240 34T400 38V90H0Z" fill="url(#hillG)"/><path d="M0 40Q60 26 120 36T240 34T400 38" fill="none" stroke="rgba(233,200,106,.4)" stroke-width="1.2"/><path d="M0 64Q80 54 160 62T400 58V90H0Z" fill="#9AB9D1"/></svg>
+<svg class="mosque" viewBox="0 0 240 90" preserveAspectRatio="xMidYMax meet"><g fill="#9BBAD5"><rect x="70" y="56" width="100" height="34" rx="2"/><path d="M120 22a30 30 0 0 1 30 30v6H90v-6a30 30 0 0 1 30-30z"/><path d="M118 20l2-8 2 8z"/><path d="M40 60a12 12 0 0 1 24 0v6H40z"/><path d="M176 60a12 12 0 0 1 24 0v6h-24z"/><rect x="18" y="34" width="8" height="56" rx="2"/><path d="M14 34h16l-8-12z"/><rect x="214" y="34" width="8" height="56" rx="2"/><path d="M210 34h16l-8-12z"/><rect x="0" y="66" width="240" height="24"/></g><g fill="#E9C86A" opacity=".85"><path d="M120.5 6.5a4 4 0 1 1-3.9-3.9a3.2 3.2 0 0 0 3.9 3.9z"/></g></svg>
 </div>
 <header class="bar">
 <a class="back" href="/kids">☾ Little Codex</a>
 <span class="twrap"><span class="gtitle">Echo of Light</span><span class="chip done" id="doneChip" hidden>✓ completed</span></span>
 </header>
 <main>
+<img class="kx-tile" src="/assets/atlas/kids-echo.webp" width="640" height="640" alt="" decoding="async"/>
 <section class="stage" id="stage" aria-label="Echo of Light game">
 <svg class="runner" id="runner" aria-hidden="true" focusable="false"><rect class="soft" x="0" y="0" width="100%" height="100%" rx="20" pathLength="100"/><rect class="hard" x="0" y="0" width="100%" height="100%" rx="20" pathLength="100"/></svg>
 <div class="status">

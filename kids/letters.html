@@ -13,7 +13,7 @@
 <meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:image" content="https://noorcodex.com/assets/brand/og.png"/>
-<meta name="theme-color" content="#0d1633"/>
+<meta name="theme-color" content="#BFE3FA"/>
 <link rel="icon" type="image/svg+xml" href="/assets/brand/mark.svg"/>
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/brand/mark-64.png"/>
 <link rel="apple-touch-icon" href="/assets/brand/mark-180.png"/>
@@ -27,10 +27,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-<script src="/noor-fx.js" defer></script>
-<link rel="stylesheet" href="/assets/noor2.css?v=15">
-<link rel="stylesheet" href="/assets/kids-engine.css?v=2">
-<script src="/assets/kids-engine.js?v=2"></script>
+<script src="/noor-fx.js?v=16" defer></script>
+<link rel="stylesheet" href="/assets/noor2.css?v=16">
+<link rel="stylesheet" href="/assets/kids-engine.css?v=3">
+<script src="/assets/kids-engine.js?v=3"></script>
 <style>
 :root{--night:#0C323B;--night2:#1e3a8a;--gold:#006863;--goldd:#006863;--gold-dk:#006863;--parchment:#FFFFFF;--ink:#0C323B;--leaf:#3fb37c;--leafd:#1c6a4a;--fredoka:"DM Sans",system-ui,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -98,10 +98,10 @@ h1{font-family:var(--fredoka);font-weight:700;font-size:clamp(32px,9vw,44px);lin
 .gsay{min-height:1.35em;margin:8px 0 0;text-align:center;font-family:var(--fredoka);font-size:15px;font-weight:600;line-height:1.35;color:#006863}
 /* ---------- the garden grid ---------- */
 #garden{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;direction:rtl;margin-top:12px}
-.bud{position:relative;min-height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 4px;border-radius:18px;cursor:pointer;background:linear-gradient(155deg,#3a5fc2 0%,#F3F9F8 55%,#F3F9F8 100%);border:2px solid rgba(0,104,99,0.4);box-shadow:inset 0 1px 0 rgba(12,50,59,0.3),0 5px 0 #0c1a45,0 8px 14px rgba(12,50,59,0.3);transition:transform .25s cubic-bezier(.34,1.56,.64,1),border-color .25s,box-shadow .25s,background .3s;animation:grow .55s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(var(--d)*28ms)}
+.bud{position:relative;min-height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 4px;border-radius:18px;cursor:pointer;background:linear-gradient(155deg,#A4C9EF 0%,#F3F9F8 55%,#F3F9F8 100%);border:2px solid rgba(0,104,99,0.4);box-shadow:inset 0 1px 0 rgba(12,50,59,0.3),0 5px 0 #9BBBD6,0 8px 14px rgba(12,50,59,0.3);transition:transform .25s cubic-bezier(.34,1.56,.64,1),border-color .25s,box-shadow .25s,background .3s;animation:grow .55s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(var(--d)*28ms)}
 @keyframes grow{0%{opacity:0;transform:translateY(16px) scale(.7)}100%{opacity:1;transform:none}}
 .bud:hover{transform:translateY(-3px)}
-.bud:active{box-shadow:inset 0 1px 0 rgba(12,50,59,0.3),0 1px 0 #0c1a45,0 3px 8px rgba(12,50,59,0.3)}
+.bud:active{box-shadow:inset 0 1px 0 rgba(12,50,59,0.3),0 1px 0 #9BBBD6,0 3px 8px rgba(12,50,59,0.3)}
 .bud .g{font-family:Amiri,serif;font-size:2.2rem;line-height:1.15;color:#0C323B;text-shadow:0 2px 6px rgba(12,50,59,0.3)}
 .bud .e{font-size:1.1rem;line-height:1;filter:grayscale(1);opacity:.42;transition:filter .4s,opacity .4s}
 .bud .e svg{display:block}
@@ -192,13 +192,13 @@ h1{font-family:var(--fredoka);font-weight:700;font-size:clamp(32px,9vw,44px);lin
 #gprompt .te svg{display:block}
 #gprompt .thint{font-family:Amiri,serif;font-size:2.4rem;line-height:1.1;color:#0C323B;background:#fff;border:2px dashed rgba(0,104,99,0.6);border-radius:14px;padding:2px 16px}
 #gbubbles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:22rem;margin:8px auto 0}
-.gb{aspect-ratio:1;border-radius:50%;border:2.5px solid rgba(0,104,99,0.5);padding:0;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,0.7),transparent 46%),linear-gradient(155deg,#3a5fc2,#F3F9F8 60%,#F3F9F8);color:#FFFFFF;font-family:Amiri,serif;font-size:2.6rem;line-height:1;display:grid;place-items:center;cursor:pointer;text-shadow:0 2px 6px rgba(12,50,59,0.3);box-shadow:inset 0 1px 0 rgba(12,50,59,0.3),0 6px 0 #0c1a45,0 10px 16px rgba(12,50,59,0.3);transition:box-shadow .15s,border-color .2s,opacity .3s,background .3s;animation:deal .5s cubic-bezier(.34,1.56,.64,1) backwards,bob 4s ease-in-out infinite;animation-delay:calc(var(--d)*60ms),calc(.55s + var(--d)*60ms)}
+.gb{aspect-ratio:1;border-radius:50%;border:2.5px solid rgba(0,104,99,0.5);padding:0;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,0.7),transparent 46%),linear-gradient(155deg,#A4C9EF,#F3F9F8 60%,#F3F9F8);color:#FFFFFF;font-family:Amiri,serif;font-size:2.6rem;line-height:1;display:grid;place-items:center;cursor:pointer;text-shadow:0 2px 6px rgba(12,50,59,0.3);box-shadow:inset 0 1px 0 rgba(12,50,59,0.3),0 6px 0 #9BBBD6,0 10px 16px rgba(12,50,59,0.3);transition:box-shadow .15s,border-color .2s,opacity .3s,background .3s;animation:deal .5s cubic-bezier(.34,1.56,.64,1) backwards,bob 4s ease-in-out infinite;animation-delay:calc(var(--d)*60ms),calc(.55s + var(--d)*60ms)}
 .gb:nth-child(2n){animation-duration:.5s,4.7s}
 .gb:nth-child(3n){animation-duration:.5s,3.6s}
 @keyframes deal{0%{opacity:0;transform:translateY(18px) scale(.7)}60%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-.gb:active{box-shadow:inset 0 1px 0 rgba(12,50,59,0.3),0 1px 0 #0c1a45}
-.gb.right{animation:none;transform:scale(1.12);background:radial-gradient(circle at 32% 26%,rgba(255,255,255,0.7),transparent 46%),linear-gradient(155deg,#5ccf8f,#1f8a55 60%,#146b41);border-color:#a7f3c7;box-shadow:inset 0 1px 0 rgba(12,50,59,0.3),0 6px 0 #0d4a2c,0 0 26px rgba(127,216,138,.7)}
+.gb:active{box-shadow:inset 0 1px 0 rgba(12,50,59,0.3),0 1px 0 #9BBBD6}
+.gb.right{animation:none;transform:scale(1.12);background:radial-gradient(circle at 32% 26%,rgba(255,255,255,0.7),transparent 46%),linear-gradient(155deg,#5ccf8f,#9FD1D9 60%,#9DCBD5);border-color:#a7f3c7;box-shadow:inset 0 1px 0 rgba(12,50,59,0.3),0 6px 0 #9BC4D1,0 0 26px rgba(127,216,138,.7)}
 .gb.miss{animation:none;opacity:.45;transform:scale(.92);border-color:rgba(216,127,127,.7);cursor:default}
 .gsay.dark{color:#006863;margin-top:10px;text-shadow:0 1px 0 rgba(12,50,59,0.3)}
 #gend{position:relative;margin-top:8px;padding:18px 14px 16px;border-radius:22px;border:3px solid var(--goldd);background:linear-gradient(170deg,#FFFFFF,#F3F9F8);color:var(--ink);text-align:center;box-shadow:0 20px 48px rgba(12,50,59,0.3),inset 0 1px 0 #0C323B4C}
@@ -231,13 +231,13 @@ footer{position:relative;z-index:1;width:min(100%,560px);margin:0 auto;padding:6
 .bud,.gb,.bc .yay,.spk,.rbtn,.btn{transition:none}
 }
 </style>
-<link rel="stylesheet" href="/assets/noor-ramadan.css?v=1"/>
+<link rel="stylesheet" href="/assets/noor-ramadan.css?v=2"/>
 <script src="/assets/noor-hijri.js?v=1" defer></script>
 <script src="/assets/noor-ramadan.js?v=1" defer></script>
 <script src="/assets/noor-overrides.js?v=1" defer></script>
-<script src="/assets/noor-text.js?v=83" defer></script>
+<script src="/assets/noor-text.js?v=86" defer></script>
 <link rel="stylesheet" href="/assets/noor-rtl.css?v=77"/>
-<script src="/assets/noor-search.js?v=78" defer></script>
+<script src="/assets/noor-search.js?v=79" defer></script>
 <script src="/assets/noor-anime.js?v=1" defer></script>
 <style id="kids-skin">h1,.title{font-family:"DM Sans",DM Sans,system-ui,sans-serif;letter-spacing:-.005em}h1 .ar,h1 .font-amiri,h1 [lang="ar"]{font-family:Amiri,serif}</style>
 </head>
@@ -255,6 +255,7 @@ footer{position:relative;z-index:1;width:min(100%,560px);margin:0 auto;padding:6
 </header>
 <main data-no-anime>
 <div class="hero">
+<img class="kx-tile" src="/assets/atlas/kids-letters.webp" width="640" height="640" alt="" decoding="async"/>
 <h1>The Letter Garden</h1>
 <p class="sub">Twenty-eight Arabic letters live in this garden. Tap a letter to meet its animal or treasure, hear the teacher say it, collect them all, then play Find the Letter!</p>
 <p class="fact">Every ayah of the Qur'an is written with these twenty-eight letters.</p>
@@ -272,10 +273,10 @@ footer{position:relative;z-index:1;width:min(100%,560px);margin:0 auto;padding:6
 <svg class="scn" id="scn" viewBox="0 0 360 170" aria-hidden="true">
 <defs>
 <clipPath id="scnClip"><rect x="0" y="0" width="360" height="170" rx="12"/></clipPath>
-<linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07102b"/><stop offset=".55" stop-color="#16307e"/><stop offset="1" stop-color="#2a56b8"/></linearGradient>
+<linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9AB9D1"/><stop offset=".55" stop-color="#9DBFE1"/><stop offset="1" stop-color="#2a56b8"/></linearGradient>
 <radialGradient id="g-moon" cx="298" cy="40" r="72" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E9C86A" stop-opacity=".42"/><stop offset=".45" stop-color="#E9C86A" stop-opacity=".1"/><stop offset="1" stop-color="#E9C86A" stop-opacity="0"/></radialGradient>
 <mask id="moonM"><circle cx="298" cy="40" r="15" fill="#fff"/><circle cx="305" cy="34" r="13" fill="#000"/></mask>
-<linearGradient id="g-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5f7a"/><stop offset="1" stop-color="#143b57"/></linearGradient>
+<linearGradient id="g-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5f7a"/><stop offset="1" stop-color="#9DC1D9"/></linearGradient>
 <linearGradient id="g-mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8f6a"/><stop offset="1" stop-color="#1b5a47"/></linearGradient>
 <linearGradient id="g-near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb37c"/><stop offset="1" stop-color="#1c6a4a"/></linearGradient>
 <linearGradient id="g-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b6a4c"/><stop offset="1" stop-color="#0e3b2c"/></linearGradient>
@@ -358,7 +359,7 @@ footer{position:relative;z-index:1;width:min(100%,560px);margin:0 auto;padding:6
 <p class="gsay dark" id="ggsay" aria-live="polite"></p>
 <div id="gbubbles"></div>
 <div id="gend" hidden>
-<svg class="cup" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#1E3A8A" stroke="#E9C86A" stroke-width="3"/><circle cx="32" cy="32" r="23" fill="none" stroke="#E9C86A" stroke-opacity=".35" stroke-width="1"/><path d="M32 12l6 12.4 13.6 2-9.8 9.6 2.3 13.6L32 43.2l-12.1 6.4 2.3-13.6-9.8-9.6 13.6-2z" fill="#E9C86A" stroke="#C9A227" stroke-width="1.2" stroke-linejoin="round"/></svg>
+<svg class="cup" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#9FC1E4" stroke="#E9C86A" stroke-width="3"/><circle cx="32" cy="32" r="23" fill="none" stroke="#E9C86A" stroke-opacity=".35" stroke-width="1"/><path d="M32 12l6 12.4 13.6 2-9.8 9.6 2.3 13.6L32 43.2l-12.1 6.4 2.3-13.6-9.8-9.6 13.6-2z" fill="#E9C86A" stroke="#C9A227" stroke-width="1.2" stroke-linejoin="round"/></svg>
 <h3 id="gend-t"><span id="gt-perfect" hidden>Perfect! Star gardener!</span><span id="gt-good" hidden>Wonderful! The garden is so bright!</span><span id="gt-ok" hidden>You found them all!</span></h3>
 <p id="gend-p"><span id="gp-perfect" hidden>Every letter found on the first try! The whole garden is glowing because of you.</span><span id="gp-good" hidden>Play again and see if you can catch every star on the first try.</span><span id="gp-ok" hidden>Visit the letters in the garden, listen to the teacher, then come back for more stars!</span></p>
 <p class="cnt">First-try stars: <b id="gend-n">0</b> of 8</p>

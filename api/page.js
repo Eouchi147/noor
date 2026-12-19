@@ -39,7 +39,7 @@ import { manifestHost } from "./_reels.js";
 
 const SITE = "https://noorcodex.com";
 const OG_DEFAULT = SITE + "/assets/brand/og.png";
-const V = "15";                                 /* the shell's cache-buster (noor2.css, noor2.js, atlas.css); batch C raised it from 14 */
+const V = "16";                                 /* the shell's cache-buster (noor2.css, noor2.js, atlas.css); batch C raised it from 14 to 15, the cache alignment to 16 */
 const CACHE = "public, s-maxage=86400, stale-while-revalidate=604800";
 const API = "https://api.alquran.cloud/v1";
 const MANIFEST_URL = SITE + "/reels/index.json";
@@ -673,9 +673,9 @@ ${o.noindex ? '<meta name="robots" content="noindex"/>' : ""}<meta name="theme-c
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&family=DM+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap"/>
 <link rel="stylesheet" href="/assets/noor2.css?v=${V}"/>
-<link rel="stylesheet" href="/assets/atlas.css?v=3"/>
+<link rel="stylesheet" href="/assets/atlas.css?v=16"/>
 <script src="/assets/noor2.js?v=${V}" defer></script>
-<script src="/noor-fx.js" defer></script>
+<script src="/noor-fx.js?v=16" defer></script>
 ${jsonld(ld)}
 </head>
 <body class="atlas">

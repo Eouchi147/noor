@@ -360,7 +360,7 @@ html = shell(
     kick="The pattern for living",
     h1="How to live a good life",
     lead="There is a pattern given for this, older than every system sold to you, and almost all of it still fits a Tuesday in a city with a phone in your pocket. It does not promise an easy life. It promises a good one, which is harder and worth far more.",
-    extra_head='<link rel="stylesheet" href="/assets/anim.css?v=97"/>',
+    extra_head='<link rel="stylesheet" href="/assets/anim.css?v=98"/>',
     css=CSS, jsonld=JSONLD, main="\n".join(M) + FIG_JS,
     footline="Every claim badged. Where it says editorial, it is our counsel and not revelation.")
 

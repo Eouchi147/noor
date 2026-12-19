@@ -315,7 +315,7 @@ html = shell(
     kick="The question under the question",
     h1="Are we living in a simulation?",
     lead="Modern philosophy asks whether the world is rendered. The Qur&rsquo;an asked something older and harder: whether it is <i>final</i>. It answers no, then does the thing no simulation theory has ever done, and tells you who holds it, why you were placed inside, and what happens when it stops.",
-    extra_head='<link rel="stylesheet" href="/assets/anim.css?v=93"/>',
+    extra_head='<link rel="stylesheet" href="/assets/anim.css?v=98"/>',
     css=CSS, jsonld=JSONLD, main="\n".join(M) + FIG_JS)
 
 open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "simulation.html"), "w", encoding="utf-8").write(html)

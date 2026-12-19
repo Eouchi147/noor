@@ -44,7 +44,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&family=DM+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap"/>
-<link rel="stylesheet" href="/assets/noor2.css?v=15"/>
+<link rel="stylesheet" href="/assets/noor2.css?v=16"/>
 <link rel="stylesheet" href="/assets/noor-rtl.css?v=77"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://noorcodex.com/#org", "name": "NOOR · Codex of Light", "url": "https://noorcodex.com/", "logo": "https://noorcodex.com/assets/brand/mark-512.png", "description": "A free illuminated library of Islam: no ads, no trackers, carried by reader gifts.", "sameAs": ["https://www.instagram.com/noorcodexoflight", "https://www.facebook.com/profile.php?id=61592864417863", "https://www.youtube.com/@noorcodex", "https://www.pinterest.com/noorcodex", "https://t.me/noorcodex", "https://www.threads.com/@noorcodexoflight"]}, {"@type": "WebSite", "@id": "https://noorcodex.com/#site", "url": "https://noorcodex.com/", "name": "NOOR · Codex of Light", "publisher": {"@id": "https://noorcodex.com/#org"}, "inLanguage": "en", "about": {"@type": "Thing", "name": "Islam", "sameAs": ["https://www.wikidata.org/wiki/Q432", "https://en.wikipedia.org/wiki/Islam"]}}]}</script>
 <!-- The front page is the library, in the Atlas design (assets/atlas.css):
@@ -55,17 +55,17 @@
      the service worker, noor-text.js for the prose in other languages, the
      search, the menu dial, the dials (the notice and the journal switch)
      and the corrections layer. -->
-<script src="/assets/noor2.js?v=15" defer></script>
+<script src="/assets/noor2.js?v=16" defer></script>
 <script src="/nodes-index.js?v=101" defer></script>
-<script src="/noor-fx.js" defer></script>
+<script src="/noor-fx.js?v=16" defer></script>
 <script src="/assets/noor-text.js?v=86" defer></script>
 <script src="/assets/noor-search.js?v=79" defer></script>
 <script src="/assets/noor-dials.js?v=112" defer></script>
-<link rel="stylesheet" href="/assets/noor-ask.css?v=1"/>
-<link rel="stylesheet" href="/assets/atlas.css?v=1"/>
+<link rel="stylesheet" href="/assets/noor-ask.css?v=3"/>
+<link rel="stylesheet" href="/assets/atlas.css?v=16"/>
 <script>document.documentElement.classList.add("hm-js")</script>
 <script src="/assets/noor-overrides.js?v=1" defer></script>
-<script src="/assets/noor-ask.js?v=1" defer></script>
+<script src="/assets/noor-ask.js?v=3" defer></script>
 <style>
 /* what is particular to the home page. The library itself (tiles, banner,
    pop up, search field) is assets/atlas.css; what is left here is the two
@@ -100,7 +100,7 @@
 <h1 class="x-display">The library</h1>
 <a class="x-today" href="/today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M6 18l1.4-1.4M16.6 7.4 18 6"/></svg>Today<svg class="x-today-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 5.5l6.5 6.5-6.5 6.5"/></svg></a>
 </div>
-<p class="x-body hm-sub">43 rooms · 8 sections · all free</p>
+<p class="x-body hm-sub">46 rooms · 8 sections · all free</p>
 <!-- the door of the week (LANTERN.md section 8): assets/noor-dials.js fills it from the settings answer -->
 <div data-noor-door hidden></div>
 
@@ -150,7 +150,7 @@
 </ul>
 </div>
 <div class="hm-sec" id="hm-wor" data-sec="wor" data-cover="cover-worship">
-<div class="x-sect"><div><h2 class="x-h2">Worship</h2><small>6 rooms</small></div></div>
+<div class="x-sect"><div><h2 class="x-h2">Worship</h2><small>7 rooms</small></div></div>
 <ul class="x-list">
 <li><a class="x-row" href="/pillars"><span class="x-rt"><b>The Five Pillars</b><small>Shahadah, salah, zakat, sawm, hajj</small></span><span class="x-end" aria-hidden="true"></span></a></li>
 <li><a class="x-row" href="/pillars#salah"><span class="x-rt"><b>Salah sun arc</b><small>The five prayers across one day</small></span><span class="x-end" aria-hidden="true"></span></a></li>
@@ -198,15 +198,16 @@
 </ul>
 </div>
 <div class="hm-sec" id="hm-kid" data-sec="kid" data-cover="cover-children">
-<div class="x-sect"><div><h2 class="x-h2">Children</h2><small>3 rooms</small></div></div>
+<div class="x-sect"><div><h2 class="x-h2">Children</h2><small>4 rooms</small></div></div>
 <ul class="x-list">
-<li><a class="x-row" href="/kids"><span class="x-rt"><b>The Kids' Codex</b><small>The Greatest Game</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/kids"><span class="x-rt"><b>The Little Codex</b><small>Fifteen games and stories</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/kids/greatest"><span class="x-rt"><b>The Greatest Game</b><small>Seven questions, seven champions, and the Name that is greater than all of them</small></span><span class="x-end" aria-hidden="true"></span></a></li>
 <li><a class="x-row" href="/stories"><span class="x-rt"><b>The Hall of Stories</b><small>His names, told as stories</small></span><span class="x-end" aria-hidden="true"></span></a></li>
 <li><a class="x-row" href="/kids/lanterns"><span class="x-rt"><b>The Lantern Sky</b><small>Light the whole day with prayer</small></span><span class="x-end" aria-hidden="true"></span></a></li>
 </ul>
 </div>
 <div class="hm-sec" id="hm-house" data-sec="house" data-cover="cover-house">
-<div class="x-sect"><div><h2 class="x-h2">The House</h2><small>4 rooms</small></div></div>
+<div class="x-sect"><div><h2 class="x-h2">The House</h2><small>5 rooms</small></div></div>
 <ul class="x-list">
 <li><a class="x-row" href="/masjid"><span class="x-rt"><b>The Masjid Toolbox</b><small>Boards, timetables and printables</small></span><span class="x-end" aria-hidden="true"></span></a></li>
 <li><a class="x-row" href="/masjid/helper"><span class="x-rt"><b>Session helper</b><small>A guided plan for running a children’s session</small></span><span class="x-end" aria-hidden="true"></span></a></li>

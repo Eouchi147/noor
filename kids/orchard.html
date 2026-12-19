@@ -13,7 +13,7 @@
 <meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:image" content="https://noorcodex.com/assets/brand/og.png"/>
-<meta name="theme-color" content="#0d1b45"/>
+<meta name="theme-color" content="#BFE3FA"/>
 <link rel="icon" type="image/svg+xml" href="/assets/brand/mark.svg"/>
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/brand/mark-64.png"/>
 <link rel="apple-touch-icon" href="/assets/brand/mark-180.png"/>
@@ -26,9 +26,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/assets/noor2.css?v=15">
-<link rel="stylesheet" href="/assets/kids-engine.css?v=2">
-<script src="/assets/kids-engine.js?v=2"></script>
+<link rel="stylesheet" href="/assets/noor2.css?v=16">
+<link rel="stylesheet" href="/assets/kids-engine.css?v=3">
+<script src="/assets/kids-engine.js?v=3"></script>
 <style>
 :root{--parchment:#FFFFFF;--ink:#0C323B;--gold:#006863;--gold-hi:#006863;--gold-dk:#006863;--lapis:#1E3A8A;--deep:#0C323B;--night:#0d1b45;--acc:#006863;--water:#38bdf8;--pop:cubic-bezier(.34,1.56,.64,1);--fredoka:"DM Sans",system-ui,sans-serif}
 *{box-sizing:border-box}
@@ -40,7 +40,7 @@ button{font:inherit;cursor:pointer;color:inherit;background:none;border:0;-webki
 ::selection{background:rgba(0,104,99,0.16)}
 
 /* ---------- the night sky: a gold glow, two star layers at different speeds, a haze ---------- */
-.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(120% 55% at 50% -12%,rgba(0,104,99,0.16),transparent 62%),radial-gradient(80% 45% at 50% 108%,rgba(76,110,215,.55),transparent 65%),linear-gradient(175deg,#FFFFFF 0%,#F3F9F8 58%,#2d4fb3 100%)}
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(120% 55% at 50% -12%,rgba(0,104,99,0.16),transparent 62%),radial-gradient(80% 45% at 50% 108%,rgba(76,110,215,.55),transparent 65%),linear-gradient(175deg,#FFFFFF 0%,#F3F9F8 58%,#A2C5EC 100%)}
 .sky .far,.sky .near{position:absolute;inset:-8% 0 0 0}
 .sky .far{animation:drift 110s ease-in-out infinite alternate}
 .sky .near{animation:drift 60s ease-in-out infinite alternate}
@@ -265,14 +265,14 @@ footer{position:relative;z-index:1;display:flex;flex-direction:column;align-item
 </style>
 <style>html{-webkit-text-size-adjust:100%}html,body{overflow-x:clip}*{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}img,svg{-webkit-user-drag:none}a,button,[role="button"]{touch-action:manipulation}</style>
 <link rel="canonical" href="https://noorcodex.com/kids/orchard"/>
-<link rel="stylesheet" href="/assets/noor-ramadan.css?v=1"/>
+<link rel="stylesheet" href="/assets/noor-ramadan.css?v=2"/>
 <script src="/assets/noor-hijri.js?v=1" defer></script>
 <script src="/assets/noor-ramadan.js?v=1" defer></script>
 <script src="/assets/noor-overrides.js?v=1" defer></script>
-<script src="/assets/noor-text.js?v=83" defer></script>
+<script src="/assets/noor-text.js?v=86" defer></script>
 <link rel="stylesheet" href="/assets/noor-rtl.css?v=77"/>
-<script src="/assets/noor-search.js?v=78" defer></script>
-  <link rel="stylesheet" href="/assets/figfit.css?v=106"/>
+<script src="/assets/noor-search.js?v=79" defer></script>
+  <link rel="stylesheet" href="/assets/figfit.css?v=107"/>
   <script src="/assets/figfit.js?v=106" defer></script>
 <script src="/assets/noor-anime.js?v=1" defer></script>
 <style id="kids-skin">h1,.title{font-family:"DM Sans",DM Sans,system-ui,sans-serif;letter-spacing:-.005em}h1 .ar,h1 .font-amiri,h1 [lang="ar"]{font-family:Amiri,serif}</style>
@@ -291,7 +291,8 @@ footer{position:relative;z-index:1;display:flex;flex-direction:column;align-item
 
 <main class="wrap">
  <div class="titleRow">
-  <h1>The 700 Seed</h1>
+  <img class="kx-tile" src="/assets/atlas/kids-seed.webp" width="640" height="640" alt="" decoding="async"/>
+<h1>The 700 Seed</h1>
   <span id="doneNote" class="doneNote" hidden>✓ Completed</span>
  </div>
  <p class="tag">One seed. Seven ears. Seven hundred grains to give.</p>
@@ -371,7 +372,7 @@ footer{position:relative;z-index:1;display:flex;flex-direction:column;align-item
   <div class="baskets" id="baskets">
    <div class="basket" data-b="0">
     <div class="bDots"></div>
-    <svg class="bsk" viewBox="0 0 90 66" aria-hidden="true"><use href="#bsk-sym"/><circle cx="45" cy="42" r="13" fill="#FFFDF4" stroke="#C9A227" stroke-width="2"/><g fill="#1E3A8A"><ellipse cx="44" cy="44" rx="6.5" ry="5"/><circle cx="50" cy="39" r="3.4"/><path d="M53 38l4 1.4-4 1.2z"/><path d="M38 44q-4-1-6 2 4 2 7 0z"/></g><circle cx="51" cy="38" r=".9" fill="#fff"/></svg>
+    <svg class="bsk" viewBox="0 0 90 66" aria-hidden="true"><use href="#bsk-sym"/><circle cx="45" cy="42" r="13" fill="#FFFDF4" stroke="#C9A227" stroke-width="2"/><g fill="#9FC1E4"><ellipse cx="44" cy="44" rx="6.5" ry="5"/><circle cx="50" cy="39" r="3.4"/><path d="M53 38l4 1.4-4 1.2z"/><path d="M38 44q-4-1-6 2 4 2 7 0z"/></g><circle cx="51" cy="38" r=".9" fill="#fff"/></svg>
     <span class="bLab">the bird</span>
    </div>
    <div class="basket" data-b="1">

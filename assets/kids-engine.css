@@ -51,3 +51,6 @@ html.kx .reset{background:rgba(255,255,255,.72)!important;color:#006863!importan
 /* the game's frame is a white rounded card, not a framed picture */
 html.kx .stage{border-width:0!important;box-shadow:0 1px 2px rgba(12,50,59,.06),0 10px 28px -16px rgba(12,50,59,.28)!important}
 html.kx .stage::before{display:none!important}
+/* each game opens with the painted tile its card shows on /kids: a rounded picture, the same one */
+html.kx .kx-tile{display:block;width:min(64%,240px);height:auto;aspect-ratio:1/1;margin:8px auto 4px;border-radius:28px;object-fit:cover;box-shadow:0 1px 2px rgba(12,50,59,.06),0 10px 28px -16px rgba(12,50,59,.28)}
+html.kx .hscene:has(.kx-tile){border:0!important;box-shadow:none!important;background:none!important;overflow:visible!important}

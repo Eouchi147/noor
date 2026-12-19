@@ -13,7 +13,7 @@
 <meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:image" content="https://noorcodex.com/assets/brand/og.png"/>
-<meta name="theme-color" content="#0d1633"/>
+<meta name="theme-color" content="#BFE3FA"/>
 <link rel="icon" type="image/svg+xml" href="/assets/brand/mark.svg"/>
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/brand/mark-64.png"/>
 <link rel="apple-touch-icon" href="/assets/brand/mark-180.png"/>
@@ -26,9 +26,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/assets/noor2.css?v=15">
-<link rel="stylesheet" href="/assets/kids-engine.css?v=2">
-<script src="/assets/kids-engine.js?v=2"></script>
+<link rel="stylesheet" href="/assets/noor2.css?v=16">
+<link rel="stylesheet" href="/assets/kids-engine.css?v=3">
+<script src="/assets/kids-engine.js?v=3"></script>
 <style>
 :root{--night:#0C323B;--night2:#1e3a8a;--gold:#006863;--goldd:#006863;--gold-dk:#006863;--parchment:#FFFFFF;--ink:#0C323B;--sea:#38bdf8;--fredoka:"DM Sans",system-ui,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -204,9 +204,9 @@ section.lesson.earned{border-color:rgba(0,104,99,0.75);box-shadow:0 18px 40px rg
 .kbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .kb{position:relative;min-height:58px;border-radius:18px;border:0;font-family:var(--fredoka);font-size:18px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
 .kb svg{width:22px;height:22px;flex:none}
-.kb.yes{background:linear-gradient(#a7ecbe,#34d399 45%,#15a06f);color:#0C323B;box-shadow:0 5px 0 #0b5c40,inset 0 1px 0 rgba(12,50,59,0.3)}
-.kb.no{background:linear-gradient(#F3F9F8,#8fa0c2 45%,#5f7196);color:#0C323B;box-shadow:0 5px 0 #0C323B4C,inset 0 1px 0 rgba(12,50,59,0.3)}
-.kb.yes:active{transform:translateY(4px);box-shadow:0 1px 0 #0b5c40,inset 0 1px 0 rgba(12,50,59,0.3)}
+.kb.yes{background:linear-gradient(#a7ecbe,#34d399 45%,#9DD6DE);color:#0C323B;box-shadow:0 5px 0 #9BC8D5,inset 0 1px 0 rgba(12,50,59,0.3)}
+.kb.no{background:linear-gradient(#F3F9F8,#8fa0c2 45%,#ACCCE6);color:#0C323B;box-shadow:0 5px 0 #0C323B4C,inset 0 1px 0 rgba(12,50,59,0.3)}
+.kb.yes:active{transform:translateY(4px);box-shadow:0 1px 0 #9BC8D5,inset 0 1px 0 rgba(12,50,59,0.3)}
 .kb.no:active{transform:translateY(4px);box-shadow:0 1px 0 #0C323B4C,inset 0 1px 0 rgba(12,50,59,0.3)}
 /* ---------- the star row under each lesson ---------- */
 .starrow{display:flex;align-items:center;gap:10px;margin-top:14px}
@@ -269,13 +269,13 @@ footer .backlink{margin-bottom:12px}
 }
 </style>
 <link rel="canonical" href="https://noorcodex.com/kids/practice"/>
-<link rel="stylesheet" href="/assets/noor-ramadan.css?v=1"/>
+<link rel="stylesheet" href="/assets/noor-ramadan.css?v=2"/>
 <script src="/assets/noor-hijri.js?v=1" defer></script>
 <script src="/assets/noor-ramadan.js?v=1" defer></script>
 <script src="/assets/noor-overrides.js?v=1" defer></script>
-<script src="/assets/noor-text.js?v=83" defer></script>
+<script src="/assets/noor-text.js?v=86" defer></script>
 <link rel="stylesheet" href="/assets/noor-rtl.css?v=77"/>
-<script src="/assets/noor-search.js?v=78" defer></script>
+<script src="/assets/noor-search.js?v=79" defer></script>
 <script src="/assets/noor-anime.js?v=1" defer></script>
 <style id="kids-skin">h1,.title{font-family:"DM Sans",DM Sans,system-ui,sans-serif;letter-spacing:-.005em}h1 .ar,h1 .font-amiri,h1 [lang="ar"]{font-family:Amiri,serif}</style>
 </head>
@@ -292,7 +292,7 @@ footer .backlink{margin-bottom:12px}
 
 <main>
 <div class="hero">
-<svg class="lamp" viewBox="0 0 24 32" style="--fl:1" aria-hidden="true"><use href="#lantern"/></svg>
+<img class="kx-tile" src="/assets/atlas/kids-rug.webp" width="640" height="640" alt="" decoding="async"/>
 <h1>My First Steps</h1>
 <p class="sub">Being Muslim is made of little steps that anyone can learn, even grown-ups. Play each lesson to the end, then light your star.</p>
 <div class="progress-row" id="stars" aria-label="Your five stars">
@@ -388,11 +388,11 @@ footer .backlink{margin-bottom:12px}
 <div class="pwin">
 <svg class="pw" viewBox="0 0 360 160" aria-hidden="true">
 <defs>
-<linearGradient id="g-fajr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1a4d"/><stop offset=".55" stop-color="#4c3d8f"/><stop offset="1" stop-color="#f9a8d4"/></linearGradient>
+<linearGradient id="g-fajr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CBBD7"/><stop offset=".55" stop-color="#4c3d8f"/><stop offset="1" stop-color="#f9a8d4"/></linearGradient>
 <linearGradient id="g-dhuhr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7de1"/><stop offset="1" stop-color="#bfe3ff"/></linearGradient>
 <linearGradient id="g-asr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b8fe0"/><stop offset=".6" stop-color="#9cc4f0"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
-<linearGradient id="g-maghrib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1650"/><stop offset=".5" stop-color="#c2410c"/><stop offset="1" stop-color="#fdba74"/></linearGradient>
-<linearGradient id="g-isha" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05081f"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient>
+<linearGradient id="g-maghrib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A1BAD8"/><stop offset=".5" stop-color="#c2410c"/><stop offset="1" stop-color="#fdba74"/></linearGradient>
+<linearGradient id="g-isha" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9AB7CE"/><stop offset="1" stop-color="#9FBBD7"/></linearGradient>
 <radialGradient id="g-sun"><stop offset="0" stop-color="#fff7cc"/><stop offset=".5" stop-color="#fde68a" stop-opacity=".7"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient>
 <radialGradient id="g-sunset"><stop offset="0" stop-color="#fff1c2"/><stop offset=".45" stop-color="#fb923c" stop-opacity=".8"/><stop offset="1" stop-color="#fb923c" stop-opacity="0"/></radialGradient>
 <radialGradient id="g-moonglow"><stop offset="0" stop-color="#E9C86A" stop-opacity=".45"/><stop offset="1" stop-color="#E9C86A" stop-opacity="0"/></radialGradient>
@@ -406,11 +406,11 @@ footer .backlink{margin-bottom:12px}
 <g class="skyg" data-p="asr"><rect width="360" height="160" fill="url(#g-asr)"/><circle cx="272" cy="80" r="48" fill="url(#g-sun)"/><circle cx="272" cy="80" r="15" fill="#fde68a"/><use href="#cloud" x="92" y="52" fill="#fff" opacity=".75"/><use href="#cloud" x="200" y="34" fill="#fff" opacity=".55"/></g>
 <g class="skyg" data-p="maghrib"><rect width="360" height="160" fill="url(#g-maghrib)"/><circle cx="180" cy="122" r="64" fill="url(#g-sunset)"/><circle cx="180" cy="122" r="20" fill="#ffedd5"/><use href="#cloud" x="80" y="58" fill="#7c2d12" opacity=".55"/><use href="#cloud" x="280" y="70" fill="#7c2d12" opacity=".45"/></g>
 <g class="skyg" data-p="isha"><rect width="360" height="160" fill="url(#g-isha)"/><circle cx="290" cy="40" r="60" fill="url(#g-moonglow)"/><circle cx="290" cy="40" r="16" fill="#F4DC8E" mask="url(#m-moon)"/><g fill="#fff"><circle class="tw" cx="40" cy="30" r="1.6" style="--tl:-1s"/><circle class="tw" cx="90" cy="60" r="1.2" style="--tl:-2s"/><circle class="tw" cx="140" cy="22" r="1.5" style="--tl:-.5s"/><circle class="tw" cx="200" cy="48" r="1.1" style="--tl:-1.6s"/><circle class="tw" cx="240" cy="20" r="1.4" style="--tl:-2.4s"/><circle class="tw" cx="330" cy="70" r="1.2" style="--tl:-.9s"/><circle cx="70" cy="90" r="1" opacity=".6"/><circle cx="170" cy="80" r=".9" opacity=".5"/><circle cx="320" cy="20" r="1" opacity=".6"/></g><path d="M118 62l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#fff" opacity=".8"/></g>
-<path d="M0 124q60-16 120 0t120 0t120 0V160H0z" fill="#0d1440"/>
-<g fill="#080c2c"><rect x="148" y="104" width="64" height="28" rx="3"/><path d="M152 106q28-36 56 0z"/><rect x="218" y="80" width="7" height="52" rx="2"/><circle cx="221.5" cy="78" r="4"/><path d="M176 84v8" stroke="#080c2c" stroke-width="2"/></g>
+<path d="M0 124q60-16 120 0t120 0t120 0V160H0z" fill="#9BBAD5"/>
+<g fill="#9AB8D1"><rect x="148" y="104" width="64" height="28" rx="3"/><path d="M152 106q28-36 56 0z"/><rect x="218" y="80" width="7" height="52" rx="2"/><circle cx="221.5" cy="78" r="4"/><path d="M176 84v8" stroke="#080c2c" stroke-width="2"/></g>
 <path d="M180 72a5 5 0 1 0 2 9.6 4 4 0 1 1 -2-9.6z" fill="#E9C86A"/>
 <path d="M172 118h16v14h-16z" fill="#E9C86A" opacity=".55"/>
-<rect y="132" width="360" height="28" fill="#05081f"/>
+<rect y="132" width="360" height="28" fill="#9AB7CE"/>
 <g class="lg" data-p="fajr" transform="translate(30 130)"><use href="#lantern" width="16" height="22" x="-8" y="-22"/></g>
 <g class="lg" data-p="dhuhr" transform="translate(92 130)"><use href="#lantern" width="16" height="22" x="-8" y="-22"/></g>
 <g class="lg" data-p="asr" transform="translate(268 130)"><use href="#lantern" width="16" height="22" x="-8" y="-22"/></g>

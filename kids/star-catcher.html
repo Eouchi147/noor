@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <meta name="description" content="A game for children: read the meaning of one of the ninety-nine Names of Allah, then tap the falling star that carries it."/>
-<meta name="theme-color" content="#0d1b45">
+<meta name="theme-color" content="#BFE3FA">
 <title>Catch the Name · Little Codex</title>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="NOOR · Codex of Light"/>
@@ -18,9 +18,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/noor2.css?v=15">
-<link rel="stylesheet" href="/assets/kids-engine.css?v=2">
-<script src="/assets/kids-engine.js?v=2"></script>
+<link rel="stylesheet" href="/assets/noor2.css?v=16">
+<link rel="stylesheet" href="/assets/kids-engine.css?v=3">
+<script src="/assets/kids-engine.js?v=3"></script>
 <style>
 :root{
   --parchment:#FFFFFF; --ink:#0C323B; --gold:#006863; --gold-hi:#006863; --gold-dk:#006863;
@@ -33,7 +33,7 @@ html{background:#FFFFFF}
 body{
   margin:0; min-height:100dvh; display:flex; flex-direction:column;
   font-family:DM Sans,system-ui,sans-serif; color:var(--parchment);
-  background:linear-gradient(180deg,#FFFFFF 0%,#F3F9F8 52%,#2d4fb3 100%);
+  background:linear-gradient(180deg,#FFFFFF 0%,#F3F9F8 52%,#A2C5EC 100%);
   overflow-x:hidden;
 }
 [hidden]{display:none!important}
@@ -317,14 +317,14 @@ main{position:relative; z-index:1; flex:1; display:flex; justify-content:center;
 </style>
 <style>html{-webkit-text-size-adjust:100%}html,body{overflow-x:clip}*{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}img,svg{-webkit-user-drag:none}a,button,[role="button"]{touch-action:manipulation}</style>
 <link rel="canonical" href="https://noorcodex.com/kids/star-catcher"/>
-<link rel="stylesheet" href="/assets/noor-ramadan.css?v=1"/>
+<link rel="stylesheet" href="/assets/noor-ramadan.css?v=2"/>
 <script src="/assets/noor-hijri.js?v=1" defer></script>
 <script src="/assets/noor-ramadan.js?v=1" defer></script>
 <script src="/assets/noor-overrides.js?v=1" defer></script>
-<script src="/assets/noor-text.js?v=83" defer></script>
+<script src="/assets/noor-text.js?v=86" defer></script>
 <link rel="stylesheet" href="/assets/noor-rtl.css?v=77"/>
-<script src="/assets/noor-search.js?v=78" defer></script>
-  <link rel="stylesheet" href="/assets/figfit.css?v=106"/>
+<script src="/assets/noor-search.js?v=79" defer></script>
+  <link rel="stylesheet" href="/assets/figfit.css?v=107"/>
   <script src="/assets/figfit.js?v=106" defer></script>
 <script src="/assets/noor-anime.js?v=1" defer></script>
 <style id="kids-skin">h1,.title{font-family:"DM Sans",DM Sans,system-ui,sans-serif;letter-spacing:-.005em}h1 .ar,h1 .font-amiri,h1 [lang="ar"]{font-family:Amiri,serif}</style>
@@ -335,13 +335,13 @@ main{position:relative; z-index:1; flex:1; display:flex; justify-content:center;
 <defs>
   <radialGradient id="gHalo"><stop offset="0%" stop-color="#e4dbff" stop-opacity=".95"/><stop offset="45%" stop-color="#a78bfa" stop-opacity=".52"/><stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/></radialGradient>
   <radialGradient id="gBody" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#FFF9DF"/><stop offset="45%" stop-color="#E9C86A"/><stop offset="100%" stop-color="#B8891B"/></radialGradient>
-  <radialGradient id="gPill" cx="50%" cy="30%" r="80%"><stop offset="0%" stop-color="#3559c0"/><stop offset="100%" stop-color="#132a6e"/></radialGradient>
+  <radialGradient id="gPill" cx="50%" cy="30%" r="80%"><stop offset="0%" stop-color="#3559c0"/><stop offset="100%" stop-color="#9DBEDE"/></radialGradient>
   <linearGradient id="gTail" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d8ccff" stop-opacity="0"/><stop offset="100%" stop-color="#d8ccff" stop-opacity=".85"/></linearGradient>
   <linearGradient id="gCr" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF3C4"/><stop offset="50%" stop-color="#E9C86A"/><stop offset="100%" stop-color="#C9A227"/></linearGradient>
   <linearGradient id="gFl" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#C9A227"/><stop offset="55%" stop-color="#E9C86A"/><stop offset="100%" stop-color="#fff7dc"/></linearGradient>
   <radialGradient id="gMoon"><stop offset="0%" stop-color="#E9C86A" stop-opacity=".55"/><stop offset="60%" stop-color="#E9C86A" stop-opacity=".12"/><stop offset="100%" stop-color="#E9C86A" stop-opacity="0"/></radialGradient>
-  <linearGradient id="gHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f1f56"/><stop offset="100%" stop-color="#070f30"/></linearGradient>
-  <linearGradient id="gHill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#19307a"/><stop offset="100%" stop-color="#0d1b45"/></linearGradient>
+  <linearGradient id="gHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9CBCD9"/><stop offset="100%" stop-color="#9AB9D2"/></linearGradient>
+  <linearGradient id="gHill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9EBFE0"/><stop offset="100%" stop-color="#9BBBD6"/></linearGradient>
   <linearGradient id="gGlowH" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E9C86A" stop-opacity="0"/><stop offset="100%" stop-color="#E9C86A" stop-opacity=".22"/></linearGradient>
 </defs>
 </svg>
@@ -404,17 +404,17 @@ main{position:relative; z-index:1; flex:1; display:flex; justify-content:center;
           <rect x="0" y="0" width="400" height="80" fill="url(#gGlowH)"/>
           <path d="M0 58 C60 40 110 44 160 52 C210 60 250 34 300 40 C350 46 380 36 400 44 L400 80 L0 80 Z" fill="url(#gHill2)" opacity=".9"/>
           <g>
-            <rect x="248" y="30" width="6" height="34" rx="1.5" fill="#0a1640"/>
-            <path d="M245 31 L257 31 L251 24 Z" fill="#0a1640"/>
-            <path d="M268 62 L268 48 A22 18 0 0 1 312 48 L312 62 Z" fill="#0a1640"/>
-            <rect x="262" y="60" width="56" height="10" fill="#0a1640"/>
+            <rect x="248" y="30" width="6" height="34" rx="1.5" fill="#9BBAD5"/>
+            <path d="M245 31 L257 31 L251 24 Z" fill="#9BBAD5"/>
+            <path d="M268 62 L268 48 A22 18 0 0 1 312 48 L312 62 Z" fill="#9BBAD5"/>
+            <rect x="262" y="60" width="56" height="10" fill="#9BBAD5"/>
             <rect x="284" y="52" width="4" height="7" rx="1" fill="#E9C86A" opacity=".85"/>
             <rect x="276" y="53" width="3" height="5" rx="1" fill="#E9C86A" opacity=".6"/>
             <rect x="294" y="53" width="3" height="5" rx="1" fill="#E9C86A" opacity=".6"/>
             <rect x="250" y="40" width="2" height="4" rx=".6" fill="#E9C86A" opacity=".7"/>
           </g>
           <path d="M0 66 C50 56 100 60 150 64 C200 68 240 62 290 66 C340 70 370 64 400 62 L400 80 L0 80 Z" fill="url(#gHill)"/>
-          <path d="M0 74 C80 70 150 74 220 72 C290 70 350 74 400 72 L400 80 L0 80 Z" fill="#06102c"/>
+          <path d="M0 74 C80 70 150 74 220 72 C290 70 350 74 400 72 L400 80 L0 80 Z" fill="#9AB9D1"/>
         </svg>
       </div>
       <div id="banner" role="status"></div>
@@ -424,7 +424,7 @@ main{position:relative; z-index:1; flex:1; display:flex; justify-content:center;
 
   <div class="ov show" id="intro">
     <div class="ovcard">
-      <svg class="intro-cres" viewBox="-10 -10 68 68" aria-hidden="true"><circle cx="24" cy="24" r="34" fill="url(#gMoon)"/><path d="M33 4 A21 21 0 1 0 44 32 A17 17 0 0 1 33 4 Z" fill="url(#gCr)"/></svg>
+      <img class="kx-tile" src="/assets/atlas/kids-stars.webp" width="640" height="640" alt="" decoding="async" style="width:132px"/>
       <h2>Catch the Name</h2>
       <p>Falling stars are dropping from the night sky. Each star carries one of Allah's beautiful Names.</p>
       <p>Read the meaning on the card, then tap the star that matches it. Hear each Name as you catch it!</p>

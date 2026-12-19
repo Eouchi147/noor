@@ -948,7 +948,7 @@ html = shell(
     kick="One day, weighed three ways",
     h1="Three lives",
     lead="A day with every box ticked. The worst life a human being can live on this earth, written without softening. And the one in between, which the Qur'an says a great many people reach. The sorting is not ours; it is Al-Waqi'ah's.",
-    extra_head='<link rel="stylesheet" href="/assets/anim.css?v=97"/>',
+    extra_head='<link rel="stylesheet" href="/assets/anim.css?v=98"/>',
     css=CSS, jsonld=JSONLD, main="\n".join(M) + FIG_JS,
     footline="Every claim badged. Where it says editorial, it is our counsel and not revelation.")
 
