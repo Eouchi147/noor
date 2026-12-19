@@ -1,6 +1,10 @@
 /* NOOR · the asking field
    ---------------------------------------------------------------------------
-   The arrival and /ask are the same block, and the block has one promise: a
+   Until 18 December 2026 the arrival and /ask were the same block. Home is
+   the library now (the Atlas design): its search field is the same form and
+   the same live search, but the six questions that sat under it live only on
+   /ask, which lists all of them (51), so the gestures below are held there.
+   Home keeps the fallback: a real GET form to /ask. The block has one promise: a
    stranger who arrives with a question in their head gets it answered without
    navigating anywhere, and the answer is the library's own words rather than
    anything written for a landing page.
@@ -79,6 +83,16 @@ ok(urls.size === data.q.length, 'no two questions send the reader to the same ro
 ok(data.q.every(r => /\?$/.test(r.q.trim())), 'every question is written as a question');
 ok(data.q.every(r => r.p.length >= 80), 'no answer is a fragment');
 
+/* the page's own two lines under the h1 (restored 19 December 2026 from the old Home's Ask hero): the hero sentence
+   as the body line, the count as the small line, and the count is the number of questions the data holds */
+{
+  const page = fs.readFileSync(path.join(ROOT, 'ask.html'), 'utf8');
+  ok(page.includes('<p class="x-body ask-sub">The whole religion in one library, free and complete, and every answer carries the source it came from. Ask in your own words.</p>'),
+     'the hero line "The whole religion in one library ..." is the body line under the h1');
+  ok(page.includes('<p class="x-small ask-count">' + data.q.length + ' answers to the questions people ask most.</p>'),
+     'and the count line is kept as the small line (' + data.q.length + ')');
+}
+
 /* ------------------------------------------------------------ the fallback */
 console.log('\n=== it works with no JavaScript at all ===');
 let srv = null;
@@ -91,7 +105,7 @@ await up();
 
 const br = await chromium.launch({ executablePath: EXE, args: ['--no-proxy-server'] });
 const plain = await br.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
-for (const [url, want] of [['/', 6], ['/ask', 40]]) {
+for (const [url, want] of [['/', 0], ['/ask', 40]]) {
   const pg = await plain.newPage();
   await pg.goto(BASE + url, { waitUntil: 'domcontentloaded' });
   const r = await pg.evaluate(() => ({
@@ -99,7 +113,7 @@ for (const [url, want] of [['/', 6], ['/ask', 40]]) {
     form: (() => { const f = document.querySelector('form.ask-field'); return f && { a: f.getAttribute('action'), m: (f.getAttribute('method') || '').toLowerCase() }; })(),
     named: !!document.querySelector('form.ask-field input[name]')
   }));
-  ok(r.links.length >= want, url + ' ships ' + r.links.length + ' real links with the script switched off');
+  ok(r.links.length >= want, url + ' ships ' + r.links.length + ' real question links with the script switched off (Home ships none: its questions live on /ask)');
   ok(r.links.every(h => h && h.startsWith('/')), url + ' and every one of them points into this house');
   ok(r.form && r.form.a === '/ask' && r.form.m === 'get' && r.named,
     url + ' and the field is a real GET form, so typing still goes somewhere');
@@ -113,13 +127,14 @@ const ctx = await br.newContext({ viewport: { width: 390, height: 844 } });
 const pg = await ctx.newPage();
 const errs = [];
 pg.on('pageerror', e => errs.push(e.message));
-await pg.goto(BASE + '/', { waitUntil: 'networkidle' });
+await pg.goto(BASE + '/ask', { waitUntil: 'networkidle' });
 await pg.waitForTimeout(1800);
 
-ok(await pg.$$eval('button.ask-q', b => b.length) === 6,
-  'the six links have become six disclosures');
+const N = data.q.length;
+ok(await pg.$$eval('button.ask-q', b => b.length) === N,
+  'the ' + N + ' links have become ' + N + ' disclosures');
 ok(await pg.$$eval('button.ask-q', b => b.every(x => x.getAttribute('aria-expanded') === 'false')),
-  'and all six start shut, and say so');
+  'and all ' + N + ' start shut, and say so');
 
 await pg.click('button.ask-q >> nth=0');
 await pg.waitForTimeout(700);
@@ -167,11 +182,25 @@ ok(await pg.$eval('[data-ask-live]', e => {
 
 await pg.fill('#ask-in', '');
 await pg.waitForTimeout(700);
-ok(await pg.$$eval('button.ask-q', b => b.length) === 6, 'clearing the field goes home to the six');
+ok(await pg.$$eval('button.ask-q', b => b.length) === N, 'clearing the field goes home to all ' + N);
 ok(await pg.$$eval('button.ask-q', b => b.every(x => x.getAttribute('aria-expanded') === 'false')),
   'and they are shut again, not left half-open from before');
 
 ok(errs.length === 0, 'and nothing threw' + (errs.length ? ': ' + errs[0] : ''));
+
+/* ------------------------------------------------- Home's field is the same */
+console.log('\n=== Home carries the same field, as a library search ===');
+const hp = await ctx.newPage();
+await hp.goto(BASE + '/', { waitUntil: 'networkidle' });
+await hp.waitForTimeout(1500);
+await hp.fill('#ask-in', 'zakat');
+await hp.waitForTimeout(1400);
+const hr = await hp.evaluate(() => ({ rows: document.querySelectorAll('.ask-list a.ask-r').length, said: (document.querySelector('[data-ask-live]') || {}).textContent || '', url: location.pathname }));
+ok(hr.rows > 4 && /result/.test(hr.said) && hr.url === '/', 'typing in Home\'s field answers in place with results under it, and stays on Home (' + hr.rows + ' rows)');
+await hp.fill('#ask-in', '');
+await hp.waitForTimeout(700);
+ok(await hp.$$eval('.ask-list > li', l => l.length) === 0, 'and clearing it leaves the library as it was');
+await hp.close();
 
 /* --------------------------------------------------------------- the room */
 console.log('\n=== /ask is a room of the house ===');
@@ -179,13 +208,13 @@ const p2 = await ctx.newPage();
 await p2.goto(BASE + '/ask?q=hajj', { waitUntil: 'networkidle' });
 await p2.waitForTimeout(1600);
 const room = await p2.evaluate(() => ({
-  bar: !!document.querySelector('.n2-bar'),
+  bar: !!document.querySelector('.n2-bar'), doors: document.querySelectorAll('.n2-bar a').length, lit: ((document.querySelector('.n2-bar a.n2-on') || {}).textContent || '').trim(),
   title: document.title,
   h1: document.querySelectorAll('h1').length,
   prefilled: (document.getElementById('ask-in') || {}).value,
   answered: document.querySelectorAll('.ask-grp, a.ask-r, button.ask-q').length
 }));
-ok(room.bar, 'it wears the house bar, so a reader is never trapped in it');
+ok(room.bar && room.doors === 5 && room.lit === 'Ask', 'it wears the house dock, five doors with Ask lit, so a reader is never trapped in it');
 ok(room.h1 === 1 && /Ask/.test(room.title), 'it has one heading and its own title');
 ok(room.prefilled === 'hajj', 'and /ask?q=… arrives with the question already in the field');
 ok(room.answered > 1, 'and already answered (' + room.answered + ' rows), so a shared link lands on the answer');

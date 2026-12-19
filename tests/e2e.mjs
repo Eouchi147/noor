@@ -1,6 +1,7 @@
 // NOOR e2e v2: 4 pages, 4-way cross-links, deep links, i18n/RTL, em-dash guard, mobile, reduced motion
 import { chromium } from 'playwright';
-const BASE = 'http://localhost:8123';
+import fs from 'node:fs';
+const BASE = process.env.NOOR_BASE || 'http://localhost:8123';
 let failures = 0;
 const ok = (cond, name) => { console.log((cond ? '  ✓ ' : '  ✗ FAIL ') + name); if (!cond) failures++; };
 
@@ -39,38 +40,45 @@ const noDash = async (page, label) => {
    This section used to describe a page that no longer exists: 71 tiles, seven
    period gates, eight filter chips, a hero stat row, the Kun seal, the nine
    mizan cards. The home was rebuilt as the shell's arrival on 9 September 2026
-   -- a signpost of six screens -- and the Path it used to hold in tiles is a
-   room of its own at /path, server-rendered, which a static server cannot
-   answer. tests/home2.mjs holds the arrival to its 242 particulars; what is
-   held here is the shape a reader meets, and that nothing throws. */
+   -- a signpost of six screens -- and on 18 December 2026 as the library in
+   the Atlas design: eight painted tiles, the Path's banner, one search, and
+   the dock. The Path it used to hold in tiles is a room of its own at /path,
+   server-rendered, which a static server cannot answer. tests/home2.mjs holds
+   the library to its particulars; what is held here is the shape a reader
+   meets, and that nothing throws. */
 console.log('\n[1] the arrival');
 {
   const { ctx, page, errors } = await newPage();
   await page.goto(BASE + '/index.html', { waitUntil: 'networkidle' });
   await page.waitForTimeout(900);
   ok(errors.length === 0, 'no JS errors' + (errors.length ? ' \u2192 ' + errors.join(' | ') : ''));
-  ok(await page.locator('.n2-idea').count() === 7, 'seven screens');
-  ok(await page.locator('#top .hm-doors a').count() === 4, 'four destinations on the first screen');
-  ok(await page.locator('#hm-search').count() === 1, 'one search, above them');
-  ok(await page.locator('.n2-bar a').count() === 5, 'the bar carries five doors');
+  ok(await page.locator('.hm-grid a.cv').count() === 8, 'eight painted tiles, one for each section');
+  ok(await page.locator('.hm-grid .pbanner').count() === 1, 'and the Path\'s banner among them');
+  ok(await page.locator('.ask-field').count() === 1, 'one search');
+  ok(await page.locator('.n2-bar a').count() === 5, 'the dock carries five doors');
   ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth + 1), 'nothing pushes the page sideways');
   await page.screenshot({ path: 'tests/shots/v3-01-hero.png' });
   await noDash(page, 'the arrival');
   await ctx.close();
 }
 
-/* 1b. the scale, which is a sheet now and not a section */
+/* 1b. the scale: a row in the Story's card on Home, and a room of its own */
 console.log('\n[1b] two lives');
 {
   const { ctx, page, errors } = await newPage();
-  /* #hm-mizan sits inside the library fold, which is closed until a reader
-     opens it. #mizan is the address the arrival answers for on its own, and
-     it is how a link from another room lands here, so that is the way in. */
+  /* Home's lists are folded into the pop up cards, so #mizan, the address
+     other rooms link, opens the card of the section that holds the row. The
+     scale itself is the room at /mizan (the old sheet with its three
+     narrations is the nine cards there). */
   await page.goto(BASE + '/index.html#mizan', { waitUntil: 'networkidle' });
   await page.waitForTimeout(1400);
-  ok(await page.locator('.hm-sheet').count() === 1, 'the scale opens as a sheet');
-  ok(await page.locator('.hm-sheet .n2-quote').count() === 3, 'three narrations on it');
-  ok(await page.locator('.hm-sheet a[href="/soul"]').count() === 1, 'and the way on to the Journey of the Soul');
+  ok(await page.locator('.pop-card').count() === 1, '#mizan opens the Story\'s card');
+  ok(await page.locator('.pop-card a[href="/mizan"]').count() === 1, 'which carries the row to the scale');
+  await noDash(page, 'the Story card');
+  await page.goto(BASE + '/mizan.html', { waitUntil: 'networkidle' });
+  await page.waitForTimeout(900);
+  ok(await page.locator('#mizan .mz-card').count() === 9, 'the room carries the nine measurements');
+  ok(await page.locator('a[href="/soul"]').count() >= 1, 'and the way on to the Journey of the Soul');
   await noDash(page, 'the scale');
   ok(errors.length === 0, 'no JS errors' + (errors.length ? ' \u2192 ' + errors.join(' | ') : ''));
   await ctx.close();
@@ -186,12 +194,15 @@ console.log('\n[6] mobile 390×844');
   await page.waitForTimeout(800);
   ok(errors.length === 0, 'no JS errors mobile');
   ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth + 1), 'no horizontal overflow');
-  /* The arrival has no header list of rooms any more: the bar under the thumb
-     carries the five doors, and everything else is one tap behind the library
-     fold or the search. What matters is that a phone can still reach a room. */
-  ok(await page.locator('.n2-bar a').count() === 5, 'the bar under the thumb carries five doors');
-  ok(await page.locator('#library a[href="/places"], #library a[href="/places.html"]').count() >= 1,
-     'the library fold can still reach Places');
+  /* The library has no header list of rooms: the dock under the thumb
+     carries the five doors, and everything else is one tap behind a tile or
+     the search. What matters is that a phone can still reach a room. */
+  ok(await page.locator('.n2-bar a').count() === 5, 'the dock under the thumb carries five doors');
+  await page.locator('.hm-grid a.cv[data-sec="sto"]').click();
+  await page.waitForTimeout(600);
+  ok(await page.locator('.pop-card a[href="/places"], .pop-card a[href="/places.html"]').count() >= 1,
+     'a tile\'s card can still reach Places');
+  await page.keyboard.press('Escape');
   await page.screenshot({ path: 'tests/shots/v3-07-hero-mobile.png' });
   await page.goto(BASE + '/words.html', { waitUntil: 'networkidle' });
   await page.waitForTimeout(600);
@@ -205,14 +216,15 @@ console.log('\n[7] reduced motion · search');
   const { ctx, page, errors } = await newPage({ reducedMotion: 'reduce' });
   await page.goto(BASE + '/index.html', { waitUntil: 'networkidle' });
   await page.waitForTimeout(400);
-  ok(errors.length === 0 && await page.locator('.n2-idea').count() === 7, 'reduced motion healthy: the seven screens are all there');
+  ok(errors.length === 0 && await page.locator('.hm-grid a.cv').count() === 8, 'reduced motion healthy: the eight tiles are all there');
   /* The "/" key opens the one sheet the whole site now has: the map of the
      house when it is empty, the search once two letters are typed. It used to
      open assets/noor-search.js's own overlay while the bar's Search opened a
      dial, which is the split this replaced. */
   await page.keyboard.press('/');
   await page.waitForSelector('#nmr-q', { timeout: 8000 });
-  ok(await page.locator('.nmr .nmr-r').count() === 42, 'the whole library is under the key');
+  const ALLN = JSON.parse(fs.readFileSync('assets/menu-index.json', 'utf8')).sections.reduce((n, sct) => n + sct.items.length, 0);
+  ok(await page.locator('.nmr .nmr-r').count() === ALLN, 'the whole library is under the key (' + ALLN + ' rooms, the menu index\'s own count)');
   await page.fill('#nmr-q', 'kawthar');
   await page.waitForTimeout(700);
   ok(await page.locator('.nmr-r').count() >= 1, 'and two letters make it the search: Kawthar (Hawd)');
@@ -234,7 +246,11 @@ console.log('\n[7] reduced motion · search');
   await ctx.close();
 }
 
-/* 8. kids: The Greatest Game */
+/* 8. kids: the hub. Until 18 December 2026 kids.html held The Greatest Game
+   inside it (a star map of rounds, the wonders cards and a counter). The hub is
+   now a grid of painted game cards; the Greatest Game is its own page,
+   /kids/greatest, held in [8a], and The Lantern Sky, a place and not a game,
+   stands beside it under "More to play". */
 console.log('\n[8] kids.html');
 {
   const { ctx, page, errors } = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
@@ -242,8 +258,35 @@ console.log('\n[8] kids.html');
   await page.waitForTimeout(800);
   ok(errors.length === 0, 'no JS errors' + (errors.length ? ' → ' + errors.join(' | ') : ''));
   ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth + 1), 'no horizontal overflow');
+  await noDash(page, 'kids hub');
+  /* The list of games grows. Pinning a number here made every addition look
+     like a break, so what is checked is that the page counts itself: every
+     painted game card, plus the Greatest Game under "More to play", and the
+     line the child reads agrees with them. */
+  const cards = await page.locator('.kd-card').count();
+  ok(cards >= 9, `${cards} painted game cards`);
+  ok(await page.locator('.kd-card img').evaluateAll(im => im.every(i => i.getAttribute('src').startsWith('/assets/atlas/kids-') && i.naturalWidth > 0)), 'each card wears its painted picture from /assets/atlas');
+  ok(await page.locator('.kd-card').evaluateAll(a => a.every(x => /^\/kids\/[a-z-]+$/.test(x.getAttribute('href')))), 'and each card is a link to its game');
+  const more = await page.locator('.kd-sec:has(#kd-more-h) a.x-row').evaluateAll(a => a.map(x => x.getAttribute('href')));
+  ok(more.join(' ') === '/kids/greatest /kids/lanterns', 'The Greatest Game and The Lantern Sky stand under "More to play" (' + more.join(' ') + ')');
+  const words = { nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18 };
+  const said = await page.evaluate(() => (document.querySelector('.kd-sub') || {}).textContent || '');
+  const nm = (said.toLowerCase().match(/^(\w+) games and stories/) || [])[1];
+  ok(words[nm] === cards + 1, `the line agrees with the cards on the page (${cards} cards + the Greatest Game, reads "${said.trim()}")`);
+  ok(await page.locator('.n2-bar a.n2-on').evaluateAll(a => a.length === 1 && a[0].textContent.trim() === 'Kids'), 'the dock lights Kids');
+  await ctx.close();
+}
+
+/* 8a. kids: The Greatest Game, on its own page */
+console.log('\n[8a] kids/greatest.html');
+{
+  const { ctx, page, errors } = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await page.goto(BASE + '/kids/greatest.html', { waitUntil: 'networkidle' });
+  await page.waitForTimeout(800);
+  ok(errors.length === 0, 'no JS errors' + (errors.length ? ' → ' + errors.join(' | ') : ''));
+  ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth + 1), 'no horizontal overflow');
   ok(await page.locator('button:has-text("Fastest")').count() >= 1, 'star map shows rounds');
-  await noDash(page, 'kids map');
+  await noDash(page, 'the Greatest Game');
   await page.locator('button:has-text("Fastest")').first().click();
   await page.waitForTimeout(700);
   ok(await page.evaluate(() => document.body.innerText.includes('FASTEST')), 'round question shown');
@@ -252,17 +295,7 @@ console.log('\n[8] kids.html');
     if (await btn.count()) { await btn.click(); await page.waitForTimeout(850); }
   }
   ok(await page.evaluate(() => /1 of 7/.test(document.body.innerText)), 'gem collected, back on star map');
-  /* The list of games grows. Pinning a number here made every addition look
-     like a break, so what is checked is that the page counts itself: every
-     game card, every hero story, plus the star map, and the line the child
-     reads agrees with the cards on the screen. */
-  const cards = await page.locator('.w-card').count();
-  const heroes = await page.locator('.w-hero').count();
-  ok(cards >= 9, `More Wonders: ${cards} game cards`);
-  ok(heroes === 2, 'Hero Stories: 2 highlighted cards');
-  const wtext = await page.evaluate(() => document.getElementById('wcount').textContent);
-  ok(new RegExp('\\b' + (cards + heroes + 1) + '\\b').test(wtext),
-     `wonders counter agrees with the cards on the page (${cards}+${heroes}+1, reads "${wtext.trim()}")`);
+  ok(errors.length === 0, 'and nothing threw while it was played');
   await ctx.close();
 }
 
@@ -445,15 +478,15 @@ console.log('\n[11b] Friday, once');
   await ctx.close();
 }
 {
-  /* The sponsor page no longer carries an application form for a market
-     program that was retired. What it must still do is open cleanly and point
-     a willing reader at the way to give. */
+  /* There is no sponsor page (there is no sponsor.html, nor was there one at f3141d4, so this opened the
+     404 page and asserted a link it never had). The way to give now lives on Home, in the "No catch" card:
+     it must open cleanly and point a willing reader at /donate, one click away. */
   const { ctx, page, errors } = await newPage();
-  await page.goto(BASE + '/sponsor.html', { waitUntil: 'networkidle' });
+  await page.goto(BASE + '/', { waitUntil: 'networkidle' });
   await page.waitForTimeout(600);
-  ok(errors.length === 0, 'sponsor page: no JS errors' + (errors.length ? ' \u2192 ' + errors.join(' | ') : ''));
-  ok(await page.locator('a[href="/donate"], a[href="donate.html"], a[href*="donate"]').count() >= 1, 'the way to give is one click away');
-  await noDash(page, 'sponsor page');
+  ok(errors.length === 0, 'Home: no JS errors' + (errors.length ? ' \u2192 ' + errors.join(' | ') : ''));
+  ok(await page.locator('#free a[href="/donate"]').count() === 1, 'the way to give is one click away (the "No catch" card on Home)');
+  await noDash(page, 'Home');
   await ctx.close();
 }
 {

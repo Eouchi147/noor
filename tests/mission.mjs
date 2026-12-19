@@ -384,7 +384,7 @@ console.log('\n4b. the map is noor-fx.js MAP, word for word; never the gift door
   const m = fx.match(/var MAP = (\[[\s\S]*?\]\]\]\]);/);
   const MAPFX = m ? JSON.parse(m[1]) : null;
   ok(MAPFX && JSON.stringify(MAPFX) === JSON.stringify(DOORM.MAP), 'api/_door.js MAP equals noor-fx.js MAP (' + (MAPFX ? MAPFX.reduce((n, s) => n + s[2].length, 0) : 0) + ' rooms)');
-  ok(!DOORM.DOORS.some(x => x.path === '/donate' || /^\/admin/.test(x.path) || x.path === '/today') && DOORM.DOORS.length === 39, 'the doors are the map\'s rooms but the gift door, Today and the house\'s own business: ' + DOORM.DOORS.length);
+  ok(!DOORM.DOORS.some(x => x.path === '/donate' || /^\/admin/.test(x.path) || x.path === '/today') && DOORM.DOORS.length === 40, 'the doors are the map\'s rooms but the gift door, Today and the house\'s own business: ' + DOORM.DOORS.length);
   ok(MP.MISSION_HANDS['feature-door'].describe.includes(DOORM.DOORS.map(x => x.path).join(', ')), 'and the planner is told exactly those rooms');
 }
 
@@ -419,7 +419,8 @@ console.log('\n4c. shown on /today, drawn in the browser from the settings answe
   const h0 = String(t0.sent || '');
   ok(t0.statusCode === 200 && h0.includes('<div data-noor-door="row" hidden></div>') && /<script src="\/assets\/noor-dials\.js\?v=\d+" defer><\/script>\s*<\/body>/.test(h0),
     '/today holds one empty, hidden box for the door, and loads the dials script that fills it');
-  ok(h0.indexOf('data-noor-door') < h0.indexOf('class="n2-rooms"') && h0.indexOf('data-noor-door') > h0.indexOf('The whole library'), 'above the rooms, inside the library\'s own screen');
+  /* Atlas: the rooms are an x-list under the section head "The whole library, free" */
+  ok(h0.indexOf('data-noor-door') < h0.indexOf('<ul class="x-list"><li><a class="x-row" href="/quran">') && h0.indexOf('data-noor-door') > h0.indexOf('The whole library'), 'above the rooms, inside the library\'s own section');
   ok(!/The door of the week/.test(h0) && !/api\/settings/.test(h0), 'the page itself never carries a door\'s words, and asks nothing of its own');
   const intent = { action: 'feature-door', args: { path: '/hajj' }, why: 'Dhul Hijjah approaches, and the Hajj room is what readers need this week.', metric: 'site.searchShare' };
   const r = await HANDS.runHand(intent, { actor: 'soul', approval: APPROVED });
@@ -448,8 +449,8 @@ console.log('\n4c. shown on /today, drawn in the browser from the settings answe
 console.log('\n4d. shown on the arrival, from the settings answer\'s lantern.door');
 {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  const lib = html.slice(html.indexOf('id="library"'), html.indexOf('id="mizan"'));
-  ok(/<p class="hm-count">[^<]*<\/p>\s*<!--[^>]*-->\s*<div data-noor-door hidden><\/div>\s*<div class="hm-lib">/.test(lib), 'the arrival holds one empty placeholder where it lists its doors, above the rooms');
+  const count0 = (t, re) => (t.match(re) || []).length;
+  ok(/<p class="x-body hm-sub">[^<]*<\/p>\s*<!--[^>]*-->\s*<div data-noor-door hidden><\/div>\s*<!--[\s\S]*?-->\s*<div class="hm-ask"/.test(html.slice(html.indexOf('<main')))  && count0(html, /data-noor-door/g) === 1, 'the library holds one empty placeholder for the door of the week, under the heading and above the search and the tiles');
   ok(/src="\/assets\/noor-dials\.js\?v=\d+" defer/.test(html) && !/api\/settings/.test(html), 'and no request of its own: the dials script already asks the settings answer');
   ok(Buffer.byteLength(html) < 50 * 1024, 'the arrival stays under its 50 KB budget (' + Buffer.byteLength(html) + ')');
   const dials = DIALS_JS;

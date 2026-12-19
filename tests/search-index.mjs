@@ -1,17 +1,16 @@
 /* The whole library must be findable, not only the 523 words: every prophet,
    companion, hero, place and surah is in the index and must answer. */
 import { chromium } from 'playwright';
-const br = await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1194/chrome-linux/chrome',args:['--no-sandbox']});
+const br = await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/opt/pw-browsers/chromium-1194/chrome-linux/chrome',args:['--no-sandbox']});
 let pass=0, fail=0; const ok=(c,m)=>{c?pass++:(fail++,console.log('  FAIL '+m));};
 const ctx = await br.newContext({viewport:{width:390,height:844}});
 const pg = await ctx.newPage();
 await pg.goto('http://127.0.0.1:8231/dictionary/abu-bakr',{waitUntil:'domcontentloaded'});
-/* the search arrives through the fifth door, as it does for a reader: on a
-   page carrying the v13 door (More) nothing is fetched until the sheet opens,
-   and on a page still carrying the retired Search door noor-fx.js relabels
-   it and fetches the search itself. Either way the door is pressed. */
-await pg.waitForFunction(()=>document.querySelector('.n2-bar [data-n2-more], .n2-bar [data-n2-search]'),null,{timeout:15000});
-await pg.evaluate(()=>document.querySelector('.n2-bar [data-n2-more], .n2-bar [data-n2-search]').click());
+/* the search arrives through the masthead's menu button, as it does for a
+   reader: the dock lost its More door with the Atlas design (18 December 2026),
+   and nothing is fetched until the sheet is opened. */
+await pg.waitForFunction(()=>document.querySelector('.n2-top [data-nm-open]'),null,{timeout:15000});
+await pg.evaluate(()=>document.querySelector('.n2-top [data-nm-open]').click());
 await pg.waitForFunction(()=>window.NOOR_SEARCH&&window.NOOR_SEARCH.find,null,{timeout:15000});
 await pg.evaluate(()=>window.NOOR_SEARCH.find(''));
 await pg.waitForTimeout(2500);

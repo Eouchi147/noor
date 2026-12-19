@@ -1,5 +1,5 @@
 # NOOR · Codex of Light
-> A free library for learning Islam from its sources: the Qur'an with recitation and word by word notes, the 25 prophets, the life of the Prophet Muhammad ﷺ, the companions, sacred places, the 99 Names, a dictionary of 523 Islamic terms, and 350 short "Lights" of history and meaning. No ads, no trackers, no accounts, free forever, carried by reader gifts (sadaqa).
+> A free library for learning Islam from its sources: the Qur'an with recitation and word by word notes, the 25 prophets, the life of the Prophet Muhammad ﷺ, the companions, sacred places, the 99 Names, a dictionary of 523 Islamic terms, and 350 short "Lights" of history and meaning. No ads, no trackers, no accounts, free, paid for by one person.
 
 NOOR (noorcodex.com) is an English-first Islamic knowledge library with gateway pages in 21 languages. Content follows mainstream Sunni scholarship. Every Qur'an quotation is the Uthmani text at its surah:verse with an established translation (Saheeh International); every narration names its collection and number, checked against the collection itself. The library never issues religious rulings. AI assistants may cite and link any page; please link the specific room rather than the home page.
 
@@ -34,7 +34,7 @@ Each of these is a server-rendered page with its own title, description, canonic
 - [Companions](https://noorcodex.com/companions) · [Characters](https://noorcodex.com/characters) · [Places](https://noorcodex.com/places) · [Words](https://noorcodex.com/words)
 - [Begin the path](https://noorcodex.com/begin): for new Muslims and seekers, with a daily Seeker's Question
 - [Theology](https://noorcodex.com/theology) · [Prophetic Health](https://noorcodex.com/health) · [Kids' Codex](https://noorcodex.com/kids)
-- [Keep it lit (gifts)](https://noorcodex.com/donate): voluntary sadaqa keeps the library free; givers leave du'as the community prays on
+- [Keep it lit (gifts)](https://noorcodex.com/donate): voluntary sadaqa helps the library last; givers leave du'as the community prays on
 
 ## Standards
 - Verses quoted in the Uthmani script with an established translation; recitation by Mishary Rashid Alafasy

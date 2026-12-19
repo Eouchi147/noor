@@ -19,14 +19,14 @@
    telling, never the only one. */
 
 .nfig{
-  background:linear-gradient(170deg,#14100A,#1b2440);
-  border:1px solid rgba(244,212,106,.22);
+  background:linear-gradient(170deg,#FFFFFF,#F3F9F8);
+  border:1px solid rgba(0,104,99,0.22);
   border-radius:18px;padding:1.3rem 1.15rem 1.15rem;margin:1.15rem 0;
-  color:#FFFEF7;position:relative;overflow:hidden;
+  color:#0C323B;position:relative;overflow:hidden;
 }
-.nfig .nlede{font-size:.82rem;line-height:1.8;margin:0 0 1.1rem;color:rgba(255,254,247,.9)}
-.nfig .ncap{font-size:.7rem;line-height:1.7;margin:1rem 0 0;color:rgba(255,254,247,.5)}
-.nfig .ncap b{color:rgba(244,212,106,.8);font-weight:700}
+.nfig .nlede{font-size:.82rem;line-height:1.8;margin:0 0 1.1rem;color:rgba(12,50,59,0.9)}
+.nfig .ncap{font-size:.7rem;line-height:1.7;margin:1rem 0 0;color:rgba(72,96,103,1)}
+.nfig .ncap b{color:rgba(0,104,99,1);font-weight:700}
 
 /* ---- 1 · the scale ---------------------------------------------------
    The old version laid label, bar and value in one flex row, so a 72% bar
@@ -36,33 +36,33 @@
 .nscale .nrow{margin:0 0 1.15rem}
 .nscale .nrow:last-of-type{margin-bottom:0}
 .nrl{font-size:.63rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;
-  color:rgba(255,254,247,.55);margin:0 0 .4rem}
-.ntrack{height:.55rem;border-radius:999px;background:rgba(255,254,247,.07);position:relative;overflow:hidden}
+  color:rgba(72,96,103,1);margin:0 0 .4rem}
+.ntrack{height:.55rem;border-radius:999px;background:rgba(255,255,255,0.7);position:relative;overflow:hidden}
 .nbar{position:absolute;inset-block:0;inset-inline-start:0;border-radius:999px;
-  background:linear-gradient(90deg,#C9A227,#F4D46A);
+  background:linear-gradient(90deg,#006863,#006863);
   width:var(--w);           /* the still frame is already correct */
 }
-.nrv{font-size:.75rem;font-weight:800;color:rgba(244,212,106,.9);margin:.45rem 0 0;line-height:1.6}
+.nrv{font-size:.75rem;font-weight:800;color:rgba(0,104,99,0.9);margin:.45rem 0 0;line-height:1.6}
 
 /* the endless bar: it reaches the edge and keeps a light travelling out of it */
-.ntrack.nendless{background:rgba(255,254,247,.07)}
+.ntrack.nendless{background:rgba(255,255,255,0.7)}
 .nendless .nbar{
-  background:linear-gradient(90deg,rgba(255,254,247,.22) 0%,rgba(255,254,247,.22) 70%,rgba(244,212,106,.5) 100%);
+  background:linear-gradient(90deg,rgba(255,255,255,0.7) 0%,rgba(255,255,255,0.7) 70%,rgba(186,230,222,0.7) 100%);
 }
 .nendless::after{
   content:"";position:absolute;inset-block:0;inset-inline-end:0;width:38%;
-  background:linear-gradient(90deg,transparent,rgba(244,212,106,.16));
+  background:linear-gradient(90deg,transparent,rgba(0,104,99,0.16));
   pointer-events:none;
 }
 .nrow .nmore{display:flex;align-items:center;gap:.4rem;margin:.45rem 0 0}
-.nrow .nmore span{font-size:.75rem;font-weight:800;color:rgba(244,212,106,.9);line-height:1.6}
-.nrow .nmore i{font-style:normal;color:rgba(244,212,106,.75);font-size:.9rem;flex:none}
+.nrow .nmore span{font-size:.75rem;font-weight:800;color:rgba(0,104,99,0.9);line-height:1.6}
+.nrow .nmore i{font-style:normal;color:rgba(0,104,99,1);font-size:.9rem;flex:none}
 
 /* ---- 2 · the world remade every instant ------------------------------
    A field of points. Each one leaves and returns on its own clock, so the
    whole is never absent and never the same twice. */
 .ngrid{display:grid;grid-template-columns:repeat(14,1fr);gap:.42rem;margin:.3rem 0 0}
-.ngrid i{aspect-ratio:1;border-radius:50%;background:rgba(244,212,106,.75);display:block;
+.ngrid i{aspect-ratio:1;border-radius:50%;background:rgba(186,230,222,0.75);display:block;
   opacity:.85;transform:scale(1)}
 @media (max-width:26rem){ .ngrid{grid-template-columns:repeat(10,1fr)} }
 
@@ -70,9 +70,9 @@
    An arc from waking to waking, with the point of departure marked. */
 .narc{position:relative;margin:.4rem 0 0}
 .narc svg{width:100%;height:auto;display:block;overflow:visible}
-.narc .ntrack2{stroke:rgba(255,254,247,.14);stroke-width:2.5;fill:none}
+.narc .ntrack2{stroke:rgba(12,50,59,0.14);stroke-width:2.5;fill:none}
 .narc .npath{stroke:url(#nagrad);stroke-width:2.5;fill:none;stroke-linecap:round}
-.narc .ndot{fill:#F4D46A}
+.narc .ndot{fill:#006863}
 /* The travelling marker needs offset-path. Where that is missing the circle
    would otherwise sit at the origin, a gold dot stranded in the corner of the
    drawing, so it is not drawn at all unless it can be drawn correctly. The
@@ -80,12 +80,12 @@
 .narc .nwalk{display:none}
 @supports (offset-path: path("M0 0 L1 1")){ .narc .nwalk{display:inline} }
 
-.narc .nlbl{font:700 8px Inter,system-ui,sans-serif;fill:rgba(255,254,247,.62);
+.narc .nlbl{font:700 8px DM Sans,system-ui,sans-serif;fill:rgba(12,50,59,0.62);
   letter-spacing:.1em;text-transform:uppercase}
-.narc .nlbl.on{fill:rgba(244,212,106,.95)}
+.narc .nlbl.on{fill:rgba(0,104,99,0.95)}
 /* the second line under a mark is a timing note, not a name: smaller, so two
    marks close together cannot run their captions into each other */
-.narc .nsub{font:700 6.4px Inter,system-ui,sans-serif;fill:rgba(255,254,247,.45);
+.narc .nsub{font:700 6.4px DM Sans,system-ui,sans-serif;fill:rgba(12,50,59,0.45);
   letter-spacing:.06em;text-transform:uppercase}
 
 /* ---- 5 · a day cut into fixed points ---------------------------------
@@ -100,12 +100,12 @@
    actually say on the other. */
 .ntwo{display:grid;grid-template-columns:1fr;gap:.5rem;margin:.3rem 0 0}
 @media (min-width:34rem){ .ntwo{grid-template-columns:1fr 1fr;gap:.7rem} }
-.ncol{border:1px solid rgba(255,254,247,.12);border-radius:12px;padding:.8rem .85rem;background:rgba(255,254,247,.03)}
-.ncol.nright{border-color:rgba(244,212,106,.32);background:rgba(244,212,106,.06)}
+.ncol{border:1px solid rgba(12,50,59,0.12);border-radius:12px;padding:.8rem .85rem;background:rgba(255,255,255,0.7)}
+.ncol.nright{border-color:rgba(0,104,99,0.32);background:rgba(0,104,99,0.06)}
 .ncol h4{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;margin:0 0 .45rem;
-  color:rgba(255,254,247,.5);font-weight:700}
-.ncol.nright h4{color:rgba(244,212,106,.85)}
-.ncol p{font-size:.78rem;line-height:1.75;margin:0;color:rgba(255,254,247,.82)}
+  color:rgba(72,96,103,1);font-weight:700}
+.ncol.nright h4{color:rgba(0,104,99,1)}
+.ncol p{font-size:.78rem;line-height:1.75;margin:0;color:rgba(12,50,59,0.82)}
 
 /* ================= motion =================
    Everything above is the finished picture. Everything below is the second
@@ -120,7 +120,7 @@
   /* and the endless one keeps sending light off the edge, for ever */
   .nfig.ngo .nendless::before{
     content:"";position:absolute;inset-block:0;width:34%;border-radius:999px;
-    background:linear-gradient(90deg,transparent,rgba(244,212,106,.42),transparent);
+    background:linear-gradient(90deg,transparent,rgba(0,104,99,0.16),transparent);
     animation:nrun 2.9s linear 1.5s infinite;
   }
   @keyframes nrun{ from{transform:translateX(-40%)} to{transform:translateX(340%)} }

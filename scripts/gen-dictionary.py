@@ -18,7 +18,8 @@ ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "dictionary.html")
 SITE = "https://noorcodex.com"
 OG = SITE + "/assets/brand/og.png"
-V = "14"                                  # the shell's cache-buster; api/page.js and noor-fx.js carry the same
+AV = "18"                                 # atlas.css (check-versions.py holds it equal to the pages)
+V = "18"                                  # the shell's cache-buster (noor2.css, noor2.js, atlas.css); api/page.js carries the same
 CATS = [("aqidah", "Belief", "العَقِيدَة"), ("ibadah", "Worship", "العِبَادَة"),
         ("quran", "The Qur’an", "القُرْآن"), ("hadith", "Hadith", "الحَدِيث"),
         ("fiqh", "Law & life", "الفِقْه"), ("tazkiyah", "The heart", "التَّزْكِيَة"),
@@ -99,19 +100,17 @@ def load():
 # are linked with the version the rooms link, so a change to the shell reaches
 # the encyclopedia the same hour it reaches everything else.
 # ---------------------------------------------------------------------------
-BAR = [
-    ("Today", "/today", '<circle cx="12" cy="12" r="3.6"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>'),
-    ("Qur'an", "/quran", '<path d="M12 6.4C10.4 4.9 8 4.4 3 4.7v13.8c5-.3 7.4.2 9 1.8 1.6-1.6 4-2.1 9-1.8V4.7c-5-.3-7.4.2-9 1.7z"/><path d="M12 6.4v13.9"/>'),
-    ("Story", "/path", '<path d="M4.5 19.5c6.5 0 3.5-9 8-9s2-6 7-6"/><circle cx="4.5" cy="19.5" r="1.6"/><circle cx="19.5" cy="4.5" r="1.6"/>'),
-    ("Words", "/dictionary", '<path d="M4 18h16M4 6h16M4 12h10"/>'),
-    # the fifth door is the map of the house and the search in one sheet, drawn
-    # by noor-fx.js; without a script it is a link to /#search, which the
-    # arrival answers. The same door api/page.js draws on every room.
-    ("More", "/#search", '<circle cx="5.5" cy="6" r="1.6"/><circle cx="5.5" cy="12" r="1.6"/><circle cx="5.5" cy="18" r="1.6"/><path d="M11 6h8M11 12h8M11 18h8"/>'),
-]
+# The dock is drawn by assets/noor2.js on every page (five doors, the same
+# markup everywhere); a page written here carries no bar of its own. Before
+# batch C each of the 523 words wrote the old five (Today, Qur'an, Story, Words,
+# More) and the script drew the real ones over them.
 SVG_SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg>'
-SVG_RIGHT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
-SVG_FIND = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3"/></svg>'
+SVG_RIGHT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 5.5l6.5 6.5-6.5 6.5"/></svg>'
+SVG_BACK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.8 5.5 8.3 12l6.5 6.5"/></svg>'
+SVG_FIND = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.3"/><path d="M15.4 15.4 20.5 20.5"/></svg>'
+# the mark in the masthead: the same rosette Home draws (coordinates to one decimal: a word page is held under 14 KB)
+ROSETTE = ('<svg viewBox="0 0 28 28" width="36" height="36" aria-hidden="true"><polygon points="14,1.8 16,6.7 20.1,3.4 19.4,8.6 24.6,7.9 21.3,12 26.2,14 21.3,16 24.6,20.1 19.4,19.4 20.1,24.6 16,21.3 14,26.2 12,21.3 7.9,24.6 8.6,19.4 3.4,20.1 6.7,16 1.8,14 6.7,12 3.4,7.9 8.6,8.6 7.9,3.4 12,6.7" fill="#d8f1ec" stroke="#006863" stroke-width="1.3" stroke-linejoin="round"/>'
+           '<circle cx="14" cy="14" r="6.3" fill="none" stroke="#006863" stroke-width=".9"/><polygon points="14,9.6 14.8,12.1 17.1,10.9 15.9,13.2 18.4,14 15.9,14.8 17.1,17.1 14.8,15.9 14,18.4 13.2,15.9 10.9,17.1 12.1,14.8 9.6,14 12.1,13.2 10.9,10.9 13.2,12.1" fill="#006863"/></svg>')
 FOOT = ('<footer class="n2-foot">NOOR Codex of Light · free, no ads, no account · '
         '<a href="/">the library</a> · <a href="/legal">legal</a></footer>')
 
@@ -121,34 +120,55 @@ def jsonld(obj):
             % json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"))
 
 
-def go(href, label, gold=False):
-    """A door. The gold one is the one thing to press on its screen, and it
-       breathes; a screen never carries two."""
-    return '<a class="n2-btn%s" href="%s">%s %s</a>' % (" n2-gold n2-glow" if gold else "", esc(href), esc(label), SVG_RIGHT)
+def go(href, label, primary=False):
+    """A pill button: teal when it is the thing to press on its screen, soft otherwise."""
+    return '<a class="x-btn%s" href="%s">%s%s</a>' % ("" if primary else " soft", esc(href), esc(label), (" " + SVG_RIGHT) if primary else "")
 
 
 def share_btn(text, url):
-    return ('<button class="n2-btn" type="button" data-n2-share="%s" data-n2-url="%s">Share %s</button>'
+    return ('<button class="x-btn soft" type="button" data-n2-share="%s" data-n2-url="%s">Share %s</button>'
             % (esc(text), esc(url), SVG_SHARE))
+
+
+def xhead(kicker, title, back, wrap=False):
+    """The page head every inner page opens with: a round back button, a kicker, a title."""
+    return ('<div class="x-head%s"><a class="x-round" href="%s" aria-label="Back">%s</a><div class="x-ht">'
+            '<span class="x-kicker">%s</span><h1 class="x-title">%s</h1></div></div>'
+            % (" x-wrap" if wrap else "", esc(back), SVG_BACK, kicker, title))
+
+
+def xsect(title, small=""):
+    return '<div class="x-sect"><div><h2 class="x-h2">%s</h2>%s</div></div>' % (title, ("<small>%s</small>" % small) if small else "")
+
+
+def xrow(href, b, small="", ar="", lead="", body=""):
+    # a row whose words are a body line (body=) carries them in an <i> that atlas.css sets regular, muted and small: the reel captions of the seven word pages
+    # that list verses were set bold as a wall of text; they are body words (regular, muted, small) and stay so
+    return ('<a class="x-row" href="%s">%s<span class="x-rt">%s%s</span>%s<span class="x-end"></span></a>'
+            % (esc(href),
+               ('<span class="x-lead%s">%s</span>' % (" w" if len(lead) > 3 else "", lead)) if lead else "",
+               ("<b>%s</b>" % b) if b else "", ("<small>%s</small>" % small) if small else (("<i>%s</i>" % body) if body else ""),
+               ('<span class="x-arv" lang="ar">%s</span>' % esc(ar)) if ar else ""))
+
+
+def xlist(rows):
+    return '<ul class="x-list">%s</ul>' % "".join("<li>%s</li>" % r for r in rows) if rows else ""
 
 
 def shell(title, path, desc, body, mode="", active="", pill=None, ld=None, og_type="article",
           scripts="", style="", tail=""):
     """title is the page's own; ' · NOOR Codex of Light' is added. path is the
-       address under the site; the canonical is built from it, nothing else."""
+       address under the site; the canonical is built from it, nothing else.
+       pill and active are kept so a caller written before batch C still runs;
+       the masthead's right hand is added by noor-fx.js and the dock by noor2.js."""
     canonical = SITE + path
-    doors = "".join(
-        '<a href="%s"%s%s><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg>%s</a>'
-        % (href, " data-n2-more" if name == "More" else "",
-           ' class="n2-on"' if href == active and name != "More" else "", icon, esc(name))
-        for name, href, icon in BAR)
     return (
         '<!DOCTYPE html>\n<html lang="en" dir="ltr" data-n2="%s">\n<head>\n<meta charset="utf-8"/>\n'
         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>\n'
         '<title>%s · NOOR Codex of Light</title>\n'
         '<meta name="description" content="%s"/>\n'
         '<link rel="canonical" href="%s"/>\n'
-        '<meta name="theme-color" content="#04060F"/>\n'
+        '<meta name="theme-color" content="#EDF5F5"/>\n'
         '<meta property="og:type" content="%s"/>\n'
         '<meta property="og:site_name" content="NOOR Codex of Light"/>\n'
         '<meta property="og:title" content="%s"/>\n'
@@ -165,25 +185,23 @@ def shell(title, path, desc, body, mode="", active="", pill=None, ld=None, og_ty
         '<link rel="manifest" href="/manifest.webmanifest"/>\n'
         '<link rel="preconnect" href="https://fonts.googleapis.com"/>\n'
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>\n'
-        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&family=Inter:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap"/>\n'
+        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap"/>\n'
         '<link rel="stylesheet" href="/assets/noor2.css?v=%s"/>\n'
+        '<link rel="stylesheet" href="/assets/atlas.css?v=%s"/>\n'
         '<script src="/assets/noor2.js?v=%s" defer></script>\n'
-        '<script src="/noor-fx.js" defer></script>\n'
+        '<script src="/noor-fx.js?v=%s" defer></script>\n'
         '%s%s%s'
-        '</head>\n<body>\n'
-        '<div class="n2-still"></div>\n<i class="n2-prog" aria-hidden="true"></i>\n'
+        '</head>\n<body class="atlas">\n'
         '<header class="n2-top">\n'
-        '<a class="n2-brand" href="/"><span class="n2-ar" lang="ar" translate="no">نُور</span><span class="n2-en">Codex of Light</span></a>\n'
-        '%s</header>\n'
-        '<main class="n2-main">\n%s\n</main>\n'
+        '<a class="n2-brand" href="/">%s<span class="n2-bt"><b>NOOR</b><span class="n2-en">Codex of Light</span></span></a>\n'
+        '</header>\n'
+        '<main class="n2-main x-main" id="n2-content">\n%s\n</main>\n'
         '%s\n'
-        '<nav class="n2-bar" aria-label="Rooms"><i class="n2-pill-bg" aria-hidden="true"></i>%s</nav>\n'
         '%s</body>\n</html>\n'
     ) % (esc(mode), esc(title), esc(desc), esc(canonical), esc(og_type), esc(title), esc(desc), esc(canonical), OG,
-         esc(title), esc(desc), OG, V, V,
+         esc(title), esc(desc), OG, V, AV, V, V,
          scripts, (jsonld(ld) + "\n") if ld else "", ("<style>%s</style>\n" % style) if style else "",
-         ('<a class="n2-pill" href="%s">%s</a>\n' % (esc(pill[0]), esc(pill[1]))) if pill else "",
-         body, FOOT, doors, tail)
+         ROSETTE, body, FOOT, tail)
 
 
 # ---------------------------------------------------------------------------
@@ -258,17 +276,10 @@ def verses_for(e, shelf, limit=6):
 # the bar and beside the field, exactly as the home page wires it.
 # ---------------------------------------------------------------------------
 HUB_STYLE = (
-    ".dq{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 16px;border:1px solid var(--n2-line);"
-    "border-radius:999px;background:rgba(255,254,247,.06);margin:0 0 10px;transition:border-color .25s var(--n2-ease)}"
-    ".dq:focus-within{border-color:rgba(233,200,106,.4)}"
-    ".dq svg{width:18px;height:18px;stroke:var(--n2-goldhi);fill:none;stroke-width:2;stroke-linecap:round;flex:none}"
-    ".dq input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--n2-parch);font:500 16px/1.2 var(--n2-sans)}"
-    ".dq input::placeholder{color:var(--n2-parch3)}.dq input::-webkit-search-cancel-button{display:none}"
-    ".dq button{border:0;background:none;color:var(--n2-parch3);font:20px/1 var(--n2-sans);min-width:32px;min-height:32px;cursor:pointer}"
+    ".dq{margin:0 0 10px}.dq button{border:0;background:none;color:var(--muted);font:20px/1 var(--sans);min-width:32px;min-height:32px;cursor:pointer}"
     ".dq button[hidden]{display:none}"
-    ".n2-group[hidden]{display:none}.n2-list li.hit b{color:var(--n2-goldhi)}"
-    ".n2-h3 .n2-ar{font-family:var(--n2-ar);font-weight:400;color:var(--n2-goldhi);margin-left:6px}"
-    "@media (prefers-reduced-motion:reduce){.dq{transition:none}}"
+    ".x-group[hidden]{display:none}.x-list li[hidden]{display:none}.x-list li.hit .x-rt b{color:var(--teal)}.x-list li.hit{background:var(--mint-wash)}"
+    ".x-sect .x-arv{font-size:1.375rem;margin-inline-start:8px}"
 )
 
 HUB_JS = """<script>
@@ -279,10 +290,10 @@ HUB_JS = """<script>
   if(!q)return;
   function fold(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"")
     .replace(/['\\u2019\\u02bb\\u02bc`]/g,"").replace(/[^a-z0-9\\u0600-\\u06ff ]+/g," ").replace(/\\s+/g," ").trim();}
-  var rows=[].map.call(document.querySelectorAll(".n2-list li[data-k]"),function(li){
-    var b=li.querySelector("b"),s=li.querySelector("small"),ar=li.querySelector(".n2-ar");
+  var rows=[].map.call(document.querySelectorAll(".x-list li[data-k]"),function(li){
+    var b=li.querySelector("b"),s=li.querySelector("small"),ar=li.querySelector(".x-arv");
     return {el:li,t:fold(b.firstChild.nodeValue),l:li.getAttribute("data-k").split("|"),a:ar?ar.textContent:"",s:fold(s?s.textContent:"")};});
-  var groups=[].slice.call(document.querySelectorAll(".n2-group")),total=rows.length,raf=0,byId={};
+  var groups=[].slice.call(document.querySelectorAll(".x-group")),total=rows.length,raf=0,byId={};
   rows.forEach(function(r){byId[r.el.id]=r;});
   function score(r,n){
     if(r.t===n)return 100; if(r.l.indexOf(n)>=0)return 92; if(r.t.indexOf(n)===0)return 80;
@@ -294,8 +305,8 @@ HUB_JS = """<script>
     raf=0; var n=fold(q.value),shown=0,best=null,bs=0;
     rows.forEach(function(r){var ok=true;if(n){var s=score(r,n);ok=s>0;if(s>bs){bs=s;best=r;}}
       r.el.hidden=!ok;r.el.classList.remove("hit");if(ok)shown++;});
-    groups.forEach(function(g){var k=g.querySelectorAll(".n2-list li:not([hidden])").length,c=g.querySelector(".n2-h3 .n2-g");
-      g.hidden=!k; if(c)c.textContent="\u00b7 "+(n?k:g.querySelectorAll(".n2-list li").length);});
+    groups.forEach(function(g){var k=g.querySelectorAll(".x-list li:not([hidden])").length,c=g.querySelector(".x-sect small");
+      g.hidden=!k; if(c)c.textContent=(n?k:g.querySelectorAll(".x-list li").length)+" words";});
     count.textContent=shown===total?total+" words":shown+(shown===1?" word":" words");
     none.hidden=shown>0; clear.hidden=!q.value;
     if(n&&best&&bs>=72)best.el.classList.add("hit");}
@@ -304,7 +315,7 @@ HUB_JS = """<script>
   clear.addEventListener("click",function(){q.value="";run();q.focus();});
   q.addEventListener("keydown",function(e){
     if(e.key==="Escape"){q.value="";run();q.blur();}
-    else if(e.key==="Enter"){var b=document.querySelector(".n2-list li.hit a")||document.querySelector(".n2-list li:not([hidden]) a");if(b)location.href=b.href;}});
+    else if(e.key==="Enter"){var b=document.querySelector(".x-list li.hit a")||document.querySelector(".x-list li:not([hidden]) a");if(b)location.href=b.href;}});
   /* the whole library's search, beside the field; without the script a link */
   /* the whole-library door is data-n2-more now: noor-fx.js answers it with the
      map of the house and the search in one sheet, the same door the bar opens.
@@ -319,7 +330,7 @@ HUB_JS = """<script>
     if(r){q.value="";run();r.el.classList.add("hit");setTimeout(function(){r.el.scrollIntoView({behavior:"smooth",block:"center"});},150);return;}
     var m=h.match(/^q=(.*)$/);
     if(m){try{q.value=decodeURIComponent(m[1]);}catch(e){q.value=m[1];}run();
-      setTimeout(function(){var b=document.querySelector(".n2-list li.hit");if(b)b.scrollIntoView({behavior:"smooth",block:"center"});},160);}}
+      setTimeout(function(){var b=document.querySelector(".x-list li.hit");if(b)b.scrollIntoView({behavior:"smooth",block:"center"});},160);}}
   addEventListener("hashchange",land); land();
 })();
 </script>"""
@@ -333,20 +344,19 @@ def build():
 
     main = []
     main.append(
-        '<section class="n2-idea n2-short n2-in" id="top">\n'
-        '<p class="n2-eyebrow">The words <small>· %d</small></p>\n'
-        '<h1 class="n2-h1">The Encyclopedia <span class="n2-g">of the Path</span></h1>\n'
-        '<p class="n2-p">Every word this library uses, defined plainly. Any spelling, in any transliteration, '
+        '<div class="x-wide">\n'
+        + xhead("The words · %d" % len(D), "The Encyclopedia of the Path", "/", wrap=True) + '\n'
+        '<div class="x-col"><p class="x-body">Every word this library uses, defined plainly. Any spelling, in any transliteration, '
         'finds the meaning, with its evidence beside it. %d words, and it grows whenever a reader says one was missing.</p>\n'
-        '<label class="dq">%s<input id="dq" type="search" autocomplete="off" spellcheck="false" enterkeyhint="go" '
+        '<label class="x-search dq" style="margin-top:14px">%s<input id="dq" type="search" autocomplete="off" spellcheck="false" enterkeyhint="go" '
         'placeholder="Type a word: qadr, ihram, riba" aria-label="Search the encyclopedia"/>'
-        '<button type="button" id="dclear" aria-label="Clear" hidden>×</button></label>\n'
-        '<p class="n2-src" id="dcount">%d words</p>\n'
-        '<p class="n2-dim" id="dnone" hidden>Nothing under that spelling yet. Fewer letters, or the plain English word, '
+        '<button type="button" id="dclear" aria-label="Clear" hidden>\u00d7</button></label>\n'
+        '<p class="x-small" id="dcount" style="margin:0 4px">%d words</p>\n'
+        '<p class="x-body" id="dnone" hidden>Nothing under that spelling yet. Fewer letters, or the plain English word, '
         'may find it: this book indexes every transliteration it knows, and it is still growing. '
         '<a href="/feedback">Tell us what was missing</a> and it will be added.</p>\n'
-        '<div class="n2-row">%s<a class="n2-btn" href="/#search" id="dsite" data-n2-more>The whole library %s</a></div>\n'
-        '</section>' % (len(D), len(D), SVG_FIND, len(D), go("#cat-" + CATS[0][0], "The words, by domain", True), SVG_FIND))
+        '<div class="x-acts">%s<a class="x-btn soft" href="/#search" id="dsite" data-n2-more>The whole library %s</a></div></div>\n'
+        '<div class="x-groups">' % (len(D), SVG_FIND, len(D), go("#cat-" + CATS[0][0], "The words, by domain", True), SVG_RIGHT))
 
     for c, name, ar in CATS:
         rows = []
@@ -354,26 +364,19 @@ def build():
             if e["cat"] != c:
                 continue
             rows.append(
-                '<li id="%s" data-k="%s"><a href="/dictionary/%s"><b>%s<small>%s</small></b>'
-                '<span class="n2-ar" lang="ar" translate="no">%s</span></a></li>'
-                % (esc(e["id"]), esc("|".join(sorted({fold(a) for a in e["also"] if fold(a)}))), esc(e["id"]),
-                   esc(e["term"]), esc(e["short"]), esc(e.get("ar", ""))))
+                '<li id="%s" data-k="%s">%s</li>'
+                % (esc(e["id"]), esc("|".join(sorted({fold(a) for a in e["also"] if fold(a)}))),
+                   xrow("/dictionary/" + e["id"], esc(e["term"]), esc(e["short"]), e.get("ar", ""))))
         main.append(
-            '<section class="n2-idea n2-short n2-group" id="cat-%s">\n'
-            '<h2 class="n2-h3">%s <span class="n2-g">· %d</span> <span class="n2-ar" lang="ar" translate="no">%s</span></h2>\n'
-            '<ul class="n2-list">%s</ul>\n</section>' % (esc(c), esc(name), counts[c], ar, "".join(rows)))
+            '<section class="x-group" id="cat-%s">\n'
+            '<div class="x-sect"><div><h2 class="x-h2">%s <span class="x-arv" lang="ar" translate="no">%s</span></h2><small>%d words</small></div></div>\n'
+            '<ul class="x-list">%s</ul>\n</section>' % (esc(c), esc(name), ar, counts[c], "".join(rows)))
 
-    main.append(
-        '<section class="n2-idea n2-short" id="rooms">\n'
-        '<p class="n2-eyebrow">Where to go from here</p>\n'
-        '<h2 class="n2-h2">Every word here has <span class="n2-g">a room behind it</span></h2>\n'
-        '<ul class="n2-rooms">\n'
-        '<li><a href="/quran"><b>The Mushaf</b><span>Recited, every ayah</span></a></li>\n'
-        '<li><a href="/madrasa"><b>The Classroom</b><span>The words in order</span></a></li>\n'
-        '<li><a href="/protection"><b>Protection &amp; the Light</b><span>Sihr, ruqya, the evil eye</span></a></li>\n'
-        '<li><a href="/arabic"><b>Learn Arabic</b><span>The letters, then the roots</span></a></li>\n'
-        '</ul>\n'
-        '<div class="n2-row">%s%s</div>\n</section>'
+    main.append('</div>\n<div class="x-col">\n'
+        + xsect("Every word here has a room behind it", "Where to go from here") + '\n'
+        + xlist([xrow("/quran", "The Mushaf", "Recited, every ayah"), xrow("/madrasa", "The Classroom", "The words in order"),
+                 xrow("/protection", "Protection &amp; the Light", "Sihr, ruqya, the evil eye"), xrow("/arabic", "Learn Arabic", "The letters, then the roots")]) + '\n'
+        '<div class="x-acts">%s%s</div>\n</div></div>'
         % (go("/today", "Today's word", True),
            share_btn("The Encyclopedia of the Path: %d words of Islam, defined plainly · NOOR Codex of Light" % len(D), SITE + "/dictionary")))
 
@@ -390,10 +393,9 @@ def build():
             "Arabic, its alternate spellings, its evidence named, and the room that covers it. Search "
             "any spelling." % len(D))
     html = shell(title="The Encyclopedia of the Path", path="/dictionary", desc=desc, body="\n".join(main),
-                 mode="reveal top bar share home", active="/dictionary", pill=("/today", "Today's word"),
-                 ld=ld, og_type="website", style=HUB_STYLE, tail=HUB_JS,
+                 mode="", ld=ld, og_type="website", style=HUB_STYLE, tail=HUB_JS,
                  scripts='<link rel="stylesheet" href="/assets/noor-rtl.css?v=77"/>\n'
-                         '<script src="/assets/noor-search.js?v=78" defer></script>\n')
+                         '<script src="/assets/noor-search.js?v=79" defer></script>\n')
     open(OUT, "w", encoding="utf-8").write(html)
     print("dictionary.html written · %d KB · %d entries · %d domains" % (len(html.encode("utf-8")) / 1024, len(D), len(CATS)))
     lib = {"lights": load_lights(), "chapters": load_chapters(), "surahs": load_surahs(), "names": load_names()}
@@ -584,12 +586,11 @@ def rooms_for_words(D, lights, chapters, surahs):
 
 
 def room_shelf(rooms):
-    """up to three rooms, on the shell's own shelf (api/page.js prints related
-       Lights the same way: one card at a time, under the thumb)"""
+    """up to three rooms that name the word, as rows of one white list (api/page.js
+       prints related Lights the same way)"""
     if not rooms:
         return ""
-    return ('<p class="n2-eyebrow">Rooms that name it</p><ul class="n2-shelf">%s</ul>'
-            % "".join('<li><a href="%s"><b>%s</b><small>%s</small></a></li>' % (esc(u), esc(t), esc(s)) for u, t, s in rooms))
+    return xsect("Rooms that name it") + xlist([xrow(u, esc(t), esc(sm)) for u, t, sm in rooms])
 
 
 # ---------------------------------------------------------------------------
@@ -614,8 +615,7 @@ PAGE_DIR = os.path.join(ROOT, "dictionary")
 
 
 def row(x):
-    return ('<li><a href="/dictionary/%s"><b>%s<small>%s</small></b><span class="n2-ar" lang="ar" translate="no">%s</span></a></li>'
-            % (esc(x["id"]), esc(x["term"]), esc(x["short"]), esc(x.get("ar", ""))))
+    return xrow("/dictionary/" + x["id"], esc(x["term"]), esc(x["short"]), x.get("ar", ""))
 
 
 def build_pages(D, shelf=(), rooms=None):
@@ -656,38 +656,35 @@ def build_pages(D, shelf=(), rooms=None):
                  {"@type": "ListItem", "position": 3, "name": term, "item": url}]}}]}
 
         body = [
-            '<section class="n2-idea" id="word">',
-            '<p class="n2-eyebrow">The word <small>· %s</small></p>' % esc(cat),
-            ('<p class="n2-word-ar notranslate" lang="ar" translate="no">%s</p>' % ar) if ar else "",
-            '<h1 class="n2-h1"><span class="n2-g">%s</span></h1>' % esc(term),
-            '<p class="n2-meaning">%s</p>' % esc(short),
-            ('<p class="n2-src">Also written · %s</p>' % esc(" · ".join(e["also"]))) if e["also"] else "",
-            '<div class="n2-row">%s%s</div>' % (
+            '<div class="x-col">',
+            xhead("The word · %s" % esc(cat), esc(term), "/dictionary"),
+            '<article class="x-card" id="word"><div class="x-cb">',
+            ('<p class="x-wordar notranslate" lang="ar" translate="no">%s</p>' % ar) if ar else "",
+            '<p class="x-meaning">%s</p>' % esc(short),
+            ('<p class="x-small">Also written · %s</p>' % esc(" · ".join(e["also"]))) if e["also"] else "",
+            '<div class="x-acts">%s%s</div>' % (
                 go("#meaning", "The meaning", True),
                 share_btn("%s, %s: %s · NOOR Codex of Light" % (term, ar, short) if ar else "%s: %s · NOOR Codex of Light" % (term, short), url)),
-            '</section>',
-            '<section class="n2-idea" id="meaning">',
-            '<p class="n2-eyebrow">The meaning</p>',
-            '<h2 class="n2-h3">What %s means in Islam</h2>' % esc(term),
-            '<p class="n2-p">%s</p>' % esc(long_),
-            '<p class="n2-src">Evidence · %s · %s</p>' % (esc(lvl[0]), esc(lvl[1])),
-            '<div class="n2-row">%s</div>' % go("#beside", "Read beside it", True),
-            '</section>',
-            '<section class="n2-idea n2-short" id="beside">',
-            '<p class="n2-eyebrow">Read beside it</p>',
+            '</div></article>',
+            xsect("The meaning"),
+            '<article class="x-card" id="meaning"><div class="x-cb x-prose">',
+            '<h2 class="x-h3">What %s means in Islam</h2>' % esc(term),
+            '<p class="x-p x-gap">%s</p>' % esc(long_),
+            '<p class="x-small">Evidence · %s · %s</p>' % (esc(lvl[0]), esc(lvl[1])),
+            '</div></article>',
+            '<div class="x-beside" id="beside"><span class="x-kicker">Read beside it</span>',
             room_shelf(rooms.get(e["id"])),
-            ('<p class="n2-eyebrow">Words that sit beside it</p><ul class="n2-list">%s</ul>' % "".join(row(x) for x in see)) if see else "",
-            ('<p class="n2-eyebrow">More from %s</p><ul class="n2-list">%s</ul>' % (esc(cat), "".join(row(x) for x in sib))) if sib else "",
-            ('<p class="n2-eyebrow">Verses on the shelf that name it</p><ul class="n2-list">%s</ul>' % "".join(
-                '<li><a href="/verse/%s"><span class="n2-num">%s</span><b>%s</b></a></li>' % (esc(v["id"]), esc(v["ref"]), esc(v["text"]))
-                for v in verses)) if verses else "",
-            '<div class="n2-row">%s%s</div>' % (
+            (xsect("Words that sit beside it") + xlist([row(x) for x in see])) if see else "",
+            (xsect("More from %s" % esc(cat)) + xlist([row(x) for x in sib])) if sib else "",
+            (xsect("Verses on the shelf that name it") + xlist([
+                xrow("/verse/" + v["id"], "", "", "", esc(v["ref"]), body=esc(v["text"])) for v in verses])) if verses else "",
+            '<div class="x-acts">%s%s</div>' % (
                 go("/dictionary#cat-" + e["cat"], "All %d words of %s" % (len(by_cat[e["cat"]]), cat)),
                 go("/dictionary#" + e["id"], "The whole encyclopedia")),
-            '</section>',
+            '</div></div>',
         ]
         html = shell(title="%s · meaning in Islam" % term, path=path, desc=short, body="\n".join(b for b in body if b),
-                     mode="", active="/dictionary", pill=("/dictionary", "The words"), ld=ld)
+                     mode="", ld=ld)
         size = len(html.encode("utf-8"))
         if size > biggest[1]:
             biggest = (e["id"], size)

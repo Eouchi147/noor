@@ -124,19 +124,19 @@ STYLE = """<style id="nav49">
    fixed one both render at the top of the viewport, and everything behind is
    covered by the sheet. */
 body.sheet-open #site-header{position:fixed;left:0;right:0;top:0;z-index:70}
-#site-header{position:sticky;top:0;z-index:40;background:rgba(255,254,247,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(44,36,22,.05);font-family:Inter,system-ui,sans-serif}
+#site-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(12,50,59,0.05);font-family:DM Sans,system-ui,sans-serif}
 #site-header>div:not(#nav-sheet):not(#search-bar){max-width:72rem;margin-left:auto;margin-right:auto;padding-inline-start:1rem;padding-inline-end:1rem;height:3.5rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem}
 @media (min-width:640px){#site-header>div:not(#nav-sheet):not(#search-bar){padding-inline-start:1.5rem;padding-inline-end:1.5rem}}
 #site-header a{text-decoration:none;color:inherit}
 #site-header>div>a:first-child{display:flex;align-items:center;gap:.625rem}
-#site-header>div>a:first-child>div:first-child{width:2rem;height:2rem;border-radius:9999px;background:#2C2416;color:#C9A227;display:flex;align-items:center;justify-content:center;font-family:Amiri,serif;font-size:1rem;font-weight:700;box-shadow:0 0 0 1px rgba(201,162,39,.4);flex:none}
-#site-header>div>a:first-child>div:last-child>div:first-child{font-family:Amiri,serif;font-size:1.125rem;line-height:1;color:#2C2416}
-#site-header>div>a:first-child>div:last-child>div:last-child{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(44,36,22,.45)}
-#site-header nav[aria-label="Primary"]{display:none;align-items:center;gap:1rem;font-size:.875rem;font-weight:500;color:rgba(44,36,22,.65)}
+#site-header>div>a:first-child>div:first-child{width:2rem;height:2rem;border-radius:9999px;background:#F3F9F8;color:#006863;display:flex;align-items:center;justify-content:center;font-family:Amiri,serif;font-size:1rem;font-weight:700;box-shadow:0 0 0 1px rgba(0,104,99,0.3);flex:none}
+#site-header>div>a:first-child>div:last-child>div:first-child{font-family:Amiri,serif;font-size:1.125rem;line-height:1;color:#0C323B}
+#site-header>div>a:first-child>div:last-child>div:last-child{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(72,96,103,1)}
+#site-header nav[aria-label="Primary"]{display:none;align-items:center;gap:1rem;font-size:.875rem;font-weight:500;color:rgba(72,96,103,1)}
 @media (min-width:1024px){#site-header nav[aria-label="Primary"]{display:flex}}
 #site-header nav[aria-label="Primary"] a{color:inherit;transition:color .15s}
-#site-header nav[aria-label="Primary"] a:hover{color:#2C2416}
-#site-header nav[aria-label="Primary"] a.text-ink{color:#2C2416;font-weight:700}
+#site-header nav[aria-label="Primary"] a:hover{color:#0C323B}
+#site-header nav[aria-label="Primary"] a.text-ink{color:#0C323B;font-weight:700}
 #site-header>div>div:last-child{display:flex;align-items:center;gap:.5rem}
 #site-header .give-pill{display:none}
 @media (min-width:640px){#site-header .give-pill{display:inline-block}}
@@ -146,35 +146,35 @@ body.sheet-open #site-header{position:fixed;left:0;right:0;top:0;z-index:70}
 .dd:hover .dd-btn::after,.dd:focus-within .dd-btn::after{transform:rotate(225deg) translateY(-2px)}
 .dd-mega{position:absolute;right:0;top:100%;padding-top:.65rem;display:none;z-index:70;width:min(46rem,calc(100vw - 2rem))}
 .dd:hover .dd-mega,.dd:focus-within .dd-mega{display:block}
-.dd-mega .mp{display:grid;grid-template-columns:repeat(4,1fr);gap:.3rem 1.1rem;background:#fff;border:1px solid rgba(44,36,22,.1);border-radius:1.25rem;box-shadow:0 28px 64px rgba(44,36,22,.22);padding:1.05rem 1.15rem 1.15rem}
+.dd-mega .mp{display:grid;grid-template-columns:repeat(4,1fr);gap:.3rem 1.1rem;background:#fff;border:1px solid rgba(12,50,59,0.1);border-radius:1.25rem;box-shadow:0 28px 64px rgba(12,50,59,0.22);padding:1.05rem 1.15rem 1.15rem}
 @media (max-width:1200px){.dd-mega{width:min(31rem,calc(100vw - 2rem))}.dd-mega .mp{grid-template-columns:1fr 1fr}}
 .dd-mega .mg{min-width:0}
-.dd-mega .dd-h{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:#C9A227;font-weight:800;padding:.4rem .45rem .25rem;border-bottom:1px solid rgba(201,162,39,.22);margin-bottom:.25rem}
+.dd-mega .dd-h{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:#006863;font-weight:800;padding:.4rem .45rem .25rem;border-bottom:1px solid rgba(0,104,99,0.22);margin-bottom:.25rem}
 .dd-mega .dd-h + .dd-h{margin-top:.8rem}
-.dd-mega a{display:block;padding:.32rem .45rem;font-size:.8rem;color:rgba(44,36,22,.75);text-decoration:none;border-radius:.55rem;line-height:1.4}
-.dd-mega a:hover{background:#FFF7DF;color:#2C2416}
-.dd-mega a.mg-give{color:#8a6d13;font-weight:700}
-.give-pill{background:linear-gradient(135deg,#C9A227,#E9C86A);color:#1A160F!important;font-weight:800;border-radius:999px;padding:.38rem .95rem;font-size:.78rem;text-decoration:none;transition:transform .15s;white-space:nowrap}
+.dd-mega a{display:block;padding:.32rem .45rem;font-size:.8rem;color:rgba(12,50,59,0.75);text-decoration:none;border-radius:.55rem;line-height:1.4}
+.dd-mega a:hover{background:#FFFFFF;color:#0C323B}
+.dd-mega a.mg-give{color:#006863;font-weight:700}
+.give-pill{background:linear-gradient(135deg,#006863,#006863);color:#FFFFFF!important;font-weight:800;border-radius:999px;padding:.38rem .95rem;font-size:.78rem;text-decoration:none;transition:transform .15s;white-space:nowrap}
 .give-pill:hover{transform:translateY(-1px)}
 .lang-dd .dd-menu49{position:absolute;right:0;top:100%;padding-top:.6rem;display:none;z-index:75}
 .lang-dd:hover .dd-menu49,.lang-dd:focus-within .dd-menu49{display:block}
-.lang-pane{background:#fff;border:1px solid rgba(44,36,22,.12);border-radius:1rem;box-shadow:0 24px 56px rgba(44,36,22,.22);padding:.8rem;width:19rem;max-height:min(70vh,26rem);overflow:auto}
-.lang-pane .lp-h{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:#C9A227;font-weight:800;padding:0 .3rem .45rem}
+.lang-pane{background:#fff;border:1px solid rgba(12,50,59,0.12);border-radius:1rem;box-shadow:0 24px 56px rgba(12,50,59,0.22);padding:.8rem;width:19rem;max-height:min(70vh,26rem);overflow:auto}
+.lang-pane .lp-h{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:#006863;font-weight:800;padding:0 .3rem .45rem}
 .lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:.25rem}
-.lang-grid button{display:flex;align-items:center;justify-content:space-between;gap:.4rem;background:none;border:1px solid transparent;border-radius:.6rem;padding:.34rem .55rem;font-size:.78rem;color:rgba(44,36,22,.8);cursor:pointer;font-family:inherit;text-align:start}
-.lang-grid button:hover{background:#FFF7DF;color:#2C2416}
-.lang-grid button.on{border-color:rgba(201,162,39,.55);background:rgba(244,212,106,.14);color:#2C2416;font-weight:700}
-.lang-grid button.on::after{content:"✓";color:#C9A227;font-weight:800}
-.lang-note{font-size:.64rem;color:rgba(44,36,22,.5);line-height:1.55;padding:.55rem .3rem 0}
-.lang-chip{display:inline-flex;align-items:center;gap:.35rem;border:1px solid rgba(44,36,22,.15);border-radius:999px;padding:.3rem .6rem;font-size:.68rem;font-weight:700;color:rgba(44,36,22,.7);background:none;cursor:pointer;font-family:inherit;text-transform:uppercase;letter-spacing:.04em}
-.lang-chip:hover{border-color:rgba(201,162,39,.5);color:#2C2416}
+.lang-grid button{display:flex;align-items:center;justify-content:space-between;gap:.4rem;background:none;border:1px solid transparent;border-radius:.6rem;padding:.34rem .55rem;font-size:.78rem;color:rgba(12,50,59,0.8);cursor:pointer;font-family:inherit;text-align:start}
+.lang-grid button:hover{background:#FFFFFF;color:#0C323B}
+.lang-grid button.on{border-color:rgba(0,104,99,0.55);background:rgba(0,104,99,0.14);color:#0C323B;font-weight:700}
+.lang-grid button.on::after{content:"✓";color:#006863;font-weight:800}
+.lang-note{font-size:.64rem;color:rgba(72,96,103,1);line-height:1.55;padding:.55rem .3rem 0}
+.lang-chip{display:inline-flex;align-items:center;gap:.35rem;border:1px solid rgba(12,50,59,0.15);border-radius:999px;padding:.3rem .6rem;font-size:.68rem;font-weight:700;color:rgba(12,50,59,0.7);background:none;cursor:pointer;font-family:inherit;text-transform:uppercase;letter-spacing:.04em}
+.lang-chip:hover{border-color:rgba(0,104,99,0.5);color:#0C323B}
 #nav-burger{display:none;background:none;border:0;cursor:pointer;padding-block:.45rem .45rem;padding-inline:.45rem .2rem}
-#nav-burger span{display:block;width:1.15rem;height:2px;background:rgba(44,36,22,.75);border-radius:2px;margin:4px 0;transition:transform .3s,opacity .3s}
+#nav-burger span{display:block;width:1.15rem;height:2px;background:rgba(243,249,248,0.75);border-radius:2px;margin:4px 0;transition:transform .3s,opacity .3s}
 @media (max-width:1023.5px){#nav-burger{display:block}}
 body.sheet-open #nav-burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
 body.sheet-open #nav-burger span:nth-child(2){opacity:0}
 body.sheet-open #nav-burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-#nav-sheet{position:fixed;left:0;right:0;top:calc(3.5rem + var(--safetop,0px));bottom:0;z-index:60;background:#FFFEF7;overflow:auto;padding:1.1rem 1.25rem 4rem;display:none}
+#nav-sheet{position:fixed;left:0;right:0;top:calc(3.5rem + var(--safetop,0px));bottom:0;z-index:60;background:#FFFFFF;overflow:auto;padding:1.1rem 1.25rem 4rem;display:none}
 body.sheet-open #nav-sheet{display:block}
 body.sheet-open{overflow:hidden}
 /* Installed to a home screen there is no browser chrome above the page, so the
@@ -194,26 +194,26 @@ html.standalone #site-header{padding-top:env(safe-area-inset-top,0px)}
    to choose anything. */
 #nav-sheet .pins{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.35rem 0 .4rem}
 #nav-sheet .pin{display:flex;align-items:center;justify-content:center;text-align:center;
-  min-height:3.4rem;padding:.6rem .7rem;border:1px solid rgba(201,162,39,.4);
-  background:linear-gradient(160deg,#FFFDF4,#FFF6E2);border-radius:14px;
-  font-size:.8rem;font-weight:800;color:#2C2416;text-decoration:none;line-height:1.35}
-#nav-sheet .pin:active{background:#FFF1CE}
+  min-height:3.4rem;padding:.6rem .7rem;border:1px solid rgba(0,104,99,0.4);
+  background:linear-gradient(160deg,#FFFFFF,#FFFFFF);border-radius:14px;
+  font-size:.8rem;font-weight:800;color:#0C323B;text-decoration:none;line-height:1.35}
+#nav-sheet .pin:active{background:#F3F9F8}
 #nav-sheet .pin:first-child{grid-column:1 / -1}
 
 /* ---- the doors ---------------------------------------------------------
    <details> rather than a script: they open with JavaScript unavailable, and
    a screen reader already knows what a disclosure is. */
-#nav-sheet .door{border-bottom:1px solid rgba(201,162,39,.18)}
+#nav-sheet .door{border-bottom:1px solid rgba(0,104,99,0.18)}
 #nav-sheet .door summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.5rem;
-  padding:.85rem .1rem;font-size:.95rem;font-weight:800;color:#2C2416;
-  font-family:Inter,system-ui,sans-serif}
+  padding:.85rem .1rem;font-size:.95rem;font-weight:800;color:#0C323B;
+  font-family:DM Sans,system-ui,sans-serif}
 #nav-sheet .door summary::-webkit-details-marker{display:none}
 #nav-sheet .door summary::after{content:"";margin-inline-start:auto;width:.5rem;height:.5rem;flex:none;
-  border-inline-end:2px solid #C9A227;border-block-end:2px solid #C9A227;
+  border-inline-end:2px solid #006863;border-block-end:2px solid #006863;
   transform:rotate(45deg);transition:transform .2s ease}
 #nav-sheet .door[open] summary::after{transform:rotate(-135deg)}
-#nav-sheet .door .cnt{font-size:.62rem;font-weight:700;color:rgba(44,36,22,.38);
-  border:1px solid rgba(44,36,22,.14);border-radius:999px;padding:.05rem .4rem;line-height:1.6}
+#nav-sheet .door .cnt{font-size:.62rem;font-weight:700;color:rgba(72,96,103,1);
+  border:1px solid rgba(12,50,59,0.14);border-radius:999px;padding:.05rem .4rem;line-height:1.6}
 #nav-sheet .door-in{padding:0 0 .6rem}
 /* Said explicitly rather than left to the browser: the sheet's own
    a.shl{display:block} was out-specifying the built-in hiding, so every
@@ -221,13 +221,13 @@ html.standalone #site-header{padding-top:env(safe-area-inset-top,0px)}
 #nav-sheet .door:not([open]) .door-in{display:none}
 @media (prefers-reduced-motion:reduce){#nav-sheet .door summary::after{transition:none}}
 
-#nav-sheet .sh-g{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:#C9A227;font-weight:800;margin:1.15rem 0 .35rem;padding-bottom:.3rem;border-bottom:1px solid rgba(201,162,39,.22)}
+#nav-sheet .sh-g{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:#006863;font-weight:800;margin:1.15rem 0 .35rem;padding-bottom:.3rem;border-bottom:1px solid rgba(0,104,99,0.22)}
 #nav-sheet .sh-g:first-child{margin-top:.2rem}
-#nav-sheet a.shl{display:block;padding:.5rem .15rem;font-size:.92rem;color:rgba(44,36,22,.8);text-decoration:none;border-radius:.5rem}
-#nav-sheet a.shl:active{background:#FFF7DF}
+#nav-sheet a.shl{display:block;padding:.5rem .15rem;font-size:.92rem;color:rgba(12,50,59,0.8);text-decoration:none;border-radius:.5rem}
+#nav-sheet a.shl:active{background:#FFFFFF}
 #nav-sheet .lang-grid{grid-template-columns:1fr 1fr 1fr}
 @media (max-width:480px){#nav-sheet .lang-grid{grid-template-columns:1fr 1fr}}
-#nav-sheet .sh-give{display:block;text-align:center;margin:1.4rem auto 0;max-width:22rem;background:linear-gradient(135deg,#C9A227,#E9C86A);color:#1A160F;font-weight:800;border-radius:999px;padding:.7rem 1.2rem;text-decoration:none}
+#nav-sheet .sh-give{display:block;text-align:center;margin:1.4rem auto 0;max-width:22rem;background:linear-gradient(135deg,#006863,#006863);color:#FFFFFF;font-weight:800;border-radius:999px;padding:.7rem 1.2rem;text-decoration:none}
 
 /* --- the search drawer -------------------------------------------------
    The magnifier at top right is the only search chrome the house shows.
@@ -238,15 +238,15 @@ html.standalone #site-header{padding-top:env(safe-area-inset-top,0px)}
 #search-bar.open{display:block;position:fixed;top:3.5rem;right:1rem;z-index:72;width:min(26rem,calc(100vw - 2rem))}
 @media (min-width:640px){#search-bar.open{right:1.5rem}}
 body.sheet-open #search-bar{display:none}
-#search-bar .sb-in{background:#FFFEF7;border:1px solid rgba(44,36,22,.14);border-radius:16px;box-shadow:0 20px 48px rgba(26,22,15,.18);padding:.5rem}
-#search-bar input#search-input{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:.9rem;line-height:1.4;color:#2C2416;background:#fff;border:1px solid rgba(44,36,22,.15);border-radius:11px;padding:.62rem .8rem;outline:0;-webkit-appearance:none;appearance:none}
-#search-bar input#search-input::placeholder{color:rgba(44,36,22,.4)}
-#search-bar input#search-input:focus{border-color:rgba(201,162,39,.8);box-shadow:0 0 0 3px rgba(201,162,39,.16)}
+#search-bar .sb-in{background:#FFFFFF;border:1px solid rgba(12,50,59,0.14);border-radius:16px;box-shadow:0 20px 48px rgba(12,50,59,0.18);padding:.5rem}
+#search-bar input#search-input{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:.9rem;line-height:1.4;color:#0C323B;background:#fff;border:1px solid rgba(12,50,59,0.15);border-radius:11px;padding:.62rem .8rem;outline:0;-webkit-appearance:none;appearance:none}
+#search-bar input#search-input::placeholder{color:rgba(72,96,103,1)}
+#search-bar input#search-input:focus{border-color:rgba(0,104,99,0.8);box-shadow:0 0 0 3px rgba(0,104,99,0.16)}
 #search-bar #search-results{margin-top:.4rem;max-height:min(58vh,24rem);overflow:auto;background:transparent;border-radius:12px}
 #search-bar #search-results.hidden{display:none}
 
 /* --- the three new doors: let each system supply the face it renders best --- */
-html[lang="zh"] body,html[lang="ja"] body,html[lang="ko"] body{font-family:Inter,system-ui,"PingFang SC","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK SC","Noto Sans CJK JP","Noto Sans CJK KR","Microsoft YaHei","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+html[lang="zh"] body,html[lang="ja"] body,html[lang="ko"] body{font-family:DM Sans,system-ui,"PingFang SC","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK SC","Noto Sans CJK JP","Noto Sans CJK KR","Microsoft YaHei","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
 html[lang="zh"] .font-amiri,html[lang="ja"] .font-amiri,html[lang="ko"] .font-amiri{font-family:Amiri,serif}
 html[lang="zh"] p,html[lang="ja"] p,html[lang="ko"] p{line-height:1.95}
 html[lang="ja"] h1,html[lang="ja"] h2,html[lang="ja"] h3,html[lang="zh"] h1,html[lang="zh"] h2,html[lang="zh"] h3,html[lang="ko"] h1,html[lang="ko"] h2,html[lang="ko"] h3{letter-spacing:0}

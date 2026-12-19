@@ -106,13 +106,31 @@
     return n;
   }
 
+  /* The dock's five labels are one set. A language that has all five words in
+     its pack gets them all; a language with only some would show a dock that
+     mixes two languages (Russian "Главная", English "Ask"), so there the dock
+     stays English, all five. Nothing is translated here that the pack does not
+     already hold; the pack decides, so a language that finishes its five starts
+     to show them without a change to this file. */
+  var DOCK_EN = ["Home", "Ask", "Qur'an", "Path", "Kids"];
+  function dockWhole(pack) {
+    if (!pack) return true;
+    for (var i = 0; i < DOCK_EN.length; i++) if (pack[key(DOCK_EN[i])] === undefined) return false;
+    return true;
+  }
+
   function applyTo(root, pack) {
     var swapped = ones(root, pack);
+    var whole = dockWhole(pack);
     walk(root, function (n) {
       if (n[ONE]) return;
       var raw = n.nodeValue;
       if (!raw || !/\S/.test(raw)) return;
       if (!translatable(n)) return;
+      if (!whole && n.parentNode.closest && n.parentNode.closest(".n2-dl")) {
+        if (n[ORIG] !== undefined && n.nodeValue !== n[ORIG]) n.nodeValue = n[ORIG];
+        return;
+      }
       if (n[ORIG] === undefined) {
         var s = norm(raw);
         if (s.length < 2 || !/[A-Za-z]/.test(s)) return;

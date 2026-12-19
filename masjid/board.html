@@ -6,81 +6,81 @@
 <meta name="robots" content="noindex"/>
 <title>Prayer Board · NOOR</title>
 <link rel="icon" type="image/svg+xml" href="/assets/brand/mark.svg"/>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
 <script src="salat.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%}
-body{background:radial-gradient(120% 90% at 50% 0%,#141b3a 0%,#0a1128 55%,#04060F 100%);color:#FFFEF7;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;cursor:none}
+body{background:radial-gradient(90% 60% at 6% -8%,rgba(186,230,222,.75),transparent 62%),radial-gradient(80% 60% at 100% 0%,rgba(191,227,250,.7),transparent 58%),#EDF5F5;color:#0C323B;font-family:"DM Sans",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;cursor:none}
 body.mouse{cursor:auto}
 header{display:flex;justify-content:space-between;align-items:center;padding:2.2vh 3vw 0}
-.mname{font-size:3.4vh;font-weight:800;color:#F4D46A}
-.mname span{display:block;font-size:1.5vh;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,254,247,.45)}
-.dates{text-align:end;font-size:2vh;color:rgba(255,254,247,.75);line-height:1.5}
-.dates .hijri{color:#F4D46A;font-family:Amiri,serif;font-size:2.4vh}
+.mname{font-size:3.4vh;font-weight:800;color:#0C323B}
+.mname span{display:block;font-size:1.5vh;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#006863}
+.dates{text-align:end;font-size:2vh;color:#486067;line-height:1.5}
+.dates .hijri{color:#006863;font-family:Amiri,serif;font-size:2.4vh}
 .clockrow{text-align:center;margin-top:1vh}
 #clock{font-size:13vh;font-weight:900;letter-spacing:.02em;line-height:1;font-variant-numeric:tabular-nums}
-#clock small{font-size:4vh;font-weight:700;color:rgba(255,254,247,.6)}
-#next{margin-top:.8vh;font-size:2.4vh;color:rgba(255,254,247,.7)}
-#next b{color:#F4D46A}
-#next .cd{font-variant-numeric:tabular-nums;font-weight:800;color:#FFF7DF}
+#clock small{font-size:4vh;font-weight:700;color:#486067}
+#next{margin-top:.8vh;font-size:2.4vh;color:#486067}
+#next b{color:#006863}
+#next .cd{font-variant-numeric:tabular-nums;font-weight:800;color:#006863}
 .grid{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:1.2vw;padding:2.4vh 3vw;align-content:center}
-.pt{background:rgba(255,254,247,.05);border:1px solid rgba(244,212,106,.28);border-radius:2vh;text-align:center;padding:2.6vh 1vw;transition:all .4s}
-.pt .nm{font-size:2.4vh;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,254,247,.75)}
-.pt .ar{font-family:Amiri,serif;font-size:2.6vh;line-height:1.5;color:rgba(244,212,106,.75);display:block;margin-top:.6vh}
-.pt .adh{font-size:4.1vh;font-weight:900;margin-top:1.2vh;font-variant-numeric:tabular-nums;white-space:nowrap}
-.pt .iq{font-size:2vh;color:rgba(255,254,247,.55);margin-top:.8vh;font-variant-numeric:tabular-nums}
-.pt .iq b{color:#E9C86A;font-weight:800}
-.pt.jum{border-color:rgba(244,212,106,.85);background:linear-gradient(160deg,rgba(201,162,39,.2),rgba(244,212,106,.06))}
-.pt.jum .nm{color:#F4D46A}
-.pt.now{background:linear-gradient(160deg,rgba(201,162,39,.28),rgba(244,212,106,.1));border-color:#F4D46A;
-  box-shadow:0 0 5vh rgba(244,212,106,.25);transform:scale(1.04);
+.pt{background:#FFFFFF;border:1px solid rgba(12,50,59,.08);box-shadow:0 1px 2px rgba(12,50,59,.06),0 10px 28px -16px rgba(12,50,59,.28);border-radius:2.4vh;text-align:center;padding:2.6vh 1vw;transition:all .4s}
+.pt .nm{font-size:2.4vh;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#486067}
+.pt .ar{font-family:Amiri,serif;font-size:2.6vh;line-height:1.5;color:#006863;display:block;margin-top:.6vh}
+.pt .adh{font-size:4.1vh;font-weight:900;color:#0C323B;margin-top:1.2vh;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pt .iq{font-size:2vh;color:#486067;margin-top:.8vh;font-variant-numeric:tabular-nums}
+.pt .iq b{color:#0C323B;font-weight:800}
+.pt.jum{border-color:rgba(0,104,99,.55);background:#FFFFFF}
+.pt.jum .nm{color:#006863}
+.pt.now{background:linear-gradient(0deg,rgba(0,104,99,.08),rgba(0,104,99,.08)),#FFFFFF;border-color:#006863;
+  box-shadow:0 0 5vh rgba(0,104,99,.18);transform:scale(1.04);
   animation:noorBreathe 3.4s ease-in-out infinite}
 /* a slow breath, near the pace of a calm one, so the eye is drawn and not
    nagged. A board is looked at from across a hall, often by somebody walking:
    the glow does the work that reading a small label cannot. */
 @keyframes noorBreathe{
-  0%,100%{box-shadow:0 0 3.2vh rgba(244,212,106,.18),0 0 0 0 rgba(244,212,106,.16);border-color:rgba(244,212,106,.72);transform:scale(1.035)}
-  50%    {box-shadow:0 0 7.5vh rgba(244,212,106,.42),0 0 0 .5vh rgba(244,212,106,.09);border-color:#FFF0B8;transform:scale(1.055)}
+  0%,100%{box-shadow:0 0 3.2vh rgba(0,104,99,.14),0 0 0 0 rgba(0,104,99,.14);border-color:rgba(0,104,99,.72);transform:scale(1.035)}
+  50%    {box-shadow:0 0 7.5vh rgba(0,104,99,.3),0 0 0 .5vh rgba(0,104,99,.08);border-color:#006863;transform:scale(1.055)}
 }
-.pt.now .adh{animation:noorGlowText 3.4s ease-in-out infinite}
+.pt.now .adh{color:#006863;animation:noorGlowText 3.4s ease-in-out infinite}
 @keyframes noorGlowText{
-  0%,100%{text-shadow:0 0 0 rgba(244,212,106,0)}
-  50%    {text-shadow:0 0 2.4vh rgba(244,212,106,.55)}
+  0%,100%{text-shadow:0 0 0 rgba(0,104,99,0)}
+  50%    {text-shadow:0 0 2.4vh rgba(0,104,99,.35)}
 }
 /* the countdown to it breathes with it, so the two read as one thing */
 #next .cd{animation:noorGlowText 3.4s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){
   .pt.now,.pt.now .adh,#next .cd{animation:none}
-  .pt.now{box-shadow:0 0 6vh rgba(244,212,106,.34);border-color:#FFF0B8}
+  .pt.now{box-shadow:0 0 6vh rgba(0,104,99,.24);border-color:#006863}
 }
 .pt.past{opacity:.45}
 /* ---- the Friday panel: the single most-read thing on the screen ---- */
 #jpanel[hidden]{display:none}
-#jpanel{margin:1.4vh 3vw 0;border:.28vh solid rgba(244,212,106,.6);border-radius:2.2vh;
-  background:linear-gradient(150deg,rgba(201,162,39,.26),rgba(244,212,106,.05) 70%);
-  box-shadow:0 0 6vh rgba(244,212,106,.14) inset;display:flex;align-items:center;gap:2.2vw;padding:1.5vh 2.2vw}
-#jpanel .jt{flex:none;text-align:center;padding-inline-end:2.2vw;border-inline-end:1px solid rgba(244,212,106,.3)}
-#jpanel .jt .jn{display:block;font-size:3vh;font-weight:900;color:#F4D46A;letter-spacing:.04em;line-height:1.1}
-#jpanel .jt .jar{display:block;font-family:Amiri,serif;font-size:2.6vh;color:rgba(244,212,106,.75);margin-top:.2vh}
+#jpanel{margin:1.4vh 3vw 0;border:.28vh solid rgba(0,104,99,.55);border-radius:2.4vh;
+  background:#FFFFFF;
+  box-shadow:0 1px 2px rgba(12,50,59,.06),0 10px 28px -16px rgba(12,50,59,.28);display:flex;align-items:center;gap:2.2vw;padding:1.5vh 2.2vw}
+#jpanel .jt{flex:none;text-align:center;padding-inline-end:2.2vw;border-inline-end:1px solid rgba(12,50,59,.08)}
+#jpanel .jt .jn{display:block;font-size:3vh;font-weight:900;color:#006863;letter-spacing:.04em;line-height:1.1}
+#jpanel .jt .jar{display:block;font-family:Amiri,serif;font-size:2.6vh;color:#006863;margin-top:.2vh}
 #jpanel .js{flex:1;display:flex;gap:1.4vw}
-#jpanel .sit{flex:1;text-align:center;background:rgba(255,254,247,.06);border:1px solid rgba(255,254,247,.1);
+#jpanel .sit{flex:1;text-align:center;background:rgba(0,104,99,.08);border:0;
   border-radius:1.6vh;padding:1vh .7vw}
 #jpanel .sit .lb{font-size:1.8vh;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
-  color:rgba(255,254,247,.6);line-height:1.3}
-#jpanel .sit .kh{font-size:4.4vh;font-weight:900;color:#FFF7DF;margin-top:.3vh;font-variant-numeric:tabular-nums;line-height:1.1}
+  color:#486067;line-height:1.3}
+#jpanel .sit .kh{font-size:4.4vh;font-weight:900;color:#0C323B;margin-top:.3vh;font-variant-numeric:tabular-nums;line-height:1.1}
 #jpanel .sit .kh .tg{font-size:.36em;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
-  color:rgba(244,212,106,.8);margin-inline-end:.5vw;vertical-align:.32em}
-#jpanel .sit .iq{font-size:1.9vh;color:rgba(255,254,247,.6);margin-top:.4vh;font-variant-numeric:tabular-nums}
-#jpanel .sit .iq b{color:#E9C86A;font-weight:800}
+  color:#006863;margin-inline-end:.5vw;vertical-align:.32em}
+#jpanel .sit .iq{font-size:1.9vh;color:#486067;margin-top:.4vh;font-variant-numeric:tabular-nums}
+#jpanel .sit .iq b{color:#0C323B;font-weight:800}
 @media (max-width:900px){#jpanel{flex-direction:column;gap:1vh}#jpanel .jt{border-inline-end:0;padding-inline-end:0}#jpanel .js{width:100%}}
-footer{display:flex;justify-content:space-between;align-items:center;padding:0 3vw 2vh;font-size:1.9vh;color:rgba(255,254,247,.6)}
+footer{display:flex;justify-content:space-between;align-items:center;padding:0 3vw 2vh;font-size:1.9vh;color:#486067}
 #ann{flex:1;overflow:hidden;white-space:nowrap;margin:0 2vw}
 #ann span{display:inline-block;padding-inline-start:100%;animation:tick 28s linear infinite}
 @keyframes tick{to{transform:translateX(-100%)}}
-.jum{color:#F4D46A;font-weight:800}
-.brand{color:rgba(255,254,247,.35);font-size:1.6vh}
-.est{position:fixed;top:1vh;left:50%;transform:translateX(-50%);font-size:1.5vh;color:rgba(244,212,106,.65)}
+.jum{color:#006863;font-weight:800}
+.brand{color:#8AA0A6;font-size:1.6vh}
+.est{position:fixed;top:1vh;left:50%;transform:translateX(-50%);font-size:1.5vh;color:#486067}
 /* ---- the phone -------------------------------------------------------
    The board is built for a screen on a wall: one fixed viewport, nothing
    scrolls, everything measured in vh. A phone is none of those things. Held
@@ -117,14 +117,14 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:0 3
   .pt .adh{font-size:1.55rem;margin-top:.4rem}
   .pt .iq{font-size:.72rem;margin-top:.3rem}
   /* the glow is scaled to a hand, not a hall */
-  .pt.now{transform:none;box-shadow:0 0 1.6rem rgba(244,212,106,.3)}
+  .pt.now{transform:none;box-shadow:0 0 1.6rem rgba(0,104,99,.2)}
   @keyframes noorBreathe{
-    0%,100%{box-shadow:0 0 1rem rgba(244,212,106,.2);border-color:rgba(244,212,106,.72)}
-    50%    {box-shadow:0 0 2.2rem rgba(244,212,106,.5);border-color:#FFF0B8}
+    0%,100%{box-shadow:0 0 1rem rgba(0,104,99,.14);border-color:rgba(0,104,99,.72)}
+    50%    {box-shadow:0 0 2.2rem rgba(0,104,99,.3);border-color:#006863}
   }
   @keyframes noorGlowText{
-    0%,100%{text-shadow:0 0 0 rgba(244,212,106,0)}
-    50%    {text-shadow:0 0 .7rem rgba(244,212,106,.55)}
+    0%,100%{text-shadow:0 0 0 rgba(0,104,99,0)}
+    50%    {text-shadow:0 0 .7rem rgba(0,104,99,.35)}
   }
   .est{position:static;transform:none;margin:.6rem 1.1rem 0;font-size:.72rem;text-align:center}
   footer{flex-direction:column;gap:.4rem;padding:1rem 1.1rem 1.4rem;font-size:.78rem;text-align:center}
@@ -138,10 +138,10 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:0 3
 }
 @media (prefers-reduced-motion: reduce){#ann span{animation:none;padding-inline-start:0}}
 </style>
-<script src="/assets/noor-text.js?v=83" defer></script>
+<script src="/assets/noor-text.js?v=87" defer></script>
 <link rel="stylesheet" href="/assets/noor-rtl.css?v=77"/>
-<script src="/assets/noor-search.js?v=78" defer></script>
-  <script src="/assets/noor-dials.js?v=109" defer></script>
+<script src="/assets/noor-search.js?v=79" defer></script>
+  <script src="/assets/noor-dials.js?v=112" defer></script>
 <script src="/assets/noor-anime.js?v=1" defer></script>
 </head>
 <body>
@@ -156,7 +156,7 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:0 3
 <footer>
 <span class="jum" id="jum"></span>
 <div id="ann"><span id="annt"></span></div>
-<span class="brand">✦ noorcodex.com/masjid · free forever</span>
+<span class="brand">✦ noorcodex.com/masjid · free</span>
 </footer>
 <script>
 (function(){

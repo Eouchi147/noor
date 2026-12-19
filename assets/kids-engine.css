@@ -1,22 +1,56 @@
-/* NOOR Little Codex · kids engine v1 · the few styles the engine needs */
-.nk-sound{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:96;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:"Fredoka","Inter",system-ui,sans-serif}
+/* NOOR Little Codex · kids engine v2 · the few styles the engine needs, in the Atlas light.
+   Two parts. First the engine's own pieces (the sound control, the flyer, the tilt),
+   which used to be gold on night blue and are now glass and teal. Second, the chrome
+   every children's room shares when <html class="kx">: the kids sky ground, the round
+   glass back button of the page head, DM Sans, the pill buttons and the room left
+   clear for the dock. The games, their art and their words are not touched here. */
+.nk-sound{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:96;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:"DM Sans",system-ui,sans-serif}
 html[dir="rtl"] .nk-sound{right:auto;left:max(12px,env(safe-area-inset-left,0px));align-items:flex-start}
-.nk-sound-btn{width:48px;height:48px;border-radius:50%;border:2px solid rgba(233,200,106,.55);background:rgba(10,14,40,.72);color:#E9C86A;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(3,5,16,.45),0 0 18px rgba(233,200,106,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .25s,border-color .25s;-webkit-tap-highlight-color:transparent;padding:0}
+.nk-sound-btn{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.92);background:rgba(255,255,255,.72);color:#0C323B;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 32px -12px rgba(12,50,59,.3);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);transition:transform .18s cubic-bezier(.2,.8,.2,1)}
 .nk-sound-btn svg{width:22px;height:22px}
-.nk-sound-btn:hover,.nk-sound-btn:focus-visible{transform:scale(1.08);background:rgba(233,200,106,.18)}
-.nk-sound-btn:focus-visible{outline:3px solid #E9C86A;outline-offset:3px}
-.nk-sound.is-muted .nk-sound-btn{color:rgba(255,254,247,.6);border-color:rgba(255,254,247,.25)}
-.nk-sound-pop{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:#0f1633;border:1px solid rgba(233,200,106,.4);box-shadow:0 18px 50px rgba(2,3,12,.6);color:#FFFEF7;animation:nkPopIn .28s cubic-bezier(.34,1.56,.64,1) both}
+.nk-sound-btn:hover,.nk-sound-btn:focus-visible{transform:scale(1.06);background:#fff}
+.nk-sound-btn:focus-visible{outline:3px solid #006863;outline-offset:3px}
+.nk-sound.is-muted .nk-sound-btn{color:#486067}
+.nk-sound-pop{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:#fff;border:0;box-shadow:0 1px 2px rgba(12,50,59,.06),0 10px 28px -16px rgba(12,50,59,.28);color:#0C323B;animation:nkPopIn .28s cubic-bezier(.34,1.56,.64,1) both}
 .nk-sound-pop[hidden]{display:none}
 @keyframes nkPopIn{from{transform:translateY(8px) scale(.9);opacity:0}to{transform:none;opacity:1}}
-.nk-sound-t{font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#E9C86A}
-.nk-sound-rng{width:120px;accent-color:#E9C86A;cursor:pointer}
-.nk-sound-mute{min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid rgba(233,200,106,.45);background:rgba(233,200,106,.12);color:#E9C86A;font:inherit;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}
-.nk-sound-mute:hover{background:rgba(233,200,106,.22)}
-.nk-flyer svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 14px rgba(233,200,106,.6))}
+.nk-sound-t{font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#006863}
+.nk-sound-rng{width:120px;accent-color:#006863;cursor:pointer}
+.nk-sound-mute{min-height:34px;padding:4px 14px;border-radius:999px;border:0;background:rgba(0,104,99,.08);color:#006863;font:inherit;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}
+.nk-sound-mute:hover{background:rgba(0,104,99,.16)}
+.nk-flyer svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 6px rgba(12,50,59,.3))}
 .nk-tilt{transform:perspective(700px) rotateX(var(--nk-rx,0deg)) rotateY(var(--nk-ry,0deg));transition:transform .18s ease-out;transform-style:preserve-3d;will-change:transform}
 .nk-tilt:hover{transition:transform .06s linear}
 .nk-hidden{transform:translateY(-110%)!important;transition:transform .32s cubic-bezier(.4,0,.2,1)!important}
 header.nk-slide{transition:transform .32s cubic-bezier(.4,0,.2,1)}
 @media(prefers-reduced-motion:reduce){.nk-tilt{transform:none!important}.nk-sound-pop{animation:none}}
 @media print{.nk-sound,#nk-fx{display:none!important}}
+
+/* ======================== Atlas kids: html.kx ======================== */
+html.kx{background:#DDF1FC;color-scheme:light}
+html.kx body{background:linear-gradient(180deg,#BFE3FA 0%,#DDF1FC 46%,#EEF8F4 100%) fixed #DDF1FC!important;color:#0C323B;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))!important;-webkit-font-smoothing:antialiased}
+/* the room's own night: the decorative sky layers and the old header give way */
+html.kx body>.sky:not(.field),html.kx body>.stars,html.kx body>.night,html.kx body>.skybg,html.kx body>#sky,html.kx body>header:not(.kx-keep),html.kx body>.khead{display:none!important}
+/* the page head: round glass back button, kicker, title */
+.kx-head{position:relative;z-index:3;display:flex;align-items:center;gap:14px;width:100%;max-width:640px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 6px}
+.kx-round{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;color:#0C323B;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.92);box-shadow:0 12px 32px -12px rgba(12,50,59,.3);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);text-decoration:none;transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+.kx-round:active{transform:scale(.97)}
+.kx-round svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.kx-round:focus-visible{outline:3px solid #006863;outline-offset:3px}
+.kx-ht{display:flex;flex-direction:column;gap:3px;min-width:0}
+.kx-kicker{font-size:12px;line-height:1.2;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#006863}
+.kx-title{font-size:1.25rem;line-height:1.15;font-weight:700;letter-spacing:-.01em;color:#0C323B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.kx :focus-visible{outline-color:#006863}
+/* the dock never sits on the last of the content */
+html.kx .n2-bar{z-index:90}
+@media (prefers-reduced-motion:reduce){.kx-round{transition:none}}
+@media print{.kx-head{display:none}html.kx body{background:#fff!important}}
+/* secondary buttons keep teal words on their white ground; the footers of the rooms are glass pills */
+html.kx .btn.ghost,html.kx .btn.bn,html.kx .btn-ghost,html.kx .bs,html.kx .wGhost{color:#006863}
+html.kx .reset{background:rgba(255,255,255,.72)!important;color:#006863!important;border:1px solid rgba(255,255,255,.92)!important}
+/* the game's frame is a white rounded card, not a framed picture */
+html.kx .stage{border-width:0!important;box-shadow:0 1px 2px rgba(12,50,59,.06),0 10px 28px -16px rgba(12,50,59,.28)!important}
+html.kx .stage::before{display:none!important}
+/* each game opens with the painted tile its card shows on /kids: a rounded picture, the same one */
+html.kx .kx-tile{display:block;width:min(64%,240px);height:auto;aspect-ratio:1/1;margin:8px auto 4px;border-radius:28px;object-fit:cover;box-shadow:0 1px 2px rgba(12,50,59,.06),0 10px 28px -16px rgba(12,50,59,.28)}
+html.kx .hscene:has(.kx-tile){border:0!important;box-shadow:none!important;background:none!important;overflow:visible!important}

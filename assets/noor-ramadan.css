@@ -37,19 +37,19 @@
    ============================================================ */
 html.noor-season {
   --nrb-h: 2.35rem;
-  --nrb-ink: #FFFEF7;
-  --nrb-hi: #F7DB86;
-  --nrb-edge: rgba(247, 219, 134, .3);
+  --nrb-ink: #0C323B;
+  --nrb-hi: #006863;
+  --nrb-edge: rgba(0,104,99,1);
 }
 
 html.noor-season .nrb {
   position: relative;
   z-index: 29;
-  background: linear-gradient(100deg, #0A0812 0%, #141C33 46%, #1C2647 100%);
-  color: var(--nrb-ink);
+  background: linear-gradient(100deg, #FFFFFF 0%, #FFFFFF 46%, #F3F9F8 100%);
+  color: #0C323B;
   border-bottom: 1px solid var(--nrb-edge);
-  font-family: Inter, system-ui, sans-serif;
-  box-shadow: 0 1px 14px rgba(11, 9, 19, .16);
+  font-family: DM Sans, system-ui, sans-serif;
+  box-shadow: 0 1px 14px rgba(12,50,59,0.16);
 }
 html.noor-season .nrb-in {
   max-width: 72rem;
@@ -88,7 +88,7 @@ html.noor-season .nrb-date b {
 html.noor-season .nrb-day {
   font-size: .68rem;
   font-weight: 600;
-  color: rgba(255, 254, 247, .58);
+  color: rgba(72,96,103,1);
   white-space: nowrap;
 }
 
@@ -96,7 +96,7 @@ html.noor-season .nrb-c {
   flex: 1 1 auto;
   min-width: 0;
   font-size: .7rem;
-  color: rgba(255, 254, 247, .72);
+  color: rgba(12,50,59,0.72);
   text-align:end;
   white-space: nowrap;
   overflow: hidden;
@@ -105,7 +105,7 @@ html.noor-season .nrb-c {
 }
 html.noor-season .nrb-c b {
   font-weight: 800;
-  color: #FFFEF7;
+  color: #0C323B;
   font-variant-numeric: tabular-nums;
 }
 html.noor-season .nrb-c a { color: var(--nrb-hi); }
@@ -114,22 +114,22 @@ html.noor-season .nrb-set {
   font-size: .68rem;
   font-weight: 700;
   color: var(--nrb-hi);
-  background: rgba(247, 219, 134, .1);
-  border: 1px solid rgba(247, 219, 134, .3);
+  background: rgba(0,104,99,0.1);
+  border: 1px solid rgba(0,104,99,0.3);
   border-radius: 999px;
   padding: .2rem .6rem;
   cursor: pointer;
   white-space: nowrap;
 }
-html.noor-season .nrb-set:hover { background: rgba(247, 219, 134, .22); }
+html.noor-season .nrb-set:hover { background: rgba(0,104,99,0.16); }
 
 html.noor-season .nrb-link {
   flex: 0 0 auto;
   font-size: .68rem;
   font-weight: 800;
   letter-spacing: .04em;
-  color: #0F0C1A;
-  background: linear-gradient(135deg, #D9AE3A, #F7DB86);
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #006863, #006863);
   border-radius: 999px;
   padding: .26rem .7rem;
   text-decoration: none;
@@ -148,11 +148,11 @@ html.noor-season .nrb-x {
   border-radius: 999px;
   border: 0;
   background: transparent;
-  color: rgba(255, 254, 247, .45);
+  color: rgba(72,96,103,1);
   cursor: pointer;
   transition: color .18s, background .18s;
 }
-html.noor-season .nrb-x:hover { color: #FFFEF7; background: rgba(255, 254, 247, .1); }
+html.noor-season .nrb-x:hover { color: #0C323B; background: rgba(255,255,255,0.7); }
 
 html.noor-season .nrb-pv {
   flex: 0 0 auto;
@@ -160,8 +160,8 @@ html.noor-season .nrb-pv {
   font-weight: 800;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: rgba(255, 254, 247, .5);
-  border: 1px solid rgba(255, 254, 247, .22);
+  color: rgba(72,96,103,1);
+  border: 1px solid rgba(12,50,59,0.22);
   border-radius: 999px;
   padding: .12rem .42rem;
   white-space: nowrap;
@@ -173,7 +173,7 @@ html.noor-season .nrb::after {
   position: absolute;
   inset-inline-start: 0; inset-inline-end: 0; bottom: 0;
   height: 3px;
-  background-image: radial-gradient(circle 1.6px at 50% 55%, rgba(247, 219, 134, .8), rgba(247, 219, 134, 0) 100%);
+  background-image: radial-gradient(circle 1.6px at 50% 55%, rgba(186,230,222,0.8), rgba(247, 219, 134, 0) 100%);
   background-size: 21px 3px;
   background-repeat: repeat-x;
   opacity: .55;
@@ -194,26 +194,26 @@ html.noor-season .nrb::after {
 
 /* ---- approach: the calmest of the five. A bar and nothing more. --- */
 html.noor-phase-approach .nrb {
-  background: linear-gradient(100deg, #0C0A14 0%, #16203A 52%, #1E2C4F 100%);
-  border-bottom-color: rgba(247, 219, 134, .22);
+  background: linear-gradient(100deg, #FFFFFF 0%, #F3F9F8 52%, #F3F9F8 100%);
+  border-bottom-color: rgba(0,104,99,0.22);
 }
 html.noor-phase-approach .nrb::after { opacity: .3; }
 
 /* ---- the ten days of Dhul Hijjah: quiet, and its own colour ------- */
 html.noor-phase-dhul-hijjah {
-  --nrb-hi: #D9E6C8;
-  --nrb-edge: rgba(217, 230, 200, .26);
+  --nrb-hi: #F3F9F8;
+  --nrb-edge: rgba(243,249,248,0.7);
 }
 html.noor-phase-dhul-hijjah .nrb {
-  background: linear-gradient(100deg, #0B120E 0%, #16281D 50%, #1F3A2A 100%);
+  background: linear-gradient(100deg, #FFFFFF 0%, #F3F9F8 50%, #F3F9F8 100%);
 }
 html.noor-phase-dhul-hijjah .nrb::after {
-  background-image: radial-gradient(circle 1.6px at 50% 55%, rgba(217, 230, 200, .7), rgba(217, 230, 200, 0) 100%);
+  background-image: radial-gradient(circle 1.6px at 50% 55%, rgba(243,249,248,0.7), rgba(217, 230, 200, 0) 100%);
   opacity: .3;
 }
 html.noor-phase-dhul-hijjah .nrb-link {
-  color: #10190F;
-  background: linear-gradient(135deg, #A9C48C, #D9E6C8);
+  color: #0C323B;
+  background: linear-gradient(135deg, #A9C48C, #F3F9F8);
 }
 
 /* ============================================================
@@ -221,14 +221,14 @@ html.noor-phase-dhul-hijjah .nrb-link {
    the night goes deeper and a crescent rises
    ============================================================ */
 html.noor-ramadan {
-  --gold: #C69A22;          /* the same weight of gold, a warmer hue */
+  --gold: #006863;          /* the same weight of gold, a warmer hue */
   --gold-hi: #F7DB86;       /* the highlight, used on dark ground only */
   --night: #0B0913;
 }
-html.noor-ramadan body { background: #FFFDF4; }
+html.noor-ramadan body { background: #FFFFFF; }
 
 html.noor-ramadan .rhero {
-  background: linear-gradient(178deg, #08060F 0%, #121a33 52%, #1b2549 100%);
+  background: linear-gradient(178deg, #FFFFFF 0%, #FFFFFF 52%, #F3F9F8 100%);
 }
 /* faint stars, well behind every word */
 html.noor-ramadan .rhero::before {
@@ -238,13 +238,13 @@ html.noor-ramadan .rhero::before {
   z-index: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(circle 1px at 12% 22%, rgba(255, 254, 247, .55), transparent 100%),
-    radial-gradient(circle 1px at 27% 64%, rgba(255, 254, 247, .32), transparent 100%),
-    radial-gradient(circle 1.4px at 46% 16%, rgba(247, 219, 134, .5), transparent 100%),
-    radial-gradient(circle 1px at 68% 48%, rgba(255, 254, 247, .38), transparent 100%),
-    radial-gradient(circle 1px at 82% 26%, rgba(255, 254, 247, .5), transparent 100%),
-    radial-gradient(circle 1.2px at 91% 70%, rgba(247, 219, 134, .38), transparent 100%),
-    radial-gradient(circle 1px at 57% 82%, rgba(255, 254, 247, .28), transparent 100%);
+    radial-gradient(circle 1px at 12% 22%, rgba(255,255,255,0.7), transparent 100%),
+    radial-gradient(circle 1px at 27% 64%, rgba(255,255,255,0.7), transparent 100%),
+    radial-gradient(circle 1.4px at 46% 16%, rgba(186,230,222,0.7), transparent 100%),
+    radial-gradient(circle 1px at 68% 48%, rgba(255,255,255,0.7), transparent 100%),
+    radial-gradient(circle 1px at 82% 26%, rgba(255,255,255,0.7), transparent 100%),
+    radial-gradient(circle 1.2px at 91% 70%, rgba(0,104,99,0.16), transparent 100%),
+    radial-gradient(circle 1px at 57% 82%, rgba(255,255,255,0.7), transparent 100%);
 }
 /* the crescent: a gold disc with a circle cut out of it */
 html.noor-ramadan .rhero::after {
@@ -257,28 +257,28 @@ html.noor-ramadan .rhero::after {
   z-index: 0;
   pointer-events: none;
   border-radius: 50%;
-  background: radial-gradient(circle at 40% 40%, rgba(247, 219, 134, .95), rgba(214, 168, 58, .72));
-  -webkit-mask-image: radial-gradient(circle 2.1rem at 70% 30%, transparent 98%, #000 99%);
-  mask-image: radial-gradient(circle 2.1rem at 70% 30%, transparent 98%, #000 99%);
+  background: radial-gradient(circle at 40% 40%, rgba(0,104,99,0.95), rgba(0,104,99,0.72));
+  -webkit-mask-image: radial-gradient(circle 2.1rem at 70% 30%, transparent 98%, #0C323B 99%);
+  mask-image: radial-gradient(circle 2.1rem at 70% 30%, transparent 98%, #0C323B 99%);
   opacity: .3;
-  filter: drop-shadow(0 0 18px rgba(247, 219, 134, .35));
+  filter: drop-shadow(0 0 18px rgba(0,104,99,0.3));
 }
 @media (max-width: 640px) {
   html.noor-ramadan .rhero::after {
     width: 3.6rem; height: 3.6rem; top: .9rem; inset-inline-end: .9rem; opacity: .24;
-    -webkit-mask-image: radial-gradient(circle 1.45rem at 70% 30%, transparent 98%, #000 99%);
-    mask-image: radial-gradient(circle 1.45rem at 70% 30%, transparent 98%, #000 99%);
+    -webkit-mask-image: radial-gradient(circle 1.45rem at 70% 30%, transparent 98%, #0C323B 99%);
+    mask-image: radial-gradient(circle 1.45rem at 70% 30%, transparent 98%, #0C323B 99%);
   }
 }
 /* the front hero is a painted scene already: only the night deepens,
    and only through an inset shadow, which cannot cover a child. */
-html.noor-ramadan #hero { box-shadow: inset 0 0 190px 54px rgba(6, 4, 14, .5); }
+html.noor-ramadan #hero { box-shadow: inset 0 0 190px 54px rgba(12,50,59,0.3); }
 
 /* the header keeps a gold hairline */
-html.noor-ramadan #site-header { border-bottom-color: rgba(198, 154, 34, .3); }
+html.noor-ramadan #site-header { border-bottom-color: rgba(0,104,99,0.3); }
 
 /* the footer gets one crescent and a warmer rule */
-html.noor-ramadan .rfoot { border-top-color: rgba(198, 154, 34, .28); position: relative; }
+html.noor-ramadan .rfoot { border-top-color: rgba(0,104,99,0.28); position: relative; }
 html.noor-ramadan .rfoot::before {
   content: "";
   position: absolute;
@@ -288,15 +288,15 @@ html.noor-ramadan .rfoot::before {
   height: 1.15rem;
   margin-inline-start:-.575rem;
   border-radius: 50%;
-  background: #C69A22;
-  -webkit-mask-image: radial-gradient(circle .46rem at 68% 30%, transparent 98%, #000 99%);
-  mask-image: radial-gradient(circle .46rem at 68% 30%, transparent 98%, #000 99%);
+  background: #006863;
+  -webkit-mask-image: radial-gradient(circle .46rem at 68% 30%, transparent 98%, #0C323B 99%);
+  mask-image: radial-gradient(circle .46rem at 68% 30%, transparent 98%, #0C323B 99%);
   opacity: .55;
 }
 
 /* gold that carries the season, at the same darkness */
-html.noor-ramadan .gpill { background: linear-gradient(135deg, #C08F1E, #EFCC6E); }
-html.noor-ramadan .pill { background: rgba(198, 154, 34, .14); border-color: rgba(198, 154, 34, .34); }
+html.noor-ramadan .gpill { background: linear-gradient(135deg, #006863, #006863); }
+html.noor-ramadan .pill { background: rgba(0,104,99,0.14); border-color: rgba(0,104,99,0.34); }
 
 /* ============================================================
    THE EID SKIN
@@ -305,34 +305,34 @@ html.noor-ramadan .pill { background: rgba(198, 154, 34, .14); border-color: rgb
    navy, champagne where Ramadan was gold.
    ============================================================ */
 html.noor-eid {
-  --gold: #B8791F;          /* an amber gold, darker than it looks, for light ground */
+  --gold: #006863;          /* an amber gold, darker than it looks, for light ground */
   --gold-hi: #FFE7B0;       /* champagne, used on dark ground only */
   --night: #1A0E22;
   --eid-rose: #F0B7A8;      /* the second accent, ornament only, never text */
   --nrb-hi: #FFE7B0;
-  --nrb-edge: rgba(255, 231, 176, .42);
+  --nrb-edge: rgba(0,104,99,1);
 }
-html.noor-eid body { background: #FFFCF2; }
+html.noor-eid body { background: #FFFFFF; }
 
 /* the bar puts on its best clothes */
 html.noor-eid .nrb {
-  background: linear-gradient(100deg, #2A1330 0%, #5A2450 46%, #8A3A52 100%);
-  box-shadow: 0 1px 16px rgba(42, 19, 48, .2);
+  background: linear-gradient(100deg, #FFFFFF 0%, #F3F9F8 46%, #8A3A52 100%);
+  box-shadow: 0 1px 16px rgba(12,50,59,0.2);
 }
-html.noor-eid .nrb-date b { color: #FFE7B0; }
-html.noor-eid .nrb-c { color: rgba(255, 254, 247, .84); }
+html.noor-eid .nrb-date b { color: #006863; }
+html.noor-eid .nrb-c { color: rgba(12,50,59,0.84); }
 html.noor-eid .nrb-link {
-  color: #2A1330;
-  background: linear-gradient(135deg, #FFC978, #FFE7B0 55%, #F0B7A8);
+  color: #0C323B;
+  background: linear-gradient(135deg, #BAE6DE, #F3F9F8 55%, #F0B7A8);
 }
 html.noor-eid .nrb::after {
-  background-image: radial-gradient(circle 1.7px at 50% 55%, rgba(255, 231, 176, .95), rgba(255, 231, 176, 0) 100%);
+  background-image: radial-gradient(circle 1.7px at 50% 55%, rgba(243,249,248,0.95), rgba(255, 231, 176, 0) 100%);
   opacity: .9;
 }
 
 /* the room heroes go from midnight to a warm dawn */
 html.noor-eid .rhero {
-  background: linear-gradient(178deg, #1A0E22 0%, #43204A 48%, #7A3357 100%);
+  background: linear-gradient(178deg, #FFFFFF 0%, #F3F9F8 48%, #7A3357 100%);
 }
 /* a scatter of small lights, well behind every word */
 html.noor-eid .rhero::before {
@@ -342,13 +342,13 @@ html.noor-eid .rhero::before {
   z-index: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(circle 1.6px at 14% 26%, rgba(255, 231, 176, .75), transparent 100%),
+    radial-gradient(circle 1.6px at 14% 26%, rgba(243,249,248,0.75), transparent 100%),
     radial-gradient(circle 1.2px at 31% 68%, rgba(240, 183, 168, .6), transparent 100%),
-    radial-gradient(circle 1.8px at 49% 14%, rgba(255, 231, 176, .6), transparent 100%),
-    radial-gradient(circle 1.2px at 66% 52%, rgba(255, 254, 247, .5), transparent 100%),
-    radial-gradient(circle 1.5px at 84% 22%, rgba(255, 231, 176, .7), transparent 100%),
+    radial-gradient(circle 1.8px at 49% 14%, rgba(243,249,248,0.7), transparent 100%),
+    radial-gradient(circle 1.2px at 66% 52%, rgba(255,255,255,0.7), transparent 100%),
+    radial-gradient(circle 1.5px at 84% 22%, rgba(243,249,248,0.7), transparent 100%),
     radial-gradient(circle 1.3px at 93% 66%, rgba(240, 183, 168, .5), transparent 100%),
-    radial-gradient(circle 1.1px at 58% 86%, rgba(255, 254, 247, .38), transparent 100%);
+    radial-gradient(circle 1.1px at 58% 86%, rgba(255,255,255,0.7), transparent 100%);
 }
 /* where Ramadan had a crescent, Eid has a small burst of rays */
 html.noor-eid .rhero::after {
@@ -362,33 +362,33 @@ html.noor-eid .rhero::after {
   pointer-events: none;
   background:
     conic-gradient(from 0deg,
-      rgba(255, 231, 176, .55) 0deg 6deg, transparent 6deg 30deg,
-      rgba(255, 231, 176, .55) 30deg 36deg, transparent 36deg 60deg,
-      rgba(255, 231, 176, .55) 60deg 66deg, transparent 66deg 90deg,
-      rgba(255, 231, 176, .55) 90deg 96deg, transparent 96deg 120deg,
-      rgba(255, 231, 176, .55) 120deg 126deg, transparent 126deg 150deg,
-      rgba(255, 231, 176, .55) 150deg 156deg, transparent 156deg 180deg,
-      rgba(255, 231, 176, .55) 180deg 186deg, transparent 186deg 210deg,
-      rgba(255, 231, 176, .55) 210deg 216deg, transparent 216deg 240deg,
-      rgba(255, 231, 176, .55) 240deg 246deg, transparent 246deg 270deg,
-      rgba(255, 231, 176, .55) 270deg 276deg, transparent 276deg 300deg,
-      rgba(255, 231, 176, .55) 300deg 306deg, transparent 306deg 330deg,
-      rgba(255, 231, 176, .55) 330deg 336deg, transparent 336deg 360deg);
-  -webkit-mask-image: radial-gradient(circle closest-side, #000 22%, rgba(0, 0, 0, .55) 55%, transparent 100%);
-  mask-image: radial-gradient(circle closest-side, #000 22%, rgba(0, 0, 0, .55) 55%, transparent 100%);
+      rgba(243,249,248,0.7) 0deg 6deg, transparent 6deg 30deg,
+      rgba(243,249,248,0.7) 30deg 36deg, transparent 36deg 60deg,
+      rgba(243,249,248,0.7) 60deg 66deg, transparent 66deg 90deg,
+      rgba(243,249,248,0.7) 90deg 96deg, transparent 96deg 120deg,
+      rgba(243,249,248,0.7) 120deg 126deg, transparent 126deg 150deg,
+      rgba(243,249,248,0.7) 150deg 156deg, transparent 156deg 180deg,
+      rgba(243,249,248,0.7) 180deg 186deg, transparent 186deg 210deg,
+      rgba(243,249,248,0.7) 210deg 216deg, transparent 216deg 240deg,
+      rgba(243,249,248,0.7) 240deg 246deg, transparent 246deg 270deg,
+      rgba(243,249,248,0.7) 270deg 276deg, transparent 276deg 300deg,
+      rgba(243,249,248,0.7) 300deg 306deg, transparent 306deg 330deg,
+      rgba(243,249,248,0.7) 330deg 336deg, transparent 336deg 360deg);
+  -webkit-mask-image: radial-gradient(circle closest-side, #0C323B 22%, rgba(90,116,123,1) 55%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side, #0C323B 22%, rgba(90,116,123,1) 55%, transparent 100%);
   opacity: .34;
-  filter: drop-shadow(0 0 16px rgba(255, 231, 176, .3));
+  filter: drop-shadow(0 0 16px rgba(0,104,99,0.3));
 }
 @media (max-width: 640px) {
   html.noor-eid .rhero::after { width: 3.9rem; height: 3.9rem; top: .85rem; inset-inline-end: .85rem; opacity: .26; }
 }
 /* the painted front hero only warms; an inset shadow cannot cover a child */
-html.noor-eid #hero { box-shadow: inset 0 0 190px 54px rgba(58, 22, 52, .34); }
+html.noor-eid #hero { box-shadow: inset 0 0 190px 54px rgba(12,50,59,0.3); }
 
-html.noor-eid #site-header { border-bottom-color: rgba(184, 121, 31, .32); }
+html.noor-eid #site-header { border-bottom-color: rgba(0,104,99,0.32); }
 
 /* the footer keeps one small lamp instead of a crescent */
-html.noor-eid .rfoot { border-top-color: rgba(184, 121, 31, .3); position: relative; }
+html.noor-eid .rfoot { border-top-color: rgba(0,104,99,0.3); position: relative; }
 html.noor-eid .rfoot::before {
   content: "";
   position: absolute;
@@ -397,15 +397,15 @@ html.noor-eid .rfoot::before {
   width: 1.1rem;
   height: 1.1rem;
   margin-inline-start:-.55rem;
-  background: linear-gradient(160deg, #C98A2E, #F0B7A8);
-  -webkit-mask-image: conic-gradient(from 45deg, #000 0deg 90deg, transparent 90deg 180deg, #000 180deg 270deg, transparent 270deg 360deg);
-  mask-image: conic-gradient(from 45deg, #000 0deg 90deg, transparent 90deg 180deg, #000 180deg 270deg, transparent 270deg 360deg);
+  background: linear-gradient(160deg, #006863, #F0B7A8);
+  -webkit-mask-image: conic-gradient(from 45deg, #0C323B 0deg 90deg, transparent 90deg 180deg, #0C323B 180deg 270deg, transparent 270deg 360deg);
+  mask-image: conic-gradient(from 45deg, #0C323B 0deg 90deg, transparent 90deg 180deg, #0C323B 180deg 270deg, transparent 270deg 360deg);
   border-radius: 40%;
   opacity: .62;
 }
 
-html.noor-eid .gpill { background: linear-gradient(135deg, #C98A2E, #F2CE7E); }
-html.noor-eid .pill { background: rgba(184, 121, 31, .14); border-color: rgba(184, 121, 31, .36); }
+html.noor-eid .gpill { background: linear-gradient(135deg, #006863, #006863); }
+html.noor-eid .pill { background: rgba(0,104,99,0.14); border-color: rgba(0,104,99,0.36); }
 
 /* ============================================================
    motion, and the promise to switch it off
@@ -435,6 +435,6 @@ html.noor-eid .pill { background: rgba(184, 121, 31, .14); border-color: rgba(18
   html.noor-eid .nrb-link { animation: nrb-eid 3.6s ease-in-out infinite; }
   @keyframes nrb-eid {
     0%, 100% { box-shadow: 0 0 0 0 rgba(255, 231, 176, 0); }
-    50%      { box-shadow: 0 0 0 4px rgba(255, 231, 176, .2); }
+    50%      { box-shadow: 0 0 0 4px rgba(0,104,99,0.2); }
   }
 }

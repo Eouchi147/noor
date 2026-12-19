@@ -16,7 +16,7 @@
      · transliteration is off until asked for, appears only under a verse
        that has words written for it, and the choice survives a reload
      · one sheet drives the Arabic's size, the translation (in step with
-       the player's own switch), and night, without either surface
+       the player's own switch); (it also drove Day and Night until December 2026), without either surface
        disagreeing with the other
      · the top bar and the idle player step back on a scroll down and
        return on a scroll up; a sounding player never leaves
@@ -28,8 +28,8 @@
      · a Bismillah written with a shadda on its ba (surahs 95 and 97) is
        recognised the same as the plain form every other surah carries
      · every piece of text on the page reads at WCAG's own AA contrast
-       against whatever it actually sits on, composited, in both Day and
-       Night, with the study companion drawn and each sheet open in turn
+       against whatever it actually sits on, composited, in Day (the only
+       ground since December 2026), with the study companion drawn and each sheet open in turn
      · nothing throws, and nothing runs wider than the phone that opened it
 
    It needs the static server running: python3 /tmp/vercelish.py 8433
@@ -161,7 +161,8 @@ const firstFocused = await page.evaluate(() => document.activeElement && documen
 ok(firstFocused === '0', 'opening the sheet focuses its first row (size step ' + firstFocused + ')');
 await page.keyboard.press('Shift+Tab');
 const afterShiftTab = await page.evaluate(() => document.activeElement && (document.activeElement.dataset.v || document.activeElement.id));
-ok(afterShiftTab === 'night', 'shift+Tab from the first row wraps to the sheet\'s own last one (' + afterShiftTab + '), not out to the page behind it');
+/* the sheet's last row was the Night button of the Day/Night pair until December 2026; the pair left with the night, so the last row is the reciter's select */
+ok(afterShiftTab === 't-recite', 'shift+Tab from the first row wraps to the sheet\'s own last one (' + afterShiftTab + '), not out to the page behind it');
 await page.keyboard.press('Tab');
 const afterWrap = await page.evaluate(() => document.activeElement && document.activeElement.dataset.k);
 ok(afterWrap === '0', 'and Tab from that last row wraps forward back to the first, not out past it (' + afterWrap + ')');
@@ -319,18 +320,12 @@ ok(transBefore !== transAfter, 'the translation toggled');
 ok(await page.locator('#o-trans').evaluate(el => el.textContent) === (transAfter ? 'On' : 'Off'), 'the player sheet\'s own switch agrees with it');
 await page.locator('#rs-trans').click();   /* put it back on, for the next surfaces this file reads */
 await page.waitForTimeout(150);
-/* day / night: html.noor-day is Day, and Day is the room's own default now
-   (agreed with the owner 25 September 2026) -- the tiny script at the top
-   of <head> already put it there before this page ever painted. */
-ok(await page.evaluate(() => document.documentElement.classList.contains('noor-day')), 'Day is the default');
-ok(await page.locator('#a-4 .ar').evaluate(el => getComputedStyle(el).color) === 'rgb(36, 29, 18)', 'and the Arabic itself is ink on parchment to start with');
-await page.locator('#rs-theme button[data-v="night"]').click();
-await page.waitForTimeout(200);
-ok(!(await page.evaluate(() => document.documentElement.classList.contains('noor-day'))), 'Night can be asked for');
-ok(await page.locator('#a-4 .ar').evaluate(el => getComputedStyle(el).color) === 'rgb(255, 254, 247)', 'and the Arabic turns to light on the deep ground');
-await page.locator('#rs-theme button[data-v="day"]').click();
-await page.waitForTimeout(200);
-ok(await page.evaluate(() => document.documentElement.classList.contains('noor-day')), 'and Day is one tap back');
+/* Day is the only ground: html.noor-day is carried by <html> itself (the Day/Night pair, #rs-theme, was removed in
+   December 2026 when the Atlas made every theme light; three assertions about turning Night on and back are removed with it).
+   What is held now: Day is there, the toggle is not, and the Arabic is dark ink on the light ground. */
+ok(await page.evaluate(() => document.documentElement.classList.contains('noor-day')), 'Day is the only ground');
+ok(await page.locator('#rs-theme').count() === 0, 'and there is no Day/Night switch in the sheet');
+ok(await page.locator('#a-4 .ar').evaluate(el => { const c = getComputedStyle(el).color.match(/[\d.]+/g).map(Number); return (.2126 * c[0] + .7152 * c[1] + .0722 * c[2]) / 255 < .3; }), 'and the Arabic itself is dark ink on the light ground');
 await page.keyboard.press('Escape');
 await page.waitForTimeout(300);
 
@@ -698,8 +693,9 @@ async function auditScenario(label, night, surah, openSheet) {
     offenders.slice(0, 6).map(o => o.ratio + ':1 <' + o.tag.toLowerCase() + '.' + o.cls + '> "' + o.text + '" fg=' + o.fg + ' bg=' + o.bg).join(' | ') : ''));
   await actx.close();
 }
-for (const night of [false, true]) {
-  const mode = night ? 'Night' : 'Day';
+/* the audits ran twice, Day and Night; with no Night there is one pass (the flag is no longer read by the page) */
+for (const night of [false]) {
+  const mode = 'Day';
   for (const surah of [1, 2]) {
     await auditScenario(mode + ', surah ' + surah + ', base reading surface', night, surah, null);
     await auditScenario(mode + ', surah ' + surah + ', "How you read" sheet open', night, surah, async p => { await p.locator('#t-settings').click(); await p.waitForTimeout(250); });

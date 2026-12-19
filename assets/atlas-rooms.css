@@ -1,0 +1,99 @@
+/* NOOR · atlas-rooms.css · the adapter that lets an old room stand on Atlas.
+   The 51 old rooms (the pages that carry <!--oldrooms-v1-->) keep their own
+   markup and their own classes. scripts/atlas-turn.py has already rewritten
+   their colours in place, so this file does not repaint anything: it gives
+   them what a page needs from the system and could not have been written into
+   fifty files by a colour pass. The Atlas page background, DM Sans, the
+   heading rhythm, the radius and shadow of a card, the pill of a button, the
+   focus ring, and the slim line the room's header is drawn as.
+   It defines no value of its own: every colour, radius, shadow and face is a
+   token of assets/atlas.css, which is linked before it. It is linked last in
+   the head (scripts/oldrooms.py) so a tie goes to it. Selectors lead with
+   :where() wherever a room's own rule should still be able to win. */
+
+html{background:var(--ground);color-scheme:light;-webkit-text-size-adjust:100%}
+/* the page: the Home gradient on the ground. [class] and [id] lift it over a
+   room that styles body.something */
+html body,html body[class],html body[id]{background:var(--page-bg);background-repeat:no-repeat;color:var(--ink);font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+/* Arabic stays Amiri, whatever the body says */
+:where([lang=ar],.font-amiri,.amiri,.ar){font-family:var(--ar)}
+:where(h1,h2,h3,h4,h5,h6){font-family:var(--sans);letter-spacing:-.015em;text-wrap:balance}
+:where(h1){letter-spacing:-.028em}
+:where(.font-inter){font-family:var(--sans)}
+/* the long reading column is Literata, only where a room marks one */
+:where(.sread,.reader,.prose){font-family:var(--read)}
+
+/* the room's header: the shell's slim masthead (noor-fx.js draws it in place of
+   #site-header). Nothing of the old bar is shown; the stub stays for the
+   scripts that reach for its ids */
+html body #site-header[hidden]{display:none}
+
+/* a focus ring that matches the system */
+html :focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:var(--r-s)}
+
+/* links in running text read as teal, without an underline fight */
+:where(main p a,main li a,.wrap p a){color:var(--teal)}
+
+/* the surfaces rooms call cards: radius and the one card shadow */
+:where(.card,.cd,.panel,.box,.tile,.tcard,.opt,.stat){border-radius:var(--r-l);box-shadow:var(--sh-card)}
+
+/* a button: the pill */
+:where(button,.btn,.n2-btn){font-family:var(--sans)}
+:where(.btn,a.btn,button.btn){border-radius:var(--r-pill)}
+
+/* print stays plain ink on white */
+@media print{html,html body{background:#fff!important;color:#000!important}}
+
+/* ======================================================================
+   Batch D2. The top of a room, the cards of the hub rooms, the sponsor band.
+   ---------------------------------------------------------------------- */
+
+/* The top of every old room is the Home ground. Two things stood between a
+   room and it. (1) The sponsor band (sponsor.js, hung under the masthead on
+   every room that carries #site-header) paints itself with inline styles: a
+   gradient of the ink at 4% (a grey green slab at the very top of the page),
+   a gold mark and a gold-brown link where a room did not define --gold-hi.
+   sponsor.js now names the Atlas tokens itself (muted words, a hairline, a
+   teal mark and link, no tint), so nothing here answers it. (2) The hero of a room
+   was its own white to mint slab, so the Home wash stopped at its top edge;
+   a hero now lets the page's ground show through, and the hub rooms' fade
+   (which faded the hero into white) goes with it. */
+html body :is(.rhero,#chero,#ahero,#bhero,#gh,#th-hero,#lhero,#mhero,#phero,#qhero,#shero,#thero,.kit-top,.hero){background:transparent}
+html body #chero .hero-fade{display:none}
+
+/* the hub rooms (the Words, the Companions, the Characters, the Places): a
+   tile is one white content card with the card shadow. The Arabic that used
+   to sit behind the card's own text as a large watermark (and made the text
+   busy: the glyph ran through the title and the line under it) is the card's
+   first line now, a heading in Amiri, with its own line box; the painted
+   pattern, the veil, the frame and the shine are gone. The "Its page" pill is
+   kept clear of the Arabic line by the room the seal leaves it. */
+html body .tile-inner{background:var(--surface);box-shadow:var(--sh-card);border-radius:var(--r-l);min-height:0;display:flex;flex-direction:column}
+html body .tile-bg,html body .tile-overlay,html body .tile-frame,html body .tile-shine{display:none}
+html body .tile-seal,html body .tile-seal.seal-sm{position:static;inset:auto;display:block;padding:18px 18px 0;padding-inline-end:6.75rem;text-align:start;pointer-events:auto}
+html body .tile-seal span,html body .tile-seal.seal-sm span{display:block;font-family:var(--ar);font-size:2.25rem;line-height:1.9;color:var(--teal);text-shadow:none;transform:none}
+html body .tile-seal.seal-sm span{font-size:1.625rem;line-height:1.85}
+html body .tile:hover .tile-seal span{transform:none}
+html body .tile-content{min-height:0;height:auto;padding:4px 18px 18px;text-shadow:none;justify-content:flex-start}
+html body .tile{min-height:0}
+/* the section gate above each group: white, the card shadow, no inner frame */
+html body .sgate{background:var(--surface);box-shadow:var(--sh-card);border-radius:var(--r-l)}
+html body .sgate::after{display:none}
+
+/* a card is white with the card shadow. The rooms' own cards were white at
+   .7 (a translucent lift over the ground, so the edge was a hairline against
+   a ground nearly its own colour) or a white to mint gradient (the door
+   cards). Solid white, the one shadow; a room's own border and radius stay. */
+html body :is(article.card,.card.mo,.zc.card,.ncol:not(.nright),.hb,.case,details.chp,.hero-hadith,button.name){background-color:var(--surface);box-shadow:var(--sh-card)}
+html body :is(a.door,a.ec,a.tool){background:var(--surface);box-shadow:var(--sh-card)}
+html body a.ec.near{box-shadow:0 10px 30px rgba(0,104,99,.16)}
+html body .fig.mo-pop{background-color:var(--surface)}
+
+/* The closing footer of the rooms that use the Tailwind ink class (.bg-ink,
+   which the turn made white) was a full width white slab with a hard top edge.
+   A footer sits on the page ground like every other section; a hairline is the
+   only thing between it and the room above. */
+html body footer.bg-ink{background-color:transparent;border-top:1px solid var(--line)}
+/* the journal shelf's reading wrap was a vellum slab on the page ground */
+html body .jwrap{background:transparent}

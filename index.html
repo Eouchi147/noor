@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-n2="night reveal top share bar">
+<html lang="en" dir="ltr" data-n2="top share bar">
 <head>
 <meta charset="UTF-8"/>
 <meta name="p:domain_verify" content="17eb9db029c0cbfec69a5f1244d9cfaf"/>
@@ -15,14 +15,14 @@
 <meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:image" content="https://noorcodex.com/assets/brand/og.png"/>
-<meta name="theme-color" content="#04060F"/>
+<meta name="theme-color" content="#EDF5F5"/>
 <link rel="icon" type="image/svg+xml" href="/assets/brand/mark.svg"/>
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/brand/mark-64.png"/>
 <link rel="apple-touch-icon" href="/assets/brand/mark-180.png"/>
 <link rel="manifest" href="/manifest.webmanifest"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="NOOR"/>
 <title>NOOR · Learn Islam, from the sources</title>
 <link rel="canonical" href="https://noorcodex.com/"/>
@@ -43,398 +43,227 @@
 <link rel="alternate" hreflang="pa" href="https://noorcodex.com/pa"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&family=Inter:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap"/>
-<link rel="stylesheet" href="/assets/noor2.css?v=14"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&family=DM+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap"/>
+<link rel="stylesheet" href="/assets/noor2.css?v=18"/>
 <link rel="stylesheet" href="/assets/noor-rtl.css?v=77"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://noorcodex.com/#org", "name": "NOOR · Codex of Light", "url": "https://noorcodex.com/", "logo": "https://noorcodex.com/assets/brand/mark-512.png", "description": "A free illuminated library of Islam: no ads, no trackers, carried by reader gifts.", "sameAs": ["https://www.instagram.com/noorcodexoflight", "https://www.facebook.com/profile.php?id=61592864417863", "https://www.youtube.com/@noorcodex", "https://www.pinterest.com/noorcodex", "https://t.me/noorcodex", "https://www.threads.com/@noorcodexoflight"]}, {"@type": "WebSite", "@id": "https://noorcodex.com/#site", "url": "https://noorcodex.com/", "name": "NOOR · Codex of Light", "publisher": {"@id": "https://noorcodex.com/#org"}, "inLanguage": "en", "about": {"@type": "Thing", "name": "Islam", "sameAs": ["https://www.wikidata.org/wiki/Q432", "https://en.wikipedia.org/wiki/Islam"]}}]}</script>
-<!-- The shell (assets/noor2.js) draws the night, the arrivals, the top line,
-     the bar and the sheets. The rest is what the old home page wired and
-     other rooms still depend on: nodes-index.js for the Path's chapters
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://noorcodex.com/#org", "name": "NOOR · Codex of Light", "url": "https://noorcodex.com/", "logo": "https://noorcodex.com/assets/brand/mark-512.png", "description": "A free illuminated library of Islam: no ads, no trackers, paid for by one person.", "sameAs": ["https://www.instagram.com/noorcodexoflight", "https://www.facebook.com/profile.php?id=61592864417863", "https://www.youtube.com/@noorcodex", "https://www.pinterest.com/noorcodex", "https://t.me/noorcodex", "https://www.threads.com/@noorcodexoflight"]}, {"@type": "WebSite", "@id": "https://noorcodex.com/#site", "url": "https://noorcodex.com/", "name": "NOOR · Codex of Light", "publisher": {"@id": "https://noorcodex.com/#org"}, "inLanguage": "en", "about": {"@type": "Thing", "name": "Islam", "sameAs": ["https://www.wikidata.org/wiki/Q432", "https://en.wikipedia.org/wiki/Islam"]}}]}</script>
+<!-- The front page is the library, in the Atlas design (assets/atlas.css):
+     eight painted tiles, each opening a card with its rooms, and a search.
+     The shell (assets/noor2.js) draws the dock and the sheets. The rest is
+     what the old home page wired and other rooms still depend on: nodes-index.js for the Path's chapters
      (?node= and #node-), noor-fx.js for the language layer, the beacon and
      the service worker, noor-text.js for the prose in other languages, the
      search, the menu dial, the dials (the notice and the journal switch)
      and the corrections layer. -->
-<script src="/assets/noor2.js?v=14" defer></script>
+<script src="/assets/noor2.js?v=18" defer></script>
 <script src="/nodes-index.js?v=101" defer></script>
-<script src="/noor-fx.js" defer></script>
-<script src="/assets/noor-text.js?v=86" defer></script>
+<script src="/noor-fx.js?v=18" defer></script>
+<script src="/assets/noor-text.js?v=87" defer></script>
 <script src="/assets/noor-search.js?v=79" defer></script>
 <script src="/assets/noor-dials.js?v=112" defer></script>
-<link rel="stylesheet" href="/assets/noor-ask.css?v=1"/>
+<link rel="stylesheet" href="/assets/noor-ask.css?v=4"/>
+<link rel="stylesheet" href="/assets/atlas.css?v=18"/>
+<script>document.documentElement.classList.add("hm-js")</script>
 <script src="/assets/noor-overrides.js?v=1" defer></script>
-<script src="/assets/noor-ask.js?v=1" defer></script>
+<script src="/assets/noor-ask.js?v=4" defer></script>
 <style>
-/* what is particular to the home page; everything else is the shell.
-   Every screen keeps the same rhythm: an eyebrow, then one statement, then
-   one paragraph of prose at most, then rows with hairlines, then at most one
-   action. 24 px between unlike things, 12 px between like ones. */
-
-/* ------------------------------------------------------------- 1 · the field
-   The room-specific part only. Everything the asking field looks like lives in
-   assets/noor-ask.css, because /ask wears the same block and two copies of a
-   design is one copy too many. What is left here is where the screen sits. */
-#top{justify-content:center;padding-top:calc(var(--n2-safe-top) + 92px);padding-bottom:24px}
-@media (max-width:379px){#top{padding-top:calc(var(--n2-safe-top) + 72px)}}
-@media (min-width:900px){
-  .n2-dots{right:calc(50% - 26rem - 26px)}
-  #top{padding:calc(var(--n2-safe-top) + 84px) 0 40px}
-}
-
-/* ------------------------------------------------ 2 · the verse at the door
-   The Arabic large and centred with its own air, the meaning, the reference;
-   the three Names beneath a hairline, each a door to the Ninety-Nine. */
-#ayah .n2-quran{text-align:center;margin:32px 0;text-shadow:0 0 34px rgba(233,200,106,.20)}
-#ayah .n2-meaning{margin:0 0 14px}
-#ayah .n2-ref{margin:0}
-.hm-names{margin:24px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px 8px;text-align:center;padding-top:24px;position:relative}
-.hm-names::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,rgba(233,200,106,.30),rgba(233,200,106,.06))}
-.hm-names a{color:var(--n2-parch2);text-decoration:none;font-weight:600;font-size:14px;line-height:1.2;white-space:nowrap}
-.hm-names a:hover{color:var(--n2-goldhi)}
-.hm-names span{display:block;font-family:var(--n2-ar);color:var(--n2-goldhi);font-size:26px;line-height:1.35;margin-bottom:4px}
-.hm-names small{grid-column:1/-1;font-size:14px;color:var(--n2-parch3);line-height:1.45;margin-top:8px;text-align:start}
-
-/* Two Lives, on the arrival: the first of the nine measurements, whole.
-   The other eight are a room of their own at /mizan. */
-#mizan{padding-bottom:calc(var(--n2-bar-h) + 26px)}
-#mizan .n2-row{margin-top:22px}
-.hm-mz{margin-top:22px;display:grid;gap:18px;align-items:center;text-align:start}
-@media (min-width:720px){.hm-mz{grid-template-columns:1fr auto;gap:26px}}
-.hm-mz-q{font-style:italic;color:var(--n2-parch2);margin-top:8px}
-.hm-mz .n2-src{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--n2-goldhi);background:rgba(201,162,39,.14);border:1px solid rgba(233,200,106,.28);border-radius:999px;padding:3px 10px}
-.hm-mz-big{font-family:var(--n2-ar);font-size:26px;line-height:1.3;color:var(--n2-goldhi);text-shadow:0 0 24px rgba(233,200,106,.35);margin:16px 0 0}
-.hm-mz-n{color:var(--n2-parch3);font-size:14px;margin-top:10px}
-.hm-mz-sea{justify-self:center;width:min(100%,340px)}
-.hm-mz-sea svg{width:100%;height:auto;display:block}
-.hm-wave{animation:hmWave 7s ease-in-out infinite alternate;will-change:transform}
-.hm-wave.w2{animation-duration:9s;animation-delay:-2s}
-@keyframes hmWave{from{transform:translate3d(-6px,0,0)}to{transform:translate3d(6px,0,0)}}
-.hm-drop{animation:hmDrop 3.4s cubic-bezier(.5,0,.8,1) infinite;transform-origin:center}
-@keyframes hmDrop{0%,55%{transform:translateY(0);opacity:0}60%{opacity:1}88%{transform:translateY(26px);opacity:1}92%,100%{transform:translateY(28px);opacity:0}}
-@media (prefers-reduced-motion:reduce){.hm-wave,.hm-drop{animation:none}}
-
-/* the reel beside its words on a wide screen */
-#verse .n2-reel{height:min(42svh,400px)}
-@media (min-width:640px){
-  #verse.hm-live{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto auto 1fr;column-gap:28px;align-content:center;justify-content:start}
-  #verse.hm-live>.n2-eyebrow{grid-column:1/-1}
-  #verse.hm-live>.n2-reel{grid-column:1;grid-row:2/6;height:min(60svh,480px);margin:0;align-self:start}
-  #verse.hm-live>.n2-ref,#verse.hm-live>.n2-meaning,#verse.hm-live>.n2-credit,#verse.hm-live>.n2-row{grid-column:2}
-  #verse.hm-live>.n2-row{align-self:start}
-}
-
-/* ------------------------------------------------------- 5 · the library
-   Eight sections, each a heading over its rooms. The script folds them shut
-   but the first, so the screen is a directory to scan rather than a wall;
-   without the script every room stands open, as it always did. */
-#library{padding-top:calc(var(--n2-safe-top) + 84px)}
-.hm-count{font-family:var(--n2-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--n2-parch3);margin:0 0 6px}
-.hm-lib{margin:0}
-.hm-grp{break-inside:avoid;margin:0}
-.hm-grp .n2-h3{margin:14px 0 4px;font-size:12px;font-family:var(--n2-mono);font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--n2-goldhi)}
-.hm-grp .n2-list{margin:0 0 14px}
-.hm-fold .n2-list{margin:0;padding-bottom:12px}
-.hm-grp .n2-list a{min-height:46px;padding:8px 2px}
-.hm-grp .n2-list b{font-size:15px}
-.hm-grp .n2-list small{font-size:14px;margin-top:1px}
-/* folded: the heading becomes the control, its rooms counted at the right */
-.hm-fold .n2-h3{margin:0}
-.hm-fold .n2-h3 button{appearance:none;background:none;border:0;width:100%;cursor:pointer;color:inherit;font:inherit;
-  display:flex;align-items:center;gap:10px;min-height:52px;padding:0 2px;text-align:start;position:relative}
-.hm-fold .n2-h3 button::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;
-  background:linear-gradient(90deg,rgba(233,200,106,.30),rgba(233,200,106,.06))}
-.hm-fold .n2-h3 button:focus-visible{outline:2px solid var(--n2-goldhi);outline-offset:2px}
-.hm-fold .hm-n{flex:1;text-align:end;color:var(--n2-parch3);letter-spacing:.16em}
-.hm-fold .hm-caret{flex:none;width:14px;height:14px;stroke:var(--n2-goldhi);fill:none;stroke-width:2;stroke-linecap:round;
-  stroke-linejoin:round;opacity:.75;transform:rotate(180deg);transition:transform .5s var(--n2-spring)}
-.hm-fold.hm-shut .hm-caret{transform:rotate(0deg)}
-.hm-fold .hm-fold-w{display:grid;grid-template-rows:1fr;transition:grid-template-rows .55s var(--n2-spring)}
-.hm-fold.hm-shut .hm-fold-w{grid-template-rows:0fr}
-.hm-fold .hm-fold-w>ul{overflow:hidden;min-height:0}
-.hm-fold.hm-shut .hm-fold-w>ul{visibility:hidden;transition:visibility 0s .55s}
-@media (prefers-reduced-motion:reduce){
-  .hm-fold .hm-fold-w,.hm-fold .hm-caret{transition:none}
-  .hm-fold.hm-shut .hm-fold-w>ul{transition:none}
-}
-@media (min-width:640px){.hm-lib{column-count:2;column-gap:36px}}
-
-/* ------------------------------------------------------------ 6 · no catch
-   The guarantees as rows, one to a line, then the one paragraph and the door */
-.hm-truths{margin:0}
-.hm-truths li{display:flex;align-items:baseline;gap:14px;padding:11px 2px}
-.hm-truths span{font-family:var(--n2-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--n2-parch3);flex:none;min-width:9.5em}
-.hm-truths b{font-weight:500;font-size:15px;line-height:1.4;color:var(--n2-parch2)}
-#free .n2-h3{margin:24px 0 8px}
-
-.hm-top-r{display:flex;gap:8px;flex:none}
-.n2-brand .n2-en{white-space:nowrap}
-@media (max-width:379px){.hm-menu-t{display:none}.n2-pill.hm-menu svg{margin:0}.n2-pill.hm-menu{padding:0 14px}}
-.n2-pill.hm-menu svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;margin-inline-end:6px}
-.n2-eyebrow small[lang="ar"]{font-family:var(--n2-ar);font-size:16px;letter-spacing:0;text-transform:none}
+/* what is particular to the home page. The library itself (tiles, banner,
+   pop up, search field) is assets/atlas.css; what is left here is the two
+   sheets this page opens from the masthead and from a chapter link. */
 .hm-langgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:6px 0 14px}
-.hm-langgrid .n2-btn{justify-content:center;padding:0 10px;text-align:center;line-height:1.2}
+.hm-langgrid .n2-btn{padding:0 10px;text-align:center;line-height:1.2}
 @media (max-width:359px){.hm-langgrid{grid-template-columns:1fr 1fr}}
-.hm-give{margin-top:6px}
-.n2-foot p{margin:0 0 10px}
-.n2-foot .hm-note{font-family:var(--n2-sans);font-size:14px;letter-spacing:0;text-transform:none;line-height:1.6;color:var(--n2-parch3);max-width:44ch}
-.n2-foot .hm-langs{text-transform:none;letter-spacing:.04em;margin:0 0 10px;line-height:2.2}
-/* Nine of the twenty one names are written right to left. Without an
-   isolate the separators are pulled into each Arabic run and the row
-   reads as if it had double and missing dots. */
-.hm-langs a{unicode-bidi:isolate}
-/* the row of doors noor-fx.js draws under footer.note, one list for the
-   whole house, sits on the footer's own left edge rather than centred */
-footer.n2-foot>div{text-align:start;padding:0;margin:4px 0 10px;max-width:none}
-footer.n2-foot>div>ul[class]{justify-content:flex-start;margin-inline-start:-11px}
-.n2-foot a{white-space:nowrap}
-.hm-sheet .n2-h3{margin:4px 0 8px;font-size:20px}
+.hm-sheet .n2-h3{margin:4px 0 8px;font-size:1.25rem}
 .hm-sheet .n2-title-ar{text-align:left;margin:0 0 4px;font-size:24px}
 [dir="rtl"] .hm-sheet .n2-title-ar{text-align:right}
-.hm-sheet .n2-quote .n2-p{font-size:15px}
-/* the language door noor-fx.js opens sits above the bar, not under it */
-#noor-translate-hint{bottom:calc(var(--n2-bar-h) + 12px)!important}
+/* the "No catch" card: a white card, the six facts as hairline rows with the answer at the end of each */
+.hm-free{margin-top:32px}
+.hm-free .x-cb{gap:4px;padding:20px 18px 20px}
+.hm-truths{list-style:none;margin:10px 0 14px;padding:0}
+.hm-truths li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.35}
+.hm-truths span{flex:none;color:var(--muted)}
+.hm-truths b{font-weight:600;color:var(--ink);text-align:end}
+.hm-free .x-h3{margin:4px 0 2px}
+.hm-free .x-p{margin:0}
+@media (min-width:900px){.hm-free{max-width:560px;margin-inline:auto}}
 </style>
 </head>
 <body>
-<div class="n2-still"></div>
 <header class="n2-top">
-  <i class="n2-prog" aria-hidden="true"></i>
-  <a class="n2-brand" href="/"><span class="n2-ar" lang="ar" translate="no">نُور</span><span class="n2-en">Codex of Light</span></a>
-  <div class="hm-top-r">
+  <a class="n2-brand" href="/"><svg viewBox="0 0 28 28" width="36" height="36" aria-hidden="true"><polygon points="14,1.8 15.97,6.66 20.1,3.43 19.37,8.63 24.57,7.9 21.34,12.03 26.2,14 21.34,15.97 24.57,20.1 19.37,19.37 20.1,24.57 15.97,21.34 14,26.2 12.03,21.34 7.9,24.57 8.63,19.37 3.43,20.1 6.66,15.97 1.8,14 6.66,12.03 3.43,7.9 8.63,8.63 7.9,3.43 12.03,6.66" fill="#d8f1ec" stroke="#006863" stroke-width="1.3" stroke-linejoin="round"/><circle cx="14" cy="14" r="6.3" fill="none" stroke="#006863" stroke-width=".9"/><polygon points="14,9.6 14.8,12.06 17.11,10.89 15.94,13.2 18.4,14 15.94,14.8 17.11,17.11 14.8,15.94 14,18.4 13.2,15.94 10.89,17.11 12.06,14.8 9.6,14 12.06,13.2 10.89,10.89 13.2,12.06" fill="#006863"/></svg><span class="n2-bt"><b>NOOR</b><span class="n2-en">Codex of Light</span></span></a>
+  <div class="n2-top-r">
     <a class="n2-pill" href="#langs" id="lang-btn" aria-label="Choose your language"><span id="lang-cur">EN</span></a>
-    <a class="n2-pill hm-menu" href="/#search" data-nm-open aria-label="Open the menu: every room of the library, by section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span class="hm-menu-t">Menu</span></a>
+    <a class="n2-pill n2-round" href="/#search" data-nm-open aria-label="Open the menu: every room of the library, by section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></a>
   </div>
 </header>
 
-<main class="n2-main">
+<main class="n2-main hm-main" id="n2-content">
 
-<!-- 1 · the field.
-     A stranger arrives from a reel with a question already in their head. The
-     first screen meets it in their own words rather than describing a library
-     at them: one line, one field, six questions people actually ask. Tapping
-     one opens its answer here, in the words of the room that answers it, with
-     that room's own evidence and a door into it -- so the distance from
-     landing to knowing something true is one tap and no page load.
-
-     Everything below ships as working HTML: a real search form and six real
-     links. assets/noor-ask.js upgrades them; nothing needs the upgrade. -->
-<section class="n2-idea n2-in ask" id="top" data-noor-ask>
-<p class="n2-eyebrow ask-eyebrow">Free · No ads · No account</p>
-<h1 class="n2-h1 ask-h1" data-noor-1>What do you want to know <span class="g">about Islam?</span></h1>
-<p class="ask-lead">The whole religion in one library, free and complete, and every answer carries the source it came from. Ask in your own words.</p>
-<form class="ask-field" role="search" action="/ask" method="get">
-<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3"/></svg>
-<label class="notranslate" for="ask-in" hidden>Ask anything</label>
-<input id="ask-in" name="q" type="search" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Ask anything, or type a word…"/>
-<kbd aria-hidden="true">/</kbd>
-</form>
-<p class="ask-sr notranslate" data-ask-live aria-live="polite" role="status"></p>
-<ul class="ask-list" data-ask-list>
-<li><a class="ask-q" href="/dictionary/islam"><span>What is Islam, actually?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/tawhid"><span>Is Allah the same as God?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/theology#women"><span>What does Islam say about women?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/nuzul-isa"><span>Do Muslims believe in Jesus?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/salah"><span>How do Muslims pray?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-<li><a class="ask-q" href="/dictionary/shahadah"><span>How do I become a Muslim?</span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
-</ul>
-<p class="ask-more"><a href="/ask">Every question →</a><span aria-hidden="true">·</span><a href="#library">The whole library →</a></p>
-</section>
-
-<!-- 2 · the verse at the door, and three of His Names -->
-<section class="n2-idea" id="ayah">
-<p class="n2-eyebrow">The promise</p>
-<p class="n2-quran" lang="ar" translate="no">وَإِذَا سَأَلَكَ عِبَادِى عَنِّى فَإِنِّى قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ ٱلدَّاعِ إِذَا دَعَانِ</p>
-<p class="n2-meaning">And when My servants ask you concerning Me: indeed I am near.</p>
-<p class="n2-ref"><a href="/verse/2-186">Qur'an 2:186 · Al-Baqarah</a></p>
-<div class="hm-names"><a href="/allah"><span lang="ar" translate="no">الرَّقِيب</span>Ar-Raqib</a><a href="/allah"><span lang="ar" translate="no">الْقَادِر</span>Al-Qadir</a><a href="/allah"><span lang="ar" translate="no">الرَّحْمَٰن</span>Ar-Rahman</a><small>The Watchful · The All-Powerful · The Most Merciful, whose mercy reaches all that is</small></div>
-</section>
-
-<!-- 3 · today's light: /api/illuminations fills this in; without it the
-     screen stays as it is, a door to the day's page -->
-<section class="n2-idea" id="today">
-<p class="n2-eyebrow">Today's light</p>
-<h2 class="n2-h2" data-noor-1>One Light <span class="n2-g">a day</span></h2>
-<p class="n2-p">A thing that happened, with its date, and its source where the card names one: one of the 350 Lights of history and science, chosen each day.</p>
-<div class="n2-row"><a class="n2-btn n2-gold" href="/today">Today's light <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="n2-btn" href="/light">All the Lights</a></div>
-</section>
-
-<!-- 4 · one verse: the reels manifest fills this in with the verse the
-     rota shows; without it the screen is a door to the shelf -->
-<section class="n2-idea" id="verse">
-<p class="n2-eyebrow">One verse</p>
-<h2 class="n2-h2" data-noor-1>One verse, <span class="n2-g">one thought</span></h2>
-<p class="n2-p">Every verse on the shelf, with its recitation and its meaning, grouped by surah.</p>
-<div class="n2-row"><a class="n2-btn n2-gold" href="/verses">The verses <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="n2-btn" href="/quran">The Mushaf</a></div>
-</section>
-
-<!-- 5 · the library, whole: every room, as assets/menu-index.json groups
-     them. The Path's row is #timeline; Two Lives is its own room at /mizan
-     and the section below carries the #mizan anchor the house points at. -->
-<section class="n2-idea n2-short" id="library">
-<p class="n2-eyebrow">The library</p>
-<h2 class="n2-h2" data-noor-1>The whole library, <span class="n2-g">free</span></h2>
-<p class="hm-count">43 rooms · 8 sections · all free</p>
+<!-- The library. Eight painted tiles, one for each section, and the Path's
+     banner after the first two. With the script a tile opens a card that
+     grows from it and lists that section's rooms; without it each tile is a
+     link to the same list further down the page (.hm-all), which the script
+     hides. Every room, count and link comes from assets/menu-index.json. -->
+<div class="x-titlerow">
+<h1 class="x-display">The library</h1>
+<a class="x-today" href="/today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M6 18l1.4-1.4M16.6 7.4 18 6"/></svg>Today<svg class="x-today-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 5.5l6.5 6.5-6.5 6.5"/></svg></a>
+</div>
+<p class="x-body hm-sub">46 rooms · 8 sections · all free</p>
 <!-- the door of the week (LANTERN.md section 8): assets/noor-dials.js fills it from the settings answer -->
 <div data-noor-door hidden></div>
-<div class="hm-lib">
-<div class="hm-grp">
-<h3 class="n2-h3">The Qur'an</h3>
-<ul class="n2-list">
-<li><a href="/quran"><b>The Mushaf<small>All 114 surahs, with recitation for every ayah</small></b></a></li>
-<li><a href="/arabic"><b>The Letters<small>Learn to read the Arabic script, letter by letter</small></b></a></li>
-<li><a href="/words"><b>The Words of the Path<small>The du'as worth carrying, in Arabic and English</small></b></a></li>
-</ul>
-</div>
-<div class="hm-grp">
-<h3 class="n2-h3">Belief</h3>
-<ul class="n2-list">
-<li><a href="/allah"><b>The Ninety-Nine Names<small>His names, what He is not, and the three doors of tawhid</small></b></a></li>
-<li><a href="/prophets"><b>The 25 Prophets<small>Every prophet named in the Qur'an</small></b></a></li>
-<li><a href="/muhammad"><b>The Seerah<small>Twenty-three years, his character and his habits</small></b></a></li>
-<li><a href="/theology"><b>Theology<small>The branches, and where they parted</small></b></a></li>
-<li><a href="/unseen"><b>The Unseen<small>Angels, jinn, the barzakh, the signs of the Hour</small></b></a></li>
-<li><a href="/soul"><b>The Journey of the Soul<small>What happens after the last breath</small></b></a></li>
-</ul>
-</div>
-<div class="hm-grp">
-<h3 class="n2-h3">Worship</h3>
-<ul class="n2-list">
-<li><a href="/pillars"><b>The Five Pillars<small>Shahadah, salah, zakat, sawm, hajj</small></b></a></li>
-<li><a href="/begin"><b>Begin<small>For anyone new to Islam, from the first day</small></b></a></li>
-<li><a href="/ramadan"><b>Ramadan<small>The month, and the tools for it</small></b></a></li>
-<li><a href="/hajj"><b>Hajj &amp; Umrah<small>The rites, step by step, with their evidence</small></b></a></li>
-<li><a href="/hajj-plan"><b>Your Pilgrim Plan<small>A plan written from your own answers</small></b></a></li>
-<li><a href="/eid"><b>The Two Eids<small>Fitr and Adha</small></b></a></li>
-</ul>
-</div>
-<div class="hm-grp">
-<h3 class="n2-h3">The Story</h3>
-<ul class="n2-list">
-<li id="timeline"><a href="/path"><b>The Path of Creation<small>71 chapters, from Kun Fayakun to the Hour</small></b></a></li>
-<li><a href="/today"><b>Today<small>One Light, one word and one chapter of the Path, every day</small></b></a></li>
-<li><a href="/light"><b>The Lights<small>350 Lights of history and science, each with its date</small></b></a></li>
-<li><a href="/verses"><b>The Verses<small>One verse, one thought, each with its recitation and its meaning</small></b></a></li>
-<li><a href="/companions"><b>The Companions<small>The men and women who saw him ﷺ</small></b></a></li>
-<li><a href="/heroes"><b>Heroes of Islam<small>The people who carried it after them</small></b></a></li>
-<li><a href="/characters"><b>Characters<small>Everyone the Codex names</small></b></a></li>
-<li><a href="/places"><b>Places<small>The ground it happened on</small></b></a></li>
-<li><a href="/sermon"><b>The Last Sermon<small>The final khutbah, line by line</small></b></a></li>
-<li><a href="/mizan"><b>Two Lives<small>The scale, and what is on it</small></b></a></li>
-</ul>
-</div>
-<div class="hm-grp">
-<h3 class="n2-h3">Daily Life</h3>
-<ul class="n2-list">
-<li><a href="/good-life"><b>How to Live a Good Life<small>Tayyiba: a good life, not an easy one</small></b></a></li>
-<li><a href="/three-lives"><b>Three Lives<small>Weigh your own against them</small></b></a></li>
-<li><a href="/family"><b>The Family Room<small>Children, parents, neighbours</small></b></a></li>
-<li><a href="/marriage"><b>Marriage &amp; the Home<small>From the proposal to the household</small></b></a></li>
-<li><a href="/health"><b>Prophetic Health<small>The body, the plate, the fast, hijama</small></b></a></li>
-<li><a href="/teens"><b>For Teenagers<small>Written for them, not about them</small></b></a></li>
-<li><a href="/protection"><b>Protection &amp; the Light<small>Sihr, ruqya, the evil eye, and the myths</small></b></a></li>
-<li><a href="/simulation"><b>Are We in a Simulation?<small>The modern question, answered from the text</small></b></a></li>
-</ul>
-</div>
-<div class="hm-grp">
-<h3 class="n2-h3">Look It Up</h3>
-<ul class="n2-list">
-<li><a href="/dictionary"><b>The Encyclopedia of the Path<small>523 words this library uses, defined</small></b></a></li>
-<li><a href="/madrasa"><b>The Classroom<small>The whole curriculum, in order</small></b></a></li>
-<li><a href="/school"><b>The School<small>The full course, for schools and organisations</small></b></a></li>
-</ul>
-</div>
-<div class="hm-grp">
-<h3 class="n2-h3">Children</h3>
-<ul class="n2-list">
-<li><a href="/kids"><b>The Kids' Codex<small>The Greatest Game</small></b></a></li>
-<li><a href="/stories"><b>The Hall of Stories<small>His names, told as stories</small></b></a></li>
-<li><a href="/kids/lanterns"><b>The Lantern Sky<small>Light the whole day with prayer</small></b></a></li>
-</ul>
-</div>
-<div class="hm-grp">
-<h3 class="n2-h3">The House</h3>
-<ul class="n2-list">
-<li><a href="/masjid"><b>The Masjid Toolbox<small>Boards, timetables and printables</small></b></a></li>
-<li><a href="/journal"><b>The Guardian's Journal<small>What the keeper is thinking about</small></b></a></li>
-<li><a href="/feedback"><b>Corrections &amp; Ideas<small>Tell us what is wrong</small></b></a></li>
-<li><a href="/legal"><b>Terms &amp; Transparency<small>Where the money goes, and what is collected</small></b></a></li>
-</ul>
-</div>
-</div>
-</section>
 
-<!-- 6 · Two Lives · 107 links in 52 rooms point at /mizan, so the anchor
-     has to be a real thing and not a sheet. The first measurement stands
-     here in full, the other eight are a tap away at /mizan. -->
-<section class="n2-idea n2-short" id="mizan">
-<p class="n2-eyebrow">Two Lives <small lang="ar" translate="no">· الدُّنْيَا وَالآخِرَة</small></p>
-<h2 class="n2-h2" data-i18n="mizan.title">Two Lives in True Scale</h2>
-<p class="n2-p" data-i18n="mizan.sub">Not poetry: measurements. What the Qur'an and the authentic Sunnah state, in numbers, about the life you are in and the one you are heading to.</p>
-<div class="hm-mz">
-<div class="hm-mz-t">
-<h3 class="n2-h3" data-i18n="mizan.drop.title">The Finger and the Sea</h3>
-<p class="n2-p hm-mz-q">&ldquo;By Allah, this world beside the Hereafter is nothing but as when one of you dips this finger of his into the sea: so let him see what it brings back.&rdquo;</p>
-<p class="n2-src">Muslim 2858</p>
-<p class="hm-mz-big" data-i18n="mizan.drop.ratio">the drop : the sea</p>
-<p class="n2-p hm-mz-n" data-i18n="mizan.drop.note">Everything ever owned, built, or won by every human in history fits in the droplet. The sea is what remains.</p>
+<!-- The search. A real form, so it works with no script; assets/noor-ask.js
+     turns it into live search over the whole library, and its results fill
+     the list below the field. -->
+<div class="hm-ask" data-noor-ask>
+<form class="ask-field" role="search" action="/ask" method="get">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.3"/><path d="M15.4 15.4 20.5 20.5"/></svg>
+<label class="notranslate" for="ask-in" hidden>Ask anything</label>
+<input id="ask-in" name="q" type="search" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Ask anything, or type a word…"/>
+</form>
+<p class="ask-sr notranslate" data-ask-live aria-live="polite" role="status"></p>
+<ul class="ask-list" data-ask-list></ul>
 </div>
-<div class="hm-mz-sea" aria-hidden="true">
-<svg viewBox="0 0 400 230" width="400" height="230">
-<defs><linearGradient id="hmseag" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#123047"/><stop offset="100%" stop-color="#071620"/></linearGradient></defs>
-<path class="hm-wave w1" d="M0,120 C60,108 120,132 200,120 C280,108 340,132 400,120 L400,230 L0,230 Z" fill="url(#hmseag)"/>
-<path class="hm-wave w2" d="M0,132 C70,122 140,142 210,132 C290,122 350,142 400,132 L400,230 L0,230 Z" fill="rgba(18,48,71,.65)"/>
-<g opacity=".92">
-<path d="M170,0 L230,0 L230,26 C230,40 224,48 216,52 L212,54 L212,64 C212,74 205,80 198,80 C191,80 185,74 185,64 L185,52 C176,48 170,40 170,26 Z" fill="#C9A227"/>
-<path d="M185,52 L212,54" stroke="rgba(20,16,10,.25)" stroke-width="2"/>
-<ellipse cx="198" cy="70" rx="5.5" ry="8" fill="#E9C86A" opacity=".55"/>
-</g>
-<circle class="hm-drop" cx="198" cy="92" r="4" fill="#E9C86A"/>
-<g fill="rgba(233,200,106,.5)"><circle cx="60" cy="150" r="1.4"/><circle cx="330" cy="160" r="1.2"/><circle cx="250" cy="145" r="1.1"/></g>
-</svg>
-</div>
-</div>
-<div class="n2-row"><a class="n2-btn n2-gold" href="/mizan">The other eight measurements <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="n2-btn" href="/soul">The Journey of the Soul</a></div>
-</section>
 
-<!-- 7 · no catch -->
-<section class="n2-idea" id="free">
-<p class="n2-eyebrow">No catch</p>
-<h2 class="n2-h2" data-noor-1>Free means <span class="n2-g">free</span></h2>
-<ul class="n2-list hm-truths">
+<div class="hm-grid" id="library">
+<a class="cv" href="#hm-qur" data-sec="qur"><img class="cv-art" src="/assets/atlas/cover-quran.webp" alt="" width="900" height="900" decoding="async"/><span class="lbl"><b>The Qur'an</b><small>3 rooms</small></span></a>
+<a class="cv" href="#hm-bel" data-sec="bel"><img class="cv-art" src="/assets/atlas/cover-belief.webp" alt="" width="900" height="900" decoding="async"/><span class="lbl"><b>Belief</b><small>6 rooms</small></span></a>
+<a class="pbanner" href="/path" aria-label="Path of Creation, 71 chapters in 7 periods"><img class="pano" src="/assets/atlas/path-panorama.webp" alt="" width="1536" height="1024" decoding="async"/><span class="pb-shade"></span><span class="pb-t"><b>Path of Creation</b><small>71 chapters · 7 periods</small></span><span class="pb-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.2 5.5l6.5 6.5-6.5 6.5"/></svg></span></a>
+<a class="cv" href="#hm-wor" data-sec="wor"><img class="cv-art" src="/assets/atlas/cover-worship.webp" alt="" width="900" height="900" decoding="async"/><span class="lbl"><b>Worship</b><small>7 rooms</small></span></a>
+<a class="cv" href="#hm-sto" data-sec="sto"><img class="cv-art" src="/assets/atlas/cover-story.webp" alt="" width="900" height="900" decoding="async"/><span class="lbl"><b>The Story</b><small>10 rooms</small></span></a>
+<a class="cv" href="#hm-day" data-sec="day"><img class="cv-art" src="/assets/atlas/cover-daily.webp" alt="" width="900" height="900" decoding="async" loading="lazy"/><span class="lbl"><b>Daily Life</b><small>8 rooms</small></span></a>
+<a class="cv" href="#hm-look" data-sec="look"><img class="cv-art" src="/assets/atlas/cover-lookup.webp" alt="" width="900" height="900" decoding="async" loading="lazy"/><span class="lbl"><b>Look It Up</b><small>3 rooms</small></span></a>
+<a class="cv" href="#hm-kid" data-sec="kid"><img class="cv-art" src="/assets/atlas/cover-children.webp" alt="" width="900" height="900" decoding="async" loading="lazy"/><span class="lbl"><b>Children</b><small>4 rooms</small></span></a>
+<a class="cv" href="#hm-house" data-sec="house"><img class="cv-art" src="/assets/atlas/cover-house.webp" alt="" width="900" height="900" decoding="async" loading="lazy"/><span class="lbl"><b>The House</b><small>5 rooms</small></span></a>
+</div>
+
+<div class="hm-all" id="rooms">
+<div class="hm-sec" id="hm-qur" data-sec="qur" data-cover="cover-quran">
+<div class="x-sect"><div><h2 class="x-h2">The Qur'an</h2><small>3 rooms</small></div></div>
+<ul class="x-list">
+<li><a class="x-row" href="/quran"><span class="x-rt"><b>The Mushaf</b><small>All 114 surahs, with recitation for every ayah</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/arabic"><span class="x-rt"><b>The Letters</b><small>Learn to read the Arabic script, letter by letter</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/words"><span class="x-rt"><b>The Words of the Path</b><small>The du'as worth carrying, in Arabic and English</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+</ul>
+</div>
+<div class="hm-sec" id="hm-bel" data-sec="bel" data-cover="cover-belief">
+<div class="x-sect"><div><h2 class="x-h2">Belief</h2><small>6 rooms</small></div></div>
+<ul class="x-list">
+<li><a class="x-row" href="/allah"><span class="x-rt"><b>The Ninety-Nine Names</b><small>His names, what He is not, and the three doors of tawhid</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/prophets"><span class="x-rt"><b>The 25 Prophets</b><small>Every prophet named in the Qur'an</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/muhammad"><span class="x-rt"><b>The Seerah</b><small>Twenty-three years, his character and his habits</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/theology"><span class="x-rt"><b>Theology</b><small>The branches, and where they parted</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/unseen"><span class="x-rt"><b>The Unseen</b><small>Angels, jinn, the barzakh, the signs of the Hour</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/soul"><span class="x-rt"><b>The Journey of the Soul</b><small>What happens after the last breath</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+</ul>
+</div>
+<div class="hm-sec" id="hm-wor" data-sec="wor" data-cover="cover-worship">
+<div class="x-sect"><div><h2 class="x-h2">Worship</h2><small>7 rooms</small></div></div>
+<ul class="x-list">
+<li><a class="x-row" href="/pillars"><span class="x-rt"><b>The Five Pillars</b><small>Shahadah, salah, zakat, sawm, hajj</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/pillars#salah"><span class="x-rt"><b>Salah sun arc</b><small>The five prayers across one day</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/begin"><span class="x-rt"><b>Begin</b><small>For anyone new to Islam, from the first day</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/ramadan"><span class="x-rt"><b>Ramadan</b><small>The month, and the tools for it</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/hajj"><span class="x-rt"><b>Hajj &amp; Umrah</b><small>The rites, step by step, with their evidence</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/hajj-plan"><span class="x-rt"><b>Your Pilgrim Plan</b><small>A plan written from your own answers</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/eid"><span class="x-rt"><b>The Two Eids</b><small>Fitr and Adha</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+</ul>
+</div>
+<div class="hm-sec" id="hm-sto" data-sec="sto" data-cover="cover-story">
+<div class="x-sect"><div><h2 class="x-h2">The Story</h2><small>10 rooms</small></div></div>
+<ul class="x-list">
+<li id="timeline"><a class="x-row" href="/path"><span class="x-rt"><b>The Path of Creation</b><small>71 chapters, from Kun Fayakun to the Hour</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/today"><span class="x-rt"><b>Today</b><small>One Light, one word and one chapter of the Path, every day</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/light"><span class="x-rt"><b>The Lights</b><small>350 Lights of history and science, each with its date</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/verses"><span class="x-rt"><b>The Verses</b><small>One verse, one thought, each with its recitation and its meaning</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/companions"><span class="x-rt"><b>The Companions</b><small>The men and women who saw him ﷺ</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/heroes"><span class="x-rt"><b>Heroes of Islam</b><small>The people who carried it after them</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/characters"><span class="x-rt"><b>Characters</b><small>Everyone the Codex names</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/places"><span class="x-rt"><b>Places</b><small>The ground it happened on</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/sermon"><span class="x-rt"><b>The Last Sermon</b><small>The final khutbah, line by line</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li id="mizan"><a class="x-row" href="/mizan"><span class="x-rt"><b>Two Lives</b><small>The scale, and what is on it</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+</ul>
+</div>
+<div class="hm-sec" id="hm-day" data-sec="day" data-cover="cover-daily">
+<div class="x-sect"><div><h2 class="x-h2">Daily Life</h2><small>8 rooms</small></div></div>
+<ul class="x-list">
+<li><a class="x-row" href="/good-life"><span class="x-rt"><b>How to Live a Good Life</b><small>Tayyiba: a good life, not an easy one</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/three-lives"><span class="x-rt"><b>Three Lives</b><small>Weigh your own against them</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/family"><span class="x-rt"><b>The Family Room</b><small>Children, parents, neighbours</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/marriage"><span class="x-rt"><b>Marriage &amp; the Home</b><small>From the proposal to the household</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/health"><span class="x-rt"><b>Prophetic Health</b><small>The body, the plate, the fast, hijama</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/teens"><span class="x-rt"><b>For Teenagers</b><small>Written for them, not about them</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/protection"><span class="x-rt"><b>Protection &amp; the Light</b><small>Sihr, ruqya, the evil eye, and the myths</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/simulation"><span class="x-rt"><b>Are We in a Simulation?</b><small>The modern question, answered from the text</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+</ul>
+</div>
+<div class="hm-sec" id="hm-look" data-sec="look" data-cover="cover-lookup">
+<div class="x-sect"><div><h2 class="x-h2">Look It Up</h2><small>3 rooms</small></div></div>
+<ul class="x-list">
+<li><a class="x-row" href="/dictionary"><span class="x-rt"><b>The Encyclopedia of the Path</b><small>523 words this library uses, defined</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/madrasa"><span class="x-rt"><b>The Classroom</b><small>The whole curriculum, in order</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/school"><span class="x-rt"><b>The School</b><small>The full course, for schools and organisations</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+</ul>
+</div>
+<div class="hm-sec" id="hm-kid" data-sec="kid" data-cover="cover-children">
+<div class="x-sect"><div><h2 class="x-h2">Children</h2><small>4 rooms</small></div></div>
+<ul class="x-list">
+<li><a class="x-row" href="/kids"><span class="x-rt"><b>The Kids' Codex</b></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/kids/greatest"><span class="x-rt"><b>The Greatest Game</b><small>Seven questions, seven champions, and the Name that is greater than all of them</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/stories"><span class="x-rt"><b>The Hall of Stories</b><small>His names, told as stories</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/kids/lanterns"><span class="x-rt"><b>The Lantern Sky</b><small>Light the whole day with prayer</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+</ul>
+</div>
+<div class="hm-sec" id="hm-house" data-sec="house" data-cover="cover-house">
+<div class="x-sect"><div><h2 class="x-h2">The House</h2><small>5 rooms</small></div></div>
+<ul class="x-list">
+<li><a class="x-row" href="/masjid"><span class="x-rt"><b>The Masjid Toolbox</b><small>Boards, timetables and printables</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/masjid/helper"><span class="x-rt"><b>Session helper</b><small>A guided plan for running a children’s session</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/journal"><span class="x-rt"><b>The Guardian's Journal</b><small>What the keeper is thinking about</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/feedback"><span class="x-rt"><b>Corrections &amp; Ideas</b><small>Tell us what is wrong</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/legal"><span class="x-rt"><b>Terms &amp; Transparency</b><small>Where the money goes, and what is collected</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+</ul>
+</div>
+</div>
+
+<!-- No catch. The old Home's "Free means free" block, in its own words: the
+     six plain facts, how the Codex is paid for, and the door of giving. -->
+<section class="x-card hm-free" id="free" aria-labelledby="free-h"><div class="x-cb">
+<span class="x-kicker">No catch</span>
+<h2 class="x-h2" id="free-h">Free means free</h2>
+<ul class="hm-truths">
 <li><span>Ads</span><b>None</b></li>
 <li><span>Account</span><b>None needed</b></li>
 <li><span>Paywall</span><b>None</b></li>
 <li><span>Tracking</span><b>None: visits counted in aggregate, cookie-free</b></li>
 <li><span>The library</span><b>All of it, on this site</b></li>
-<li><span>For how long</span><b>Forever</b></li>
+<li><span>For how long</span><b>As long as it can be paid for</b></li>
 </ul>
-<h3 class="n2-h3">How it is paid for</h3>
-<p class="n2-p">The Codex runs on one thing alone: the quiet gifts of its readers. Nothing here is asked for. The door of giving is open for whoever wishes; nothing is expected.</p>
-<div class="n2-row hm-give"><a class="n2-btn" href="/donate">Open the door of giving <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-</section>
+<h3 class="x-h3">How it is paid for</h3>
+<p class="x-p">One person builds this library and pays for it alone, with very little means, to share Islam. It will stay open for as long as that can be afforded, and God willing that will be a long time. Nothing here is asked for. The door of giving is open for whoever wishes to help it last; nothing is expected.</p>
+<a class="x-btn" href="/donate">Open the door of giving <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div></section>
 
 </main>
 
-<!-- the footer. noor-fx.js draws the row of the house's doors on
-     other platforms directly under the footer.note line; no page carries
-     that markup itself. -->
-<footer class="n2-foot">
+<footer class="n2-foot hm-foot">
 <p>NOOR Codex of Light · free, no ads, no account</p>
-<p><a href="/school">For schools &amp; organisations</a> · <a href="/journal">The Guardian's Journal</a> · <a href="/feedback">Corrections &amp; ideas</a> · <a href="/legal">Terms &amp; transparency</a> · <a href="https://busier.ca">Website by Busier.ca</a></p>
-<p data-i18n="footer.note">Qur'an · authentic Hadith · classical sirah</p>
 <nav aria-label="Languages" class="hm-langs" id="langs" translate="no"><a href="/ar" lang="ar">العربية</a> · <a href="/fr" lang="fr">Français</a> · <a href="/es" lang="es">Español</a> · <a href="/de" lang="de">Deutsch</a> · <a href="/ru" lang="ru">Русский</a> · <a href="/tr" lang="tr">Türkçe</a> · <a href="/ur" lang="ur">اردو</a> · <a href="/hi" lang="hi">हिन्दी</a> · <a href="/bn" lang="bn">বাংলা</a> · <a href="/id" lang="id">Bahasa Indonesia</a> · <a href="/fa" lang="fa">فارسی</a> · <a href="/prs" lang="prs">دری</a> · <a href="/pa" lang="pa">پنجابی</a> · <a href="/ps" lang="ps">پښتو</a> · <a href="/ku" lang="ku">Kurdî</a> · <a href="/ha" lang="ha">Hausa</a> · <a href="/so" lang="so">Soomaali</a> · <a href="/sw" lang="sw">Kiswahili</a> · <a href="/zh" lang="zh">中文</a> · <a href="/ja" lang="ja">日本語</a> · <a href="/ko" lang="ko">한국어</a></nav>
+<p data-i18n="footer.note">Qur'an · authentic Hadith · classical sirah</p>
+<p><a href="/school">For schools &amp; organisations</a> · <a href="/journal">The Guardian's Journal</a> · <a href="/feedback">Corrections &amp; ideas</a> · <a href="/legal">Terms &amp; transparency</a> · <a href="https://busier.ca">Website by Busier.ca</a></p>
 <p class="hm-note hm-tr">This page is in all twenty one languages. The rest of the library is in English, French and Arabic today, and the other eighteen are being written as gifts allow. Nothing behind a language that is not finished is hidden: it is simply still in English.</p>
 <p class="hm-note" data-i18n="about.text">NOOR is an educational and contemplative Codex. Content from the Qur'an, authentic Hadith, and classical sources. Prophets and companions are represented by light and seals only, never faces. Not a source of legal rulings.</p>
 </footer>
 
 <script>
-/* The home page's own wiring. Everything that moves lives in the shell;
-   this fills two screens from the library's own answers, opens a chapter of
-   the Path or Two Lives on request, and opens the search and the language
-   door. */
+/* The home page's own wiring. The shell draws the dock and the sheets, and
+   assets/noor-ask.js is the search; this opens a section's rooms from its
+   tile, opens a chapter of the Path on request, and opens the language door. */
 (function () {
   "use strict";
   var doc = document, W = window;
   function q(s, r) { return (r || doc).querySelector(s); }
+  function qa(s, r) { return [].slice.call((r || doc).querySelectorAll(s)); }
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
   function lang() {
     try { if (W.NOOR_I18N && NOOR_I18N.lang) return NOOR_I18N.lang; return localStorage.getItem("noor_lang") || doc.documentElement.lang || "en"; }
@@ -445,157 +274,90 @@ footer.n2-foot>div>ul[class]{justify-content:flex-start;margin-inline-start:-11p
   }
   var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   var SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg>';
-  var PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l11-7z"/></svg>';
+  var CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
   var SITE = "https://noorcodex.com";
-  var today = new Date().toISOString().slice(0, 10);
+  var still = W.matchMedia && W.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* the key phrase, set in gold: the same rule as api/page.js keyPhrase */
-  function keyPhrase(title) {
-    var t = String(title || "").trim();
-    var wrap = function (a, b) { return esc(t.slice(0, a)) + '<span class="n2-g">' + esc(t.slice(a, b)) + "</span>" + esc(t.slice(b)); };
-    var m = t.match(/\d[\d,.]*(?:\s+[A-Za-z'’-]+)?/);
-    if (m) return wrap(m.index, m.index + m[0].length);
-    m = t.match(/(?:^|\s)([A-Z][\w'’-]*(?:\s+(?:ibn|bin|al|of)\s+)?(?:\s+[A-Z][\w'’-]*)+)/);
-    if (m && m.index > 0) { var a = m.index + m[0].length - m[1].length; return wrap(a, a + m[1].length); }
-    var ws = t.split(/\s+/);
-    if (ws.length < 3) return esc(t);
-    var a2 = t.length - ws.slice(-2).join(" ").length;
-    return wrap(a2, t.length);
+  /* ------------------------------------------------------ the section card
+     A tile opens a card that grows from it: the painted cover on top, the
+     section's name and count, then its rooms as a white list. The rooms are
+     read from the list further down the page (the one a reader without the
+     script is sent to), so the card can never say anything the page does not.
+     Escape, the round close button and a tap outside close it; focus goes
+     into the card and comes back to the tile; Tab stays inside while it is
+     open; the page behind does not scroll. */
+  var layer = null, card = null, from = null;
+  function focusable() {
+    return qa("a[href],button:not([disabled])", card).filter(function (e) { return e.offsetParent !== null; });
   }
-  /* the shell numbers each screen's eyebrow once, on arrival; the two living
-     screens are written again when the library answers, so they put their own
-     numeral back rather than losing it. */
-  function renumber(sec) {
-    var all = [].slice.call(doc.querySelectorAll(".n2-idea")), i = all.indexOf(sec);
-    var eb = sec.firstElementChild;
-    if (i < 0 || !eb || !eb.classList.contains("n2-eyebrow") || q(".n2-of", eb)) return;
-    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
-    var tag = doc.createElement("span");
-    tag.className = "n2-of"; tag.textContent = pad(i + 1) + " / " + pad(all.length);
-    eb.classList.add("n2-numbered"); eb.insertBefore(tag, eb.firstChild);
+  function keys(e) {
+    if (e.key === "Escape") { e.preventDefault(); closeCard(); return; }
+    if (e.key !== "Tab" || !card) return;
+    var f = focusable(), a = doc.activeElement;
+    if (!f.length) { e.preventDefault(); return; }
+    if (e.shiftKey && (a === f[0] || !card.contains(a))) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && (a === f[f.length - 1] || !card.contains(a))) { e.preventDefault(); f[0].focus(); }
   }
-
-  function dateLine() {
-    var L = lang(), d = new Date(today + "T12:00:00Z");
-    try { return d.toLocaleDateString(L === "prs" ? "fa" : (L === "en" ? "en-GB" : L), { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).replace(",", ""); }
-    catch (e) { return d.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }); }
-  }
-
-  /* ---------------------------------------------------------- today's light
-     /api/illuminations?kind=light, exactly as the old page asked it, again
-     when the language changes. A failed fetch leaves the door as it is. */
-  function light() {
-    getJSON("/api/illuminations?kind=light&lang=" + encodeURIComponent(lang())).then(function (d) {
-      if (!d || !d.title) return;
-      var sec = q("#today"); if (!sec) return;
-      var url = d.id ? "/light/" + encodeURIComponent(d.id) : "/today";
-      var yesterday = new Date(Date.parse(today) - 86400000).toISOString().slice(0, 10);
-      sec.innerHTML =
-        '<p class="n2-eyebrow">Today’s light <small>· ' + esc(dateLine()) + "</small></p>" +
-        '<h2 class="n2-h2">' + keyPhrase(d.title) + "</h2>" +
-        (d.story ? '<p class="n2-p">' + esc(d.story) + "</p>" : "") +
-        (d.detail ? '<p class="n2-date">' + esc(d.detail) + "</p>" : "") +
-        (d.src ? '<p class="n2-src">Source · ' + esc(d.src) + "</p>" : "") +
-        '<div class="n2-row"><a class="n2-btn n2-gold" href="' + esc(url) + '">' + (d.id ? "The whole Light" : "Today’s light") + " " + ARROW + "</a>" +
-        '<button class="n2-btn" type="button" data-n2-share="' + esc(d.title + " · NOOR Codex of Light") + '" data-n2-url="' + esc(SITE + url) + '">Share ' + SHARE + "</button>" +
-        '<a class="n2-btn" href="/today?date=' + yesterday + '">The day before</a></div>';
-      renumber(sec);
-    });
-  }
-
-  /* ------------------------------------------------------------- one verse
-     The rota's walk, copied faithfully from api/_schedule.js (hash32, gcd,
-     ROTA, HALVES, REEL_EPOCH, reelStep, pickStep), so the verse here is the
-     verse the poster shows on the networks the same day. The half is the
-     first of the day's five slots that carries a verse; on a day with none
-     the walk stands where it will next move, which is the next verse to go
-     out. The manifest lists only cards with a rendered video. */
-  function hash32(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
-  function gcd(a, b) { return b ? gcd(b, a % b) : a; }
-  var ROTA = {
-    morning:   ["verse", "verse", "know", "light", "name", "verse", "know"],
-    noon:      ["word", "name", "verse", "word", "know", "word", "verse"],
-    afternoon: ["short", "word", "short", "verse", "short", "know", "short"],
-    afternoonUntilShorts: ["name", "word", "know", "verse", "verse", "know", "word"],
-    evening:   ["word", "light", "know", "word", "verse", "name", "word"],
-    night:     ["name", "verse", "verse", "word", "dua", "verse", "verse"],
-    late:      ["verse", "verse", "verse", "verse", "verse", "verse", "verse"]
-  };
-  var HALVES = ["morning", "noon", "afternoon", "evening", "late", "night"];
-  var REEL_EPOCH = Date.UTC(2026, 8, 6);
-  /* the rota as it is walked: while the shelf has no short, the afternoon
-     is its stand in row (copied from api/_schedule.js with the rest) */
-  function rotaRow(h, noShorts) { return (h === "afternoon" && noShorts) ? ROTA.afternoonUntilShorts : (ROTA[h] || []); }
-  function reelStep(kind, dateStr, half, noShorts) {
-    var t = Date.parse(String(dateStr) + "T00:00:00Z");
-    if (!isFinite(t)) return 0;
-    var day = Math.floor((t - REEL_EPOCH) / 86400000);
-    var week = Math.floor(day / 7), dow = ((day % 7) + 7) % 7;
-    var hi = HALVES.indexOf(half);
-    var perWeek = 0, before = 0;
-    for (var d = 0; d < 7; d++) for (var h = 0; h < HALVES.length; h++) {
-      if (rotaRow(HALVES[h], noShorts)[d] !== kind) continue;
-      perWeek++;
-      if (d < dow || (d === dow && h < hi)) before++;
+  function openCard(tile) {
+    var sec = q("#hm-" + tile.getAttribute("data-sec"));
+    if (!sec || layer) return;
+    var name = q(".x-h2", sec).textContent, count = q("small", sec).textContent;
+    var img = q("img", tile);
+    from = tile;
+    layer = doc.createElement("div");
+    layer.className = "pop-layer";
+    layer.innerHTML = '<div class="pop-scrim" data-x></div>' +
+      '<section class="pop-card" role="dialog" aria-modal="true" aria-label="' + esc(name + ", " + count) + '">' +
+      '<div class="pp-art"><img class="pp-img" src="' + esc(img ? img.getAttribute("src") : "") + '" alt=""/>' +
+      '<div class="pp-t"><b>' + esc(name) + "</b><small>" + esc(count) + "</small></div>" +
+      '<button type="button" class="pp-x" data-x aria-label="Close">' + CLOSE + "</button></div>" +
+      '<div class="pp-body">' + q(".x-list", sec).outerHTML.replace(/ id="[^"]*"/g, "") + "</div></section>";
+    doc.body.appendChild(layer);
+    card = q(".pop-card", layer);
+    doc.documentElement.classList.add("hm-popped");
+    tile.setAttribute("aria-expanded", "true");
+    layer.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-x]")) closeCard(); });
+    doc.addEventListener("keydown", keys);
+    void layer.offsetWidth;
+    layer.classList.add("in");
+    /* the card grows from the tile: its own rectangle, scaled to the tile's */
+    if (!still && card.animate) {
+      var t = tile.getBoundingClientRect(), c = card.getBoundingClientRect();
+      card.animate([
+        { transform: "translate(" + (t.left - c.left) + "px," + (t.top - c.top) + "px) scale(" + (t.width / c.width) + "," + (t.height / c.height) + ")", opacity: 0.55 },
+        { transform: "none", opacity: 1 }
+      ], { duration: 320, easing: "cubic-bezier(.2,.8,.2,1)" });
     }
-    return week * perWeek + before;
+    card.classList.add("in");
+    var x = q(".pp-x", card); if (x) x.focus({ preventScroll: true });
   }
-  function pickStep(list, step, salt) {
-    if (!list || !list.length) return null;
-    var n = list.length;
-    if (n === 1) return list[0];
-    var stride = (hash32(salt + "|stride") % (n - 1)) + 1;
-    while (gcd(stride, n) !== 1) stride = (stride % (n - 1)) + 1;
-    var off = hash32(salt + "|offset") % n;
-    return list[(((step * stride + off) % n) + n) % n];
+  function closeCard() {
+    if (!layer) return;
+    var L = layer, tile = from;
+    layer = card = null; from = null;
+    doc.removeEventListener("keydown", keys);
+    doc.documentElement.classList.remove("hm-popped");
+    L.classList.remove("in");
+    setTimeout(function () { L.remove(); }, still ? 0 : 200);
+    if (tile) { tile.removeAttribute("aria-expanded"); try { tile.focus({ preventScroll: true }); } catch (e) {} }
   }
-  function verse() {
-    /* reels/home.json is the verse rows alone, with only the fields this
-       function reads, written beside index.json by the same render run
-       (tools/reels/render_missing.py): the whole manifest is 181 KB gzipped,
-       three fifths of the home page, and was fetched to choose one verse.
-       Until a render run has written the small file, the whole one answers. */
-    getJSON("/reels/home.json").then(function (j) { return (j && j.cards) ? j : getJSON("/reels/index.json"); }).then(function (j) {
-      var cards = (j && j.cards) || [];
-      var list = cards.filter(function (c) { return c && c.id && (c.kind || "light") === "verse"; });
-      if (!list.length) return;
-      /* the small file carries the count of shorts on the shelf instead of the rows */
-      var noShorts = (j && typeof j.shorts === "number") ? j.shorts === 0 : !cards.some(function (c) { return c && (c.kind || "light") === "short"; });
-      var dow = new Date(today + "T12:00:00Z").getUTCDay();
-      var half = HALVES.filter(function (h) { return rotaRow(h, noShorts)[dow] === "verse"; })[0] || "morning";
-      var c = pickStep(list, reelStep("verse", today, half, noShorts), "reel:verse");
-      if (!c) return;
-      var isUrl = function (v) { return typeof v === "string" && /^https:\/\//.test(v); };
-      var video = isUrl(c.video) ? c.video : "/reels/" + c.id + ".mp4";
-      var cover = isUrl(c.cover) ? c.cover : (c.cover ? "/reels/" + c.id + "-cover.jpg" : "");
-      /* the row as the manifest writes it: the reference lives in the id
-         (verse-1-1-7 is 1:1-7; the hook carries the surah name as well, so
-         it is not read as a reference); the caption was written beside the
-         video as the reference, the meaning, then the reciter's line, and
-         the meaning is its second paragraph */
-      var id = String(c.id).replace(/^verse-/, "");
-      var m = id.match(/^(\d{1,3})-(\d{1,3})(?:-(\d{1,3}))?$/);
-      var sec = q("#verse"); if (!sec || !m) return;
-      var ref = m[1] + ":" + m[2] + (m[3] ? "-" + m[3] : "");
-      var paras = String(c.caption || "").split(/\n\s*\n/).map(function (p) { return p.trim(); });
-      var meaning = (paras.length >= 2 && /[A-Za-z]/.test(paras[1]) && !/^Recited by/i.test(paras[1]) && !/^#/.test(paras[1])) ? paras[1] : "";
-      var url = "/verse/" + encodeURIComponent(id);
-      sec.classList.add("hm-live");
-      sec.innerHTML =
-        '<p class="n2-eyebrow">One verse' + (c.reciter ? ' <small>· recited by ' + esc(c.reciter) + "</small>" : "") + "</p>" +
-        '<div class="n2-reel" id="reelbox"><video playsinline controls preload="none"' + (cover ? ' poster="' + esc(cover) + '"' : "") + ' src="' + esc(video) + '" aria-label="The reel for Qur’an ' + esc(ref) + '"></video>' +
-        '<button class="n2-play" type="button" aria-label="Play the reel"><span>' + PLAY + "</span></button></div>" +
-        '<p class="n2-ref">Qur’an ' + esc(ref) + "</p>" +
-        (meaning ? '<p class="n2-meaning">' + esc(meaning) + "</p>" : "") +
-        '<p class="n2-credit">' + (meaning ? "Saheeh International · " : "") + 'the recitation alone, nothing under it</p>' +
-        '<div class="n2-row"><a class="n2-btn n2-gold" href="' + esc(url) + '">The verse ' + ARROW + "</a>" +
-        '<button class="n2-btn" type="button" data-n2-share="' + esc("Qur’an " + ref + (meaning ? ": " + meaning : "") + " · NOOR Codex of Light") + '" data-n2-url="' + esc(SITE + url) + '">Share ' + SHARE + "</button></div>";
-      var r = q("#reelbox"), v = q("video", r), b = q(".n2-play", r);
-      renumber(sec);
-      b.addEventListener("click", function () { v.play().then(function () { r.classList.add("n2-playing"); }).catch(function () {}); });
-      v.addEventListener("pause", function () { r.classList.remove("n2-playing"); });
-      v.addEventListener("play", function () { r.classList.add("n2-playing"); });
+  function wireTiles() {
+    qa(".hm-grid a.cv").forEach(function (t) {
+      t.setAttribute("aria-haspopup", "dialog");
+      t.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        e.preventDefault(); openCard(t);
+      });
     });
+  }
+  /* A room asked for by its anchor (/#timeline, /#mizan) opens its section,
+     since with the script the lists themselves are folded into the cards. */
+  function openFor(hash) {
+    var el = hash && hash.length > 1 && doc.getElementById(hash.slice(1));
+    var sec = el && el.closest && el.closest(".hm-sec");
+    if (!sec) return;
+    var tile = q('.hm-grid a.cv[data-sec="' + sec.getAttribute("data-sec") + '"]');
+    if (tile) { closeCard(); openCard(tile); }
   }
 
   /* ------------------------------------------------- a chapter of the Path
@@ -628,54 +390,6 @@ footer.n2-foot>div>ul[class]{justify-content:flex-start;margin-inline-start:-11p
     sh.el.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-n2-close]")) history.replaceState(null, "", location.pathname); });
   }
 
-  /* ----------------------------------------------------------- the library
-     Eight sections, forty-four rooms. Whole, that is a wall on a phone; so
-     each section's heading becomes its own control and every section but the
-     first is folded shut, on the same spring the rest of the shell moves on.
-     Without this script nothing folds and every room stands open, which is
-     what a crawler and a reader without JavaScript see. */
-  var CARET = '<svg class="hm-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-  function fold() {
-    var groups = [].slice.call(doc.querySelectorAll(".hm-grp"));
-    if (!groups.length) return;
-    groups.forEach(function (g, i) {
-      var h = q(".n2-h3", g), list = q(".n2-list", g);
-      if (!h || !list) return;
-      var name = h.textContent, id = "hm-grp-" + i;
-      var wrap = doc.createElement("div"); wrap.className = "hm-fold-w";
-      list.parentNode.insertBefore(wrap, list); wrap.appendChild(list);
-      list.id = id;
-      h.innerHTML = "";
-      var btn = doc.createElement("button");
-      btn.type = "button"; btn.setAttribute("aria-controls", id);
-      btn.innerHTML = esc(name) + '<span class="hm-n">' + list.children.length + "</span>" + CARET;
-      h.appendChild(btn);
-      g.classList.add("hm-fold");
-      var set = function (open) {
-        g.classList.toggle("hm-shut", !open);
-        btn.setAttribute("aria-expanded", open ? "true" : "false");
-      };
-      set(i === 0);
-      g.n2open = function () { set(true); };
-      btn.addEventListener("click", function () { set(g.classList.contains("hm-shut")); });
-    });
-  }
-  /* A room asked for by its anchor (/#timeline, /#mizan) opens its section.
-     The browser's own jump to an anchor happens before the shell has laid the
-     screens out and before the library has unfolded, so by the time the page
-     is standing the reader is back at the top. The jump is made again here,
-     once, after the layout has settled. */
-  function openFor(hash, jump) {
-    var el = hash && hash.length > 1 && doc.getElementById(hash.slice(1));
-    if (!el) return;
-    var g = el.closest && el.closest(".hm-grp");
-    if (g && g.n2open) g.n2open();
-    if (jump) setTimeout(function () {
-      el.scrollIntoView({ behavior: "auto", block: "start" });
-    }, 120);
-  }
-
-
   /* ------------------------------------------------------ the language door
      The same doors the head marks with hreflang; the switch is the house's
      own (NOOR_I18N in noor-fx.js), and ?lang= is read there too. */
@@ -697,21 +411,12 @@ footer.n2-foot>div>ul[class]{justify-content:flex-start;margin-inline-start:-11p
   }
 
   function boot() {
-    light();
-    verse();
-    fold();
-    openFor(location.hash, true);
-    doc.addEventListener("noor:lang", function () { light(); });
+    wireTiles();
+    openFor(location.hash);
     var lb = q("#lang-btn"); if (lb) lb.addEventListener("click", langDoor);
-    /* The field opens the search: the sheet, the same one the bar's Search and
-       the "/" key open. The Menu pill opens the dial, the other job. Until 9
-       September 2026 the bar's Search carried the dial's attribute too and the
-       dial won it, so the field and the bar opened two different products, a
-       thumb apart. Without the script the field stays a link to the words. */
-    /* The field is the first thing on the page now, so arriving with a question
-       already in the URL should land in it rather than open a sheet over it.
-       /?q=zakat from a reel, #search from the bar, both end in the same place:
-       the field, focused, with the answer already drawn. */
+    /* Arriving with a question already in the URL (/?q=zakat from a reel, or
+       #search from a link) lands in the field, focused, with the answer
+       already drawn. Without the script the field is a form that goes to /ask. */
     var sp = new URLSearchParams(location.search);
     var askIn = q("#ask-in");
     if (askIn) {

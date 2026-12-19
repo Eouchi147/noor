@@ -14,19 +14,19 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from room import shell
 
 CSS = """
-.qv{background:linear-gradient(170deg,#14100A,#1b2440);border:1px solid rgba(244,212,106,.28);border-radius:18px;padding:1.15rem 1.2rem;margin:.95rem 0;color:#FFFEF7}
-.qv .a{font-family:Amiri,serif;font-size:1.42rem;line-height:2.05;color:#F4D46A;direction:rtl;text-align:center;margin:0}
-.qv .e{font-size:.86rem;line-height:1.85;color:rgba(255,254,247,.84);margin:.7rem 0 0}
-.qv .r{font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,212,106,.7);font-weight:800;margin:.6rem 0 0}
+.qv{background:linear-gradient(170deg,#FFFFFF,#F3F9F8);border:1px solid rgba(0,104,99,0.28);border-radius:18px;padding:1.15rem 1.2rem;margin:.95rem 0;color:#0C323B}
+.qv .a{font-family:Amiri,serif;font-size:1.42rem;line-height:2.05;color:#006863;direction:rtl;text-align:center;margin:0}
+.qv .e{font-size:.86rem;line-height:1.85;color:rgba(12,50,59,0.84);margin:.7rem 0 0}
+.qv .r{font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(0,104,99,1);font-weight:800;margin:.6rem 0 0}
 .brk{display:grid;grid-template-columns:1fr;gap:.7rem;margin-top:1rem}
 @media(min-width:40rem){.brk{grid-template-columns:1fr 1fr}}
-.brk .b{background:#fff;border:1px solid rgba(44,36,22,.12);border-radius:16px;padding:.95rem 1rem}
-.brk .b h4{margin:0 0 .3rem;font-size:.9rem;font-weight:800;color:#2C2416}
-.brk .b .t{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:#8a6d13;margin:0 0 .45rem}
-.brk .b p{margin:0;font-size:.82rem;line-height:1.8;color:rgba(44,36,22,.78)}
-.hon{border-inline-start:3px solid rgba(201,162,39,.55);background:rgba(201,162,39,.06);border-radius:0 14px 14px 0;padding:.9rem 1rem;margin:1rem 0}
-.hon b{color:#8a6d13}
-.hon p{margin:.4rem 0 0;font-size:.85rem;line-height:1.85;color:rgba(44,36,22,.8)}
+.brk .b{background:#fff;border:1px solid rgba(12,50,59,0.12);border-radius:16px;padding:.95rem 1rem}
+.brk .b h4{margin:0 0 .3rem;font-size:.9rem;font-weight:800;color:#0C323B}
+.brk .b .t{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:#006863;margin:0 0 .45rem}
+.brk .b p{margin:0;font-size:.82rem;line-height:1.8;color:rgba(12,50,59,0.78)}
+.hon{border-inline-start:3px solid rgba(0,104,99,0.55);background:rgba(0,104,99,0.06);border-radius:0 14px 14px 0;padding:.9rem 1rem;margin:1rem 0}
+.hon b{color:#006863}
+.hon p{margin:.4rem 0 0;font-size:.85rem;line-height:1.85;color:rgba(12,50,59,0.8)}
 """
 
 
@@ -72,7 +72,7 @@ FIG_SCALE = (
     '<p class="nrl">What follows</p>'
     '<div class="ntrack nendless"><span class="nbar" style="--w:100%"></span></div>'
     '<p class="nmore"><span>the sea</span><i aria-hidden="true">&rarr;</i></p>'
-    '<p class="nrv" style="font-weight:400;color:rgba(255,254,247,.7);font-size:.72rem">and it does not stop at the edge of this card</p>'
+    '<p class="nrv" style="font-weight:400;color:rgba(12,50,59,0.7);font-size:.72rem">and it does not stop at the edge of this card</p>'
   '</div>'
 
   '<figcaption class="ncap">Drawn from <b>Muslim 2858</b>. The second bar is cut off by the screen, not by the reality.</figcaption>'
@@ -98,8 +98,8 @@ FIG_NIGHT = (
   '<svg viewBox="0 0 300 96" role="img" aria-label="An arc from waking through sleep and back to waking">'
     '<defs>'
       '<linearGradient id="nagrad" x1="0" y1="0" x2="1" y2="0">'
-        '<stop offset="0%" stop-color="#C9A227"/><stop offset="50%" stop-color="rgba(255,254,247,.35)"/>'
-        '<stop offset="100%" stop-color="#F4D46A"/>'
+        '<stop offset="0%" stop-color="#006863"/><stop offset="50%" stop-color="rgba(255,255,255,0.7)"/>'
+        '<stop offset="100%" stop-color="#BAE6DE"/>'
       '</linearGradient>'
       '<path id="narcp" d="M18 74 C 70 8, 230 8, 282 74"/>'
     '</defs>'
@@ -315,7 +315,7 @@ html = shell(
     kick="The question under the question",
     h1="Are we living in a simulation?",
     lead="Modern philosophy asks whether the world is rendered. The Qur&rsquo;an asked something older and harder: whether it is <i>final</i>. It answers no, then does the thing no simulation theory has ever done, and tells you who holds it, why you were placed inside, and what happens when it stops.",
-    extra_head='<link rel="stylesheet" href="/assets/anim.css?v=93"/>',
+    extra_head='<link rel="stylesheet" href="/assets/anim.css?v=98"/>',
     css=CSS, jsonld=JSONLD, main="\n".join(M) + FIG_JS)
 
 open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "simulation.html"), "w", encoding="utf-8").write(html)

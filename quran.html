@@ -1,18 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" class="noor-day">
 <head>
 <meta charset="UTF-8"/>
-<!-- Day is the Mushaf's own default, agreed with the owner: parchment and ink
-     until a reader asks for the evening. This runs before the room's own
-     dark-by-default styles a few characters below ever get to paint, so the
-     class is already on <html> the first time anything is drawn -- no flash
-     of night before Day takes it back. Night is opt-in only: the room reads
-     the one flag the reading settings sheet already writes, noor-quran-night,
-     and anything other than the literal "1" (absent, "0", a stray value) is
-     Day. Keep this in step with the fuller check further down the page that
-     the same flag drives once the room's own script has loaded. -->
-<script>try{if(localStorage.getItem("noor-quran-night")!=="1")document.documentElement.classList.add("noor-day")}catch(e){document.documentElement.classList.add("noor-day")}</script>
-<!--oldrooms-v1--><style>html,body{background:#0A1024!important;color:#FFFEF7!important}:root{--n2-parchment-room:1}#site-header{display:none}.wgo>h2{color:#FFFEF7!important}.wgo>.wgo-s{color:rgba(255,254,247,.6)!important}.wgo-c{background:#0A1024!important}.wgo-c b{color:#FFFEF7!important}.wgo-c span{color:rgba(255,254,247,.68)!important}.evb.editorial{color:rgba(255,254,247,.28)!important;background:rgba(22,28,44,.05)!important}#qhero{background:linear-gradient(175deg,#0A0D14 0%,#0F121A 55%,#121724 100%)!important}.gview{background:#0A1024!important;color:rgba(255,254,247,.68)!important}.gview.on{background:#111A33!important}.glegend{color:rgba(255,254,247,.68)!important}.glegend b{color:rgba(255,254,247,.68)!important}#gate-count{color:rgba(255,254,247,.68)!important}.gate{background:#0A1024!important}.gate:hover{background:linear-gradient(168deg,#0A1024,#0A1024)!important}.gate.active{background:linear-gradient(160deg,#0A1024,#0D1428)!important}.gate .seal{background:radial-gradient(circle at 40% 32%,#151C2E,#0A0D14)!important}.gate .gmn{color:rgba(255,254,247,.68)!important}.gchip.mk{background:#0D1428!important}.gchip.md{color:#FFFEF7!important;background:#0D1428!important}.gate .gct{color:rgba(255,254,247,.68)!important}.bismillah{color:#FFFEF7!important}.bismillah small{color:rgba(255,254,247,.68)!important}.tool{color:rgba(255,254,247,.78)!important;background:#0A1024!important}.tool.on{background:#111A33!important}.navarrow{background:#0A1024!important}#surah-select{background:linear-gradient(160deg,#0A1024,#0A1024)!important}.skel{background:linear-gradient(90deg,rgba(22,28,44,.06),rgba(22,28,44,.12),rgba(22,28,44,.06))!important}.sp-heart{background:rgba(10,16,36,.05)!important}.sp-theme{background:rgba(10,16,36,.045)!important}.sp-btn{background:rgba(10,16,36,.05)!important}.sp-virtue{background:rgba(10,16,36,.045)!important}.sp-badge.ok{background:rgba(110,122,155,.14)!important}#player{background:linear-gradient(180deg,#11151F,#0A0D14)!important}.olang{background:rgba(10,16,36,.05)!important}#p-pill{background:linear-gradient(160deg,#121724,#0A0D14)!important}.vw{background:#0A1024!important}.vw b{color:#FFFEF7!important}.vw em{color:rgba(255,254,247,.58)!important}.vsense{color:rgba(255,254,247,.82)!important}.vnote p{color:rgba(255,254,247,.74)!important}.vsrc{color:rgba(255,254,247,.48)!important}.vlinks h6{color:rgba(255,254,247,.42)!important}.vlink{background:#0A1024!important;color:rgba(255,254,247,.72)!important}.vnone{color:rgba(255,254,247,.6)!important}.vwait{color:rgba(255,254,247,.6)!important}.vno{color:rgba(255,254,247,.68)!important}.ayah .ar{color:#FFFEF7!important}.ayah.playing .ar .w.now{color:#FFFEF7!important}.ayah .trans{color:rgba(255,254,247,.94)!important}.vact{color:rgba(255,254,247,.62)!important}.shead-k{color:rgba(255,254,247,.66)!important}.shead h2{color:#FFFEF7!important}.shead h2 em{color:rgba(255,254,247,.64)!important}.shead-i{color:rgba(255,254,247,.84)!important}#qnav .qrow2 select.tool{color:rgba(255,254,247,.18)!important}.qstat{color:rgba(255,254,247,.55)!important}#q-toast{background:#0F121A!important}#qnav .tlab{color:rgba(255,254,247,.75)!important}#q-pick{background:linear-gradient(160deg,#0A1024,#0D1428)!important}#s-scrim{background:rgba(10,13,20,.55)!important}#s-sheet{background:#0A1024!important}#s-search{background:#0A1024!important}#s-close{background:#0A1024!important;color:rgba(255,254,247,.7)!important}.srow:hover{background:#0A1024!important}.srow.on{background:linear-gradient(160deg,#0A1024,#FFF1CE)!important}.srow .sn{background:radial-gradient(circle at 40% 32%,#151C2E,#0A0D14)!important}.srow .st span{color:rgba(255,254,247,.5)!important}.snone{color:rgba(255,254,247,.5)!important}.ih-41c4c868.ih-41c4c868.ih-41c4c868{background:linear-gradient(160deg,#0A0D14,#121724)!important}.ih-fff7d1a6.ih-fff7d1a6.ih-fff7d1a6{background:radial-gradient(circle at 50% 30%,rgba(201,162,39,.25),transparent 60%),linear-gradient(160deg,#0A0D14,#121724)!important}</style><link rel="stylesheet" href="/assets/noor2.css?v=14"/><link rel="stylesheet" href="/assets/noor2-skin.css?v=14"/><link rel="stylesheet" href="/assets/noor2-night.css?v=14"/><link rel="stylesheet" href="/assets/noor2-legible.css?v=14"/>
+<!-- There is one reading ground, Day: html.noor-day is carried by <html> itself, so every rule
+     that begins html.noor-day applies from the first paint. (The Night toggle, and the flag it
+     wrote, noor-quran-night, were removed in December 2026 when Atlas made every theme light.) -->
+<!--oldrooms-v1--><style>html,body{background:#EDF5F5;color:#0C323B}#site-header{display:none}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap"/><link rel="stylesheet" href="/assets/noor2.css?v=18"/><link rel="stylesheet" href="/assets/noor2-skin.css?v=18"/><link rel="stylesheet" href="/assets/atlas.css?v=18"/><link rel="stylesheet" href="/assets/atlas-rooms.css?v=18"/><link rel="stylesheet" href="/assets/atlas-legible.css?v=18"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <meta name="description" content="The NOOR Mushaf: read, listen, translate and understand the Qur'an, an illuminated reading room. Uthmani script, eighteen reciters, translations in nineteen languages, surah gates and guided context."/>
 <meta property="og:type" content="website"/>
@@ -24,14 +17,14 @@
 <meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:image" content="https://noorcodex.com/assets/brand/og.png"/>
-<meta name="theme-color" content="#14100A"/>
+<meta name="theme-color" content="#EDF5F5"/>
 <link rel="icon" type="image/svg+xml" href="/assets/brand/mark.svg"/>
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/brand/mark-64.png"/>
 <link rel="apple-touch-icon" href="/assets/brand/mark-180.png"/>
 <link rel="manifest" href="/manifest.webmanifest"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="NOOR"/>
 <title>Qur'an · NOOR Codex of Light</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -42,22 +35,22 @@
      falls back to Georgia or ui-monospace rather than erroring -- so the
      fallback was the only one most readers ever saw. Both are loaded now,
      alongside the faces already asked for. -->
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="assets/tw.css?v=49"/>
-<script src="noor-fx.js" defer></script>
-<script src="noor-ink.js" defer></script>
-<script src="sponsor.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/tw.css?v=51"/>
+<script src="noor-fx.js?v=18" defer></script>
+<script src="noor-ink.js?v=2" defer></script>
+<script src="sponsor.js?v=86" defer></script>
 <script src="/assets/noor-anime.js?v=1" defer></script>
 
 <style>html{-webkit-text-size-adjust:100%}html,body{overflow-x:clip}*{-webkit-tap-highlight-color:transparent}a,button,[role="button"]{touch-action:manipulation}</style>
 <style>
-:root{--parchment:#FFFEF7;--ink:#2C2416;--gold:#C9A227;--gold-hi:#F4D46A;--deep:#1A160F;--sage:#8A9B6E}
-body{background:var(--parchment);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+:root{--parchment:#FFFFFF;--ink:#0C323B;--gold:#006863;--gold-hi:#006863;--deep:#0C323B;--sage:#486067}
+body{background:transparent;color:var(--ink);font-family:DM Sans,system-ui,sans-serif}
 .font-amiri{font-family:Amiri,serif}
 .font-quran{font-family:'Amiri Quran',Amiri,serif}
-#qhero{position:relative;background:linear-gradient(175deg,#14100A 0%,#1A160F 55%,#241D12 100%);color:#FFFEF7;overflow:hidden}
-#qhero .rays{position:absolute;inset:-20% -10%;background:radial-gradient(ellipse 60% 45% at 50% 0%,rgba(201,162,39,.22),transparent 60%),radial-gradient(ellipse 35% 30% at 18% 8%,rgba(244,212,106,.10),transparent 70%),radial-gradient(ellipse 35% 30% at 82% 10%,rgba(244,212,106,.08),transparent 70%);pointer-events:none}
-.shimmer-gold{background:linear-gradient(100deg,#C9A227 20%,#F8E8A6 40%,#C9A227 60%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimq 6s linear infinite}
+#qhero{position:relative;background:linear-gradient(175deg,#FFFFFF 0%,#FFFFFF 55%,#FFFFFF 100%);color:#0C323B;overflow:hidden}
+#qhero .rays{position:absolute;inset:-20% -10%;background:radial-gradient(ellipse 60% 45% at 50% 0%,rgba(0,104,99,0.16),transparent 60%),radial-gradient(ellipse 35% 30% at 18% 8%,rgba(0,104,99,0.1),transparent 70%),radial-gradient(ellipse 35% 30% at 82% 10%,rgba(0,104,99,0.08),transparent 70%);pointer-events:none}
+.shimmer-gold{background:linear-gradient(100deg,#006863 20%,#006863 40%,#006863 60%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimq 6s linear infinite}
 @keyframes shimq{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.shimmer-gold{animation:none}}
 /* surah gates, 114 illuminated tiles */
@@ -65,32 +58,32 @@ body{background:var(--parchment);color:var(--ink);font-family:Inter,system-ui,sa
 #gates-aside.folded{display:none}
 .gbar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.6rem}
 .gbar .gsearch{flex:1 1 15rem;min-width:0}
-.gview{border:1px solid rgba(44,36,22,.14);background:#fff;color:rgba(44,36,22,.68);border-radius:999px;padding:.3rem .75rem;font-size:.79rem;font-weight:700;font-family:inherit;cursor:pointer;transition:all .2s}
+.gview{border:1px solid rgba(12,50,59,0.14);background:#fff;color:rgba(12,50,59,0.68);border-radius:999px;padding:.3rem .75rem;font-size:.79rem;font-weight:700;font-family:inherit;cursor:pointer;transition:all .2s}
 .gview:hover{border-color:var(--gold);color:var(--ink)}
-.gview.on{background:var(--ink);color:var(--gold);border-color:var(--ink)}
-.glegend{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;font-size:.78rem;color:rgba(44,36,22,.68);margin:0 .15rem .7rem}
-.glegend b{font-weight:600;color:rgba(44,36,22,.68)}
-#gate-count{margin-left:auto;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:rgba(44,36,22,.68)}
+.gview.on{background:#F3F9F8;color:var(--gold);border-color:var(--ink)}
+.glegend{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;font-size:.78rem;color:rgba(12,50,59,0.68);margin:0 .15rem .7rem}
+.glegend b{font-weight:600;color:rgba(12,50,59,0.68)}
+#gate-count{margin-left:auto;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:rgba(12,50,59,0.68)}
 #gates-wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.6rem,1fr));gap:.55rem}
 @media (min-width:640px){#gates-wrap{grid-template-columns:repeat(auto-fill,minmax(11.6rem,1fr));gap:.7rem}}
-.gate{position:relative;display:flex;flex-direction:column;align-items:center;gap:.1rem;width:100%;padding:.9rem .6rem .8rem;text-align:center;font-family:inherit;color:var(--ink);background:#fff;border:1px solid rgba(44,36,22,.1);border-radius:1.05rem;cursor:pointer;transition:transform .2s ease,border-color .2s ease,background .2s ease;content-visibility:auto;contain-intrinsic-size:auto 9.5rem}
-.gate:hover{transform:translateY(-2px);border-color:rgba(201,162,39,.55);background:linear-gradient(168deg,#FFFDF4,#FFF8E4)}
+.gate{position:relative;display:flex;flex-direction:column;align-items:center;gap:.1rem;width:100%;padding:.9rem .6rem .8rem;text-align:center;font-family:inherit;color:var(--ink);background:#fff;border:1px solid rgba(12,50,59,0.1);border-radius:1.05rem;cursor:pointer;transition:transform .2s ease,border-color .2s ease,background .2s ease;content-visibility:auto;contain-intrinsic-size:auto 9.5rem}
+.gate:hover{transform:translateY(-2px);border-color:rgba(0,104,99,0.55);background:linear-gradient(168deg,#FFFFFF,#FFFFFF)}
 .gate:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.gate.active{border-color:var(--gold);background:linear-gradient(160deg,#FFFDF4,#FFF4D2)}
-.gate .seal{position:relative;width:2.05rem;height:2.05rem;display:grid;place-items:center;border-radius:999px;background:radial-gradient(circle at 40% 32%,#2E2515,#14100A);color:var(--gold-hi);font-size:.7rem;font-weight:800;margin-bottom:.3rem;flex:none}
-.gate .seal::before{content:"";position:absolute;inset:-3px;border:1px solid rgba(201,162,39,.45);transform:rotate(45deg)}
-.gate .seal::after{content:"";position:absolute;inset:-3px;border:1px solid rgba(201,162,39,.22);border-radius:999px}
-.gate.md .seal::before{border-style:dashed;border-color:rgba(138,155,110,.6)}
+.gate.active{border-color:var(--gold);background:linear-gradient(160deg,#FFFFFF,#FFFFFF)}
+.gate .seal{position:relative;width:2.05rem;height:2.05rem;display:grid;place-items:center;border-radius:999px;background:radial-gradient(circle at 40% 32%,#F3F9F8,#FFFFFF);color:var(--gold-hi);font-size:.7rem;font-weight:800;margin-bottom:.3rem;flex:none}
+.gate .seal::before{content:"";position:absolute;inset:-3px;border:1px solid rgba(0,104,99,0.45);transform:rotate(45deg)}
+.gate .seal::after{content:"";position:absolute;inset:-3px;border:1px solid rgba(0,104,99,0.22);border-radius:999px}
+.gate.md .seal::before{border-style:dashed;border-color:rgba(12,50,59,0.6)}
 .gate .gar{font-family:Amiri,serif;font-size:1.35rem;line-height:1.5;color:var(--gold);direction:rtl}
 .gate .gen{font-size:.88rem;font-weight:700;line-height:1.35}
-.gate .gmn{font-size:.78rem;color:rgba(44,36,22,.68);line-height:1.45}
+.gate .gmn{font-size:.78rem;color:rgba(12,50,59,0.68);line-height:1.45}
 .gate .gmeta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.28rem;margin-top:.42rem}
 .gchip{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:.1rem .45rem;border:1px solid transparent;white-space:nowrap}
-.gchip.mk{color:#8a6d13;background:#FFF7DF;border-color:rgba(201,162,39,.35)}
-.gchip.md{color:#4d5c38;background:#F3F6EC;border-color:rgba(138,155,110,.45)}
-.gate .gct{font-size:.78rem;color:rgba(44,36,22,.68)}
+.gchip.mk{color:#006863;background:#FFFFFF;border-color:rgba(0,104,99,0.35)}
+.gchip.md{color:#0C323B;background:#FFFFFF;border-color:rgba(12,50,59,0.45)}
+.gate .gct{font-size:.78rem;color:rgba(12,50,59,0.68)}
 .gate .gfull{position:absolute;top:.42rem;right:.5rem;font-size:.78rem;color:var(--gold);line-height:1}
-.gate.deep{border-color:rgba(201,162,39,.3)}
+.gate.deep{border-color:rgba(0,104,99,0.3)}
 #gates-wrap.list{grid-template-columns:1fr;gap:.3rem}
 @media (min-width:640px){#gates-wrap.list{grid-template-columns:1fr 1fr;gap:.35rem}}
 #gates-wrap.list .gate{flex-direction:row;align-items:center;text-align:start;gap:.6rem;min-height:48px;padding:.42rem .6rem;border-radius:.75rem;contain-intrinsic-size:auto 3rem}
@@ -122,8 +115,8 @@ body{background:var(--parchment);color:var(--ink);font-family:Inter,system-ui,sa
 .eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
 @keyframes eqq{0%,100%{height:4px}50%{height:12px}}
 @media (prefers-reduced-motion:reduce){.eq i{animation:none;height:8px}}
-.bismillah{font-family:'Amiri Quran',Amiri,serif;font-size:1.9rem;text-align:center;color:#241D12;padding:.8rem 0 .2rem}
-.bismillah small{display:block;font-family:Inter;font-size:.79rem;color:rgba(44,36,22,.68);letter-spacing:.12em;text-transform:uppercase;margin-top:.35rem}
+.bismillah{font-family:'Amiri Quran',Amiri,serif;font-size:1.9rem;text-align:center;color:#0C323B;padding:.8rem 0 .2rem}
+.bismillah small{display:block;font-family:DM Sans;font-size:.79rem;color:rgba(12,50,59,0.68);letter-spacing:.12em;text-transform:uppercase;margin-top:.35rem}
 /* ONE RADIUS SCALE FOR THE WHOLE ROOM.
    There were four on one screen: 999px pills in the toolbar, 28px on the card
    the verses were in, 16px on the card the reciting verse got, 12px on the
@@ -138,10 +131,10 @@ body{background:var(--parchment);color:var(--ink);font-family:Inter,system-ui,sa
    Nothing else in this room is round. */
 :root{--r:14px}
 /* navigator toolbar */
-.tool{border:1px solid rgba(44,36,22,.14);border-radius:var(--r);padding:.5rem .85rem;font-size:.78rem;font-weight:600;color:rgba(44,36,22,.78);background:#fff;transition:border-color .2s,color .2s,background-color .2s;cursor:pointer;font-family:inherit;min-height:40px}
+.tool{border:1px solid rgba(12,50,59,0.14);border-radius:var(--r);padding:.5rem .85rem;font-size:.78rem;font-weight:600;color:rgba(12,50,59,0.78);background:#fff;transition:border-color .2s,color .2s,background-color .2s;cursor:pointer;font-family:inherit;min-height:40px}
 .tool:hover{border-color:var(--gold);color:var(--ink)}
-.qnone{margin:10px 14px 0;font-size:12px;line-height:1.6;color:rgba(255,254,247,.6);max-width:46rem}
-.tool.on{background:var(--ink);color:var(--gold);border-color:var(--ink)}
+.qnone{margin:10px 14px 0;font-size:12px;line-height:1.6;color:rgba(72,96,103,1);max-width:46rem}
+.tool.on{background:#F3F9F8;color:var(--gold);border-color:var(--ink)}
 /* ---- the top bar, carried from the prototype (25 September 2026) --------
    "Browse the 114 gates", "Listen to surah" and a boxed <select> used to sit
    in this row with the picker; the owner asked for one quiet row that says
@@ -160,37 +153,24 @@ body{background:var(--parchment);color:var(--ink);font-family:Inter,system-ui,sa
 #q-pick{display:flex;align-items:center;gap:.55rem;flex:1 1 auto;min-width:0;
   min-height:44px;padding:.3rem .5rem;border:0;background:none!important;border-radius:var(--r);
   text-align:start;font-family:inherit;cursor:pointer;transition:background-color .18s}
-#q-pick:hover{background:rgba(44,36,22,.05)!important}
+#q-pick:hover{background:rgba(12,50,59,0.05)!important}
 #surah-select{background:none!important}
 .qp-num{flex:none;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-size:.7rem;font-weight:700;
-  color:var(--gold);border:1px solid rgba(44,36,22,.16);border-radius:999px;padding:.15rem .55rem;min-width:1.6rem;text-align:center}
+  color:var(--gold);border:1px solid rgba(12,50,59,0.16);border-radius:999px;padding:.15rem .55rem;min-width:1.6rem;text-align:center}
 .qp-nm{min-width:0;flex:1}
-.qp-nm b{display:block;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:1.02rem;line-height:1.2;
+.qp-nm b{display:block;font-family:DM Sans,system-ui,sans-serif;font-weight:500;font-size:1.02rem;line-height:1.2;
   color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* the meta line's own .58 alpha read at 3.91:1 in Day, under this size's
-   4.5:1 floor, and carried no Night value of its own at all -- the top
-   bar's meta line was the room's own report of it, nearly unreadable in
-   the dark. */
-.qp-nm span{display:block;font-size:.71rem;color:rgba(44,36,22,.68);line-height:1.35;margin-top:1px;
+/* the meta line's own .58 alpha read at 3.91:1, under this size's 4.5:1 floor */
+.qp-nm span{display:block;font-size:.71rem;color:rgba(12,50,59,0.68);line-height:1.35;margin-top:1px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html:not(.noor-day) .qp-nm span{color:rgba(255,254,247,.68)}
-.qp-caret{flex:none;color:rgba(44,36,22,.4)}
-html:not(.noor-day) .qp-caret{color:rgba(255,254,247,.5)}
+.qp-caret{flex:none;color:rgba(72,96,103,1)}
 /* a small, quiet way to step one surah at a time, beside the surah's own
    name rather than boxed apart from it */
 .navarrow{width:44px;height:44px;flex:none;border:0;border-radius:var(--r);background:none!important;
-  font-size:1.15rem;font-weight:600;color:rgba(44,36,22,.68);cursor:pointer;transition:background-color .18s,color .18s;
+  font-size:1.15rem;font-weight:600;color:rgba(12,50,59,0.68);cursor:pointer;transition:background-color .18s,color .18s;
   display:grid;place-items:center}
-.navarrow:hover:not(:disabled){background:rgba(44,36,22,.06)!important;color:var(--ink)}
+.navarrow:hover:not(:disabled){background:rgba(12,50,59,0.06)!important;color:var(--ink)}
 .navarrow:disabled{opacity:.3;cursor:default}
-/* #qnav itself follows the reading Day/Night toggle (white in Day, the
-   room's own dark in Night, see html.noor-day #qnav below) -- the arrow's
-   ink was left a literal Day brown and read at 1.09:1 on the Night bar.
-   html.noor-day is written synchronously before paint (top of <head>), so
-   :not(.noor-day) is Night here with no flash while noor2.js still has to
-   measure the page to know it. */
-html:not(.noor-day) .navarrow{color:rgba(255,254,247,.68)}
-html:not(.noor-day) .navarrow:hover:not(:disabled){color:#FFFEF7}
 /* the shared night sheet (assets/noor2-night.css) still draws this button
    the old, boxed way -- a 1px border, scoped to this room by id so it
    cannot be dropped from here -- which read as one arrow boxed and the
@@ -202,25 +182,22 @@ html:not(.noor-day) .navarrow:hover:not(:disabled){color:#FFFEF7}
    Quiet, the way the prototype's own #top drew them -- a glyph with a
    label only assistive tech reads, not a bordered box. */
 .qicon{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;background:none;
-  border-radius:var(--r);color:rgba(44,36,22,.62);cursor:pointer;transition:background-color .18s,color .18s}
-.qicon:hover,.qicon:focus-visible{background:rgba(44,36,22,.06);color:var(--ink)}
+  border-radius:var(--r);color:rgba(72,96,103,1);cursor:pointer;transition:background-color .18s,color .18s}
+.qicon:hover,.qicon:focus-visible{background:rgba(12,50,59,0.06);color:var(--ink)}
 .qicon[hidden]{display:none}
-html:not(.noor-day) .qicon{color:rgba(255,254,247,.68)}
-html:not(.noor-day) .qicon:hover,html:not(.noor-day) .qicon:focus-visible{background:rgba(255,254,247,.08);color:#FFFEF7}
-html:not(.noor-day) .qp-caret{color:rgba(255,254,247,.5)}
 /* the surah <select> still exists and still drives openSurah on change --
    assistive tech and anything else that reaches for a plain form control
    can still use it -- it is only no longer the thing a sighted reader sees:
    #q-pick, drawn from the same choice, is. */
 .qn-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;padding:0;margin:-1px}
-.skel{background:linear-gradient(90deg,rgba(44,36,22,.06),rgba(44,36,22,.12),rgba(44,36,22,.06));background-size:200% 100%;animation:skl 1.2s linear infinite;border-radius:.5rem}
+.skel{background:linear-gradient(90deg,rgba(12,50,59,0.06),rgba(12,50,59,0.12),rgba(12,50,59,0.06));background-size:200% 100%;animation:skl 1.2s linear infinite;border-radius:.5rem}
 @keyframes skl{to{background-position:-200% 0}}
 #room{max-width:48rem;margin-inline:auto}
 /* a quiet line under the opening, not a second loud control: the study
    companion now opens as its own sheet (#studysheet, below), reached from
    here or from the book icon in the top bar */
 .rh-study{display:inline-flex;align-items:center;gap:.3rem;margin-top:1.1rem;
-  min-height:44px;padding:0 .3rem;border:0;background:none;color:#F4D46A;
+  min-height:44px;padding:0 .3rem;border:0;background:none;color:#006863;
   font-size:.85rem;font-weight:700;font-family:inherit;cursor:pointer}
 .rh-study:hover,.rh-study:focus-visible{text-decoration:underline}
 .rh-study[hidden]{display:none}
@@ -231,60 +208,60 @@ html:not(.noor-day) .qp-caret{color:rgba(255,254,247,.5)}
    -- same content, same order -- on the room's own surface, at the room's own
    radius, and with nothing in it under twelve pixels. Its labels were as small
    as 9.6px, which is not a label, it is a rumour of one. */
-.sp{position:relative;background:#0D1428;border:1px solid rgba(201,162,39,.34);
-  border-radius:calc(var(--r) + 4px);padding:1.5rem 1.15rem 1.6rem;color:#FFFEF7;overflow:hidden}
+.sp{position:relative;background:#FFFFFF;border:1px solid rgba(0,104,99,0.34);
+  border-radius:calc(var(--r) + 4px);padding:1.5rem 1.15rem 1.6rem;color:#0C323B;overflow:hidden}
 @media (min-width:640px){.sp{padding:1.7rem 1.6rem 1.8rem}}
 /* the companion opens inside #studysheet now, a sheet that already supplies
    its own ground, border and padding -- a card inside a card was the same
    fault #room's own masthead once had. Only the wrapper's own chrome is
    reset here; every .sp- child keeps the type it has always drawn in. */
 #studysheet .sp{background:none!important;border:0!important;border-radius:0!important;padding:0!important;overflow:visible!important}
-.sp-eye{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#F4D46A;font-weight:800;margin:0}
-.sp-title{font-size:1.4rem;font-weight:800;color:#F4D46A;margin:.3rem 0 0;line-height:1.25}
-.sp-title span{font-weight:400;font-size:.95rem;color:rgba(255,254,247,.6)}
-.sp-line{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,254,247,.68);margin:.35rem 0 0}
-.sp-k{display:flex;align-items:center;gap:.5rem;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#F4D46A;font-weight:800;margin:1.5rem 0 .55rem}
-.sp-k::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(244,212,106,.35),transparent)}
-.sp-p{font-size:.96rem;line-height:1.8;color:rgba(255,254,247,.84);margin:.6rem 0}
-.sp-heart{border-inline-start:3px solid rgba(244,212,106,.55);background:rgba(255,254,247,.05);border-radius:0 var(--r) var(--r) 0;padding:.9rem 1.05rem;margin:.5rem 0}
-.sp-heart p{font-size:.96rem;line-height:1.8;color:rgba(255,254,247,.92);margin:.5rem 0;font-style:italic}
+.sp-eye{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#006863;font-weight:800;margin:0}
+.sp-title{font-size:1.4rem;font-weight:800;color:#006863;margin:.3rem 0 0;line-height:1.25}
+.sp-title span{font-weight:400;font-size:.95rem;color:rgba(72,96,103,1)}
+.sp-line{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(12,50,59,0.68);margin:.35rem 0 0}
+.sp-k{display:flex;align-items:center;gap:.5rem;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#006863;font-weight:800;margin:1.5rem 0 .55rem}
+.sp-k::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(0,104,99,0.16),transparent)}
+.sp-p{font-size:.96rem;line-height:1.8;color:rgba(12,50,59,0.84);margin:.6rem 0}
+.sp-heart{border-inline-start:3px solid rgba(0,104,99,0.55);background:rgba(255,255,255,0.7);border-radius:0 var(--r) var(--r) 0;padding:.9rem 1.05rem;margin:.5rem 0}
+.sp-heart p{font-size:.96rem;line-height:1.8;color:rgba(12,50,59,0.92);margin:.5rem 0;font-style:italic}
 .sp-heart p:first-child{margin-top:0}.sp-heart p:last-child{margin-bottom:0}
 .sp-themes{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.2rem}
-.sp-chip{font-size:.8rem;font-weight:700;color:rgba(255,254,247,.88);border:1px solid rgba(244,212,106,.32);background:rgba(244,212,106,.07);border-radius:9px;padding:.3rem .7rem}
-.sp-theme{flex:1 1 13rem;border:1px solid rgba(244,212,106,.26);background:rgba(255,254,247,.045);border-radius:var(--r);padding:.7rem .85rem}
-.sp-theme b{display:block;font-size:.85rem;color:#F4D46A;letter-spacing:.02em}
-.sp-theme span{display:block;font-size:.86rem;line-height:1.7;color:rgba(255,254,247,.8);margin-top:.2rem}
-.sp-btn{display:flex;width:100%;gap:.7rem;align-items:flex-start;text-align:start;font-family:inherit;background:rgba(255,254,247,.05);border:1px solid rgba(244,212,106,.24);border-radius:var(--r);padding:.7rem .85rem;margin:.45rem 0;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
-.sp-btn:hover{background:rgba(244,212,106,.11);border-color:rgba(244,212,106,.5);transform:translateY(-1px)}
-.sp-btn:focus-visible{outline:2px solid rgba(244,212,106,.8);outline-offset:2px}
-.sp-btn .ic{flex:none;width:2.2rem;height:2.2rem;border-radius:11px;border:1px solid rgba(244,212,106,.5);background:rgba(244,212,106,.09);color:#F4D46A;display:grid;place-items:center}
+.sp-chip{font-size:.8rem;font-weight:700;color:rgba(12,50,59,0.88);border:1px solid rgba(0,104,99,0.32);background:rgba(0,104,99,0.07);border-radius:9px;padding:.3rem .7rem}
+.sp-theme{flex:1 1 13rem;border:1px solid rgba(0,104,99,0.26);background:rgba(255,255,255,0.7);border-radius:var(--r);padding:.7rem .85rem}
+.sp-theme b{display:block;font-size:.85rem;color:#006863;letter-spacing:.02em}
+.sp-theme span{display:block;font-size:.86rem;line-height:1.7;color:rgba(12,50,59,0.8);margin-top:.2rem}
+.sp-btn{display:flex;width:100%;gap:.7rem;align-items:flex-start;text-align:start;font-family:inherit;background:rgba(255,255,255,0.7);border:1px solid rgba(0,104,99,0.24);border-radius:var(--r);padding:.7rem .85rem;margin:.45rem 0;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.sp-btn:hover{background:rgba(0,104,99,0.11);border-color:rgba(0,104,99,0.5);transform:translateY(-1px)}
+.sp-btn:focus-visible{outline:2px solid rgba(0,104,99,0.8);outline-offset:2px}
+.sp-btn .ic{flex:none;width:2.2rem;height:2.2rem;border-radius:11px;border:1px solid rgba(0,104,99,0.5);background:rgba(0,104,99,0.09);color:#005854;display:grid;place-items:center}
 .sp-btn .ic svg{width:.8rem;height:.8rem;display:block}
 .sp-btn .tx{min-width:0}
-.sp-btn b{display:block;font-size:.85rem;color:#F4D46A;letter-spacing:.03em}
-.sp-btn span{display:block;font-size:.88rem;line-height:1.65;color:rgba(255,254,247,.84);margin-top:.12rem}
+.sp-btn b{display:block;font-size:.85rem;color:#006863;letter-spacing:.03em}
+.sp-btn span{display:block;font-size:.88rem;line-height:1.65;color:rgba(12,50,59,0.84);margin-top:.12rem}
 .sp-links{display:grid;gap:.45rem}
 @media (min-width:640px){.sp-links{grid-template-columns:1fr 1fr}}
-.sp-virtue{border:1px solid rgba(244,212,106,.28);background:rgba(255,254,247,.045);border-radius:var(--r);padding:.9rem 1rem}
-.sp-virtue p{font-size:.93rem;line-height:1.75;color:rgba(255,254,247,.9);margin:0}
+.sp-virtue{border:1px solid rgba(0,104,99,0.28);background:rgba(255,255,255,0.7);border-radius:var(--r);padding:.9rem 1rem}
+.sp-virtue p{font-size:.93rem;line-height:1.75;color:rgba(12,50,59,0.9);margin:0}
 .sp-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem;align-items:center}
 .sp-badge{font-size:.79rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;border-radius:8px;padding:.2rem .55rem;border:1px solid}
-.sp-badge.ok{color:#cfe0b4;border-color:rgba(138,155,110,.55);background:rgba(138,155,110,.14)}
-.sp-badge.weak{color:#F3C9A0;border-color:rgba(214,150,90,.55);background:rgba(214,150,90,.13)}
-.sp-src{font-size:.8rem;letter-spacing:.03em;color:rgba(255,254,247,.74)}
-.sp-note{font-size:.84rem;line-height:1.7;color:rgba(255,254,247,.7);border-top:1px solid rgba(244,212,106,.18);margin-top:1.4rem;padding-top:.8rem}
+.sp-badge.ok{color:#0C323B;border-color:rgba(12,50,59,0.55);background:rgba(138,160,166,0.14)}
+.sp-badge.weak{color:#005854;border-color:rgba(0,104,99,0.55);background:rgba(0,104,99,0.13)}
+.sp-src{font-size:.8rem;letter-spacing:.03em;color:rgba(12,50,59,0.74)}
+.sp-note{font-size:.84rem;line-height:1.7;color:rgba(12,50,59,0.7);border-top:1px solid rgba(0,104,99,0.18);margin-top:1.4rem;padding-top:.8rem}
 /* the movements band, the animated figure of a deep surah */
 .sp-fig{margin:.3rem 0 .2rem}
 .sp-fig svg{display:block;width:100%;height:auto;overflow:visible}
 .mvg{cursor:pointer}
 .mvseg{transform-box:fill-box;transform-origin:left center;animation:mvgrow .7s cubic-bezier(.2,.8,.25,1) both;animation-delay:calc(var(--i) * .1s);transition:opacity .18s}
 .mvg:hover .mvseg{opacity:.82}
-.mvg:focus-visible{outline:2px solid rgba(244,212,106,.9);outline-offset:3px}
-.mvnum{font-size:15px;font-weight:800;fill:#1A160F;pointer-events:none}
-.mvcap{font-size:13px;fill:rgba(255,254,247,.6);pointer-events:none}
+.mvg:focus-visible{outline:2px solid rgba(0,104,99,0.9);outline-offset:3px}
+.mvnum{font-size:15px;font-weight:800;fill:#0C323B;pointer-events:none}
+.mvcap{font-size:13px;fill:rgba(12,50,59,0.6);pointer-events:none}
 @keyframes mvgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){.mvseg{animation:none}}
 .sp-mv{display:grid;gap:.4rem;margin-top:.7rem}
-.sp-mv .rg{display:inline-block;font-size:.76rem;font-weight:800;letter-spacing:.05em;color:#F4D46A;background:rgba(244,212,106,.12);border:1px solid rgba(244,212,106,.3);border-radius:8px;padding:.18rem .5rem;white-space:nowrap}
+.sp-mv .rg{display:inline-block;font-size:.76rem;font-weight:800;letter-spacing:.05em;color:#005854;background:rgba(0,104,99,0.12);border:1px solid rgba(0,104,99,0.3);border-radius:8px;padding:.18rem .5rem;white-space:nowrap}
 /* ---------- the player ----------------------------------------------------
    On a phone this bar is the page. It sits on the bottom edge, clear of the
    home indicator, and every control in it is a thumb's width. Nothing here is
@@ -298,18 +275,18 @@ html:not(.noor-day) .qp-caret{color:rgba(255,254,247,.5)}
    oldrooms-v1 comes first. The room's own night keeps its own colour. */
 #player{position:fixed;left:0;right:0;bottom:0;z-index:60;
   transform:translateY(115%);transition:transform .34s cubic-bezier(.2,.8,.25,1);
-  background-color:#14100A!important;background-image:linear-gradient(180deg,#1F1A11,#14100A)!important;
-  border-top:1px solid rgba(201,162,39,.38);
-  box-shadow:0 -10px 34px rgba(20,16,10,.45);padding-bottom:env(safe-area-inset-bottom,0px)}
+  background-color:#FFFFFF!important;background-image:linear-gradient(180deg,#FFFFFF,#FFFFFF)!important;
+  border-top:1px solid rgba(0,104,99,0.38);
+  box-shadow:0 -10px 34px rgba(12,50,59,0.3);padding-bottom:env(safe-area-inset-bottom,0px)}
 #player.show{transform:none}
 #player .inner{max-width:46rem;margin:0 auto;padding:.4rem .75rem .55rem}
 .prow{display:flex;align-items:center;gap:.4rem}
 .prow-a{gap:.35rem}
 .prow-b{justify-content:center;gap:.65rem;margin-top:.15rem}
 #p-open{flex:1;min-width:0;text-align:start;background:none;border:0;padding:.25rem .3rem;border-radius:.7rem;cursor:pointer;font-family:inherit;min-height:44px}
-#p-open:hover{background:rgba(244,212,106,.07)}
-#p-open b{display:block;color:#F4D46A;font-size:.84rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#p-open span{display:block;color:rgba(255,254,247,.55);font-size:.65rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#p-open:hover{background:rgba(0,104,99,0.07)}
+#p-open b{display:block;color:#006863;font-size:.84rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#p-open span{display:block;color:rgba(72,96,103,1);font-size:.65rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* ONE BUTTON FAMILY IN THE PLAYER.
    It had four shapes in one bar: a big filled circle, two flat dark squares,
    three outlined circles. Four shapes is four ideas about what a button is.
@@ -319,18 +296,18 @@ html:not(.noor-day) .qp-caret{color:rgba(255,254,247,.5)}
    finds without looking. Previous and next are the same family as the rest,
    because they are the same KIND of thing as the rest: something you press
    when you have decided to. */
-.pbtn{flex:none;width:44px;height:44px;border-radius:var(--r);border:1px solid rgba(244,212,106,.30);background:rgba(244,212,106,.05);color:#F4D46A;cursor:pointer;display:grid;place-items:center;transition:background .18s,border-color .18s,transform .18s,box-shadow .18s;padding:0}
+.pbtn{flex:none;width:44px;height:44px;border-radius:var(--r);border:1px solid rgba(0,104,99,0.3);background:rgba(0,104,99,0.06);color:#005854;cursor:pointer;display:grid;place-items:center;transition:background .18s,border-color .18s,transform .18s,box-shadow .18s;padding:0}
 .pbtn svg{width:1.05rem;height:1.05rem;display:block}
-.pbtn:hover{background:rgba(244,212,106,.14);border-color:rgba(244,212,106,.6)}
+.pbtn:hover{background:rgba(0,104,99,0.14);border-color:rgba(0,104,99,0.6)}
 .pbtn:active{transform:scale(.94)}
-.pbtn:focus-visible{outline:2px solid #F4D46A;outline-offset:2px}
+.pbtn:focus-visible{outline:2px solid #006863;outline-offset:2px}
 .pbtn.step{width:48px;height:48px;border-radius:var(--r)}
 .pbtn.step svg{width:1.2rem;height:1.2rem}
-.pbtn.main{width:60px;height:60px;background:radial-gradient(circle at 40% 32%,#F4D46A,#C9A227);color:#241D12;border:0;
-  box-shadow:0 4px 18px rgba(201,162,39,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.pbtn.main{width:60px;height:60px;background:radial-gradient(circle at 40% 32%,#006863,#006863);color:#FFFFFF;border:0;
+  box-shadow:0 4px 18px rgba(0,104,99,0.3),inset 0 1px 0 rgba(12,50,59,0.3)}
 .pbtn.main svg{width:1.5rem;height:1.5rem}
-.pbtn.main:hover{box-shadow:0 8px 26px rgba(201,162,39,.62),inset 0 1px 0 rgba(255,255,255,.35)}
-.pbtn.on{background:rgba(244,212,106,.2);border-color:rgba(244,212,106,.8)}
+.pbtn.main:hover{box-shadow:0 8px 26px rgba(0,104,99,0.3),inset 0 1px 0 rgba(12,50,59,0.3)}
+.pbtn.on{background:rgba(0,104,99,0.16);border-color:rgba(0,104,99,0.8)}
 /* one row once there is room for one */
 @media (min-width:600px){
   #player .inner{display:flex;align-items:center;gap:.8rem;padding:.5rem 1rem .6rem}
@@ -344,33 +321,33 @@ body.has-player{padding-bottom:calc(var(--ph,124px) + .6rem)}
 #p-sheet{max-width:46rem;margin:0 auto;overflow:hidden;max-height:0;visibility:hidden;transition:max-height .3s ease,visibility .3s}
 #p-sheet.open{max-height:26rem;overflow-y:auto;visibility:visible}
 @media (prefers-reduced-motion:reduce){#p-sheet{transition:none}}
-.pset{padding:.5rem .75rem .35rem;border-bottom:1px solid rgba(244,212,106,.14)}
-.pset-row{display:flex;align-items:center;gap:.6rem;min-height:48px;padding:.35rem 0;border-top:1px solid rgba(244,212,106,.22)}
+.pset{padding:.5rem .75rem .35rem;border-bottom:1px solid rgba(0,104,99,0.14)}
+.pset-row{display:flex;align-items:center;gap:.6rem;min-height:48px;padding:.35rem 0;border-top:1px solid rgba(0,104,99,0.22)}
 .pset-row:first-child{border-top:0}
-.pset-row>.lb{flex:1;min-width:0;font-size:.88rem;color:rgba(255,254,247,.92)}
+.pset-row>.lb{flex:1;min-width:0;font-size:.88rem;color:rgba(12,50,59,0.92)}
 /* .4 measures 3.77 to 1 on this ground, under the floor, and 10px is under
    the type floor as well */
-.pset-row>.lb small{display:block;font-size:.79rem;color:rgba(255,254,247,.66);margin-top:.15rem;line-height:1.45}
-.pset-row .val{font-size:.8rem;font-weight:700;color:#F4D46A}
-.opt{min-height:44px;min-width:64px;border-radius:var(--r);border:1px solid rgba(244,212,106,.4);background:rgba(244,212,106,.05);color:#F4D46A;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;padding:0 .85rem}
-.opt[aria-checked="true"]{background:rgba(244,212,106,.9);color:#1A160F;border-color:transparent}
-.opt:focus-visible{outline:2px solid #F4D46A;outline-offset:2px}
-.olang{min-height:44px;border-radius:var(--r);border:1px solid rgba(244,212,106,.35);background:rgba(255,254,247,.05);color:#F4D46A;font:inherit;font-size:.8rem;font-weight:700;padding:0 .55rem;cursor:pointer}
-.olang:focus-visible{outline:2px solid #F4D46A;outline-offset:2px}
+.pset-row>.lb small{display:block;font-size:.79rem;color:rgba(72,96,103,1);margin-top:.15rem;line-height:1.45}
+.pset-row .val{font-size:.8rem;font-weight:700;color:#006863}
+.opt{min-height:44px;min-width:64px;border-radius:var(--r);border:1px solid rgba(0,104,99,0.4);background:rgba(0,104,99,0.06);color:#005854;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;padding:0 .85rem}
+.opt[aria-checked="true"]{background:rgba(186,230,222,0.9);color:#0C323B;border-color:transparent}
+.opt:focus-visible{outline:2px solid #006863;outline-offset:2px}
+.olang{min-height:44px;border-radius:var(--r);border:1px solid rgba(0,104,99,0.35);background:rgba(255,255,255,0.7);color:#006863;font:inherit;font-size:.8rem;font-weight:700;padding:0 .55rem;cursor:pointer}
+.olang:focus-visible{outline:2px solid #006863;outline-offset:2px}
 .seg{display:flex;gap:.3rem}
-.seg button{min-height:44px;min-width:48px;border-radius:var(--r);border:1px solid rgba(244,212,106,.35);background:none;color:rgba(255,254,247,.78);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;padding:0 .6rem}
-.seg button.on{background:rgba(244,212,106,.9);color:#1A160F;border-color:transparent}
-.seg button:focus-visible{outline:2px solid #F4D46A;outline-offset:2px}
+.seg button{min-height:44px;min-width:48px;border-radius:var(--r);border:1px solid rgba(0,104,99,0.35);background:none;color:rgba(12,50,59,0.78);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;padding:0 .6rem}
+.seg button.on{background:rgba(186,230,222,0.9);color:#0C323B;border-color:transparent}
+.seg button:focus-visible{outline:2px solid #006863;outline-offset:2px}
 
 /* back to the recitation: shown only when the reader has walked away from it */
 #p-pill{position:fixed;left:50%;transform:translateX(-50%);z-index:59;
   bottom:calc(var(--ph,124px) + .55rem);
-  min-height:44px;padding:0 1.05rem;border-radius:999px;border:1px solid rgba(201,162,39,.5);
-  background:linear-gradient(160deg,#241D12,#14100A);color:#F4D46A;font:inherit;font-size:.75rem;font-weight:700;
-  cursor:pointer;box-shadow:0 8px 24px rgba(20,16,10,.35);display:inline-flex;align-items:center;gap:.4rem;
+  min-height:44px;padding:0 1.05rem;border-radius:999px;border:1px solid rgba(0,104,99,0.5);
+  background:linear-gradient(160deg,#FFFFFF,#FFFFFF);color:#006863;font:inherit;font-size:.75rem;font-weight:700;
+  cursor:pointer;box-shadow:0 8px 24px rgba(12,50,59,0.3);display:inline-flex;align-items:center;gap:.4rem;
   white-space:nowrap;max-width:calc(100vw - 2rem);
   animation:pillin .26s ease both}
-#p-pill:focus-visible{outline:2px solid #F4D46A;outline-offset:2px}
+#p-pill:focus-visible{outline:2px solid #006863;outline-offset:2px}
 @keyframes pillin{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
 @media (prefers-reduced-motion:reduce){#p-pill{animation:none}#player{transition:none}}
 
@@ -380,23 +357,23 @@ body.has-player{padding-bottom:calc(var(--ph,124px) + .6rem)}
    a page of two hundred buttons. */
 /* Study is one of the three actions now: see .vact below */
 html[dir="rtl"] .vx.on .vxc{transform:rotate(-90deg)}
-.vpan{margin-block:.65rem .25rem;margin-inline-start:2.75rem;border-inline-start:2px solid rgba(201,162,39,.45);background:linear-gradient(180deg,rgba(201,162,39,.07),rgba(201,162,39,.02));border-start-end-radius:14px;border-end-end-radius:14px;padding:.9rem 1rem}
+.vpan{margin-block:.65rem .25rem;margin-inline-start:2.75rem;border-inline-start:2px solid rgba(0,104,99,0.45);background:linear-gradient(180deg,rgba(0,104,99,0.07),rgba(0,104,99,0.06));border-start-end-radius:14px;border-end-end-radius:14px;padding:.9rem 1rem}
 .vwords{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .85rem;direction:rtl}
-.vw{display:flex;flex-direction:column;align-items:center;gap:.08rem;background:#fff;border:1px solid rgba(44,36,22,.1);border-radius:10px;padding:.4rem .55rem;min-width:3.3rem}
-.vw b{font-family:'Amiri Quran',Amiri,serif;font-size:1.1rem;line-height:1.6;color:#241D12;font-weight:400}
-.vw i{font-style:normal;font-size:.59rem;letter-spacing:.01em;color:#8a6d13;font-weight:700;direction:ltr}
-.vw em{font-style:normal;font-size:.62rem;line-height:1.35;color:rgba(44,36,22,.58);text-align:center;direction:ltr;max-width:8rem}
-.vsense{font-size:.845rem;line-height:1.85;color:rgba(44,36,22,.82);margin:0}
-.vnote{margin-top:.65rem;padding-top:.65rem;border-top:1px dashed rgba(44,36,22,.13)}
-.vnote p{font-size:.8rem;line-height:1.8;color:rgba(44,36,22,.74);margin:.35rem 0 0}
-.vsrc{display:inline-block;margin-top:.32rem;font-size:.65rem;line-height:1.5;color:rgba(44,36,22,.48);font-style:italic}
-.vlinks{margin-top:.85rem;border-top:1px dashed rgba(44,36,22,.13);padding-top:.65rem}
-.vlinks h6{font-size:.59rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:rgba(44,36,22,.42);margin:0 0 .4rem}
-.vlink{display:flex;align-items:center;width:100%;min-height:44px;text-align:start;background:#fff;border:1px solid rgba(44,36,22,.1);border-radius:10px;padding:.44rem .62rem;margin-top:.32rem;font-family:inherit;font-size:.75rem;line-height:1.6;color:rgba(44,36,22,.72);cursor:pointer;transition:border-color .18s,background .18s}
-.vlink b{color:#8a6d13;font-weight:800}
-.vlink:hover{border-color:rgba(201,162,39,.55);background:rgba(201,162,39,.07)}
-.vnone,.vwait{font-size:.8rem;line-height:1.8;color:rgba(44,36,22,.6);margin:0}
-.vnone a{color:#8a6d13;text-decoration:underline}
+.vw{display:flex;flex-direction:column;align-items:center;gap:.08rem;background:#fff;border:1px solid rgba(12,50,59,0.1);border-radius:10px;padding:.4rem .55rem;min-width:3.3rem}
+.vw b{font-family:'Amiri Quran',Amiri,serif;font-size:1.1rem;line-height:1.6;color:#0C323B;font-weight:400}
+.vw i{font-style:normal;font-size:.59rem;letter-spacing:.01em;color:#006863;font-weight:700;direction:ltr}
+.vw em{font-style:normal;font-size:.62rem;line-height:1.35;color:rgba(72,96,103,1);text-align:center;direction:ltr;max-width:8rem}
+.vsense{font-size:.845rem;line-height:1.85;color:rgba(12,50,59,0.82);margin:0}
+.vnote{margin-top:.65rem;padding-top:.65rem;border-top:1px dashed rgba(12,50,59,0.13)}
+.vnote p{font-size:.8rem;line-height:1.8;color:rgba(12,50,59,0.74);margin:.35rem 0 0}
+.vsrc{display:inline-block;margin-top:.32rem;font-size:.65rem;line-height:1.5;color:rgba(72,96,103,1);font-style:italic}
+.vlinks{margin-top:.85rem;border-top:1px dashed rgba(12,50,59,0.13);padding-top:.65rem}
+.vlinks h6{font-size:.59rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:rgba(72,96,103,1);margin:0 0 .4rem}
+.vlink{display:flex;align-items:center;width:100%;min-height:44px;text-align:start;background:#fff;border:1px solid rgba(12,50,59,0.1);border-radius:10px;padding:.44rem .62rem;margin-top:.32rem;font-family:inherit;font-size:.75rem;line-height:1.6;color:rgba(12,50,59,0.72);cursor:pointer;transition:border-color .18s,background .18s}
+.vlink b{color:#006863;font-weight:800}
+.vlink:hover{border-color:rgba(0,104,99,0.55);background:rgba(0,104,99,0.07)}
+.vnone,.vwait{font-size:.8rem;line-height:1.8;color:rgba(72,96,103,1);margin:0}
+.vnone a{color:#006863;text-decoration:underline}
 @media (max-width:520px){.vpan{margin-inline-start:0}}
 
 /* the four evidence badges, the same four the teaching rooms use and with the
@@ -404,16 +381,16 @@ html[dir="rtl"] .vx.on .vxc{transform:rotate(-90deg)}
 .evb{display:inline-flex;align-items:center;gap:.3rem;font-size:.58rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:.22rem .52rem;border:1px solid}
 .evb.quran{color:#1d6b3f;border-color:rgba(29,107,63,.55);background:rgba(29,107,63,.13)}
 .evb.quran::before{content:"";width:.44rem;height:.44rem;border-radius:999px;background:#1d6b3f;box-shadow:0 0 0 2px rgba(29,107,63,.28);flex:none}
-.evb.sunnah{color:#8a6d13;border-color:rgba(201,162,39,.5);background:rgba(201,162,39,.13)}
-.evb.sunnah::before{content:"";width:.44rem;height:.44rem;background:#C9A227;flex:none;transform:rotate(45deg)}
+.evb.sunnah{color:#005854;border-color:rgba(0,104,99,0.5);background:rgba(0,104,99,0.13)}
+.evb.sunnah::before{content:"";width:.44rem;height:.44rem;background:#006863;flex:none;transform:rotate(45deg)}
 .evb.debated{color:#6b4f92;border-color:rgba(107,79,146,.5);background:rgba(107,79,146,.11)}
 .evb.debated::before{content:"";width:.44rem;height:.44rem;border-radius:999px;border:1.5px dashed #6b4f92;flex:none}
-.evb.editorial{color:rgba(44,36,22,.62);border-color:rgba(44,36,22,.28);background:rgba(44,36,22,.05)}
-.evb.editorial::before{content:"";width:.44rem;height:.1rem;background:rgba(44,36,22,.5);flex:none}
+.evb.editorial{color:rgba(12,50,59,1);border-color:rgba(12,50,59,0.28);background:rgba(12,50,59,0.05)}
+.evb.editorial::before{content:"";width:.44rem;height:.1rem;background:rgba(243,249,248,0.7);flex:none}
 /* the progress line: three pixels of it, with a finger-sized target grown
    downwards into the player so the reader can seek without hitting the page */
-#player .pbar{position:relative;height:3px;background:rgba(244,212,106,.16);cursor:pointer}
-#player .pbar i{display:block;height:100%;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,#C9A227,#F4D46A);transition:transform .18s linear}
+#player .pbar{position:relative;height:3px;background:rgba(0,104,99,0.16);cursor:pointer}
+#player .pbar i{display:block;height:100%;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,#006863,#006863);transition:transform .18s linear}
 html[dir="rtl"] #player .pbar i{transform-origin:right center}
 /* the line is three pixels; the thumb that seeks on it is not. The hit area
    reaches well above the line, into the dead space at the top of the bar,
@@ -422,7 +399,7 @@ html[dir="rtl"] #player .pbar i{transform-origin:right center}
 @media (pointer:coarse){#player .pbar{height:4px}#player .pbar::after{inset:-22px 0 -12px}}
 /* and touch does not mean the seek jumps on a scroll that merely brushed it */
 #player .pbar{touch-action:pan-y}
-#player .pbar:hover{background:rgba(244,212,106,.3)}
+#player .pbar:hover{background:rgba(0,104,99,0.16)}
 /* following is a mode, and the button says which mode you are in */
 #p-follow.off{opacity:.45;border-style:dashed}
 @media (prefers-reduced-motion:reduce){#player .pbar i{transition:none}}
@@ -464,7 +441,7 @@ html[dir="rtl"] #player .pbar i{transform-origin:right center}
   position:relative;
   display:block;
   padding:1.15rem .1rem 1.15rem .9rem;
-  border-bottom:1px solid rgba(44,36,22,.16);
+  border-bottom:1px solid rgba(12,50,59,0.16);
   scroll-margin-top:150px;
   transition:background-color .26s ease}
 .ayah:last-child{border-bottom:0}
@@ -479,30 +456,30 @@ html[dir="rtl"] #player .pbar i{transform-origin:right center}
    this is that breath, low enough in alpha that no text sitting on it moves
    off the contrast this room already holds every word to, in either light. */
 .ayah::before{content:"";position:absolute;inset-block:.5rem;inset-inline-start:0;width:2px;
-  border-radius:2px;background:linear-gradient(180deg,rgba(244,212,106,.95),rgba(201,162,39,.3));
+  border-radius:2px;background:linear-gradient(180deg,rgba(186,230,222,0.95),rgba(0,104,99,0.16));
   opacity:0;transform:scaleY(.4);transform-origin:top;
   transition:opacity .28s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
 .ayah.playing::before{opacity:1;transform:scaleY(1)}
-.ayah.playing{background:linear-gradient(180deg,rgba(201,162,39,.07),transparent 65%)}
+.ayah.playing{background:linear-gradient(180deg,rgba(0,104,99,0.07),transparent 65%)}
 
 .ayah .ar{margin:0;
   font-family:'Amiri Quran',Amiri,serif;font-size:var(--ar-size);line-height:1.95;
-  color:#241D12;text-align:right;direction:rtl;
+  color:#0C323B;text-align:right;direction:rtl;
   transition:text-shadow .26s ease}
-.ayah.playing .ar{text-shadow:0 0 14px rgba(201,162,39,.30),0 0 3px rgba(201,162,39,.16)}
+.ayah.playing .ar{text-shadow:0 0 14px rgba(0,104,99,0.3),0 0 3px rgba(0,104,99,0.16)}
 .ayah .ar .w{transition:color .22s ease,text-shadow .22s ease}
-.ayah.playing .ar .w.now{color:#14100A;text-shadow:0 0 16px rgba(244,212,106,.75),0 0 5px rgba(201,162,39,.55)}
+.ayah.playing .ar .w.now{color:#0C323B;text-shadow:0 0 16px rgba(0,104,99,0.3),0 0 5px rgba(0,104,99,0.3)}
 /* the hairline the recitation fills, right to left, the way the script runs */
 .kline{display:block;height:2px;margin:.5rem 0 0;border-radius:2px;
-  background:rgba(201,162,39,.16);opacity:0;transition:opacity .26s ease}
+  background:rgba(0,104,99,0.16);opacity:0;transition:opacity .26s ease}
 .ayah.playing .kline{opacity:1}
-.kline i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,rgba(201,162,39,.35),#C9A227 55%,#F4D46A);
+.kline i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,rgba(0,104,99,0.16),#006863 55%,#006863);
   transform:scaleX(0);transform-origin:right center;transition:transform .14s linear;will-change:transform}
 html[dir="rtl"] .kline i{transform-origin:right center}
 /* The meaning is the half of the page most readers actually read, so it is
    set like text and not like a caption. */
 .ayah .trans{margin:.6rem 0 0;font-size:1rem;line-height:1.78;
-  color:rgba(44,36,22,.94);max-width:38rem}
+  color:rgba(12,50,59,0.94);max-width:38rem}
 
 /* ---------- one row: Listen, Study, Copy --------------------------------
    Listen and Study were two lines once -- Listen always shown beneath the
@@ -523,22 +500,22 @@ html[dir="rtl"] .kline i{transform-origin:right center}
 .vpill{display:inline-flex;align-items:center;gap:.42rem;min-height:44px;
   padding:0 .85rem;border-radius:var(--r);cursor:pointer;
   font-family:inherit;font-size:.78rem;font-weight:700;letter-spacing:.01em;
-  border:1px solid rgba(201,162,39,.4);
+  border:1px solid rgba(0,104,99,0.4);
   transition:background-color .18s ease,border-color .18s ease,color .18s ease}
 .vpill svg,.vpill .vg{width:.95rem;height:.95rem;flex:none}
 .vpill:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.vlisten{color:var(--gold);background:rgba(201,162,39,.13)}
-#room .vlisten:hover,#room .vlisten:focus-visible{color:var(--gold);background:rgba(201,162,39,.24);border-color:var(--gold)}
+.vlisten{color:var(--gold);background:rgba(0,104,99,0.13)}
+#room .vlisten:hover,#room .vlisten:focus-visible{color:var(--gold);background:rgba(0,104,99,0.16);border-color:var(--gold)}
 /* sounding: the one filled shape on the reading surface. The ink on it is a
    chromatic brown on purpose -- the night turns neutrals over and would have
    written parchment on gold. A filled gold control keeps its dark ink in
    both lights: written as var(--gold) this came out gold-on-gold, 1.05:1,
    so the fill and its ink are both literal here on purpose. */
-.vlisten.on{background:#C9A227;border-color:#C9A227;color:#3B2A05}
-#room .vlisten.on:hover,#room .vlisten.on:focus-visible{background:#F4D46A;border-color:#F4D46A;color:#3B2A05}
-.vx{color:var(--gold);background:rgba(201,162,39,.05);border-color:rgba(201,162,39,.3)}
-#room .vx:hover,#room .vx:focus-visible{background:rgba(201,162,39,.16);border-color:var(--gold)}
-#room .vx.on{background:rgba(201,162,39,.16);border-color:var(--gold)}
+.vlisten.on{background:#006863;border-color:#006863;color:#FFFFFF}
+#room .vlisten.on:hover,#room .vlisten.on:focus-visible{background:#BAE6DE;border-color:#006863;color:#005854}
+.vx{color:var(--gold);background:rgba(0,104,99,0.06);border-color:rgba(0,104,99,0.3)}
+#room .vx:hover,#room .vx:focus-visible{background:rgba(0,104,99,0.16);border-color:var(--gold)}
+#room .vx.on{background:rgba(0,104,99,0.16);border-color:var(--gold)}
 .vx .vxc{font-style:normal;font-size:.85rem;opacity:.65;transition:transform .22s ease;margin-inline-start:.1rem}
 .vx.on .vxc{transform:rotate(90deg)}
 /* .arow is a flag now, not a box: Study and Copy each wear it directly, as
@@ -559,20 +536,20 @@ html[dir="rtl"] .kline i{transform-origin:right center}
   min-height:44px;padding:0 .7rem;
   background:none;border:0;border-radius:var(--r);cursor:pointer;
   font-family:inherit;font-size:.76rem;font-weight:600;letter-spacing:.01em;
-  color:rgba(44,36,22,.62);transition:color .18s ease,background-color .18s ease}
+  color:rgba(72,96,103,1);transition:color .18s ease,background-color .18s ease}
 .vact svg{width:.9rem;height:.9rem;flex:none;opacity:.9}
-#room .vact:hover,#room .vact:focus-visible{color:#8a6d13;background:rgba(201,162,39,.09)}
+#room .vact:hover,#room .vact:focus-visible{color:#005854;background:rgba(0,104,99,0.09)}
 .vact:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 @media (max-width:400px){.vact span{font-size:.78rem}}
-html.noor-day .vlisten{background:rgba(131,105,25,.1)!important;border-color:rgba(131,105,25,.35)!important}
-html.noor-day .vlisten:hover{background:rgba(131,105,25,.18)!important;border-color:#836919!important}
+html.noor-day .vlisten{background:rgba(0,104,99,0.1)!important;border-color:rgba(0,104,99,0.35)!important}
+html.noor-day .vlisten:hover{background:rgba(0,104,99,0.16)!important;border-color:#006863!important}
 /* the idle-mark override above matched .vlisten.on too, so the fill that
    marks the sounding verse read 2.63:1 in Day -- gold ink asked for
    against the idle mark's own pale wash instead of its own solid fill.
    Named back here, the way html.noor-day already does for every other
    .on state it would otherwise have swallowed. */
-html.noor-day .vlisten.on{background:#C9A227!important;border-color:#C9A227!important;color:#3B2A05!important}
-html.noor-day .vlisten.on:hover,html.noor-day .vlisten.on:focus-visible{background:#F4D46A!important;border-color:#F4D46A!important;color:#3B2A05!important}
+html.noor-day .vlisten.on{background:#006863!important;border-color:#006863!important;color:#FFFFFF!important}
+html.noor-day .vlisten.on:hover,html.noor-day .vlisten.on:focus-visible{background:#BAE6DE!important;border-color:#006863!important;color:#005854!important}
 
 /* ---------- a word, tapped for its meaning ---------------------------------
    Only a verse the library has actually written words for offers this: the
@@ -580,13 +557,13 @@ html.noor-day .vlisten.on:hover,html.noor-day .vlisten.on:focus-visible{backgrou
    written has nowhere to send a finger. The affordance is a cursor and a
    warm wash on the word under it, not a box -- the script stays the script. */
 .ayah.hw .ar .w{cursor:pointer;border-radius:3px;transition:background-color .15s ease}
-.ayah.hw .ar .w:hover{background:rgba(201,162,39,.14)}
+.ayah.hw .ar .w:hover{background:rgba(0,104,99,0.14)}
 /* a held tap waits on verse/<n>.json before it can say whether this was a
    word or an ordinary tap that fell through it -- on a slow connection
    that can be most of a second with nothing on the page saying a tap
    landed at all. The same warm wash the word already wears on hover,
    held a little deeper, says so until the wait is over. */
-.ayah .ar .w.w-pending{background:rgba(201,162,39,.22)}
+.ayah .ar .w.w-pending{background:rgba(0,104,99,0.16)}
 /* the number sealed at the end of the line, the way a printed mushaf sets it.
    It is never a .w: the sweep counts words by that class alone, so a seal
    sitting beside the last word cannot be mistaken for one and lit like one.
@@ -594,14 +571,14 @@ html.noor-day .vlisten.on:hover,html.noor-day .vlisten.on:focus-visible{backgrou
    at the line's own edge, so the seal never sits alone on a line of nothing. */
 .w-tail{white-space:nowrap}
 .ar .seal{display:inline-grid;place-items:center;width:1.5em;height:1.5em;margin-inline-start:.32em;
-  vertical-align:-.32em;border-radius:50%;border:1.5px solid rgba(201,162,39,.6);
+  vertical-align:-.32em;border-radius:50%;border:1.5px solid rgba(0,104,99,0.6);
   font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-size:.34em;font-weight:600;
   color:var(--gold);line-height:1;direction:ltr;user-select:none}
-.ayah.playing .ar .seal{border-color:var(--gold-hi);color:var(--gold-hi);background:rgba(244,212,106,.14)}
+.ayah.playing .ar .seal{border-color:var(--gold-hi);color:var(--gold-hi);background:rgba(0,104,99,0.14)}
 /* the transliteration, quieter than the translation under it, and present
    only where the words it is built from were actually written */
 .ayah .tl{grid-column:2;margin:.4rem 0 0;font-size:.82rem;line-height:1.6;
-  color:rgba(255,254,247,.55);font-style:italic;letter-spacing:.01em;max-width:38rem}
+  color:rgba(72,96,103,1);font-style:italic;letter-spacing:.01em;max-width:38rem}
 body.no-tl .ayah .tl{display:none}
 
 /* ---------- the surah's masthead, carried from the prototype's #opening ---
@@ -614,20 +591,20 @@ body.no-tl .ayah .tl{display:none}
    the room's own sans, the facts in the mono the house counts in, and one
    rule under all of it -- the same rule that separates two ayat, so the
    page has one language for "this ends here". */
-.shead{text-align:center;padding:1.5rem 0 1.05rem;border-bottom:1px solid rgba(44,36,22,.16)}
+.shead{text-align:center;padding:1.5rem 0 1.05rem;border-bottom:1px solid rgba(12,50,59,0.16)}
 .shead-ar{margin:0 0 .3rem;font-family:'Amiri Quran',Amiri,serif;font-size:2.3rem;line-height:1.65;
   color:var(--gold);direction:rtl}
-.shead h2{margin:0;font-size:1.7rem;font-weight:500;font-family:Newsreader,Georgia,serif;
-  line-height:1.25;color:#2C2416;text-wrap:balance}
-.shead h2 em{font-style:normal;font-weight:400;font-size:.62em;color:rgba(44,36,22,.64)}
+.shead h2{margin:0;font-size:1.7rem;font-weight:500;font-family:DM Sans,system-ui,sans-serif;
+  line-height:1.25;color:#0C323B;text-wrap:balance}
+.shead h2 em{font-style:normal;font-weight:400;font-size:.62em;color:rgba(72,96,103,1)}
 /* the surah's name is a door to its own room (/surah/<n>: the context, the
    themes, the verses worth knowing); the heading reads as it always did */
-.shead h2 a.shead-a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(201,162,39,.55)}
+.shead h2 a.shead-a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(0,104,99,0.55)}
 .shead h2 a.shead-a:hover,.shead h2 a.shead-a:focus-visible{color:var(--gold);border-bottom-color:var(--gold);outline:none}
 .shead-k{margin:.5rem 0 0;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;
   font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
-  color:rgba(44,36,22,.66);line-height:1.5}
-.shead-i{margin:1.05rem 0 0;font-size:.98rem;line-height:1.78;color:rgba(44,36,22,.84);max-width:38rem}
+  color:rgba(72,96,103,1);line-height:1.5}
+.shead-i{margin:1.05rem 0 0;font-size:.98rem;line-height:1.78;color:rgba(12,50,59,0.84);max-width:38rem}
 @media (max-width:560px){
   .shead{padding:1.15rem 0 .9rem}
   .shead-ar{font-size:1.85rem}
@@ -647,11 +624,11 @@ body.reading #qhero,body.reading #vlamp{display:none}
    surah picker sheet (#s-gates); Listen to surah is the same flag "Play to
    the end of the surah" already toggles in the player's own settings
    (#o-auto). The bar left standing holds one thing: which surah this is. */
-.qstat{flex:1;min-width:0;font-size:.68rem;color:rgba(44,36,22,.55);
+.qstat{flex:1;min-width:0;font-size:.68rem;color:rgba(72,96,103,1);
   font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;text-align:end;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#gates-aside .gview.on{background:#3B2A05;border-color:rgba(201,162,39,.6);color:#F4D46A}
-#room .tool.on{background:#3B2A05;border-color:rgba(201,162,39,.6);color:#F4D46A}
+#gates-aside .gview.on{background:#F3F9F8;border-color:rgba(0,104,99,0.6);color:#006863}
+#room .tool.on{background:#F3F9F8;border-color:rgba(0,104,99,0.6);color:#006863}
 /* the companion opens from the masthead, and wears the room's radius */
 .rh-study{border-radius:var(--r);margin-top:1.05rem}
 
@@ -665,33 +642,33 @@ body.reading #qhero,body.reading #vlamp{display:none}
 .prow{display:flex;align-items:center;gap:.15rem}
 .prow-b{justify-content:flex-start;gap:.15rem;margin-top:0}
 .pbtn{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:none;
-  color:rgba(244,212,106,.72);cursor:pointer;display:grid;place-items:center;
+  color:rgba(0,104,99,1);cursor:pointer;display:grid;place-items:center;
   transition:color .18s ease,background-color .18s ease;padding:0}
 .pbtn svg{width:1.15rem;height:1.15rem;display:block}
-.pbtn:hover{background:rgba(244,212,106,.10);color:#F4D46A;border-color:transparent}
+.pbtn:hover{background:rgba(0,104,99,0.1);color:#005854;border-color:transparent}
 .pbtn:active{transform:none}
 /* previous and next are the family, not two more circles */
 .pbtn.step{width:44px;height:44px;border-radius:var(--r)}
 .pbtn.step svg{width:1.15rem;height:1.15rem}
-.pbtn.on{background:rgba(244,212,106,.14);color:#F4D46A;border-color:transparent}
+.pbtn.on{background:rgba(0,104,99,0.14);color:#005854;border-color:transparent}
 .pbtn.main{width:48px;height:48px;border-radius:999px;margin-inline:.1rem;
-  background:linear-gradient(155deg,#F4D46A,#C9A227);color:#241D12;
-  box-shadow:0 3px 14px rgba(201,162,39,.34)}
+  background:linear-gradient(155deg,#006863,#006863);color:#FFFFFF;
+  box-shadow:0 3px 14px rgba(0,104,99,0.3)}
 .pbtn.main svg{width:1.25rem;height:1.25rem}
-.pbtn.main:hover{background:linear-gradient(155deg,#F7DE87,#D2AC2C);box-shadow:0 5px 18px rgba(201,162,39,.46)}
+.pbtn.main:hover{background:linear-gradient(155deg,#006863,#006863);box-shadow:0 5px 18px rgba(0,104,99,0.3)}
 
 /* the title takes the room the circles were taking */
 #p-open{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
   gap:.05rem;padding:.2rem .55rem;margin:0;background:none;border:0;border-radius:var(--r);
   text-align:start;cursor:pointer;font-family:inherit;min-height:44px;
   transition:background-color .18s ease}
-#p-open:hover{background:rgba(244,212,106,.07)}
-#p-open #p-title{display:block;font-size:.82rem;font-weight:700;color:#FFFEF7;
+#p-open:hover{background:rgba(0,104,99,0.07)}
+#p-open #p-title{display:block;font-size:.82rem;font-weight:700;color:#0C323B;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.25}
 /* This line names the reciter, which is the one question the bar was not
    answering, and it was set at 10px in half-strength ink. It is the answer:
    it is readable. */
-#p-open #p-sub{display:block;font-size:.79rem;color:rgba(255,254,247,.72);
+#p-open #p-sub{display:block;font-size:.79rem;color:rgba(12,50,59,0.72);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.3}
 #player .pbar{height:2px}
 /* "The player settings option is not obvious." It was a bare glyph among five
@@ -701,8 +678,8 @@ body.reading #qhero,body.reading #vlamp{display:none}
    unconditional 3px blue box-shadow (--tw-ring-color's own default) meant
    for a focus state, and this button wore it at rest on every screenshot
    until the two names were told apart -- a class name is not a namespace. */
-.pbtn.opts{border:1px solid rgba(244,212,106,.42);border-radius:var(--r)}
-.pbtn.opts[aria-expanded="true"]{background:#3B2A05;border-color:rgba(201,162,39,.7);color:#F4D46A}
+.pbtn.opts{border:1px solid rgba(0,104,99,0.42);border-radius:var(--r)}
+.pbtn.opts[aria-expanded="true"]{background:#F3F9F8;border-color:rgba(0,104,99,0.7);color:#006863}
 
 /* A thumb needs forty four pixels and the house does not make exceptions for
    a narrow phone, so nothing here shrinks below it. What gives instead is the
@@ -726,8 +703,8 @@ body.reading #qhero,body.reading #vlamp{display:none}
 /* a word said out loud, and a word copied, both answer in the same quiet way */
 #q-toast{position:fixed;left:50%;transform:translateX(-50%);z-index:80;
   bottom:calc(var(--ph,0px) + 3.6rem);
-  background:#1A160F;color:#F4D46A;border:1px solid rgba(201,162,39,.45);border-radius:999px;
-  padding:.55rem 1rem;font-size:.74rem;font-weight:700;box-shadow:0 10px 30px rgba(20,16,10,.35);
+  background:#FFFFFF;color:#006863;border:1px solid rgba(0,104,99,0.45);border-radius:999px;
+  padding:.55rem 1rem;font-size:.74rem;font-weight:700;box-shadow:0 10px 30px rgba(12,50,59,0.3);
   animation:pillin .22s ease both}
 @media (prefers-reduced-motion:reduce){
   .kline i,.ayah,.ayah .ar,.ayah .ar .w{transition:none}
@@ -750,63 +727,49 @@ body.qscrolled #qnav>div{padding-top:.25rem;padding-bottom:.25rem}
 /* this box is white in both modes (bg-white, unscoped) -- so its own
    placeholder needs the same dark ink #s-search's does in Day, in both
    modes, not only when Day is asked for. */
-#gate-search::placeholder{color:rgba(44,36,22,.7)}
+#gate-search::placeholder{color:rgba(12,50,59,0.7)}
 @media (max-width:420px){.qp-nm span{display:none}}
 
 /* ---------- the surah sheet ----------------------------------------------- */
 #s-sheet[hidden],#s-scrim[hidden],#p-pill[hidden]{display:none!important}
-#s-scrim{position:fixed;inset:0;z-index:78;background:rgba(20,16,10,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);animation:fadein .2s ease both}
+#s-scrim{position:fixed;inset:0;z-index:78;background:rgba(255,255,255,0.7);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);animation:fadein .2s ease both}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 #s-sheet{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:79;display:flex;flex-direction:column;
   opacity:1;backdrop-filter:none;-webkit-backdrop-filter:none;
-  max-height:min(86vh,42rem);max-height:min(86dvh,42rem);background:#FFFEF7;border-top:1px solid rgba(201,162,39,.4);
-  border-start-start-radius:1.25rem;border-start-end-radius:1.25rem;box-shadow:0 -18px 50px rgba(20,16,10,.4);
+  max-height:min(86vh,42rem);max-height:min(86dvh,42rem);background:#FFFFFF;border-top:1px solid rgba(0,104,99,0.4);
+  border-start-start-radius:1.25rem;border-start-end-radius:1.25rem;box-shadow:0 -18px 50px rgba(12,50,59,0.3);
   padding-bottom:env(safe-area-inset-bottom,0px);animation:sheetin .28s cubic-bezier(.2,.8,.25,1) both}
 @keyframes sheetin{from{transform:translateY(14%);opacity:.4}to{transform:none;opacity:1}}
 @media (min-width:720px){#s-sheet{left:50%;transform:translateX(-50%);width:34rem;bottom:1.5rem;border-radius:1.25rem}
   @keyframes sheetin{from{opacity:.4}to{opacity:1}}}
 @media (prefers-reduced-motion:reduce){#s-sheet,#s-scrim{animation:none}}
-#s-sheet .sh-top{display:flex;align-items:center;gap:.5rem;padding:.7rem .9rem .55rem;border-bottom:1px solid rgba(44,36,22,.08)}
-#s-search{flex:1;min-width:0;min-height:44px;font:inherit;font-size:.9rem;color:var(--ink);background:#fff;border:1px solid rgba(44,36,22,.15);border-radius:12px;padding:.5rem .8rem;outline:0;-webkit-appearance:none;appearance:none}
-#s-search:focus{border-color:rgba(201,162,39,.8);box-shadow:0 0 0 3px rgba(201,162,39,.16)}
-#s-close{min-height:44px;min-width:44px;border:1px solid rgba(44,36,22,.14);background:#fff;border-radius:999px;padding:0 .85rem;font:inherit;font-size:.75rem;font-weight:700;color:rgba(44,36,22,.7);cursor:pointer}
+#s-sheet .sh-top{display:flex;align-items:center;gap:.5rem;padding:.7rem .9rem .55rem;border-bottom:1px solid rgba(12,50,59,0.08)}
+#s-search{flex:1;min-width:0;min-height:44px;font:inherit;font-size:.9rem;color:var(--ink);background:#fff;border:1px solid rgba(12,50,59,0.15);border-radius:12px;padding:.5rem .8rem;outline:0;-webkit-appearance:none;appearance:none}
+#s-search:focus{border-color:rgba(0,104,99,0.8);box-shadow:0 0 0 3px rgba(0,104,99,0.16)}
+#s-close{min-height:44px;min-width:44px;border:1px solid rgba(12,50,59,0.14);background:#fff;border-radius:999px;padding:0 .85rem;font:inherit;font-size:.75rem;font-weight:700;color:rgba(12,50,59,0.7);cursor:pointer}
 #s-close:focus-visible,#s-search:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 /* the picker's own way back to the landing index: the one door out of a
    sheet built to search 114 rows, for a reader who came here to browse
    rather than to search */
 #s-gates{display:flex;align-items:center;gap:.4rem;width:100%;min-height:44px;
-  padding:.55rem 1rem;border:0;border-bottom:1px solid rgba(44,36,22,.08);background:none;
+  padding:.55rem 1rem;border:0;border-bottom:1px solid rgba(12,50,59,0.08);background:none;
   font:inherit;font-size:.78rem;font-weight:700;color:var(--gold);text-align:start;cursor:pointer}
-#s-gates:hover{background:rgba(201,162,39,.07)}
+#s-gates:hover{background:rgba(0,104,99,0.07)}
 #s-gates:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 #s-list{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:.35rem .55rem 1rem}
 .srow{display:flex;align-items:center;gap:.7rem;width:100%;min-height:56px;padding:.5rem .6rem;border:0;border-radius:.9rem;background:none;font-family:inherit;text-align:start;color:var(--ink);cursor:pointer}
-.srow:hover{background:#FFF8E4}
+.srow:hover{background:#FFFFFF}
 .srow:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
-.srow.on{background:linear-gradient(160deg,#FFFDF4,#FFF1CE)}
-.srow .sn{flex:none;width:2.1rem;height:2.1rem;display:grid;place-items:center;border-radius:999px;background:radial-gradient(circle at 40% 32%,#2E2515,#14100A);color:var(--gold-hi);font-size:.7rem;font-weight:800}
+.srow.on{background:linear-gradient(160deg,#FFFFFF,#F3F9F8)}
+.srow .sn{flex:none;width:2.1rem;height:2.1rem;display:grid;place-items:center;border-radius:999px;background:radial-gradient(circle at 40% 32%,#F3F9F8,#FFFFFF);color:var(--gold-hi);font-size:.7rem;font-weight:800}
 .srow .st{flex:1;min-width:0}
 .srow .st b{display:block;font-size:.85rem;font-weight:700;line-height:1.3}
-.srow .st span{display:block;font-size:.68rem;color:rgba(44,36,22,.5)}
+.srow .st span{display:block;font-size:.68rem;color:rgba(72,96,103,1)}
 .srow .sa{font-family:Amiri,serif;font-size:1.15rem;color:var(--gold);direction:rtl;flex:none}
-.snone{font-size:.8rem;color:rgba(44,36,22,.5);padding:1rem .6rem}
-/* the current surah's own row is cream in Day -- the day toggle below
-   forces that light gradient on it -- so dark ink is right there. In
-   Night it is not: the room's own always-on legacy rule (line 4, never
-   scoped to either mode) paints this same row with a gradient that
-   starts navy and only turns cream at its far edge, and the row's own
-   name and translation sit far enough into that navy stretch that the
-   same dark ink, written here unconditionally, once read at about
-   1.3:1 on it: ink printed on ink. Night is given its own background
-   instead of that gradient -- the same warm gold wash the room already
-   wears for a chosen state elsewhere (the player's own toggled tools) --
-   so one light ink reads on it end to end, not only at its lit edge. */
-html.noor-day .srow.on .st b,html.noor-day .srow.on .st span{color:#2C2416!important}
-html.noor-day .srow.on .sa{color:#836919!important}
-html:not(.noor-day) .srow.on{background:rgba(244,212,106,.16)!important}
-html:not(.noor-day) .srow.on .st b{color:#F4D46A!important}
-html:not(.noor-day) .srow.on .st span{color:rgba(255,254,247,.72)!important}
-html:not(.noor-day) .srow.on .sa{color:#F4D46A!important}
+.snone{font-size:.8rem;color:rgba(72,96,103,1);padding:1rem .6rem}
+/* the current surah's own row is light, so dark ink is right there */
+html.noor-day .srow.on .st b,html.noor-day .srow.on .st span{color:#0C323B!important}
+html.noor-day .srow.on .sa{color:#006863!important}
 /* ======================================================================
    THE ARRIVAL, ON A PHONE  (17 September 2026)
    The owner: "the quran page doesn't make sense visually ... adapted for
@@ -840,10 +803,10 @@ html:not(.noor-day) .srow.on .sa{color:#F4D46A!important}
 #qcont.on{display:block}
 #qcont button{display:flex;align-items:center;gap:.75rem;width:100%;min-height:60px;
   padding:.7rem .85rem;border-radius:14px;cursor:pointer;font-family:inherit;text-align:start;
-  border:1px solid rgba(201,162,39,.38);background:rgba(201,162,39,.07);color:inherit}
+  border:1px solid rgba(0,104,99,0.38);background:rgba(0,104,99,0.07);color:inherit}
 #qcont button:hover{border-color:var(--gold)}
 #qcont .qc-n{flex:none;width:2.3rem;height:2.3rem;display:grid;place-items:center;border-radius:999px;
-  background:radial-gradient(circle at 40% 32%,#2E2515,#14100A);color:var(--gold-hi);
+  background:radial-gradient(circle at 40% 32%,#F3F9F8,#FFFFFF);color:var(--gold-hi);
   font-size:.72rem;font-weight:800}
 #qcont .qc-t{flex:1;min-width:0}
 #qcont .qc-t b{display:block;font-size:.9rem;font-weight:700;line-height:1.3}
@@ -863,7 +826,7 @@ html:not(.noor-day) .srow.on .sa{color:#F4D46A!important}
    ====================================================================== */
 
 /* ---- the two bottom sheets: one shape, shared ---- */
-#read-scrim{position:fixed;inset:0;z-index:88;background:rgba(10,13,20,.55);
+#read-scrim{position:fixed;inset:0;z-index:88;background:rgba(255,255,255,0.7);
   -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
   opacity:0;pointer-events:none;transition:opacity .22s ease}
 #read-scrim.on{opacity:1;pointer-events:auto}
@@ -892,9 +855,9 @@ html:not(.noor-day) .srow.on .sa{color:#F4D46A!important}
    rule for the same reason: it carries the same class and needs the same
    fix, not a second copy of it. */
 #wordsheet,#rsheet,#studysheet{position:fixed;top:auto;inset-inline:0;bottom:0;z-index:89;
-  max-width:34rem;margin:0 auto;background:#14100A;color:#FFFEF7;opacity:1;
+  max-width:34rem;margin:0 auto;background:#FFFFFF;color:#0C323B;opacity:1;
   backdrop-filter:none;-webkit-backdrop-filter:none;
-  border-top:1px solid rgba(201,162,39,.4);
+  border-top:1px solid rgba(0,104,99,0.4);
   border-start-start-radius:1.25rem;border-start-end-radius:1.25rem;
   padding:.4rem 1.25rem calc(1.4rem + env(safe-area-inset-bottom,0px));
   /* dvh accounts for a mobile browser's own retracting toolbar; vh first,
@@ -918,53 +881,53 @@ html:not(.noor-day) .srow.on .sa{color:#F4D46A!important}
   #wordsheet.on,#rsheet.on,#studysheet.on{transform:translate(-50%,0)}}
 @media (prefers-reduced-motion:reduce){#read-scrim,#wordsheet,#rsheet,#studysheet{transition:none}
   #wordsheet.on,#rsheet.on,#studysheet.on{animation:none}}
-.rgrip{width:38px;height:4px;border-radius:99px;background:rgba(255,254,247,.2);margin:.6rem auto .9rem}
+.rgrip{width:38px;height:4px;border-radius:99px;background:rgba(255,255,255,0.7);margin:.6rem auto .9rem}
 /* a modal dialog needs a control inside it a reader can close it with, not
    only Escape or a tap on the scrim behind it -- the same thing gives the
    sheet something to hand focus to the instant it opens */
 #w-close,#stu-close{position:absolute;top:.7rem;inset-inline-end:.7rem;min-width:44px;min-height:44px;
-  border:1px solid rgba(255,254,247,.22);background:rgba(255,254,247,.06);border-radius:999px;
-  font:inherit;font-size:.7rem;font-weight:700;letter-spacing:.02em;color:rgba(255,254,247,.75);cursor:pointer}
-#w-close:hover,#stu-close:hover{border-color:var(--gold);color:#F4D46A}
+  border:1px solid rgba(12,50,59,0.22);background:rgba(255,255,255,0.7);border-radius:999px;
+  font:inherit;font-size:.7rem;font-weight:700;letter-spacing:.02em;color:rgba(12,50,59,0.75);cursor:pointer}
+#w-close:hover,#stu-close:hover{border-color:var(--gold);color:#006863}
 #w-close:focus-visible,#stu-close:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 /* ---- the word's own meaning ---- */
 #wordsheet .wa{font-family:'Amiri Quran',Amiri,serif;font-size:2.15rem;line-height:1.7;
-  color:#F4D46A;direction:rtl;text-align:center;margin:0}
-#wordsheet .wt{text-align:center;font-size:.82rem;color:rgba(255,254,247,.55);font-style:italic;margin:.2rem 0 0}
-#wordsheet .wg{text-align:center;font-size:1.12rem;line-height:1.5;margin:.85rem 0 .3rem;color:#FFFEF7}
+  color:#006863;direction:rtl;text-align:center;margin:0}
+#wordsheet .wt{text-align:center;font-size:.82rem;color:rgba(72,96,103,1);font-style:italic;margin:.2rem 0 0}
+#wordsheet .wg{text-align:center;font-size:1.12rem;line-height:1.5;margin:.85rem 0 .3rem;color:#0C323B}
 #wordsheet .wref{text-align:center;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-size:.66rem;
-  color:rgba(255,254,247,.5);letter-spacing:.08em;margin-top:1rem}
+  color:rgba(72,96,103,1);letter-spacing:.08em;margin-top:1rem}
 /* ---- "How you read" ---- */
-#rsheet h3{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:1.15rem;margin:0 0 .2rem;color:#FFFEF7}
+#rsheet h3{font-family:DM Sans,system-ui,sans-serif;font-weight:500;font-size:1.15rem;margin:0 0 .2rem;color:#0C323B}
 #rsheet .row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
-  gap:.5rem 1rem;padding:.85rem 0;border-top:1px solid rgba(255,254,247,.12)}
+  gap:.5rem 1rem;padding:.85rem 0;border-top:1px solid rgba(12,50,59,0.12)}
 #rsheet .row:first-of-type{border-top:0}
-#rsheet .lbl{font-size:.92rem;color:#FFFEF7}
-#rsheet .lbl small{display:block;font-size:.72rem;color:rgba(255,254,247,.5);margin-top:.15rem}
+#rsheet .lbl{font-size:.92rem;color:#0C323B}
+#rsheet .lbl small{display:block;font-size:.72rem;color:rgba(72,96,103,1);margin-top:.15rem}
 /* the two selects moved in here from the navigator's own second row keep
    the same "tool" box the rest of the room draws a select or a button in,
    just capped so a long translation edition cannot push the sheet wide */
 #rsheet select.tool{max-width:12rem;min-height:40px;flex:none;text-overflow:ellipsis}
 @media (max-width:380px){#rsheet select.tool{max-width:9rem}}
-#rsheet .seg{display:flex;gap:.25rem;background:rgba(255,254,247,.06);border-radius:12px;padding:4px;flex:none}
+#rsheet .seg{display:flex;gap:.25rem;background:rgba(255,255,255,0.7);border-radius:12px;padding:4px;flex:none}
 #rsheet .seg button{min-width:38px;min-height:40px;padding:0 .55rem;border-radius:9px;
-  font-size:.78rem;font-weight:600;color:rgba(255,254,247,.6);font-family:inherit}
+  font-size:.78rem;font-weight:600;color:rgba(72,96,103,1);font-family:inherit}
 /* a pressed segment that only swaps to a brown barely darker than the row
    it sits on reads as weaker than the row's own plain, lighter-toned
    unselected text -- the opposite of what "pressed" should say. Filling it
    with the gold the rest of the room already uses for an active state
    settles which one is chosen at a glance. */
-#rsheet .seg button.on{background:#F4D46A;color:#1A160F}
-#rsheet .seg button:focus-visible{outline:2px solid #F4D46A;outline-offset:2px}
-#rsheet .sw{width:52px;height:32px;border-radius:99px;background:rgba(255,254,247,.18);
+#rsheet .seg button.on{background:#BAE6DE;color:#0C323B}
+#rsheet .seg button:focus-visible{outline:2px solid #006863;outline-offset:2px}
+#rsheet .sw{width:52px;height:32px;border-radius:99px;background:rgba(255,255,255,0.7);
   position:relative;flex:none;transition:background .2s ease}
 #rsheet .sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:26px;height:26px;
-  border-radius:50%;background:#FFFEF7;box-shadow:0 1px 3px rgba(0,0,0,.35);
+  border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(12,50,59,0.3);
   transition:transform .2s cubic-bezier(.2,.7,.2,1)}
-#rsheet .sw[aria-checked="true"]{background:#C9A227}
+#rsheet .sw[aria-checked="true"]{background:#006863}
 #rsheet .sw[aria-checked="true"]::after{transform:translateX(20px)}
 html[dir="rtl"] #rsheet .sw[aria-checked="true"]::after{transform:translateX(-20px)}
-#rsheet .sw:focus-visible{outline:2px solid #F4D46A;outline-offset:2px}
+#rsheet .sw:focus-visible{outline:2px solid #006863;outline-offset:2px}
 
 /* ---- the chrome leaves when a reader is reading ---- */
 #qnav{transition:transform .32s cubic-bezier(.2,.7,.2,1)}
@@ -994,136 +957,136 @@ body.chrome-hidden:not(.p-active) #player.show{transform:translateY(calc(100% - 
    --gold and --gold-hi are also darkened here, not merely reclaimed --
    the room's own gold, correct against its permanent night, is under
    3:1 on the cream this toggle asks for instead. */
-html.noor-day{--ink:#2C2416!important;--gold:#836919!important;--gold-hi:#7a6a35!important}
-html.noor-day,html.noor-day body{background:#FFFEF7!important;color:#2C2416!important}
-html.noor-day #qnav{background:#FFFEF7!important}
+html.noor-day{--ink:#0C323B!important;--gold:#006863!important;--gold-hi:#006863!important}
+html.noor-day,html.noor-day body{background:#FFFFFF!important;color:#0C323B!important}
+html.noor-day #qnav{background:#FFFFFF!important}
 html.noor-day .gate{background:#fff!important}
-html.noor-day .gate:hover{background:linear-gradient(168deg,#FFFDF4,#FFF8E4)!important}
-html.noor-day .gate.active{background:linear-gradient(160deg,#FFFDF4,#FFF4D2)!important}
-html.noor-day .gate .gmn,html.noor-day .gate .gct{color:rgba(44,36,22,.68)!important}
-html.noor-day .gchip.mk{color:#8a6d13!important;background:#FFF7DF!important}
-html.noor-day .gchip.md{color:#4d5c38!important;background:#F3F6EC!important}
-html.noor-day .bismillah{color:#241D12!important}
-html.noor-day .bismillah small{color:rgba(44,36,22,.68)!important}
-html.noor-day .tool{background:#fff!important;color:rgba(44,36,22,.78)!important}
+html.noor-day .gate:hover{background:linear-gradient(168deg,#FFFFFF,#FFFFFF)!important}
+html.noor-day .gate.active{background:linear-gradient(160deg,#FFFFFF,#FFFFFF)!important}
+html.noor-day .gate .gmn,html.noor-day .gate .gct{color:rgba(12,50,59,0.68)!important}
+html.noor-day .gchip.mk{color:#006863!important;background:#FFFFFF!important}
+html.noor-day .gchip.md{color:#0C323B!important;background:#FFFFFF!important}
+html.noor-day .bismillah{color:#0C323B!important}
+html.noor-day .bismillah small{color:rgba(12,50,59,0.68)!important}
+html.noor-day .tool{background:#fff!important;color:rgba(12,50,59,0.78)!important}
 /* the gates' own search box carries Tailwind's bg-white, which the site's
    always-on night (noor2-night.css, unconditional on this room, day or
    not) turns navy for every .bg-white element regardless of what this
    toggle says -- the one Day gap Day coverage missed, invisible while
    Night was the default because it already matched the room around it. */
-html.noor-day #gate-search{background:#fff!important;color:#2C2416!important;border-color:rgba(44,36,22,.15)!important}
-html.noor-day .skel{background:linear-gradient(90deg,rgba(44,36,22,.06),rgba(44,36,22,.12),rgba(44,36,22,.06))!important}
-html.noor-day .qstat{color:rgba(44,36,22,.7)!important}
-html.noor-day #s-sheet{background:#FFFEF7!important}
-html.noor-day #s-search,html.noor-day #s-close{background:#fff!important;color:rgba(44,36,22,.7)!important}
+html.noor-day #gate-search{background:#fff!important;color:#0C323B!important;border-color:rgba(12,50,59,0.15)!important}
+html.noor-day .skel{background:linear-gradient(90deg,rgba(12,50,59,0.06),rgba(12,50,59,0.12),rgba(12,50,59,0.06))!important}
+html.noor-day .qstat{color:rgba(12,50,59,0.7)!important}
+html.noor-day #s-sheet{background:#FFFFFF!important}
+html.noor-day #s-search,html.noor-day #s-close{background:#fff!important;color:rgba(12,50,59,0.7)!important}
 /* the search box's own placeholder is drawn by the browser, not written
    here at all until now, so it fell back to the UA's own light grey --
    fine on the room's own dark ground, where it reads at about 7:1, but
    at 2.5:1 on Day's white once the box turned white under it. Only Day
    needed asking: Night's default already reads. */
-html.noor-day #s-search::placeholder{color:rgba(44,36,22,.7)!important}
-html.noor-day .srow:hover{background:#FFF8E4!important}
-html.noor-day .srow.on{background:linear-gradient(160deg,#FFFDF4,#FFF1CE)!important}
-html.noor-day .srow .st span,html.noor-day .snone{color:rgba(44,36,22,.68)!important}
+html.noor-day #s-search::placeholder{color:rgba(12,50,59,0.7)!important}
+html.noor-day .srow:hover{background:#FFFFFF!important}
+html.noor-day .srow.on{background:linear-gradient(160deg,#FFFFFF,#F3F9F8)!important}
+html.noor-day .srow .st span,html.noor-day .snone{color:rgba(12,50,59,0.68)!important}
 /* the number coin beside each row stays the small dark badge it always
    was -- a decorative circle, not a line of the page -- so it keeps its
    own bright gold rather than taking the darker one this toggle gives
    the rest of the room's gold text, which would wash out against a
    background that never lightened with it */
-html.noor-day .srow .sn{color:#F4D46A!important}
+html.noor-day .srow .sn{color:#006863!important}
 html.noor-day .vw{background:#fff!important}
-html.noor-day .vw b{color:#241D12!important}
-html.noor-day .vw em{color:rgba(44,36,22,.58)!important}
-html.noor-day .vsense{color:rgba(44,36,22,.82)!important}
-html.noor-day .vnote p{color:rgba(44,36,22,.74)!important}
-html.noor-day .vsrc{color:rgba(44,36,22,.48)!important}
-html.noor-day .vlinks h6{color:rgba(44,36,22,.42)!important}
-html.noor-day .vlink{background:#fff!important;color:rgba(44,36,22,.72)!important}
-html.noor-day .vnone,html.noor-day .vwait{color:rgba(44,36,22,.6)!important}
-html.noor-day .evb.editorial{color:rgba(44,36,22,.62)!important;background:rgba(44,36,22,.05)!important}
-html.noor-day .ayah .ar{color:#241D12!important}
-html.noor-day .ayah.playing .ar .w.now{color:#14100A!important}
-html.noor-day .ayah .trans{color:rgba(44,36,22,.94)!important}
-html.noor-day .ayah .tl{color:rgba(44,36,22,.55)!important}
-html.noor-day .vact{color:rgba(44,36,22,.72)!important}
-html.noor-day .shead-k{color:rgba(44,36,22,.66)!important}
-html.noor-day .shead h2{color:#2C2416!important}
-html.noor-day .shead h2 em{color:rgba(44,36,22,.64)!important}
-html.noor-day .shead-i{color:rgba(44,36,22,.84)!important}
-html.noor-day .gview{background:#fff!important;color:rgba(44,36,22,.68)!important}
-html.noor-day .glegend,html.noor-day .glegend b,html.noor-day #gate-count{color:rgba(44,36,22,.68)!important}
-html.noor-day .wgo>h2{color:#2C2416!important}
-html.noor-day .wgo>.wgo-s{color:rgba(44,36,22,.6)!important}
+html.noor-day .vw b{color:#0C323B!important}
+html.noor-day .vw em{color:rgba(72,96,103,1)!important}
+html.noor-day .vsense{color:rgba(12,50,59,0.82)!important}
+html.noor-day .vnote p{color:rgba(12,50,59,0.74)!important}
+html.noor-day .vsrc{color:rgba(72,96,103,1)!important}
+html.noor-day .vlinks h6{color:rgba(72,96,103,1)!important}
+html.noor-day .vlink{background:#fff!important;color:rgba(12,50,59,0.72)!important}
+html.noor-day .vnone,html.noor-day .vwait{color:rgba(72,96,103,1)!important}
+html.noor-day .evb.editorial{color:rgba(12,50,59,1)!important;background:rgba(12,50,59,0.05)!important}
+html.noor-day .ayah .ar{color:#0C323B!important}
+html.noor-day .ayah.playing .ar .w.now{color:#0C323B!important}
+html.noor-day .ayah .trans{color:rgba(12,50,59,0.94)!important}
+html.noor-day .ayah .tl{color:rgba(72,96,103,1)!important}
+html.noor-day .vact{color:rgba(12,50,59,0.72)!important}
+html.noor-day .shead-k{color:rgba(72,96,103,1)!important}
+html.noor-day .shead h2{color:#0C323B!important}
+html.noor-day .shead h2 em{color:rgba(72,96,103,1)!important}
+html.noor-day .shead-i{color:rgba(12,50,59,0.84)!important}
+html.noor-day .gview{background:#fff!important;color:rgba(12,50,59,0.68)!important}
+html.noor-day .glegend,html.noor-day .glegend b,html.noor-day #gate-count{color:rgba(12,50,59,0.68)!important}
+html.noor-day .wgo>h2{color:#0C323B!important}
+html.noor-day .wgo>.wgo-s{color:rgba(72,96,103,1)!important}
 /* THE STUDY COMPANION, the surah-wide one (.sp), carried no Day rule at
    all: a second, permanently night card sitting inside an otherwise Day
    page whenever a reader opened it. Every value below is the same card's
    own night colour, given the room's day ink and gold the way every other
    component on this page already was. */
-html.noor-day .sp{background:#FFFEF7!important;color:#2C2416!important;border-color:rgba(201,162,39,.4)!important}
-html.noor-day .sp-eye,html.noor-day .sp-k{color:#836919!important}
-html.noor-day .sp-title{color:#836919!important}
-html.noor-day .sp-title span{color:rgba(44,36,22,.68)!important}
-html.noor-day .sp-line{color:rgba(44,36,22,.68)!important}
-html.noor-day .sp-p{color:rgba(44,36,22,.82)!important}
-html.noor-day .sp-heart{background:rgba(44,36,22,.045)!important}
-html.noor-day .sp-heart p{color:rgba(44,36,22,.88)!important}
-html.noor-day .sp-chip{color:rgba(44,36,22,.78)!important}
-html.noor-day .sp-theme{background:rgba(44,36,22,.04)!important}
-html.noor-day .sp-theme b{color:#836919!important}
-html.noor-day .sp-theme span{color:rgba(44,36,22,.72)!important}
-html.noor-day .sp-btn{background:rgba(44,36,22,.035)!important}
-html.noor-day .sp-btn .ic{color:#836919!important}
-html.noor-day .sp-btn b{color:#836919!important}
-html.noor-day .sp-btn span{color:rgba(44,36,22,.78)!important}
-html.noor-day .sp-virtue{background:rgba(44,36,22,.04)!important}
-html.noor-day .sp-virtue p{color:rgba(44,36,22,.85)!important}
-html.noor-day .sp-src{color:rgba(44,36,22,.72)!important}
-html.noor-day .sp-note{color:rgba(44,36,22,.68)!important}
-html.noor-day .mvcap{fill:rgba(44,36,22,.6)!important}
-html.noor-day .sp-badge.ok{color:#3f6b3f!important;background:#EAF3E3!important;border-color:rgba(63,107,63,.4)!important}
-html.noor-day .sp-badge.weak{color:#8a5a2d!important;background:#FBEEE0!important;border-color:rgba(138,90,45,.4)!important}
+html.noor-day .sp{background:#FFFFFF!important;color:#0C323B!important;border-color:rgba(0,104,99,0.4)!important}
+html.noor-day .sp-eye,html.noor-day .sp-k{color:#006863!important}
+html.noor-day .sp-title{color:#006863!important}
+html.noor-day .sp-title span{color:rgba(12,50,59,0.68)!important}
+html.noor-day .sp-line{color:rgba(12,50,59,0.68)!important}
+html.noor-day .sp-p{color:rgba(12,50,59,0.82)!important}
+html.noor-day .sp-heart{background:rgba(12,50,59,0.045)!important}
+html.noor-day .sp-heart p{color:rgba(12,50,59,0.88)!important}
+html.noor-day .sp-chip{color:rgba(12,50,59,0.78)!important}
+html.noor-day .sp-theme{background:rgba(12,50,59,0.04)!important}
+html.noor-day .sp-theme b{color:#006863!important}
+html.noor-day .sp-theme span{color:rgba(12,50,59,0.72)!important}
+html.noor-day .sp-btn{background:rgba(12,50,59,0.035)!important}
+html.noor-day .sp-btn .ic{color:#006863!important}
+html.noor-day .sp-btn b{color:#006863!important}
+html.noor-day .sp-btn span{color:rgba(12,50,59,0.78)!important}
+html.noor-day .sp-virtue{background:rgba(12,50,59,0.04)!important}
+html.noor-day .sp-virtue p{color:rgba(12,50,59,0.85)!important}
+html.noor-day .sp-src{color:rgba(12,50,59,0.72)!important}
+html.noor-day .sp-note{color:rgba(12,50,59,0.68)!important}
+html.noor-day .mvcap{fill:rgba(12,50,59,0.6)!important}
+html.noor-day .sp-badge.ok{color:#486067!important;background:#F3F9F8!important;border-color:rgba(12,50,59,0.4)!important}
+html.noor-day .sp-badge.weak{color:#006863!important;background:#F3F9F8!important;border-color:rgba(0,104,99,0.4)!important}
 /* the support banner is sponsor.js's own room, not this one's -- every
    colour on it, the row, the mark beside it, the text, is written inline
    by that shared script, and only an !important rule reaches past an
    inline style at all. */
-html.noor-day [data-noor-sponsor]{color:rgba(44,36,22,.75)!important}
-html.noor-day [data-noor-sponsor] .nsp-t,html.noor-day [data-noor-sponsor] span{color:rgba(44,36,22,.75)!important}
+html.noor-day [data-noor-sponsor]{color:rgba(12,50,59,0.75)!important}
+html.noor-day [data-noor-sponsor] .nsp-t,html.noor-day [data-noor-sponsor] span{color:rgba(12,50,59,0.75)!important}
 /* two accents no rule above reaches: the study companion's own call to
    action, styled as a pill of its own rather than through var(--gold-hi),
    and the sparkle that marks the Verse Lamp and the "every surah opened
    in full" line, hoisted out of an inline style before this toggle
    existed to ask it for a second value. */
-html.noor-day #t-study{color:#836919!important}
-html.noor-day .ih-03499c6a.ih-03499c6a.ih-03499c6a,html.noor-day .ih-031328a5.ih-031328a5.ih-031328a5{color:#836919!important}
+html.noor-day #t-study{color:#006863!important}
+html.noor-day .ih-03499c6a.ih-03499c6a.ih-03499c6a,html.noor-day .ih-031328a5.ih-031328a5.ih-031328a5{color:#006863!important}
 /* "How you read" and the word meaning sheet carried no day rule at all --
    the one door the owner actually presses stayed the room's night no
    matter which theme a reader had chosen, which is the bug he reported:
    the sheet was not stuck, it was correctly full of its own text, just
    written in white on a ground this toggle never told to turn light. */
-html.noor-day .rgrip{background:rgba(44,36,22,.18)!important}
-html.noor-day #wordsheet,html.noor-day #rsheet,html.noor-day #studysheet{background:#FFFEF7!important;color:#2C2416!important;
-  border-top-color:rgba(201,162,39,.45)!important}
-html.noor-day #w-close,html.noor-day #stu-close{border-color:rgba(44,36,22,.18)!important;background:rgba(44,36,22,.05)!important;
-  color:rgba(44,36,22,.72)!important}
-html.noor-day #w-close:hover,html.noor-day #stu-close:hover{color:#836919!important}
+html.noor-day .rgrip{background:rgba(12,50,59,0.18)!important}
+html.noor-day #wordsheet,html.noor-day #rsheet,html.noor-day #studysheet{background:#FFFFFF!important;color:#0C323B!important;
+  border-top-color:rgba(0,104,99,0.45)!important}
+html.noor-day #w-close,html.noor-day #stu-close{border-color:rgba(12,50,59,0.18)!important;background:rgba(12,50,59,0.05)!important;
+  color:rgba(12,50,59,0.72)!important}
+html.noor-day #w-close:hover,html.noor-day #stu-close:hover{color:#006863!important}
 /* the word sheet's own Arabic used the room's night-only bright gold, which
    is the 1.44:1 this toggle needs its own value for, the same way every
    other gold-on-a-ground pairing in this file already gets one */
-html.noor-day #wordsheet .wa{color:#836919!important}
-html.noor-day #wordsheet .wt{color:rgba(44,36,22,.68)!important}
-html.noor-day #wordsheet .wg{color:#241D12!important}
-html.noor-day #wordsheet .wref{color:rgba(44,36,22,.68)!important}
-html.noor-day #rsheet h3{color:#241D12!important}
-html.noor-day #rsheet .row{border-top-color:rgba(44,36,22,.12)!important}
-html.noor-day #rsheet .lbl{color:#241D12!important}
-html.noor-day #rsheet .lbl small{color:rgba(44,36,22,.68)!important}
-html.noor-day #rsheet .seg{background:rgba(44,36,22,.06)!important}
-html.noor-day #rsheet .seg button{color:rgba(44,36,22,.68)!important}
-html.noor-day #rsheet .seg button.on{background:#836919!important;color:#FFFEF7!important}
-html.noor-day #rsheet .sw{background:rgba(44,36,22,.16)!important}
-html.noor-day #rsheet .sw::after{background:#FFFEF7!important}
-html.noor-day #rsheet .sw[aria-checked="true"]{background:#836919!important}
-html.noor-day #rsheet select.tool{background:#fff!important;color:#2C2416!important;border-color:rgba(44,36,22,.18)!important}
+html.noor-day #wordsheet .wa{color:#006863!important}
+html.noor-day #wordsheet .wt{color:rgba(12,50,59,0.68)!important}
+html.noor-day #wordsheet .wg{color:#0C323B!important}
+html.noor-day #wordsheet .wref{color:rgba(12,50,59,0.68)!important}
+html.noor-day #rsheet h3{color:#0C323B!important}
+html.noor-day #rsheet .row{border-top-color:rgba(12,50,59,0.12)!important}
+html.noor-day #rsheet .lbl{color:#0C323B!important}
+html.noor-day #rsheet .lbl small{color:rgba(12,50,59,0.68)!important}
+html.noor-day #rsheet .seg{background:rgba(12,50,59,0.06)!important}
+html.noor-day #rsheet .seg button{color:rgba(12,50,59,0.68)!important}
+html.noor-day #rsheet .seg button.on{background:#006863!important;color:#FFFFFF!important}
+html.noor-day #rsheet .sw{background:rgba(12,50,59,0.16)!important}
+html.noor-day #rsheet .sw::after{background:#FFFFFF!important}
+html.noor-day #rsheet .sw[aria-checked="true"]{background:#006863!important}
+html.noor-day #rsheet select.tool{background:#fff!important;color:#0C323B!important;border-color:rgba(12,50,59,0.18)!important}
 /* THE PLAYER NEVER HAD A DAY OF ITS OWN.
    Every other room here was given a Day rule when the default flipped
    (25 September 2026); the bar on the bottom edge was not, so a reader in
@@ -1131,50 +1094,50 @@ html.noor-day #rsheet select.tool{background:#fff!important;color:#2C2416!import
    the very thing this toggle exists to spare them. The prototype's own
    --bar is a translucent parchment with ink text and a hairline rule; this
    is that, in the file's own established Day palette. */
-html.noor-day #player{background:rgba(255,254,247,.96)!important;
-  border-top:1px solid rgba(44,36,22,.14)!important;
-  box-shadow:0 -8px 22px rgba(44,36,22,.08)!important}
-html.noor-day #p-open:hover{background:rgba(44,36,22,.05)!important}
-html.noor-day #p-open b{color:#2C2416!important}
-html.noor-day #p-open span{color:rgba(44,36,22,.68)!important}
-html.noor-day .pbtn{border-color:rgba(44,36,22,.2)!important;background:rgba(44,36,22,.045)!important;color:#2C2416!important}
-html.noor-day .pbtn:hover{background:rgba(44,36,22,.09)!important;border-color:rgba(44,36,22,.34)!important}
-html.noor-day .pbtn:focus-visible{outline-color:#836919!important}
-html.noor-day .pbtn.main{background:radial-gradient(circle at 40% 32%,#F4D46A,#C9A227)!important;color:#241D12!important;border:0!important}
-html.noor-day .pbtn.on{background:rgba(131,105,25,.16)!important;border-color:rgba(131,105,25,.55)!important;color:#5f4b12!important}
-html.noor-day .pbtn.opts[aria-expanded="true"]{background:#FFF3CE!important;border-color:rgba(131,105,25,.55)!important;color:#5f4b12!important}
+html.noor-day #player{background:rgba(255,255,255,0.96)!important;
+  border-top:1px solid rgba(12,50,59,0.14)!important;
+  box-shadow:0 -8px 22px rgba(12,50,59,0.08)!important}
+html.noor-day #p-open:hover{background:rgba(12,50,59,0.05)!important}
+html.noor-day #p-open b{color:#0C323B!important}
+html.noor-day #p-open span{color:rgba(12,50,59,0.68)!important}
+html.noor-day .pbtn{border-color:rgba(12,50,59,0.2)!important;background:rgba(12,50,59,0.045)!important;color:#0C323B!important}
+html.noor-day .pbtn:hover{background:rgba(12,50,59,0.09)!important;border-color:rgba(12,50,59,0.34)!important}
+html.noor-day .pbtn:focus-visible{outline-color:#006863!important}
+html.noor-day .pbtn.main{background:radial-gradient(circle at 40% 32%,#006863,#006863)!important;color:#FFFFFF!important;border:0!important}
+html.noor-day .pbtn.on{background:rgba(0,104,99,0.16)!important;border-color:rgba(0,104,99,0.55)!important;color:#005854!important}
+html.noor-day .pbtn.opts[aria-expanded="true"]{background:#F3F9F8!important;border-color:rgba(0,104,99,0.55)!important;color:#006863!important}
 html.noor-day #p-follow.off{opacity:.5!important}
-html.noor-day #player .pbar{background:rgba(44,36,22,.12)!important}
-html.noor-day #player .pbar:hover{background:rgba(44,36,22,.22)!important}
-html.noor-day #player .pbar i{background:linear-gradient(90deg,#A8841C,#C9A227)!important}
-html.noor-day .pset{border-bottom-color:rgba(44,36,22,.12)!important}
-html.noor-day .pset-row{border-top-color:rgba(44,36,22,.12)!important}
-html.noor-day .pset-row>.lb{color:rgba(44,36,22,.85)!important}
-html.noor-day .pset-row>.lb small{color:rgba(44,36,22,.6)!important}
-html.noor-day .pset-row .val{color:#836919!important}
-html.noor-day .opt{border-color:rgba(44,36,22,.22)!important;background:rgba(44,36,22,.04)!important;color:#5f4b12!important}
-html.noor-day .opt[aria-checked="true"]{background:#836919!important;color:#FFFEF7!important;border-color:transparent!important}
-html.noor-day .olang{border-color:rgba(44,36,22,.22)!important;background:#fff!important;color:#5f4b12!important}
-html.noor-day .seg button{border-color:rgba(44,36,22,.22)!important;color:rgba(44,36,22,.7)!important}
-html.noor-day .seg button.on{background:#836919!important;color:#FFFEF7!important;border-color:transparent!important}
-html.noor-day #p-pill{background:linear-gradient(160deg,#fff,#FFFDF4)!important;color:#836919!important;
-  border-color:rgba(201,162,39,.5)!important;box-shadow:0 8px 24px rgba(44,36,22,.16)!important}
+html.noor-day #player .pbar{background:rgba(12,50,59,0.12)!important}
+html.noor-day #player .pbar:hover{background:rgba(12,50,59,0.22)!important}
+html.noor-day #player .pbar i{background:linear-gradient(90deg,#006863,#006863)!important}
+html.noor-day .pset{border-bottom-color:rgba(12,50,59,0.12)!important}
+html.noor-day .pset-row{border-top-color:rgba(12,50,59,0.12)!important}
+html.noor-day .pset-row>.lb{color:rgba(12,50,59,0.85)!important}
+html.noor-day .pset-row>.lb small{color:rgba(72,96,103,1)!important}
+html.noor-day .pset-row .val{color:#006863!important}
+html.noor-day .opt{border-color:rgba(12,50,59,0.22)!important;background:rgba(12,50,59,0.04)!important;color:#006863!important}
+html.noor-day .opt[aria-checked="true"]{background:#006863!important;color:#FFFFFF!important;border-color:transparent!important}
+html.noor-day .olang{border-color:rgba(12,50,59,0.22)!important;background:#fff!important;color:#006863!important}
+html.noor-day .seg button{border-color:rgba(12,50,59,0.22)!important;color:rgba(12,50,59,0.7)!important}
+html.noor-day .seg button.on{background:#006863!important;color:#FFFFFF!important;border-color:transparent!important}
+html.noor-day #p-pill{background:linear-gradient(160deg,#fff,#FFFFFF)!important;color:#006863!important;
+  border-color:rgba(0,104,99,0.5)!important;box-shadow:0 8px 24px rgba(12,50,59,0.16)!important}
 
 </style>
 <link rel="canonical" href="https://noorcodex.com/quran"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "The Qur'an · NOOR Mushaf", "url": "https://noorcodex.com/quran", "inLanguage": ["ar","en","fr","es","de","ru","tr","ur","hi","bn","id","fa","ps","ku","ha","so","sw","zh","ja","ko"], "description": "Read, listen, translate and understand the Qur'an: all 114 surahs in Uthmani script, eighteen reciters and translations in nineteen languages.", "isPartOf": {"@id": "https://noorcodex.com/#site"}, "about": {"@type": "Book", "name": "The Qur'an", "inLanguage": "ar"}}</script>
 <script src="/assets/noor-overrides.js?v=1" defer></script>
-<script src="/assets/noor-text.js?v=83" defer></script>
+<script src="/assets/noor-text.js?v=87" defer></script>
 <link rel="stylesheet" href="/assets/noor-rtl.css?v=77"/>
-  <link rel="stylesheet" href="/assets/figfit.css?v=106"/>
+  <link rel="stylesheet" href="/assets/figfit.css?v=107"/>
   <script src="/assets/figfit.js?v=106" defer></script>
-  <script src="/assets/noor-dials.js?v=109" defer></script>
+  <script src="/assets/noor-dials.js?v=112" defer></script>
 
 </head>
 <body class="antialiased">
 <div id="progress"></div>
 
-<header id="site-header" hidden><a id="search-toggle" href="/#search" hidden></a><span id="hm-search" hidden></span><noscript><style>#site-header{display:block!important}#site-header a{color:#FFFEF7!important}</style><nav aria-label="Menu" style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;padding:.9rem 1rem"><a href="/">Home</a><a href="/today">Today</a><a href="/light">The Lights</a><a href="/verses">The Verses</a><a href="/#search">Search</a></nav></noscript></header>
+<header id="site-header" hidden><a id="search-toggle" href="/#search" hidden></a><span id="hm-search" hidden></span><noscript><style>#site-header{display:block!important}.n2-top{flex-wrap:wrap}</style><nav class="n2-top" aria-label="Menu"><a class="n2-pill" href="/">Home</a><a class="n2-pill" href="/today">Today</a><a class="n2-pill" href="/light">The Lights</a><a class="n2-pill" href="/verses">The Verses</a><a class="n2-pill" href="/#search">Search</a></nav></noscript></header>
 
 
 
@@ -1311,7 +1274,7 @@ g("vl-play").addEventListener("click",function(){ if(window.playAyah)playAyah(RE
 
 </div>
 <!--WGO-->
-<style>.wgo{max-width:62rem;margin:2.9rem auto 0;padding:1.75rem 1rem .4rem;border-top:1px solid rgba(44,36,22,.12)}.wgo>h2{font-size:1.06rem;font-weight:800;letter-spacing:-.01em;margin:0;color:#2C2416;font-family:Inter,system-ui,sans-serif;line-height:1.35}.wgo>.wgo-s{font-size:.8rem;line-height:1.8;color:rgba(44,36,22,.6);margin:.35rem 0 0;max-width:34rem}.wgo-g{display:grid;grid-template-columns:1fr;gap:.65rem;margin-top:1.05rem}@media(min-width:38rem){.wgo-g{grid-template-columns:1fr 1fr}}.wgo-c{display:block;text-decoration:none;background:#fff;border:1px solid rgba(44,36,22,.12);border-radius:16px;padding:.85rem .95rem;transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}.wgo-c:hover,.wgo-c:focus-visible{border-color:rgba(201,162,39,.7);transform:translateY(-1px);box-shadow:0 5px 18px rgba(44,36,22,.07)}.wgo-c b{display:block;font-size:.9rem;font-weight:800;color:#2C2416;line-height:1.45;font-family:Inter,system-ui,sans-serif}.wgo-c b::after{content:" \2192";color:#C9A227}.wgo-c span{display:block;font-size:.8rem;line-height:1.8;color:rgba(44,36,22,.68);margin-top:.28rem;font-family:Inter,system-ui,sans-serif}</style>
+<style>.wgo{max-width:62rem;margin:2.9rem auto 0;padding:1.75rem 1rem .4rem;border-top:1px solid rgba(12,50,59,0.12)}.wgo>h2{font-size:1.06rem;font-weight:800;letter-spacing:-.01em;margin:0;color:#0C323B;font-family:DM Sans,system-ui,sans-serif;line-height:1.35}.wgo>.wgo-s{font-size:.8rem;line-height:1.8;color:rgba(72,96,103,1);margin:.35rem 0 0;max-width:34rem}.wgo-g{display:grid;grid-template-columns:1fr;gap:.65rem;margin-top:1.05rem}@media(min-width:38rem){.wgo-g{grid-template-columns:1fr 1fr}}.wgo-c{display:block;text-decoration:none;background:#fff;border:1px solid rgba(12,50,59,0.12);border-radius:16px;padding:.85rem .95rem;transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}.wgo-c:hover,.wgo-c:focus-visible{border-color:rgba(0,104,99,0.7);transform:translateY(-1px);box-shadow:0 5px 18px rgba(12,50,59,0.07)}.wgo-c b{display:block;font-size:.9rem;font-weight:800;color:#0C323B;line-height:1.45;font-family:DM Sans,system-ui,sans-serif}.wgo-c b::after{content:" \2192";color:#006863}.wgo-c span{display:block;font-size:.8rem;line-height:1.8;color:rgba(12,50,59,0.68);margin-top:.28rem;font-family:DM Sans,system-ui,sans-serif}</style>
 <section class="wgo" aria-labelledby="wgo-h">
 <h2 id="wgo-h">Where to go from here</h2>
 <div class="wgo-g">
@@ -1346,7 +1309,7 @@ g("vl-play").addEventListener("click",function(){ if(window.playAyah)playAyah(RE
 <p class="wref" id="w-ref">.</p>
 </div>
 
-<!-- "HOW YOU READ": one sheet for size, translation, transliteration, day and night -->
+<!-- "HOW YOU READ": one sheet for size, translation, transliteration and the reciter -->
 <div id="rsheet" class="n2-sheet-wrap" role="dialog" aria-modal="true" aria-labelledby="rs-ttl" hidden>
 <div class="rgrip" aria-hidden="true"></div>
 <h3 id="rs-ttl">How you read</h3>
@@ -1376,13 +1339,6 @@ g("vl-play").addEventListener("click",function(){ if(window.playAyah)playAyah(RE
 <div class="row">
 <span class="lbl" id="rs-recite-lbl">Reciter<small>Eighteen voices, every one of them checked</small></span>
 <select id="t-recite" class="tool" style="appearance:auto" aria-label="Reciter"></select>
-</div>
-<div class="row">
-<span class="lbl" id="rs-theme-lbl">Day / Night<small>the ground the Qur'an rests on</small></span>
-<span class="seg" id="rs-theme" role="group" aria-labelledby="rs-theme-lbl">
-<button type="button" data-v="day" aria-pressed="true">Day</button>
-<button type="button" data-v="night" aria-pressed="false">Night</button>
-</span>
 </div>
 </div>
 
@@ -1747,7 +1703,7 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",
 const arr=v=>v==null?[]:(Array.isArray(v)?v:[v]);
 const kick=t=>`<p class="sp-k">${esc(t)}</p>`;
 const PLAYICO=`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>`;
-const MVC=["#C9A227","#E9C86A","#B8912A","#F4D46A","#D3AE3C","#A8842A"];
+const MVC=["#006863","#006863","#006863","#006863","#006863","#006863"];
 
 function mvRange(range,count){const p=String(range).split("-");
  let a=parseInt(p[0],10)||1,b=parseInt(p[1],10)||a;
@@ -1767,7 +1723,7 @@ function bandFig(rec,n,count){
   if(s.x-lastL>36){labels+=`<text class="mvcap" x="${s.x.toFixed(1)}" y="54" text-anchor="${s.x<8?"start":"middle"}">${s.a}</text>`;lastL=s.x;}
  });
  return `<div class="sp-fig mo-pop"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The ${segs.length} movements of this surah, drawn to the length of each">
-  <g class="mo-draw" fill="none" stroke="rgba(244,212,106,.45)" stroke-width="1.4" stroke-linecap="round"><path d="M0 42H${W}"/>${ticks}<path d="M${W} 36V42"/></g>
+  <g class="mo-draw" fill="none" stroke="rgba(0,104,99,0.16)" stroke-width="1.4" stroke-linecap="round"><path d="M0 42H${W}"/>${ticks}<path d="M${W} 36V42"/></g>
   ${bars}${labels}<text class="mvcap" x="${W}" y="54" text-anchor="end">${count}</text>
  </svg></div>`;
 }
@@ -1777,10 +1733,10 @@ function lengthFig(n,count,place){
  const W=620,MAX=286,w=Math.max(9,count/MAX*W),mk=place==="M";
  const cap=n===2?"the longest surah in the Book":"against Al-Baqarah, the longest, at 286";
  return `<div class="sp-fig mo-pop"><svg viewBox="0 0 ${W} 60" role="img" aria-label="${mk?"Makkan":"Madinan"} surah, ${count} ayat, against the longest surah at 286">
-  <text class="mvcap" x="0" y="12" fill="${mk?"#F4D46A":"#B7C795"}" style="font-weight:800;letter-spacing:1px">${mk?"MAKKAN":"MADINAN"}</text>
+  <text class="mvcap" x="0" y="12" fill="${mk?"#006863":"#B7C795"}" style="font-weight:800;letter-spacing:1px">${mk?"MAKKAN":"MADINAN"}</text>
   <text class="mvcap" x="${W}" y="12" text-anchor="end">${count} ${count===1?"ayah":"ayat"}</text>
-  <g class="mo-draw" fill="none" stroke="rgba(244,212,106,.4)" stroke-width="1.4"><rect x="0.7" y="20.7" width="${W-1.4}" height="20.6" rx="10"/></g>
-  <rect class="mvseg" x="1" y="21" width="${w.toFixed(1)}" height="20" rx="10" fill="${mk?"#C9A227":"#8A9B6E"}" style="--i:0"/>
+  <g class="mo-draw" fill="none" stroke="rgba(0,104,99,0.16)" stroke-width="1.4"><rect x="0.7" y="20.7" width="${W-1.4}" height="20.6" rx="10"/></g>
+  <rect class="mvseg" x="1" y="21" width="${w.toFixed(1)}" height="20" rx="10" fill="${mk?"#006863":"#486067"}" style="--i:0"/>
   <text class="mvcap" x="0" y="56">${cap}</text>
  </svg></div>`;
 }
@@ -2825,25 +2781,6 @@ function setTl(on){
 }
 document.body.classList.toggle("no-tl",!tlOn);
 
-/* ---- Day / Night on the reading surface: Day by default, agreed with the
-   owner 25 September 2026. html.noor-day is declared with the room's own
-   parchment colours, each one copied from this same stylesheet's own
-   declaration for it a few hundred lines above where the room darkens
-   every one of them again for the night a reader asks for. No second theme
-   system: one room, one set of tokens. A tiny script at the very top of
-   <head> already set html.noor-day before the first paint, from the same
-   flag read the same way, so a reload never flashes dark before this line
-   runs; nightOn is kept in step with it rather than re-deciding on its own. */
-let nightOn=false;
-try{if(localStorage.getItem("noor-quran-night")==="1")nightOn=true;}catch(e){}
-function setNight(on){
- nightOn=on;
- document.documentElement.classList.toggle("noor-day",!on);
- try{localStorage.setItem("noor-quran-night",on?"1":"0");}catch(e){}
- paintRsheet();
-}
-document.documentElement.classList.toggle("noor-day",!nightOn);
-
 /* ---- "How you read": one sheet, four rows, the same state every other
    control on the page already reads and writes -- so a change here and a
    change in the player's own sheet can never disagree. ---- */
@@ -2852,8 +2789,6 @@ function paintRsheet(){
   const on=+b.dataset.k===fontStep;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));});
  $("rs-trans").setAttribute("aria-checked",String(transOn));
  $("rs-tl").setAttribute("aria-checked",String(tlOn));
- $("rs-theme").querySelectorAll("button").forEach(b=>{
-  const on=(b.dataset.v==="night")===nightOn;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));});
 }
 $("t-settings").addEventListener("click",e=>{paintRsheet();openReadSheet("rsheet",e.currentTarget);});
 $("rs-size").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;
@@ -2862,8 +2797,6 @@ $("rs-size").addEventListener("click",e=>{const b=e.target.closest("button[data-
    disagree about whether the translation is showing */
 $("rs-trans").addEventListener("click",()=>$("t-trans").click());
 $("rs-tl").addEventListener("click",()=>{setTl(!tlOn);paintRsheet();});
-$("rs-theme").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;
- setNight(b.dataset.v==="night");});
 
 /* ---- the chrome leaves when a reader is reading ----
    Hiding is decided from the reader's own gesture and nothing else, on the
@@ -3019,7 +2952,7 @@ window.NOOR_MUSHAF={
  get chromeHidden(){return document.body.classList.contains("chrome-hidden")},
  get sounding(){return document.body.classList.contains("sounding")},
  get pActive(){return document.body.classList.contains("p-active")},
- get tlOn(){return tlOn}, get nightOn(){return nightOn},
+ get tlOn(){return tlOn},
  get readSheet(){const o=document.querySelector("#wordsheet.on,#rsheet.on,#studysheet.on");return o?o.id:null}};
 })();
 </script>
@@ -3027,15 +2960,15 @@ window.NOOR_MUSHAF={
 
 
 <style>/* hoisted from style attributes by scripts/hoist-inline.py */
-.ih-031328a5.ih-031328a5.ih-031328a5{color:#C9A227}
-.ih-03499c6a.ih-03499c6a.ih-03499c6a{color:#F4D46A}
-.ih-1274b372.ih-1274b372.ih-1274b372{color:color-mix(in srgb, var(--parchment,#FFFEF7) 50%, transparent)}
-.ih-20e639ad.ih-20e639ad.ih-20e639ad{color:color-mix(in srgb, var(--parchment,#FFFEF7) 85%, transparent)}
-.ih-2953e9dd.ih-2953e9dd.ih-2953e9dd{color:color-mix(in srgb, var(--parchment,#FFFEF7) 75%, transparent)}
-.ih-3adc0d22.ih-3adc0d22.ih-3adc0d22{border:1px solid rgba(244,212,106,.5);background:rgba(244,212,106,.08);color:#F4D46A}
-.ih-41c4c868.ih-41c4c868.ih-41c4c868{background:linear-gradient(160deg,#14100A,#241D12);border:1px solid rgba(201,162,39,.45);color:#FFFEF7}
-.ih-52454c26.ih-52454c26.ih-52454c26{color:#F4D46A;border:1px solid rgba(244,212,106,.4)}
-.ih-6db3a931.ih-6db3a931.ih-6db3a931{color:#FFFEF7}
-.ih-fe5a3e6f.ih-fe5a3e6f.ih-fe5a3e6f{color:color-mix(in srgb, var(--parchment,#FFFEF7) 55%, transparent)}
-.ih-fff7d1a6.ih-fff7d1a6.ih-fff7d1a6{background:radial-gradient(circle at 50% 30%,rgba(201,162,39,.25),transparent 60%),linear-gradient(160deg,#14100A,#241D12)}</style></body>
+.ih-031328a5.ih-031328a5.ih-031328a5{color:#006863}
+.ih-03499c6a.ih-03499c6a.ih-03499c6a{color:#006863}
+.ih-1274b372.ih-1274b372.ih-1274b372{color:color-mix(in srgb, #0C323B 70%, transparent)}
+.ih-20e639ad.ih-20e639ad.ih-20e639ad{color:color-mix(in srgb, #0C323B 85%, transparent)}
+.ih-2953e9dd.ih-2953e9dd.ih-2953e9dd{color:color-mix(in srgb, #0C323B 75%, transparent)}
+.ih-3adc0d22.ih-3adc0d22.ih-3adc0d22{border:1px solid rgba(0,104,99,0.5);background:rgba(0,104,99,0.08);color:#005854}
+.ih-41c4c868.ih-41c4c868.ih-41c4c868{background:linear-gradient(160deg,#FFFFFF,#FFFFFF);border:1px solid rgba(0,104,99,0.45);color:#0C323B}
+.ih-52454c26.ih-52454c26.ih-52454c26{color:#006863;border:1px solid rgba(0,104,99,0.4)}
+.ih-6db3a931.ih-6db3a931.ih-6db3a931{color:#0C323B}
+.ih-fe5a3e6f.ih-fe5a3e6f.ih-fe5a3e6f{color:color-mix(in srgb, #0C323B 70%, transparent)}
+.ih-fff7d1a6.ih-fff7d1a6.ih-fff7d1a6{background:radial-gradient(circle at 50% 30%,rgba(0,104,99,0.16),transparent 60%),linear-gradient(160deg,#FFFFFF,#FFFFFF)}</style></body>
 </html>

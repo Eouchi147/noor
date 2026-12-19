@@ -44,7 +44,7 @@ export default async function handler(req, res) {
       "line_items[0][price_data][currency]": cur,
       "line_items[0][price_data][unit_amount]": String(amount),
       "line_items[0][price_data][product_data][name]": monthly ? "A monthly gift of light (sadaqa jariyah)" : "A gift of light for the Codex (sadaqa)",
-      "line_items[0][price_data][product_data][description]": "Keeps NOOR Codex of Light free, ad-free and tracker-free for every reader.",
+      "line_items[0][price_data][product_data][description]": "Helps NOOR Codex of Light last. It is free, ad-free and tracker-free for every reader.",
       /* optional du'a, shown anonymously so the community prays with the giver.
          Stripe caps custom-field labels at 50 characters; keep it under. */
       "custom_fields[0][key]": "dua",

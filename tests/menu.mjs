@@ -1,4 +1,4 @@
-/* NOOR · the More sheet, on the screens people actually hold.
+/* NOOR · the map of the house (the More sheet), on the screens people actually hold.
    ------------------------------------------------------------------
    This file used to hold the dial menu: an orrery of eight balls on a canvas
    sky, opened from one page. It was retired on 9 September 2026 for two
@@ -11,9 +11,12 @@
      · it cost 161 KB, 41 of script and 120 of index, on every page carrying it;
      · and it no longer looked like the site it belonged to.
 
-   What replaced it is one sheet, drawn by noor-fx.js and opened by the bar's
-   fifth door on every page in the house: the map when the field is empty, the
-   search once two letters are typed. So this file's subject moved with it.
+   What replaced it is one sheet, drawn by noor-fx.js: the map when the field
+   is empty, the search once two letters are typed. Until 18 December 2026 the
+   bar's fifth door, More, opened it; the Atlas dock has five other doors
+   (Home, Ask, Qur'an, Path, Kids) and the map is opened by the menu button
+   at the right of the masthead, which every page carries. So this file's
+   subject moved with it, and it opens the sheet from that button.
    What is held here is what a map has to do:
 
      · open from the bar, at every size a phone comes in
@@ -47,7 +50,7 @@ const br = await chromium.launch({ executablePath: EXE, args: ['--no-sandbox'] }
 async function open(pg, path = '/index.html') {
   await pg.goto(BASE + path, { waitUntil: 'domcontentloaded' });
   await pg.waitForTimeout(2400);
-  await pg.evaluate(() => document.querySelector('.n2-bar [data-n2-more]').click());
+  await pg.evaluate(() => document.querySelector('.n2-top [data-nm-open]').click());
   await pg.waitForTimeout(900);
 }
 
@@ -74,6 +77,7 @@ const measure = pg => pg.evaluate(() => {
     /* no row may sit on top of another */
     overlaps: rs.filter((r, i) => rs.some((q, j) => j > i &&
       r.left < q.right - 1 && q.left < r.right - 1 && r.top < q.bottom - 1 && q.top < r.bottom - 1)).length,
+    bg: getComputedStyle(box.querySelector('.nmr-p')).backgroundColor,
     pageLocked: getComputedStyle(document.body).overflow === 'hidden',
     sideways: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1
   };
@@ -91,13 +95,15 @@ console.log('\n=== the map is the house, and the house is in the map ===');
   pg.on('pageerror', e => errors.push(String(e.message)));
   await open(pg);
   const m = await measure(pg);
-  ok(m.on, 'the fifth door opens the sheet');
+  ok(m.on, 'the masthead\'s menu button opens the sheet');
   ok(m.sections === HOUSE.sections.length, 'every section of the library is on it (' + m.sections + ' of ' + HOUSE.sections.length + ')');
   ok(m.rooms === WANT_ROOMS.length, 'and every room (' + m.rooms + ' of ' + WANT_ROOMS.length + ')');
   const missing = WANT_ROOMS.filter(([t]) => !m.titles.includes(t));
   ok(missing.length === 0, 'nothing the house lists is left off it' + (missing.length ? ' (' + missing.slice(0, 3).map(x => x[0]).join(', ') + ')' : ''));
   const wrong = WANT_ROOMS.filter(([t, u]) => { const i = m.titles.indexOf(t); return i >= 0 && m.hrefs[i] !== u; });
   ok(wrong.length === 0, 'and every one of them points where the house says' + (wrong.length ? ' (' + wrong[0][0] + ')' : ''));
+  /* Atlas: no dark surface; the sheet is light (white, or the glass over the light ground) */
+  { const c = (m.bg.match(/[\d.]+/g) || []).map(Number); ok(c.length >= 3 && (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255 > 0.8, 'the sheet is a light surface, not a dark one (' + m.bg + ')'); }
   ok(m.titles.includes('The 25 Prophets'), 'the Prophets among them: the room that could not be reached at all');
   ok(errors.length === 0, 'no page errors' + (errors.length ? ' → ' + errors[0].slice(0, 80) : ''));
   await ctx.close();
@@ -145,10 +151,10 @@ console.log('\n=== a reader is never trapped ===');
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(800);
   ok(await shut(), 'Escape closes it');
   ok(await pg.evaluate(() => getComputedStyle(document.body).overflow !== 'hidden'), 'and the page can be scrolled again');
-  await pg.evaluate(() => document.querySelector('.n2-bar [data-n2-more]').click()); await pg.waitForTimeout(800);
+  await pg.evaluate(() => document.querySelector('.n2-top [data-nm-open]').click()); await pg.waitForTimeout(800);
   await pg.evaluate(() => document.querySelector('.nmr-back').click()); await pg.waitForTimeout(800);
   ok(await shut(), 'the ground behind it closes it');
-  await pg.evaluate(() => document.querySelector('.n2-bar [data-n2-more]').click()); await pg.waitForTimeout(800);
+  await pg.evaluate(() => document.querySelector('.n2-top [data-nm-open]').click()); await pg.waitForTimeout(800);
   await pg.evaluate(() => document.querySelector('.nmr-x').click()); await pg.waitForTimeout(800);
   ok(await shut(), 'and so does its own button');
   await ctx.close();
@@ -164,10 +170,10 @@ console.log('\n=== the dial it replaced is gone from the house ===');
     const s = await pg.evaluate(() => ({
       dial: !!document.getElementById('nd'),
       script: !!document.querySelector('script[src*="noor-menu"]'),
-      door: !!document.querySelector('.n2-bar [data-n2-more]')
+      door: !!document.querySelector('.n2-top [data-nm-open]')
     }));
     ok(!s.dial && !s.script, path + ': no dial, and its 161 KB is not fetched');
-    ok(s.door, path + ': the map is one tap away instead');
+    ok(s.door, path + ': the map is one tap away instead, from the masthead\'s menu button');
   }
   await ctx.close();
 }

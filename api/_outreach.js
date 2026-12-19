@@ -2009,7 +2009,7 @@ export const OFFERS = Object.freeze({
     step: "it is all free and asks nothing in return; if it helps, a one line reply is enough, and we will send the pages that fit their sessions" },
   society: { path: "/madrasa", label: "free study material for its members",
     subject: "Free study material for your society",
-    give: "The Classroom at " + SITE + "/madrasa: the whole curriculum, in order, with 16 tracks and 106 interactive lessons, free for good",
+    give: "The Classroom at " + SITE + "/madrasa: the whole curriculum, in order, with 16 tracks and 106 interactive lessons, free",
     step: "it is all free and asks nothing in return; if it helps, a one line reply is enough, and we will send the tracks that fit what they study" },
   school: { path: "/school", label: "a free curriculum for its classes",
     subject: "A free Islamic curriculum for your classes",

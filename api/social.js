@@ -260,7 +260,7 @@ const PROMO =
   "A light like this one every morning, from Noor Codex of Light: a free illuminated library " +
   "of Islam. The whole Qur'an recited, the 25 prophets, and the words of the Path explained, " +
   "one at a time.\n\n" +
-  "No ads. No trackers. No account. Free forever.\n\n" +
+  "No ads. No trackers. No account. Free.\n\n" +
   "noorcodex.com";
 
 /* Words a hook may capitalise without the card having to name them. Without

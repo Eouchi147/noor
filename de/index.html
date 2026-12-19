@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="de" dir="ltr">
+<html lang="de" dir="ltr" data-n2="">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta name="theme-color" content="#04060F"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#EDF5F5"/>
 <link rel="icon" type="image/svg+xml" href="/assets/brand/mark.svg"/>
 <link rel="apple-touch-icon" href="/assets/brand/mark-180.png"/>
 <link rel="manifest" href="/manifest.webmanifest"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="NOOR"/>
 <title>NOOR · Kodex des Lichts</title>
-<meta name="description" content="Eine illuminierte Bibliothek des Islam, kostenlos für alle, für immer"/>
+<meta name="description" content="An illuminated library of Islam, free for everyone"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="NOOR · Codex of Light"/>
 <meta property="og:title" content="NOOR · Kodex des Lichts"/>
-<meta property="og:description" content="Eine illuminierte Bibliothek des Islam, kostenlos für alle, für immer"/>
+<meta property="og:description" content="An illuminated library of Islam, free for everyone"/>
 <meta property="og:image" content="https://noorcodex.com/assets/brand/og.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="canonical" href="https://noorcodex.com/de"/>
@@ -40,54 +40,53 @@
 <link rel="alternate" hreflang="so" href="https://noorcodex.com/so"/>
 <link rel="alternate" hreflang="ku" href="https://noorcodex.com/ku"/>
 <link rel="alternate" hreflang="sw" href="https://noorcodex.com/sw"/>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
-<script src="/noor-fx.js" defer></script>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#FFFEF7;color:#2C2416;font-family:Inter,system-ui,sans-serif;line-height:1.5}
-.hero{background:linear-gradient(160deg,#04060F,#0B1230 55%,#17224e);color:#FFFEF7;text-align:center;padding:3rem 1rem 2.4rem}
-.hero .ar{font-family:Amiri,serif;font-size:2.6rem;color:#F4D46A;filter:drop-shadow(0 0 18px rgba(244,212,106,.5))}
-.hero h1{font-size:1.5rem;font-weight:800;margin:.4rem 0 .3rem}
-.hero p{font-size:.85rem;color:rgba(255,254,247,.65);max-width:30rem;margin:0 auto}
-main{max-width:38rem;margin:0 auto;padding:1.8rem 1rem 3rem}
-main p{font-size:.9rem;line-height:1.85;color:rgba(44,36,22,.8);margin:.7rem 0}
-.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.6rem;margin:1.4rem 0}
-.rooms a{display:block;background:#fff;border:1px solid rgba(201,162,39,.4);border-radius:14px;padding:.85rem 1rem;font-size:.85rem;font-weight:700;color:#2C2416;text-decoration:none;transition:all .2s}
-.rooms a:hover{border-color:#C9A227;transform:translateY(-2px);box-shadow:0 8px 22px rgba(201,162,39,.15)}
-.rooms a.give{background:linear-gradient(135deg,#C9A227,#E9C86A);color:#1A160F;border:none;text-align:center}
-.note{font-size:.74rem;color:rgba(44,36,22,.55);background:#FFFDF0;border:1px dashed rgba(201,162,39,.5);border-radius:12px;padding:.7rem .9rem;line-height:1.7}
-.langs{text-align:center;font-size:.7rem;color:rgba(44,36,22,.5);padding:1.4rem 1rem 2.5rem}
-.langs a{color:#8a6d13;text-decoration:none;font-weight:600;margin:0 .3rem}
-</style>
-<link rel="stylesheet" href="/assets/noor-ramadan.css?v=1"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap"/>
+<link rel="stylesheet" href="/assets/noor2.css?v=18"/>
+<link rel="stylesheet" href="/assets/atlas.css?v=18"/>
+<script src="/assets/noor2.js?v=18" defer></script>
+<script src="/noor-fx.js?v=18" defer></script>
+<link rel="stylesheet" href="/assets/noor-ramadan.css?v=2"/>
 <script src="/assets/noor-hijri.js?v=1" defer></script>
 <script src="/assets/noor-ramadan.js?v=1" defer></script>
 <script src="/assets/noor-overrides.js?v=1" defer></script>
-<script src="/assets/noor-text.js?v=83" defer></script>
+<script src="/assets/noor-text.js?v=87" defer></script>
 <link rel="stylesheet" href="/assets/noor-rtl.css?v=77"/>
-<script src="/assets/noor-search.js?v=78" defer></script>
-<script src="/sponsor.js?v=83" defer></script>
+<script src="/assets/noor-search.js?v=79" defer></script>
+<script src="/sponsor.js?v=86" defer></script>
 <script src="/assets/noor-anime.js?v=1" defer></script>
 </head>
-<body>
-<div class="hero">
-<div class="ar" translate="no">نُور</div>
-<h1>NOOR · Kodex des Lichts</h1>
-<p>Eine illuminierte Bibliothek des Islam, kostenlos für alle, für immer</p>
+<body class="atlas lg">
+<header class="n2-top">
+<a class="n2-brand" href="/"><svg viewBox="0 0 28 28" width="36" height="36" aria-hidden="true"><polygon points="14,1.8 15.97,6.66 20.1,3.43 19.37,8.63 24.57,7.9 21.34,12.03 26.2,14 21.34,15.97 24.57,20.1 19.37,19.37 20.1,24.57 15.97,21.34 14,26.2 12.03,21.34 7.9,24.57 8.63,19.37 3.43,20.1 6.66,15.97 1.8,14 6.66,12.03 3.43,7.9 8.63,8.63 7.9,3.43 12.03,6.66" fill="#d8f1ec" stroke="#006863" stroke-width="1.3" stroke-linejoin="round"/><circle cx="14" cy="14" r="6.3" fill="none" stroke="#006863" stroke-width=".9"/><polygon points="14,9.6 14.8,12.06 17.11,10.89 15.94,13.2 18.4,14 15.94,14.8 17.11,17.11 14.8,15.94 14,18.4 13.2,15.94 10.89,17.11 12.06,14.8 9.6,14 12.06,13.2 10.89,10.89 13.2,12.06" fill="#006863"/></svg><span class="n2-bt"><b>NOOR</b><span class="n2-en">Codex of Light</span></span></a>
+</header>
+<main class="n2-main x-main" id="n2-content" tabindex="-1">
+<div class="x-col">
+<article class="x-card lg-card">
+<img class="x-media lg-pic" src="/assets/atlas/path-panorama.webp" alt="" width="1536" height="1024" decoding="async"/>
+<div class="x-cb">
+<p class="lg-name" lang="ar" translate="no">نُور</p>
+<h1 class="x-title">NOOR · Kodex des Lichts</h1>
+<p class="x-body lg-sub" lang="en" dir="ltr">An illuminated library of Islam, free for everyone</p>
+<p class="x-p">NOOR ist eine freie islamische Bibliothek: der vollständige Koran in uthmanischer Schrift mit der Rezitation von Mishary Alafasy zu jedem Vers, die vollständigen Geschichten der 25 Propheten mit Quellen, ein Bereich für Kinder und ein Weg für alle, die beginnen möchten.</p>
+<p class="x-p">Ohne Werbung, ohne Tracker, ohne Gegenleistung.</p>
+<p class="x-p" lang="en" dir="ltr">One person pays for this library, and it will stay open for as long as that can be afforded. Nothing here is asked for.</p>
 </div>
-<main>
-<p>NOOR ist eine freie islamische Bibliothek: der vollständige Koran in uthmanischer Schrift mit der Rezitation von Mishary Alafasy zu jedem Vers, die vollständigen Geschichten der 25 Propheten mit Quellen, ein Bereich für Kinder und ein Weg für alle, die beginnen möchten.</p>
-<p>Ohne Werbung, ohne Tracker, ohne Gegenleistung. Dieses Haus tragen die Geschenke seiner Leser, eine fortlaufende Sadaqa, die es für alle offen hält.</p>
-<div class="rooms">
-<a href="/quran?lang=de">Der Koran</a>
-<a href="/prophets?lang=de">Die 25 Propheten</a>
-<a href="/kids?lang=de">Kinderbereich</a>
-<a href="/begin?lang=de">Den Weg beginnen</a>
-<a href="/theology?lang=de">Theologie</a>
-<a href="/arabic?lang=de">Arabisches Alphabet lernen</a>
-<a href="/donate" class="give">Das Licht am Leuchten halten · Geben</a>
+</article>
+<ul class="x-list lg-rooms">
+<li><a class="x-row" href="/quran?lang=de"><span class="x-rt"><b>Der Koran</b></span><i class="x-end" aria-hidden="true"></i></a></li>
+<li><a class="x-row" href="/prophets?lang=de"><span class="x-rt"><b>Die 25 Propheten</b></span><i class="x-end" aria-hidden="true"></i></a></li>
+<li><a class="x-row" href="/kids?lang=de"><span class="x-rt"><b>Kinderbereich</b></span><i class="x-end" aria-hidden="true"></i></a></li>
+<li><a class="x-row" href="/begin?lang=de"><span class="x-rt"><b>Den Weg beginnen</b></span><i class="x-end" aria-hidden="true"></i></a></li>
+<li><a class="x-row" href="/theology?lang=de"><span class="x-rt"><b>Theologie</b></span><i class="x-end" aria-hidden="true"></i></a></li>
+<li><a class="x-row" href="/arabic?lang=de"><span class="x-rt"><b>Arabisches Alphabet lernen</b></span><i class="x-end" aria-hidden="true"></i></a></li>
+</ul>
+<a class="x-btn wide lg-give" href="/donate">Das Licht am Leuchten halten · Geben</a>
 </div>
 </main>
-<div class="langs"><a href="/ar">العربية</a> · <a href="/fr">Français</a> · <a href="/es">Español</a> · <a href="/de">Deutsch</a> · <a href="/ru">Русский</a> · <a href="/tr">Türkçe</a> · <a href="/ur">اردو</a> · <a href="/hi">हिन्दी</a> · <a href="/bn">বাংলা</a> · <a href="/id">Bahasa Indonesia</a> · <a href="/zh">中文</a> · <a href="/ja">日本語</a> · <a href="/ko">한국어</a> · <a href="/">English</a></div>
+<footer class="n2-foot hm-foot lg-foot">
+<nav aria-label="Languages" class="hm-langs langs lg-langs"><a href="/ar">العربية</a> · <a href="/fr">Français</a> · <a href="/es">Español</a> · <a href="/de">Deutsch</a> · <a href="/ru">Русский</a> · <a href="/tr">Türkçe</a> · <a href="/ur">اردو</a> · <a href="/hi">हिन्दी</a> · <a href="/bn">বাংলা</a> · <a href="/id">Bahasa Indonesia</a> · <a href="/zh">中文</a> · <a href="/ja">日本語</a> · <a href="/ko">한국어</a> · <a href="/">English</a></nav>
+</footer>
 </body>
 </html>

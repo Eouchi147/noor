@@ -52,7 +52,7 @@ const UI_EN = {
   "hero.kicker":"نُورٌ عَلَىٰ نُورٍ","hero.title":"Codex of Light",
   "hero.subtitle":"From the Throne over the water to the radiant faces looking at their Lord: an illuminated chronicle of creation, the prophets, the Seerah, and the end of time.",
   "hero.cta.enter":"Enter the Path",
-  "hero2.sub":"The whole of Islam, one illuminated library: the story in order, the Qur'an with recitation, an encyclopedia of the Path, a full madrasa, and rooms for every age. Free forever.","hero2.lead":"The whole of Islam, one illuminated library: the story in order, the Qur'an recited, every word explained. Free forever.","hero2.short":"The whole of Islam, one illuminated library. Free forever.","m.simulation":"Are We in a Simulation?","m.journal":"The Guardian's Journal","m.goodlife":"How to Live a Good Life","m.threelives":"Three Lives \u00b7 Weigh Your Own","p.quran":"The Mushaf","p.goodlife":"How to Live Well","p.prophets":"The 25 Prophets","p.pillars":"The Five Pillars","p.stories":"The Hall of Stories","g.read":"Read","g.live":"Live","g.house":"The House","g.pinned":"Most opened","hero2.more":"A full madrasa, rooms for every age, and a lantern that lights something new each day.","hero2.search":"Search anything: a word, a prophet, a place, a surah\u2026","hero2.door.mushaf":"The Mushaf","hero2.door.mushaf.s":"Every ayah, with recitation","hero.cta.characters":"Characters","hero.cta.kids":"✦ Little Codex",
+  "hero2.sub":"The whole of Islam, one illuminated library: the story in order, the Qur'an with recitation, an encyclopedia of the Path, a full madrasa, and rooms for every age. Free.","hero2.lead":"The whole of Islam, one illuminated library: the story in order, the Qur'an recited, every word explained. Free.","hero2.short":"The whole of Islam, one illuminated library. Free.","m.simulation":"Are We in a Simulation?","m.journal":"The Guardian's Journal","m.goodlife":"How to Live a Good Life","m.threelives":"Three Lives \u00b7 Weigh Your Own","p.quran":"The Mushaf","p.goodlife":"How to Live Well","p.prophets":"The 25 Prophets","p.pillars":"The Five Pillars","p.stories":"The Hall of Stories","g.read":"Read","g.live":"Live","g.house":"The House","g.pinned":"Most opened","hero2.more":"A full madrasa, rooms for every age, and a lantern that lights something new each day.","hero2.search":"Search anything: a word, a prophet, a place, a surah\u2026","hero2.door.mushaf":"The Mushaf","hero2.door.mushaf.s":"Every ayah, with recitation","hero.cta.characters":"Characters","hero.cta.kids":"✦ Little Codex",
   "hero.door.path.s":"The whole story, in order, from the first light","hero.door.learn.t":"The Classroom","hero.door.learn.s":"Step by step, properly taught","hero.door.look.t":"Look anything up","hero.door.look.s":"Search it all, in any spelling","hero.door.kids.s":"The same light, for children",
   "stats.nodes":"Chapters","stats.characters":"Characters","stats.places":"Places","stats.words":"Words","stats.quran":"Ayat cited","stats.hadith":"Hadith cited",
   "books.title":"Seven Books","books.sub":"The architecture of the Codex. All seven books are open on the Path.",
@@ -398,7 +398,7 @@ function initLazyBg(root){
   els.forEach(el => io.observe(el));
 }
 
-/* ---------------- hero canvas: stars + rising gold motes ---------------- */
+/* ---------------- hero canvas: stars + rising motes (the hub pages draw it; teal on the light ground, December 2026) ---------------- */
 function initHeroCanvas(canvas){
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
@@ -426,7 +426,7 @@ function initHeroCanvas(canvas){
     for (const st of stars) {
       st.p += dt*0.0012*st.s;
       const a = 0.28 + 0.5*Math.abs(Math.sin(st.p));
-      ctx.globalAlpha = a; ctx.fillStyle = "#FFFDF2";
+      ctx.globalAlpha = a; ctx.fillStyle = "#006863";
       ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 6.2832); ctx.fill();
     }
     for (let i = 0; i < motes.length; i++) {
@@ -434,7 +434,7 @@ function initHeroCanvas(canvas){
       mo.y -= mo.v*dt; mo.x += mo.drift*dt + Math.sin((mo.p += dt*0.001))*0.06*DPR;
       if (mo.y < -12*DPR) motes[i] = spawnMote(false);
       ctx.globalAlpha = mo.o * (0.65 + 0.35*Math.sin(mo.p*2));
-      ctx.fillStyle = "#E9C86A";
+      ctx.fillStyle = "#006863";
       ctx.beginPath(); ctx.arc(mo.x, mo.y, mo.r, 0, 6.2832); ctx.fill();
     }
     /* occasional shooting star */
@@ -453,8 +453,8 @@ function initHeroCanvas(canvas){
       if (fade <= 0) shooting = null;
       else {
         const grad = ctx.createLinearGradient(px - s.vx*46, py - s.vy*46, s.x, s.y);
-        grad.addColorStop(0, "rgba(255,253,242,0)");
-        grad.addColorStop(1, `rgba(255,253,242,${0.75*fade})`);
+        grad.addColorStop(0, "rgba(0,104,99,0)");
+        grad.addColorStop(1, `rgba(0,104,99,${0.75*fade})`);
         ctx.strokeStyle = grad; ctx.lineWidth = 1.3*DPR; ctx.globalAlpha = 1;
         ctx.beginPath(); ctx.moveTo(px - s.vx*46, py - s.vy*46); ctx.lineTo(s.x, s.y); ctx.stroke();
       }
@@ -467,7 +467,7 @@ function initHeroCanvas(canvas){
 
   size(); seed();
   if (REDUCED) { // draw one static frame
-    for (const st of stars) { ctx.globalAlpha = 0.5; ctx.fillStyle = "#FFFDF2"; ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 6.2832); ctx.fill(); }
+    for (const st of stars) { ctx.globalAlpha = 0.5; ctx.fillStyle = "#006863"; ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 6.2832); ctx.fill(); }
     return;
   }
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? start() : stop()), { threshold: 0.02 });
@@ -614,9 +614,9 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   }
   function langRow() {
     return LANGS.map(function (p) {
-      return '<button type="button" data-doorlang="' + p[0] + '" style="background:none;border:0;cursor:pointer;font:inherit;color:#E9C86A;font-weight:600;white-space:nowrap;padding:0">' + p[1] + "</button>";
-    }).join('<span style="color:rgba(255,254,247,.35)"> · </span>') +
-    '<span style="color:rgba(255,254,247,.35)"> · </span><button type="button" data-doorlang="en" style="background:none;border:0;cursor:pointer;font:inherit;color:#E9C86A;font-weight:600;padding:0">English</button>';
+      return '<button type="button" data-doorlang="' + p[0] + '" style="background:none;border:0;cursor:pointer;font:inherit;color:#006863;font-weight:600;white-space:nowrap;padding:0">' + p[1] + "</button>";
+    }).join('<span style="color:#8AA0A6"> · </span>') +
+    '<span style="color:#8AA0A6"> · </span><button type="button" data-doorlang="en" style="background:none;border:0;cursor:pointer;font:inherit;color:#006863;font-weight:600;padding:0">English</button>';
   }
   function bindDoor(d) {
     d.querySelectorAll("[data-doorlang]").forEach(function (b) {
@@ -633,13 +633,13 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     var d = document.createElement("div");
     d.id = "noor-translate-hint";
     d.setAttribute("role", "status");
-    d.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:1rem;z-index:90;max-width:min(30rem,calc(100vw - 2rem));background:#0B1230;color:#FFFEF7;border:1px solid rgba(233,200,106,.55);border-radius:14px;box-shadow:0 14px 40px rgba(4,6,15,.55);padding-block:.85rem .85rem;padding-inline:1rem 2.5rem;font-size:.78rem;line-height:1.65;font-family:Inter,system-ui,sans-serif";
+    d.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:1rem;z-index:90;max-width:min(30rem,calc(100vw - 2rem));background:#fff;color:#0C323B;border:0;border-radius:22px;box-shadow:0 12px 32px -12px rgba(12,50,59,.3);padding-block:.85rem .85rem;padding-inline:1rem 2.5rem;font-size:.78rem;line-height:1.65;font-family:\"DM Sans\",system-ui,sans-serif";
     return d;
   }
   function closeBtn(d, remember) {
     var b = document.createElement("button");
     b.setAttribute("aria-label", "Close");
-    b.style.cssText = "position:absolute;top:.35rem;right:.45rem;background:none;border:0;color:rgba(255,254,247,.6);font-size:1rem;cursor:pointer;padding:.25rem;line-height:1";
+    b.style.cssText = "position:absolute;top:.35rem;right:.45rem;background:none;border:0;color:#486067;font-size:1rem;cursor:pointer;padding:.25rem;line-height:1";
     b.textContent = "✕";
     b.addEventListener("click", function () {
       d.remove();
@@ -652,8 +652,8 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     var d = shell();
     var wrap = document.createElement("div");
     wrap.style.cssText = "display:flex;align-items:center;gap:.7rem;flex-wrap:wrap";
-    wrap.innerHTML = '<span style="color:#E9C86A" data-ic=globe></span><span style="font-weight:600">' + lang[2] + "</span>" +
-      '<button type="button" data-doorlang="' + lang[0] + '" style="background:linear-gradient(135deg,#C9A227,#E9C86A);border:0;cursor:pointer;font-family:inherit;color:#1A160F;font-weight:800;border-radius:999px;padding:.4rem 1.05rem;font-size:.78rem;white-space:nowrap">' + lang[3] + " →</button>";
+    wrap.innerHTML = '<span style="color:#006863" data-ic=globe></span><span style="font-weight:600">' + lang[2] + "</span>" +
+      '<button type="button" data-doorlang="' + lang[0] + '" style="background:#006863;border:0;cursor:pointer;font-family:inherit;color:#fff;font-weight:700;border-radius:999px;padding:.4rem 1.05rem;font-size:.78rem;white-space:nowrap">' + lang[3] + " →</button>";
     d.appendChild(wrap);
     closeBtn(d, true);
     bindDoor(d);
@@ -666,11 +666,11 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     var det = detected();
     var head = det ? det[2] : "Choose your language";
     d.insertAdjacentHTML("beforeend",
-      '<div style="font-weight:700;margin-bottom:.45rem"><span style="color:#E9C86A;margin-inline-end:.45rem"></span>' + head + "</div>" +
+      '<div style="font-weight:700;margin-bottom:.45rem"><span style="color:#006863;margin-inline-end:.45rem"></span>' + head + "</div>" +
       '<div style="font-size:.74rem;line-height:2">' + langRow() + "</div>");
     if (det) {
       d.insertAdjacentHTML("beforeend",
-        '<a href="/' + det[0] + '" style="display:inline-block;margin-top:.55rem;background:linear-gradient(135deg,#C9A227,#E9C86A);color:#1A160F;font-weight:800;text-decoration:none;border-radius:999px;padding:.4rem 1.05rem;font-size:.78rem">' + det[3] + " →</a>");
+        '<a href="/' + det[0] + '" style="display:inline-block;margin-top:.55rem;background:#006863;color:#fff;font-weight:700;text-decoration:none;border-radius:999px;padding:.4rem 1.05rem;font-size:.78rem">' + det[3] + " →</a>");
     }
     closeBtn(d, false);
     bindDoor(d);
@@ -907,7 +907,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     mark.target = "_blank"; mark.rel = "noopener";
     mark.textContent = "✦ NOOR";
     mark.title = "NOOR · Codex of Light · noorcodex.com";
-    mark.style.cssText = "position:fixed;right:.55rem;bottom:.55rem;z-index:95;font:700 10px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;color:#C9A227;background:rgba(20,16,10,.78);border:1px solid rgba(201,162,39,.45);border-radius:999px;padding:.32rem .6rem;text-decoration:none;opacity:.85";
+    mark.style.cssText = "position:fixed;right:.55rem;bottom:.55rem;z-index:95;font:700 10px/1 'DM Sans',system-ui,sans-serif;letter-spacing:.08em;color:#006863;background:rgba(255,255,255,.85);border:1px solid rgba(0,104,99,.3);border-radius:999px;padding:.32rem .6rem;text-decoration:none;opacity:.85";
     document.body.appendChild(mark);
     /* height reports for host auto-sizing */
     function report() {
@@ -1084,7 +1084,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
    before the languages nav, else at the end of the footer. Once, ever. */
 (function () {
   "use strict";
-  var GOLD = "#C9A227", DIM = "rgba(201,162,39,.55)";
+  var GOLD = "#006863", DIM = "#486067";
 
   /* the marks · fill:none, stroke:currentColor, the house's 1.6 weight */
   var MARK = {
@@ -1103,7 +1103,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   var CSS =
     ".noor-social{margin:1.5rem auto 0;padding:0 1rem;text-align:center;max-width:100%}" +
     ".noor-social p.noor-social-label{margin:0 0 .1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;" +
-      "font-size:12px;font-weight:600;line-height:1.6;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,254,247,.62)}" +
+      "font-size:12px;font-weight:600;line-height:1.6;letter-spacing:.2em;text-transform:uppercase;color:#486067}" +
     ".noor-social ul.noor-social-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.1rem;margin:0;padding:0;list-style:none}" +
     ".noor-social ul.noor-social-row>li{margin:0;padding:0;list-style:none;line-height:0}" +
     ".noor-social a.noor-social-link{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;" +
@@ -1232,40 +1232,23 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     var old = D.getElementById("site-header");
     if (!old) return true;   /* not one of those rooms; nothing to do */
 
+    /* the house's mark, the same twelve pointed rosette the arrival draws */
+    var ROSETTE = '<svg viewBox="0 0 28 28" width="36" height="36" aria-hidden="true"><polygon points="14,1.8 15.97,6.66 20.1,3.43 19.37,8.63 24.57,7.9 21.34,12.03 26.2,14 21.34,15.97 24.57,20.1 19.37,19.37 20.1,24.57 15.97,21.34 14,26.2 12.03,21.34 7.9,24.57 8.63,19.37 3.43,20.1 6.66,15.97 1.8,14 6.66,12.03 3.43,7.9 8.63,8.63 7.9,3.43 12.03,6.66" fill="#d8f1ec" stroke="#006863" stroke-width="1.3" stroke-linejoin="round"/><circle cx="14" cy="14" r="6.3" fill="none" stroke="#006863" stroke-width=".9"/><polygon points="14,9.6 14.8,12.06 17.11,10.89 15.94,13.2 18.4,14 15.94,14.8 17.11,17.11 14.8,15.94 14,18.4 13.2,15.94 10.89,17.11 12.06,14.8 9.6,14 12.06,13.2 10.89,10.89 13.2,12.06" fill="#006863"/></svg>';
     var top = D.createElement("header");
     top.className = "n2-top";
     top.innerHTML =
-      '<a class="n2-brand" href="/"><span class="n2-ar notranslate" lang="ar" translate="no">\u0646\u064f\u0648\u0631</span>' +
-      '<span class="n2-en">Codex of Light</span></a>';
+      '<a class="n2-brand" href="/">'+ ROSETTE +'<span class="n2-bt"><b>NOOR</b>' +
+      '<span class="n2-en">Codex of Light</span></span></a>';
     old.parentNode.insertBefore(top, old);
 
     /* hidden, not removed: the room's own script holds references into it, and
        a search or a sheet that still calls one of them must not throw */
     var css = D.createElement("style");
     css.id = "n2-top-swap";
-    css.textContent =
-      "#site-header,body.sheet-open #site-header{display:none!important}" +
-      /* The old bar was sticky and took its own height out of the flow. The
-         shell's is fixed and takes none, so without this the first thing on
-         the page, which on the Qur'an is the giving ribbon, is drawn under
-         the brand. --n2-top-h is measured below and is there for a room that
-         has something of its own sticking to the top line. */
-      "body{padding-top:var(--n2-top-h,68px)}" +
-      "[class*='sticky'][class*='top-']{top:var(--n2-top-h,68px)!important}" +
-      /* The shell's top line fades to nothing at its lower edge, which is right
-         on the arrival, where each screen is its own panel and little passes
-         behind it. A converted room is a long document: the page scrolls
-         straight through the transparent half and the brand ends up written
-         across a verse. On these rooms it gets a ground of its own. */
-      /* .92 was not enough. On a phone, in the Mushaf, the surah's own
-         summary read straight through the brand -- "The Mother of the Book,
-         seven verses" written across CODEX OF LIGHT. backdrop-filter is also
-         the first thing a browser drops when it is busy or when it is drawing
-         in software, and when it goes the eight per cent becomes all of it.
-         A bar a document scrolls under is opaque. The blur stays for the
-         browsers that keep it, but nothing depends on it any more. */
-      "header.n2-top{background:#04060F;-webkit-backdrop-filter:saturate(1.4) blur(14px);" +
-      "backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(233,200,106,.12)}";
+    /* The old bar was sticky and took its own height out of the flow; the
+       shell's masthead is in the flow too and scrolls away with the page, so
+       the room needs no padding and nothing of its own to move down. */
+    css.textContent = "#site-header,body.sheet-open #site-header{display:none!important}";
     if (!D.getElementById("n2-top-swap")) D.head.appendChild(css);
 
     function measure() {
@@ -1313,33 +1296,16 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
       .split("-")[0].toUpperCase();
 
     var menu = D.createElement("a");
-    menu.className = "n2-pill n2-top-menu";
+    menu.className = "n2-pill n2-round n2-top-menu";
     menu.href = "/#search";
     menu.setAttribute("data-nm-open", "");
     menu.setAttribute("aria-label", "Open the menu: every room of the library, by section");
     menu.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' +
-      '<path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Menu</span>';
+      '<path d="M4 7h16M4 12h16M4 17h10"/></svg>';
 
     r.appendChild(lang);
     r.appendChild(menu);
     top.appendChild(r);
-    /* three pills and a wordmark do not fit a 390px phone; the room's own pill
-       is the one that yields, because the two doors are the same on every page
-       and the reader learns where they are. */
-    if (top.querySelectorAll(".n2-pill").length > 2) top.classList.add("n2-top-3");
-
-    var css = D.createElement("style");
-    css.id = "n2-top-r-css";
-    css.textContent =
-      ".n2-top-r{display:flex;gap:8px;flex:none;margin-inline-start:auto}" +
-      ".n2-top-menu svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;" +
-        "stroke-linecap:round;margin-inline-end:6px}" +
-      ".n2-top-lang{font-family:var(--n2-mono,ui-monospace,monospace);letter-spacing:.08em}" +
-      "@media (max-width:420px){.n2-top-menu span{display:none}" +
-        ".n2-top-menu svg{margin:0}.n2-top-menu{padding:0 12px}}" +
-      "@media (max-width:520px){.n2-top-3 .n2-brand .n2-en{display:none}}";
-    if (!D.getElementById("n2-top-r-css")) D.head.appendChild(css);
-
     /* the pill follows the reader's choice */
     D.addEventListener("noor:lang", function (e) {
       var c = (e && e.detail && e.detail.lang) || (W.NOOR_I18N && NOOR_I18N.lang);
@@ -1411,7 +1377,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
      it rather than by one background-color string -- a room whose floor is a
      gradient was being called parchment on the night -- and noor2-legible.css
      regenerated by a generator that can now see a gradient. */
-  var V = "14", left = 0, started = false;
+  var V = "18", left = 0, started = false;
   function waitFor(n) { left += n; }
   function done() {
     if (--left > 0 || !started) return;
@@ -1420,61 +1386,19 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   function css(href) { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; l.onload = done; l.onerror = done; document.head.appendChild(l); }
   function init() {
     if (document.body && document.body.hasAttribute("data-n2")) return;
-    /* The night, on the rooms a person wrote. They were left in the first
-       cut's parchment when the shell went to the arrival, the words and the
-       generated rooms, so the site read in two lights at once and the older
-       one was on the rooms people actually came for. assets/noor2-night.css
-       turns their own palette over -- it is generated from their own styles
-       by scripts/build-night.py, so nothing is missed.
-
-       The class goes on before the sheet is asked for, and NOOR2.inject() is
-       held until every stylesheet has landed: it reads the page's computed
-       background to decide whether the bar and the footer's share button
-       should be dressed for night or for parchment, and it must not be asked
-       while the page is still the colour it is about to stop being. */
-    /* Was this room ever parchment?
-
-       The night sheet is generated from the rooms' own styles, and until
-       September 2026 every rule it produced answered on every page. That was
-       fine while the rooms it read and the rooms it painted were the same set.
-       They are not: kids.html, allah.html and muhammad.html were written in
-       the night to begin with -- body{background:var(--deep);color:var(
-       --parchment)} -- so the parchment is their *writing*. Turning the house
-       tokens over turned those rooms inside out: the Little Codex wordmark went
-       black on black, its star tiles grew cream bands under white labels, and a
-       moon-phase dial from another room painted a gold wedge across the word
-       "Codex", because .moon is a class name and a class name is not a
-       namespace.
-
-       So the room is asked what colour its own floor is, before the night is
-       put on it. A light floor is a parchment room and gets .n2-room, which is
-       what every rule read out of a room's <style> is scoped to. A dark floor
-       is already the night and is left exactly as its author wrote it. Nothing
-       is listed, so nothing can fall out of date: a room written dark tomorrow
-       is protected the day it lands. */
-    var lit = 1;
-    for (var el = document.body; el; el = el.parentElement) {
-      var m = /rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,\/]\s*([\d.]+))?/
-        .exec(getComputedStyle(el).backgroundColor || "");
-      if (!m || (m[4] !== undefined && parseFloat(m[4]) < 0.5)) continue;
-      lit = (0.2126 * +m[1] + 0.7152 * +m[2] + 0.0722 * +m[3]) / 255;
-      break;
+    /* There is no night any more. Until December 2026 this turned every older
+       room over to the night (html.n2-night, and .n2-room for the parchment
+       ones) and loaded the generated sheet that did it. The owner approved
+       Atlas, one light theme for the whole house, so the class is no longer
+       added and that sheet is no longer fetched; each room is restyled in its
+       own file. What stays is the dock, which noor2.js draws on every room,
+       and the font it is set in. */
+    if (!document.querySelector('link[href*="family=DM+Sans"]')) {
+      var f = document.createElement("link");
+      f.rel = "stylesheet";
+      f.href = "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap";
+      document.head.appendChild(f);
     }
-    /* A ROOM MAY SAY WHAT IT IS, AND THEN IT IS NOT GUESSED AT.
-       The guess above reads the floor's colour. The old rooms' diet stub
-       paints that floor dark itself, so there would be no white flash before
-       the sheets land, and the guess then read them as rooms written dark
-       and withheld .n2-room from every one of them: the whole generated
-       night sheet stopped applying, and on 17 September the Qur'an page's
-       114 surah names sat at 1.23:1, ink #2C2416 on #0A1024. A stub now
-       declares --n2-parchment-room, and a room that declares itself is
-       believed; the guess stays for every room that says nothing. */
-    var declared = "";
-    try {
-      declared = (getComputedStyle(H).getPropertyValue("--n2-parchment-room") || "").trim();
-    } catch (e) {}
-    H.classList.add("n2-night");
-    if (declared === "1" || lit >= 0.45) H.classList.add("n2-room");
     /* Which room this is. A handful of the night's rules were read out of a
        room's <style> and have no class in them at all -- main p, footer, label,
        input, h3 -- and a bare element name is not a namespace: the language
@@ -1484,12 +1408,15 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     var rp = location.pathname.replace(/\/+$/, "").replace(/\.html$/, "");
     if (/\/index$/.test(rp)) rp = rp.slice(0, -6);
     H.setAttribute("data-room", rp.replace(/^\/+/, "") || "home");
-    var SHEETS = ["/assets/noor2.css", "/assets/noor2-skin.css",
-                  "/assets/noor2-night.css", "/assets/noor2-legible.css"];
+    var SHEETS = ["/assets/noor2.css", "/assets/noor2-skin.css"];
     waitFor(SHEETS.length + 1);            /* the sheets, and noor2.js */
     started = true;
     for (var i = 0; i < SHEETS.length; i++) css(SHEETS[i] + "?v=" + V);
-    /* noor2-legible.css is last in that list on purpose: it is the legibility
+    /* (December 2026: noor2-legible.css is no longer loaded. It was measured on
+       the night and lifted colours to be read on a dark ground; on Atlas it
+       would lift them off the light one. The rooms are turned in place by
+       scripts/atlas-turn.py and audited on the light ground instead.)
+       It used to be last in that list on purpose: it is the legibility
        floor, generated the same way the night is -- by walking the real pages
        and measuring what the browser actually paints -- and it says only two
        things. Every piece of text reaches 4.5:1 against the ground genuinely
@@ -1609,7 +1536,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   }
   if (!due()) return;
   var l = document.createElement("link");
-  l.rel = "stylesheet"; l.href = "/assets/noor-ramadan.css?v=1";
+  l.rel = "stylesheet"; l.href = "/assets/noor-ramadan.css?v=2";
   document.head.appendChild(l);
   var s = document.createElement("script");
   s.src = "/assets/noor-ramadan.js?v=1"; s.defer = true;
@@ -1712,25 +1639,24 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   var CSS = ''
     + '.nj{position:fixed;left:50%;transform:translate(-50%,140%);bottom:calc(var(--n2-bar-h,0px) + 14px + env(safe-area-inset-bottom,0px));'
     + 'width:min(420px,calc(100vw - 28px));z-index:34;box-sizing:border-box;padding:14px 16px 13px;border-radius:18px;'
-    + 'background:rgba(10,16,36,.94);border:1px solid rgba(233,200,106,.34);'
-    + 'box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 44px rgba(233,200,106,.07);'
-    + '-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);opacity:0;'
-    + 'font-family:Inter,system-ui,sans-serif;color:rgba(255,254,247,.86);'
+    + 'background:#fff;border:0;'
+    + 'box-shadow:0 12px 32px -12px rgba(12,50,59,.3);'
+    + 'opacity:0;'
+    + 'font-family:"DM Sans",system-ui,sans-serif;color:#0C323B;'
     + 'transition:transform .62s cubic-bezier(.2,.7,.2,1),opacity .4s cubic-bezier(.2,.7,.2,1)}'
     + '.nj.on{transform:translate(-50%,0);opacity:1}'
     + '.nj-h{display:flex;align-items:center;gap:9px;margin:0 0 7px}'
-    + '.nj-m{font-size:17px;line-height:1;color:#E9C86A;animation:njb 6s ease-in-out infinite}'
-    + '@keyframes njb{0%,100%{opacity:.72}50%{opacity:1}}'
-    + '.nj-e{flex:1;font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;'
-    + 'text-transform:uppercase;color:#E9C86A}'
+    + '.nj-m{font-size:17px;line-height:1;color:#006863}'
+    + '.nj-e{flex:1;font:700 12px/1 "DM Sans",system-ui,sans-serif;letter-spacing:.08em;'
+    + 'text-transform:uppercase;color:#006863}'
     + '.nj-x{flex:none;width:26px;height:26px;margin:-4px -6px -4px 0;border:0;background:none;cursor:pointer;'
-    + 'color:rgba(255,254,247,.5);font-size:17px;line-height:1;border-radius:8px}'
-    + '.nj-x:hover{color:#E9C86A}'
-    + '.nj-p{margin:0;font-size:13.5px;line-height:1.6;color:rgba(255,254,247,.72)}'
-    + '.nj-a{display:inline-block;margin-top:11px;font-size:13.5px;font-weight:600;color:#E9C86A;'
-    + 'text-decoration:none;border-bottom:1px solid rgba(233,200,106,.36);padding-bottom:2px}'
-    + '.nj-a:hover{border-bottom-color:#E9C86A}'
-    + '@media (prefers-reduced-motion:reduce){.nj{transition:none}.nj-m{animation:none}}'
+    + 'color:#486067;font-size:17px;line-height:1;border-radius:8px}'
+    + '.nj-x:hover{color:#006863}'
+    + '.nj-p{margin:0;font-size:13.5px;line-height:1.6;color:#486067}'
+    + '.nj-a{display:inline-block;margin-top:11px;font-size:13.5px;font-weight:600;color:#006863;'
+    + 'text-decoration:none;border-bottom:1px solid rgba(0,104,99,.36);padding-bottom:2px}'
+    + '.nj-a:hover{border-bottom-color:#006863}'
+    + '@media (prefers-reduced-motion:reduce){.nj{transition:none}}'
     + '@media print{.nj{display:none}}';
 
   function show(key) {
@@ -1802,59 +1728,64 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 (function () {
   "use strict";
   var doc = document, W = window;
-  var MAP = [["The Qur'an","The text itself, and what is needed to hold it",[["The Mushaf","All 114 surahs, with recitation for every ayah","/quran"],["The Letters","Learn to read the Arabic script, letter by letter","/arabic"],["The Words of the Path","The du'as worth carrying, in Arabic and English","/words"]]],["Belief","Who He is, who He sent, and what is unseen",[["The Ninety-Nine Names","His names, what He is not, and the three doors of tawhid","/allah"],["The 25 Prophets","Every prophet named in the Qur'an","/prophets"],["The Seerah","Twenty-three years, his character and his habits","/muhammad"],["Theology","The branches, and where they parted","/theology"],["The Unseen","Angels, jinn, the barzakh, the signs of the Hour","/unseen"],["The Journey of the Soul","What happens after the last breath","/soul"]]],["Worship","How it is actually done",[["The Five Pillars","Shahadah, salah, zakat, sawm, hajj","/pillars"],["Begin","For anyone new to Islam, from the first day","/begin"],["Ramadan","The month, and the tools for it","/ramadan"],["Hajj & Umrah","The rites, step by step, with their evidence","/hajj"],["Your Pilgrim Plan","A plan written from your own answers","/hajj-plan"],["The Two Eids","Fitr and Adha","/eid"]]],["The Story","Where all of it came from, and where it is going",[["The Path of Creation","71 chapters, from Kun Fayakun to the Hour","/path"],["Today","One Light, one word and one chapter of the Path, every day","/today"],["The Lights","350 Lights of history and science, each with its date","/light"],["The Verses","One verse, one thought, each with its recitation and its meaning","/verses"],["The Companions","The men and women who saw him ﷺ","/companions"],["Heroes of Islam","The people who carried it after them","/heroes"],["Characters","Everyone the Codex names","/characters"],["Places","The ground it happened on","/places"],["The Last Sermon","The final khutbah, line by line","/sermon"],["Two Lives","The scale, and what is on it","/mizan"]]],["Daily Life","The practice as it meets an ordinary week",[["How to Live a Good Life","Tayyiba: a good life, not an easy one","/good-life"],["Three Lives","Weigh your own against them","/three-lives"],["The Family Room","Children, parents, neighbours","/family"],["Marriage & the Home","From the proposal to the household","/marriage"],["Prophetic Health","The body, the plate, the fast, hijama","/health"],["For Teenagers","Written for them, not about them","/teens"],["Protection & the Light","Sihr, ruqya, the evil eye, and the myths","/protection"],["Are We in a Simulation?","The modern question, answered from the text","/simulation"]]],["Look It Up","When you need one thing, fast",[["The Encyclopedia of the Path","523 words this library uses, defined","/dictionary"],["The Classroom","The whole curriculum, in order","/madrasa"],["The School","The full course, for schools and organisations","/school"]]],["Children","Built for them, not simplified for them",[["The Kids' Codex","The Greatest Game","/kids"],["The Hall of Stories","His names, told as stories","/stories"],["The Lantern Sky","Light the whole day with prayer","/kids/lanterns"]]],["The House","The building itself",[["Give a Gift","Keep the lamp lit","/donate"],["The Masjid Toolbox","Boards, timetables and printables","/masjid"],["The Guardian's Journal","What the keeper is thinking about","/journal"],["Corrections & Ideas","Tell us what is wrong","/feedback"],["Terms & Transparency","Where the money goes, and what is collected","/legal"]]]];
+  var MAP = [["The Qur'an","The text itself, and what is needed to hold it",[["The Mushaf","All 114 surahs, with recitation for every ayah","/quran"],["The Letters","Learn to read the Arabic script, letter by letter","/arabic"],["The Words of the Path","The du'as worth carrying, in Arabic and English","/words"]]],["Belief","Who He is, who He sent, and what is unseen",[["The Ninety-Nine Names","His names, what He is not, and the three doors of tawhid","/allah"],["The 25 Prophets","Every prophet named in the Qur'an","/prophets"],["The Seerah","Twenty-three years, his character and his habits","/muhammad"],["Theology","The branches, and where they parted","/theology"],["The Unseen","Angels, jinn, the barzakh, the signs of the Hour","/unseen"],["The Journey of the Soul","What happens after the last breath","/soul"]]],["Worship","How it is actually done",[["The Five Pillars","Shahadah, salah, zakat, sawm, hajj","/pillars"],["Begin","For anyone new to Islam, from the first day","/begin"],["Ramadan","The month, and the tools for it","/ramadan"],["Hajj & Umrah","The rites, step by step, with their evidence","/hajj"],["Your Pilgrim Plan","A plan written from your own answers","/hajj-plan"],["The Two Eids","Fitr and Adha","/eid"]]],["The Story","Where all of it came from, and where it is going",[["The Path of Creation","71 chapters, from Kun Fayakun to the Hour","/path"],["Today","One Light, one word and one chapter of the Path, every day","/today"],["The Lights","350 Lights of history and science, each with its date","/light"],["The Verses","One verse, one thought, each with its recitation and its meaning","/verses"],["The Companions","The men and women who saw him ﷺ","/companions"],["Heroes of Islam","The people who carried it after them","/heroes"],["Characters","Everyone the Codex names","/characters"],["Places","The ground it happened on","/places"],["The Last Sermon","The final khutbah, line by line","/sermon"],["Two Lives","The scale, and what is on it","/mizan"]]],["Daily Life","The practice as it meets an ordinary week",[["How to Live a Good Life","Tayyiba: a good life, not an easy one","/good-life"],["Three Lives","Weigh your own against them","/three-lives"],["The Family Room","Children, parents, neighbours","/family"],["Marriage & the Home","From the proposal to the household","/marriage"],["Prophetic Health","The body, the plate, the fast, hijama","/health"],["For Teenagers","Written for them, not about them","/teens"],["Protection & the Light","Sihr, ruqya, the evil eye, and the myths","/protection"],["Are We in a Simulation?","The modern question, answered from the text","/simulation"]]],["Look It Up","When you need one thing, fast",[["The Encyclopedia of the Path","523 words this library uses, defined","/dictionary"],["The Classroom","The whole curriculum, in order","/madrasa"],["The School","The full course, for schools and organisations","/school"]]],["Children","Built for them, not simplified for them",[["The Kids' Codex","","/kids"],["The Greatest Game","Seven questions, seven champions, and the Name that is greater than all of them","/kids/greatest"],["The Hall of Stories","His names, told as stories","/stories"],["The Lantern Sky","Light the whole day with prayer","/kids/lanterns"]]],["The House","The building itself",[["Give a Gift","Keep the lamp lit","/donate"],["The Masjid Toolbox","Boards, timetables and printables","/masjid"],["The Guardian's Journal","What the keeper is thinking about","/journal"],["Corrections & Ideas","Tell us what is wrong","/feedback"],["Terms & Transparency","Where the money goes, and what is collected","/legal"]]]];
 
+  /* The sheet is Atlas light: white, the sections as grouped lists with a
+     hairline between rows, a round glass close button. Glass is for the
+     floating chrome only (the close button); the rows are on white. */
   var CSS = ''
     + '.nmr{position:fixed;inset:0;z-index:60;display:none}'
     + '.nmr.on{display:block}'
-    + '.nmr-back{position:absolute;inset:0;background:rgba(4,6,15,.72);opacity:0;'
-    + '-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:opacity .34s cubic-bezier(.2,.7,.2,1)}'
+    + '.nmr-back{position:absolute;inset:0;background:rgba(8,30,38,.42);opacity:0;'
+    + '-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);transition:opacity .2s cubic-bezier(.2,.8,.2,1)}'
     + '.nmr.on .nmr-back{opacity:1}'
     + '.nmr-p{position:absolute;left:50%;bottom:0;width:min(680px,100%);max-height:92vh;'
     + 'transform:translate(-50%,100%);display:flex;flex-direction:column;'
-    + 'background:rgba(10,16,36,.97);border:1px solid rgba(233,200,106,.26);border-bottom:0;'
-    + 'border-radius:22px 22px 0 0;box-shadow:0 -18px 60px rgba(0,0,0,.6);'
-    + '-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);'
-    + 'transition:transform .56s cubic-bezier(.2,.7,.2,1);font-family:Inter,system-ui,sans-serif}'
+    + 'background:#EDF5F5;color:#0C323B;border-radius:28px 28px 0 0;'
+    + 'box-shadow:0 -20px 60px -20px rgba(4,24,32,.45);'
+    + 'transition:transform .32s cubic-bezier(.2,.8,.2,1);font-family:"DM Sans",ui-sans-serif,system-ui,sans-serif}'
     + '.nmr.on .nmr-p{transform:translate(-50%,0)}'
     + '.nmr-p:focus{outline:none}'
-    + '.nmr-grip{width:38px;height:4px;border-radius:2px;background:rgba(255,254,247,.22);'
+    + '.nmr-grip{width:40px;height:4px;border-radius:2px;background:#8AA0A6;opacity:.5;'
     + 'margin:9px auto 0;flex:none}'
     + '.nmr-top{display:flex;align-items:center;gap:10px;padding:12px 16px 12px;flex:none}'
-    + '.nmr-f{flex:1;display:flex;align-items:center;gap:9px;min-width:0;min-height:48px;padding:0 15px;'
-    + 'background:rgba(255,254,247,.06);border:1px solid rgba(233,200,106,.26);border-radius:14px;'
-    + 'transition:border-color .25s cubic-bezier(.2,.7,.2,1)}'
-    + '.nmr-f:focus-within{border-color:rgba(233,200,106,.6)}'
-    + '.nmr-f svg{width:17px;height:17px;flex:none;color:#E9C86A}'
+    + '.nmr-f{flex:1;display:flex;align-items:center;gap:10px;min-width:0;min-height:52px;padding:0 18px;'
+    + 'background:#fff;border-radius:26px;box-shadow:0 1px 2px rgba(12,50,59,.06),0 10px 28px -16px rgba(12,50,59,.28)}'
+    + '.nmr-f:focus-within{box-shadow:0 0 0 2px #006863}'
+    + '.nmr-f svg{width:20px;height:20px;flex:none;color:#006863}'
     + '.nmr-f input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:16px;'
-    + 'color:#FFFEF7;caret-color:#E9C86A}'
-    + '.nmr-f input::placeholder{color:rgba(255,254,247,.42)}'
+    + 'color:#0C323B;caret-color:#006863}'
+    + '.nmr-f input:focus-visible{outline:0}'
+    + '.nmr-f input::placeholder{color:#486067}'
     + '.nmr-f input::-webkit-search-cancel-button{display:none}'
-    + '.nmr-x{flex:none;min-height:44px;padding:0 13px;cursor:pointer;background:none;'
-    + 'border:1px solid rgba(233,200,106,.22);border-radius:12px;'
-    + 'font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;'
-    + 'text-transform:uppercase;color:rgba(255,254,247,.62);transition:color .2s,border-color .2s}'
-    + '.nmr-x:hover{color:#E9C86A;border-color:rgba(233,200,106,.5)}'
+    + '.nmr-x{flex:none;width:44px;height:44px;padding:0;cursor:pointer;display:grid;place-items:center;border-radius:50%;'
+    + 'background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.92);color:#0C323B;'
+    + '-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);'
+    + 'box-shadow:0 12px 32px -12px rgba(12,50,59,.3);transition:transform .18s cubic-bezier(.2,.8,.2,1)}'
+    + '.nmr-x:active{transform:scale(.97)}'
+    + '.nmr-x svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round}'
     + '.nmr-b{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;'
     + 'padding:2px 16px calc(20px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain}'
-    + '.nmr-s{margin:16px 0 6px;font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;'
-    + 'letter-spacing:.2em;text-transform:uppercase;color:#E9C86A}'
-    + '.nmr-s small{display:block;margin-top:6px;font-family:Inter,system-ui,sans-serif;font-size:13px;'
-    + 'letter-spacing:0;text-transform:none;color:rgba(255,254,247,.44)}'
-    + '.nmr-r{display:flex;align-items:center;gap:12px;padding:11px 2px;text-decoration:none;'
-    + 'border-top:1px solid rgba(233,200,106,.12);transition:background .18s cubic-bezier(.2,.7,.2,1)}'
-    + '.nmr-r:first-of-type{border-top:0}'
-    + '.nmr-r:hover,.nmr-r:focus-visible{background:rgba(233,200,106,.08);outline:none}'
+    + '.nmr-s{margin:20px 4px 8px;font:700 12px/1.2 "DM Sans",ui-sans-serif,system-ui,sans-serif;'
+    + 'letter-spacing:.08em;text-transform:uppercase;color:#006863}'
+    + '.nmr-s small{display:block;margin-top:5px;font-size:13px;font-weight:400;'
+    + 'letter-spacing:0;text-transform:none;color:#486067}'
+    + '.nmr-l{background:#fff;border-radius:22px;padding:4px 0;overflow:hidden;'
+    + 'box-shadow:0 1px 2px rgba(12,50,59,.06),0 10px 28px -16px rgba(12,50,59,.28)}'
+    + '.nmr-r{display:flex;align-items:center;gap:12px;min-height:60px;padding:11px 16px;text-decoration:none;'
+    + 'color:#0C323B;transition:background .18s cubic-bezier(.2,.8,.2,1)}'
+    + '.nmr-r+.nmr-r{border-top:1px solid rgba(12,50,59,.08)}'
+    + '.nmr-r:hover,.nmr-r:focus-visible{background:rgba(0,104,99,.08);outline:none}'
     + '.nmr-r span{flex:1;min-width:0}'
-    + '.nmr-r b{display:block;font-size:15.5px;font-weight:600;color:#FFFEF7;line-height:1.3}'
-    + '.nmr-r i{display:block;font-style:normal;font-size:13px;line-height:1.5;color:rgba(255,254,247,.5);margin-top:2px}'
-    + '.nmr-r em{font-style:normal;font-family:Amiri,serif;font-size:15px;color:#E9C86A;margin-inline-start:7px}'
-    + '.nmr-r svg{width:14px;height:14px;flex:none;stroke:#E9C86A;fill:none;stroke-width:2;opacity:.6}'
-    + '.nmr-none{margin:18px 2px;font-size:14px;line-height:1.7;color:rgba(255,254,247,.5)}'
-    + '.nmr-none a{color:#E9C86A;font-weight:600}'
+    + '.nmr-r b{display:block;font-size:16px;font-weight:600;color:#0C323B;line-height:1.3}'
+    + '.nmr-r i{display:block;font-style:normal;font-size:13px;line-height:1.35;color:#486067;margin-top:2px}'
+    + '.nmr-r em{font-style:normal;font-family:Amiri,serif;font-size:15px;color:#006863;margin-inline-start:7px}'
+    + '.nmr-r svg{width:18px;height:18px;flex:none;stroke:#8AA0A6;fill:none;stroke-width:1.7}'
+    + '.nmr-none{margin:18px 4px;font-size:14px;line-height:1.7;color:#486067}'
+    + '.nmr-none a{color:#006863;font-weight:600}'
     + '@media (min-width:620px){.nmr-cols{columns:2;column-gap:26px}'
     + '.nmr-cols>div{break-inside:avoid;-webkit-column-break-inside:avoid}}'
-    + '@media (prefers-reduced-motion:reduce){.nmr-back,.nmr-p,.nmr-r,.nmr-f{transition:none!important}}'
+    + '@media (prefers-reduced-motion:reduce){.nmr-back,.nmr-p,.nmr-r,.nmr-f,.nmr-x{transition:none!important}.nmr-x:active{transform:none}}'
     + '@media print{.nmr{display:none!important}}';
 
   var CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
@@ -1873,7 +1804,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   function drawMap() {
     body.innerHTML = '<div class="nmr-cols">' + MAP.map(function (s) {
       return '<div><p class="nmr-s">' + esc(s[0]) + (s[1] ? "<small>" + esc(s[1]) + "</small>" : "") + "</p>" +
-        s[2].map(function (r) { return row(r[0], r[1], r[2]); }).join("") + "</div>";
+        '<div class="nmr-l">' + s[2].map(function (r) { return row(r[0], r[1], r[2]); }).join("") + "</div></div>";
     }).join("") + "</div>";
   }
   function drawHits(groups, term) {
@@ -1886,7 +1817,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     for (var k = 0; k < groups.length && shown < 34; k++) {
       var g = groups[k], cap = k === 0 ? 8 : 5;
       h += '<p class="nmr-s">' + esc(g.name) + "</p>";
-      h += g.hits.slice(0, cap).map(function (x) { shown++; return row(x.t, x.s, x.u, x.a); }).join("");
+      h += '<div class="nmr-l">' + g.hits.slice(0, cap).map(function (x) { shown++; return row(x.t, x.s, x.u, x.a); }).join("") + "</div>";
       if (g.hits.length > cap) h += '<p class="nmr-none" style="margin:6px 2px 0">and ' +
         (g.hits.length - cap) + " more in " + esc(g.name) + "</p>";
     }
@@ -1924,7 +1855,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
       '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
       '<input type="search" id="nmr-q" autocomplete="off" spellcheck="false" ' +
       'placeholder="Search, or read the whole library" aria-label="Search the library"/></label>' +
-      '<button type="button" class="nmr-x" aria-label="Close">esc</button></div>' +
+      '<button type="button" class="nmr-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>' +
       '<div class="nmr-b" id="nmr-b"></div></div>';
     doc.body.appendChild(box);
     input = box.querySelector("#nmr-q");
@@ -2036,7 +1967,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
      then the house is one house on every screen. */
   function relabel() {
     var bar = doc.querySelector(".n2-bar");
-    if (!bar || bar.querySelector("[data-n2-more]")) return;
+    if (!bar || bar.hasAttribute("data-dock") || bar.querySelector("[data-n2-more]")) return;
     var a = bar.querySelector("a[data-n2-search],a[data-nm-open]");
     if (!a) return;
     a.setAttribute("data-n2-more", "");

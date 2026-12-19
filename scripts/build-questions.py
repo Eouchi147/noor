@@ -147,8 +147,10 @@ def paras(src, cls=None):
 
 def section(src, sid):
     """The one <section id="…"> asked for, or the whole page if it has none."""
-    m = re.search(r'<section\b[^>]*\bid\s*=\s*"%s"[^>]*>([\s\S]*?)</section>' % re.escape(sid), src, re.I)
-    return m.group(1) if m else None
+    #  The Atlas word pages carry the card as <article id="meaning">; the
+    #  old pages as <section id="meaning">. Either closes the same way.
+    m = re.search(r'<(section|article)\b[^>]*\bid\s*=\s*"%s"[^>]*>([\s\S]*?)</\1>' % re.escape(sid), src, re.I)
+    return m.group(2) if m else None
 
 
 #  A paragraph whose text a script replaces after load cannot be quoted: the
@@ -169,14 +171,14 @@ def from_word(slug):
     if not os.path.exists(os.path.join(ROOT, p)):
         return None, "no such word"
     src = read(p)
-    meaning = [t for k, t in paras(src) if "n2-meaning" in k.split()]
+    meaning = [t for k, t in paras(src) if {"n2-meaning", "x-meaning"} & set(k.split())]
     body = section(src, "meaning")
     if not body:
         return None, "no #meaning section"
     if LIVE.search(body):
         return None, "the paragraph is replaced at runtime"
-    para = [t for k, t in paras(body) if "n2-p" in k.split()]
-    src_line = [t for k, t in paras(body) if "n2-src" in k.split()]
+    para = [t for k, t in paras(body) if {"n2-p", "x-p"} & set(k.split())]
+    src_line = [t for k, t in paras(body) if {"n2-src", "x-small"} & set(k.split()) and t.startswith("Evidence")]
     if not para or len(para[0]) < 80:
         return None, "no paragraph"
     ev = ""

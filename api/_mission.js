@@ -108,7 +108,7 @@ export function namesAPerson(to) {
 /* an endorsement or a partnership the house does not have; and a promise it
    has not made: a payment, or a post of someone else's (the house posts
    only its own shelf, on its own schedule). Kept narrow on purpose: "it
-   runs on the gifts of its readers" must pass, and the owner reads every
+   one person pays for it" must pass, and the owner reads every
    letter before it goes anywhere */
 const ENDORSE_RX = /\b(endorsed|approved|certified|accredited|authori[sz]ed|recommended)\s+by\b|\b(in\s+partnership\s+with|official\s+partners?|partnered\s+with|trusted\s+by|as\s+seen\s+(on|in)|award[- ]winning)\b/i;
 const PROMISE_RX = /\b(we|i)\s+(will|shall|can|could|would|guarantee|promise)\s+(to\s+)?(pay|post|repost|share|reshare|feature|publish|promote|advertise)\b|\b(paid|sponsored)\s+(partnerships?|posts?|collabs?|collaborations?)\b|\bcommissions?\b/i;

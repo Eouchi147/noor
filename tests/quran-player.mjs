@@ -246,7 +246,7 @@ for (const W of [390, 1280]) {
      whole verse is the recitation's own tap target now (see below), and a
      second, permanent column beside every verse only repeated that. What the
      gutter protected still has to hold: a visible, thumb-sized Listen pill on
-     every verse, never behind a hover, filled in gold so the eye finds it
+     every verse, never behind a hover, filled in colour (gold then, Atlas teal now) so the eye finds it
      without touching the page first. */
   {
     const rail = await page.evaluate(() => [...document.querySelectorAll('.ayah')].map(a => {
@@ -272,9 +272,9 @@ for (const W of [390, 1280]) {
     const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
     const idle = marks.filter(m => !m.on), lit = marks.filter(m => m.on);
     ok(idle.length === 6 && idle.every(m => chroma(m.fg) >= 0.18),
-      'a resting mark is gold, so the night leaves it alone (' + idle[0].fg + ')');
+      'a resting mark is a colour, the Atlas teal, not a neutral that a theme could turn (' + idle[0].fg + ')');
     /* The one that is sounding is filled. Its ink was a neutral once and the
-       night turned it to parchment: white on gold, 1.5:1. It is a colour now,
+       old night theme turned it to parchment: white on gold, 1.5:1. It is a colour now,
        and this is the measurement that says so. */
     ok(lit.length === 1 && ratio(lit[0].fg, lit[0].bg) >= 4.5,
       'the sounding one is filled, and its ink reads on the fill (' +

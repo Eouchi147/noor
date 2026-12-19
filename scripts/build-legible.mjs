@@ -1,4 +1,13 @@
-/* NOOR · generate assets/noor2-legible.css from what the browser actually paints
+/* December 2026, Atlas: this builds assets/atlas-legible.css, the legibility floor of the 51 old rooms on
+   the LIGHT ground. The September sheet (noor2-legible.css, which lifted colours to be read on the night) is
+   gone with the night; its two floors stay, aimed at Atlas: nothing under 12px, and every piece of text
+   at 4.5:1 (3.0 large) against its real ground, hue kept. scripts/oldrooms.py links the result after
+   atlas-rooms.css; the shell pages carry their own floors in atlas.css. Run it after atlas-turn.py:
+       node scripts/build-legible.mjs          write the sheet (needs the static server on NOOR_BASE)
+       node scripts/build-legible.mjs --dry    say what it would write
+   What follows is the September text, which still describes how the walk works.
+
+   NOOR · generate assets/atlas-legible.css from what the browser actually paints
    ------------------------------------------------------------------------------
    The house is 600 pages written over months, and its small print drifted: the
    same secondary label is 8.8px on one page and 11.9 on another, and the ink was
@@ -33,7 +42,8 @@ import fs from 'fs';
 
 const EXE = process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
 const BASE = process.env.NOOR_BASE || 'http://127.0.0.1:8231';
-const OUT = 'assets/noor2-legible.css';
+const ROOT = new URL('..', import.meta.url).pathname;
+const OUT = 'assets/atlas-legible.css';
 const DRY = process.argv.includes('--dry');
 
 const MIN_PX = 12;        /* nothing meant to be read is smaller than this */
@@ -44,16 +54,13 @@ const DECOR_SIZE = 40;
 
 /* one of every kind of page, and every room the night script touched that
    carries its own small print */
-const PAGES = [
-  '/index.html', '/ask', '/today', '/quran', '/dictionary', '/dictionary/abu-bakr',
-  '/prophets', '/allah', '/companions', '/heroes', '/places', '/arabic',
-  '/hajj', '/hajj-plan', '/ramadan', '/kids', '/teens', '/madrasa', '/family',
-  '/soul', '/unseen', '/theology', '/pillars', '/words', '/begin', '/donate',
-  '/journal', '/marriage', '/health', '/good-life', '/school', '/eid',
-  '/characters', '/three-lives', '/protection', '/simulation', '/sermon',
-  '/stories/adl', '/stories/index.html', '/masjid/qibla', '/masjid/timetable',
-  '/masjid/khutba', '/masjid/index.html'
-];
+const PAGES = [];
+for (const d of ['', 'masjid', 'stories']) {
+  for (const f of fs.readdirSync(ROOT + d).sort()) {
+    if (!f.endsWith('.html')) continue;
+    if (fs.readFileSync(ROOT + (d ? d + '/' : '') + f, 'utf8').includes('<!--oldrooms-v1-->')) PAGES.push('/' + (d ? d + '/' : '') + f);
+  }
+}
 
 /* ------------------------------------------------------------------ page side */
 const PROBE = ({ MIN_PX, AA, AA_BIG, DECOR_ALPHA, DECOR_SIZE }) => {
@@ -176,7 +183,7 @@ const PROBE = ({ MIN_PX, AA, AA_BIG, DECOR_ALPHA, DECOR_SIZE }) => {
      hovers over and still wins. */
   const RULES = { color: [], size: [] };
   for (const sh of document.styleSheets) {
-    if (/noor2-legible/.test(sh.href || '')) continue;               /* never read our own answer */
+    if (/noor2-legible|atlas-legible/.test(sh.href || '')) continue;               /* never read our own answer */
     let rs; try { rs = sh.cssRules; } catch (e) { continue; }        /* cross-origin */
     const walk = list => { for (const r of list || []) {
       if (r.cssRules && !r.selectorText) { walk(r.cssRules); continue; }   /* @media, @supports */
@@ -347,7 +354,7 @@ for (const path of PAGES) {
        reads its own output is not measuring anything.
        So: turn it off, let the style recalc land, then look. */
     await pg.evaluate(() => {
-      for (const sh of document.styleSheets) if (/noor2-legible/.test(sh.href || '')) sh.disabled = true;
+      for (const sh of document.styleSheets) if (/noor2-legible|atlas-legible/.test(sh.href || '')) sh.disabled = true;
     });
     await pg.waitForTimeout(250);
     const res = await pg.evaluate(PROBE, { MIN_PX, AA, AA_BIG, DECOR_ALPHA, DECOR_SIZE });
@@ -399,13 +406,21 @@ for (let r of [...found.values()].sort((a, b) => b.n - a.n)) {
        and the intent was parchment. So text that has vanished into its ground
        comes back as the house ink, light on a dark ground and dark on a light
        one, which is what it was asking for. */
-    const back = lum(r.bg) < 0.18 ? [255, 254, 247] : [44, 36, 22];
+    const back = lum(r.bg) < 0.18 ? [255, 255, 255] : [12, 50, 59];
     if (r.selInk) ink.push({ ...r, decl: hex(back), restored: true }); else vanished.push(r);
   }
   else if (r.failsInk) {
     const need = Math.max(r.need + 0.3, TARGET);
     let decl = null;
-    if (r.alpha < 0.98) {
+    /* On the Atlas ground a lifted ink is one of the house's own inks, not a new shade: the ink census
+       (tests/legible.mjs) holds the palette to a small set, and a sheet that invents 26 near misses
+       would undo what the colour turn did. Teal text goes to teal, everything else to the muted ink,
+       then to the ink; the first that reaches the ground wins. */
+    const teal = Math.abs(r.fg[1] - r.fg[0]) > 40 && r.fg[1] >= r.fg[2] - 20 && r.fg[0] < 100;
+    for (const c of (teal ? [[0, 104, 99], [72, 96, 103], [12, 50, 59]] : [[72, 96, 103], [12, 50, 59]])) {
+      if (ratio(c, r.bg) >= need) { decl = hex(c); break; }
+    }
+    if (!decl && r.alpha < 0.98) {
       const a = byAlpha(r.fg, r.bg, need);
       if (a !== null) decl = a >= 0.98 ? 'rgb(' + r.fg.join(',') + ')'
         : 'rgba(' + r.fg.join(',') + ',' + a + ')';
@@ -415,7 +430,7 @@ for (let r of [...found.values()].sort((a, b) => b.n - a.n)) {
        ground, the colour is simply the wrong one for where it ended up --
        white on cream, in the timetable's case. The house ink for that ground
        is the answer, same as for text that vanished entirely. */
-    if (!decl) { const back = lum(r.bg) < 0.18 ? [255, 254, 247] : [44, 36, 22];
+    if (!decl) { const back = lum(r.bg) < 0.18 ? [255, 255, 255] : [12, 50, 59];
                  if (ratio(back, r.bg) >= r.need) { decl = hex(back); r = { ...r, restored: true }; } }
     if (decl && r.selInk) ink.push({ ...r, decl }); else if (decl) unnamedInk++; else stuck.push(r);
   }
@@ -458,7 +473,7 @@ if (floors.size) {
       await pg.goto(BASE + path, { waitUntil: 'domcontentloaded', timeout: 20000 });
       await pg.waitForTimeout(2000);
       await pg.evaluate(() => {
-        for (const sh of document.styleSheets) if (/noor2-legible/.test(sh.href || '')) sh.disabled = true;
+        for (const sh of document.styleSheets) if (/noor2-legible|atlas-legible/.test(sh.href || '')) sh.disabled = true;
       });
       await pg.waitForTimeout(250);
       const got = await pg.evaluate(list => {
@@ -511,7 +526,7 @@ const raise = sel => sel.split(',').map(x => {
 }).join(',');
 
 const stamp = new Date().toISOString().slice(0, 10);
-let css = `/* NOOR · the legibility floor
+let css = `/* NOOR · the legibility floor of the old rooms, on the Atlas ground
    ---------------------------------------------------------------------------
    Generated by scripts/build-legible.mjs on ${stamp} from ${seenPages} real pages
    measured at 390px. Do not edit by hand: run the script again.
@@ -525,7 +540,7 @@ let css = `/* NOOR · the legibility floor
    card is a watermark; raising it to 4.5:1 would put a wall of letters through
    the middle of the design. The house layer marks those aria-hidden instead.
 
-   This sheet is loaded last, after the room's own CSS and after the night, so
+   This sheet is loaded last, after the room's own CSS and the Atlas sheets, so
    it settles ties. It is the only place in the house that may do that.
    ---------------------------------------------------------------------------
    ${ink.length} colours lifted · ${small.length} sizes floored${stuck.length ? ' · ' + stuck.length + ' could not be reached' : ''} */

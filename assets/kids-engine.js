@@ -497,7 +497,36 @@
     doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && !pop.hidden) { pop.hidden = true; mBtn.setAttribute("aria-expanded", "false"); } });
     label(); ui();
   }
-  function init() { buildPill(); try { doc.dispatchEvent(new CustomEvent("kids:engine")); } catch (e) {} }
+  /* ---------- the Atlas chrome (html.kx) ----------
+     Every children's room wears the same page head and the same dock as the rest
+     of the house. The room's own header is kept in the page (its script may still
+     reach it) and hidden by kids-engine.css; this draws, once, the head the Atlas
+     asks for: a round glass back button to /kids, a kicker and a title. The title
+     is the game's own name when the room shows no heading of its own, otherwise a
+     plain "All games" so the name is never said twice. The dock is the shell's
+     (assets/noor2.js, bar() only: no share row, no home screen offer), loaded here
+     because noor-fx.js leaves /kids/* alone. What broke before: a room with a
+     night sky of its own and no way back that matched the house. */
+  function kxHead() {
+    var H = doc.documentElement;
+    if (!H.classList.contains("kx") || doc.querySelector(".kx-head")) return;
+    var h1 = doc.querySelector("main h1, h1"), seen = false;
+    if (h1) { var cs = getComputedStyle(h1), r = h1.getBoundingClientRect(); seen = cs.display !== "none" && cs.visibility !== "hidden" && !h1.closest("[hidden]") && (r.width > 0 || r.height > 0) && (h1.offsetParent !== null); }
+    var t = (doc.title || "").replace(/\s*[\u00b7|]\s*(NOOR )?Little Codex\s*$/, "");
+    var title = seen || H.hasAttribute("data-kx-plain") ? "All games" : t;
+    var d = doc.createElement("div"); d.className = "kx-head";
+    d.innerHTML = '<a class="kx-round" href="/kids" aria-label="Back to the Kids games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.8 5.5 8.3 12l6.5 6.5"/></svg></a>' +
+      '<div class="kx-ht"><span class="kx-kicker">Little Codex</span><span class="kx-title"></span></div>';
+    d.querySelector(".kx-title").textContent = title;
+    doc.body.insertBefore(d, doc.body.firstChild);
+  }
+  function kxDock() {
+    if (!doc.documentElement.classList.contains("kx") || window.NOOR2 || doc.querySelector('script[src*="noor2.js"]')) return;
+    var s = doc.createElement("script"); s.src = "/assets/noor2.js?v=18";
+    s.onload = function () { try { window.NOOR2.bar(); } catch (e) {} };
+    doc.head.appendChild(s);
+  }
+  function init() { buildPill(); kxHead(); kxDock(); try { doc.dispatchEvent(new CustomEvent("kids:engine")); } catch (e) {} }
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", init); else init();
   NK.ready = function (fn) { if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", function () { fn(NK); }); else fn(NK); };
 

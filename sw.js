@@ -2,16 +2,21 @@
    Pages: network first, cached copy when the road is dark.
    Assets: cached first, refreshed quietly behind the scenes.
    APIs and other origins are never intercepted. */
-var V = "noor-v124";  // bump this on EVERY release that changes an asset. Assets are served cache-first below, so a reader who does not get a new cache name keeps the old file for a whole visit.
+var V = "noor-v126";  // bump this on EVERY release that changes an asset. Assets are served cache-first below, so a reader who does not get a new cache name keeps the old file for a whole visit.
 var CORE = [
   "/", "/quran", "/prophets", "/arabic", "/pillars", "/school", "/madrasa", "/kids", "/begin", "/donate", "/unseen", "/sermon", "/soul",
   "/family","/protection","/dictionary","/ask","/mizan","/zh","/ja","/ko", "/heroes", "/stories/", "/feedback", "/masjid/", "/ramadan", "/hajj", "/hajj-plan", "/eid",
-  "/assets/tw.css?v=49", "/noor-fx.js", "/noor-ink.js", "/sponsor.js", "/prophets-data.js", "/madrasa-data.js",
+  /* the entries name the files as the pages ask for them, query string and all:
+     the cache is matched on the whole address, so a ?v= that moves on a page and
+     not here is a miss, and a miss is a fetch on a dark road */
+  "/assets/tw.css?v=51", "/assets/atlas.css?v=18", "/assets/atlas-rooms.css?v=18", "/assets/atlas-legible.css?v=18",
+  "/assets/noor2.css?v=18", "/assets/noor2.js?v=18",
+  "/noor-fx.js?v=18", "/noor-ink.js?v=2", "/sponsor.js?v=86", "/prophets-data.js", "/madrasa-data.js",
   /* The motion libraries and their loader are no longer deployed (see
      .vercelignore): no page called them, and a precache entry for a file
      that is not there is a failed fetch on every install. */
-  "/assets/noor-ask.js", "/assets/noor-ask.css", "/assets/questions.json",
-  "/assets/noor-hijri.js", "/assets/noor-ramadan.js", "/assets/noor-ramadan.css", "/assets/noor-overrides.js",
+  "/assets/noor-ask.js?v=4", "/assets/noor-ask.css?v=4", "/assets/questions.json",
+  "/assets/noor-hijri.js?v=1", "/assets/noor-ramadan.js?v=1", "/assets/noor-ramadan.css?v=2", "/assets/noor-overrides.js?v=1",
   "/assets/brand/mark.svg", "/assets/brand/mark-192.png", "/assets/brand/mark-512.png",
   "/manifest.webmanifest"
 ];

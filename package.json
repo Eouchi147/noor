@@ -5,7 +5,7 @@
   "description": "NOOR Codex of Light: chronological Islamic journey. 71 chapters, 4 linked hubs, Two Lives infographics, the Little Codex for kids, and a quiet reading guide.",
   "scripts": {
     "start": "npx serve .",
-    "css": "tailwindcss -c tailwind.config.cjs -i tw-input.css -o assets/tw.css --minify",
+    "css": "tailwindcss -c tailwind.config.cjs -i tw-input.css -o assets/tw.css --minify && python3 scripts/atlas-turn.py assets/tw.css",
     "test": "node tests/e2e.mjs",
     "content": "node scripts/build.mjs && node scripts/build-i18n.mjs"
   },
