@@ -44,15 +44,15 @@ tail_head = '''<link rel="icon" type="image/svg+xml" href="/assets/brand/mark.sv
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&family=DM+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap"/>
-<link rel="stylesheet" href="/assets/noor2.css?v=16"/>
-<link rel="stylesheet" href="/assets/noor-ask.css?v=3"/>
-<link rel="stylesheet" href="/assets/atlas.css?v=16"/>
+<link rel="stylesheet" href="/assets/noor2.css?v=17"/>
+<link rel="stylesheet" href="/assets/noor-ask.css?v=4"/>
+<link rel="stylesheet" href="/assets/atlas.css?v=17"/>
 <script>document.documentElement.classList.add("ask-js")</script>
-<script src="/assets/noor2.js?v=16" defer></script>
-<script src="/noor-fx.js?v=16" defer></script>
-<script src="/assets/noor-text.js?v=86" defer></script>
+<script src="/assets/noor2.js?v=17" defer></script>
+<script src="/noor-fx.js?v=17" defer></script>
+<script src="/assets/noor-text.js?v=87" defer></script>
 <script src="/assets/noor-search.js" defer></script>
-<script src="/assets/noor-ask.js?v=3" defer></script>
+<script src="/assets/noor-ask.js?v=4" defer></script>
 </head>
 <body class="atlas">
 '''
@@ -71,7 +71,8 @@ body = '''<header class="n2-top">
      assets/questions.json, so the count and the list cannot drift. -->
 <div class="ask-page" data-noor-ask-page>
 <h1 class="x-display">Ask</h1>
-<p class="x-body ask-sub">%d answers to the questions people ask most.</p>
+<p class="x-body ask-sub">The whole religion in one library, free and complete, and every answer carries the source it came from. Ask in your own words.</p>
+<p class="x-small ask-count">%d answers to the questions people ask most.</p>
 <div class="ask-top" data-noor-ask>
 <form class="x-search ask-field" role="search" action="/ask" method="get">
 %s

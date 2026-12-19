@@ -19,7 +19,7 @@
    transition and animation in this file against that rule). */
 
 :root{
-  --n2-ink:#0C323B; --n2-teal:#006863; --n2-muted:#5A747B; --n2-faint:#8AA0A6;
+  --n2-ink:#0C323B; --n2-teal:#006863; --n2-muted:#486067; --n2-faint:#8AA0A6;
   --n2-ground:#EDF5F5; --n2-mint:#BAE6DE; --n2-wash:rgba(0,104,99,.08);
   --n2-surface:#FFFFFF; --n2-line:rgba(12,50,59,.08); --n2-text:#1D3A42;
   --n2-sh-card:0 1px 2px rgba(12,50,59,.06),0 10px 28px -16px rgba(12,50,59,.28);
@@ -29,7 +29,7 @@
   /* the old names, kept as aliases of the values above */
   --n2-night:#EDF5F5; --n2-night2:#FFFFFF;
   --n2-gold:#006863; --n2-goldhi:#006863;
-  --n2-parch:#0C323B; --n2-parch2:#1D3A42; --n2-parch3:#5A747B; --n2-parch4:#8AA0A6;
+  --n2-parch:#0C323B; --n2-parch2:#1D3A42; --n2-parch3:#486067; --n2-parch4:#8AA0A6;
   --n2-sans:'DM Sans',ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --n2-mono:'DM Sans',ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --n2-read:'Literata',Georgia,serif;
@@ -147,6 +147,8 @@ html[data-n2]:not(.n2-live) .n2-idea>*{opacity:1;transform:none}
 .n2-btn:active,.n2-btn.n2-press{transform:scale(.97)}
 .n2-btn.n2-gold{background:var(--n2-teal);color:#fff;box-shadow:0 8px 18px -10px rgba(0,104,99,.7)}
 .n2-btn svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* the language panel noor-fx.js opens (it writes bottom:1rem inline) always clears the dock, on every page that has one */
+#noor-translate-hint{bottom:calc(var(--n2-bar-h) + 12px)!important}
 .n2-toast{position:fixed;left:50%;bottom:calc(var(--n2-bar-h) + 14px);transform:translate(-50%,10px);opacity:0;z-index:25;
   background:var(--n2-ink);color:#fff;font:600 .875rem/1 var(--n2-sans);padding:13px 18px;border-radius:999px;box-shadow:var(--n2-sh-float);
   transition:opacity .2s var(--n2-ease),transform .32s var(--n2-ease);pointer-events:none;white-space:nowrap}
@@ -244,7 +246,7 @@ html[data-n2]:not(.n2-live) .n2-idea>*{opacity:1;transform:none}
   -webkit-backdrop-filter:var(--n2-glass-fx);backdrop-filter:var(--n2-glass-fx);
   transition:transform .32s var(--n2-ease)}
 .n2-bar a{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:44px;padding:0;
-  color:#41606A;font:600 .6875rem/1 var(--n2-sans);text-decoration:none;white-space:nowrap;border-radius:26px;transition:color .18s var(--n2-ease)}
+  color:#41606A;font:600 .75rem/1 var(--n2-sans);text-decoration:none;white-space:nowrap;border-radius:26px;transition:color .18s var(--n2-ease)}
 .n2-bar a.n2-on{color:#00635E;font-weight:700}
 .n2-di{display:grid;place-items:center;width:28px;height:28px}
 .n2-bar .dic{width:26px;height:26px;display:block;overflow:visible;transition:transform .18s var(--n2-ease)}
@@ -314,6 +316,6 @@ html[data-n2] .ng-chip:hover,html.n2-skin .ng-chip:hover{background:rgba(0,104,9
 html[data-n2] .ng-a,html.n2-skin .ng-a{background:var(--n2-wash);border-inline-start-color:var(--n2-teal);color:var(--n2-text)}
 html[data-n2] .ng-a .ng-q,html.n2-skin .ng-a .ng-q{color:var(--n2-teal)}
 html[data-n2] .ng-in,html.n2-skin .ng-in{background:var(--n2-surface);border-color:var(--n2-line);color:var(--n2-ink);caret-color:var(--n2-teal)}
-html[data-n2] .ng-in::placeholder,html.n2-skin .ng-in::placeholder{color:var(--n2-faint)}
+html[data-n2] .ng-in::placeholder,html.n2-skin .ng-in::placeholder{color:var(--n2-muted)}
 html[data-n2] .ng-in:focus,html.n2-skin .ng-in:focus{border-color:var(--n2-teal);box-shadow:0 0 0 3px rgba(0,104,99,.16)}
 html[data-n2] .ng-go,html.n2-skin .ng-go{color:#fff}

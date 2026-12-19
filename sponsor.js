@@ -52,7 +52,7 @@
        strip on the page ground, muted words, a hairline, a teal mark and link.
        It used to carry a gold mark, a gold-brown link and a tinted wash, and
        assets/atlas-rooms.css had to override each with !important. */
-    tone: "var(--muted,#5A747B)",
+    tone: "var(--muted,#486067)",
     bg: "transparent",
     border: "var(--line,rgba(12,50,59,.08))",
   };

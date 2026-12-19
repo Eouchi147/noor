@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<meta charset="UTF-8"/><!--oldrooms-v1--><style>html,body{background:#EDF5F5;color:#0C323B}#site-header{display:none}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap"/><link rel="stylesheet" href="/assets/noor2.css?v=16"/><link rel="stylesheet" href="/assets/noor2-skin.css?v=16"/><link rel="stylesheet" href="/assets/atlas.css?v=16"/><link rel="stylesheet" href="/assets/atlas-rooms.css?v=16"/>
+<meta charset="UTF-8"/><!--oldrooms-v1--><style>html,body{background:#EDF5F5;color:#0C323B}#site-header{display:none}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap"/><link rel="stylesheet" href="/assets/noor2.css?v=17"/><link rel="stylesheet" href="/assets/noor2-skin.css?v=17"/><link rel="stylesheet" href="/assets/atlas.css?v=17"/><link rel="stylesheet" href="/assets/atlas-rooms.css?v=17"/><link rel="stylesheet" href="/assets/atlas-legible.css?v=17"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
 <meta name="description" content="The 25 prophets of the Qur'an in one illuminated chain: complete stories, every verse with recitation, authentic hadith, and the life of Muhammad ﷺ told in full. No faces, only light."/>
 <meta property="og:type" content="website"/>
@@ -20,20 +20,20 @@
 <link rel="manifest" href="/manifest.webmanifest"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
 <meta name="apple-mobile-web-app-title" content="NOOR"/>
 <title>The 25 Prophets · Chain of Light · NOOR Codex of Light</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="assets/tw.css?v=51"/>
-<script src="noor-fx.js?v=16" defer></script>
+<script src="noor-fx.js?v=17" defer></script>
 <script src="noor-ink.js?v=2" defer></script>
-<script src="sponsor.js?v=84" defer></script>
+<script src="sponsor.js?v=85" defer></script>
 <script src="prophets-data.js" defer></script>
 <style>html{-webkit-text-size-adjust:100%}html,body{overflow-x:clip}*{-webkit-tap-highlight-color:transparent}a,button,[role="button"]{touch-action:manipulation}</style>
 <style>
-:root{--parchment:#FFFFFF;--ink:#0C323B;--gold:#006863;--gold-hi:#006863;--deep:#0C323B;--sage:#5A747B}
+:root{--parchment:#FFFFFF;--ink:#0C323B;--gold:#006863;--gold-hi:#006863;--deep:#0C323B;--sage:#486067}
 body{background:transparent;color:var(--ink);font-family:DM Sans,system-ui,sans-serif}
 .font-amiri{font-family:Amiri,serif}
 #phero{position:relative;overflow:hidden;background:linear-gradient(178deg,#FFFFFF,#FFFFFF 55%,#F3F9F8 100%);color:#0C323B}
@@ -59,7 +59,7 @@ body{background:transparent;color:var(--ink);font-family:DM Sans,system-ui,sans-
 .art .aroom{margin:-.4rem 0 .9rem;font-size:.74rem}
 .art .aroom a{color:#006863;text-decoration:none;border-bottom:1px solid rgba(0,104,99,0.45)}
 .art .aroom a:hover,.art .aroom a:focus-visible{border-bottom-color:#006863;outline:none}
-.ptile{position:relative;width:calc(50% - 1.15rem);background:#fff;border:1px solid rgba(12,50,59,0.1);border-radius:1.1rem;padding:.95rem .6rem;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s;text-align:center;font-family:inherit}
+.ptile{position:relative;width:calc(50% - 1.15rem);background:#fff;border:1px solid rgba(12,50,59,0.1);border-radius:1.1rem;padding:1.75rem .6rem .95rem;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s;text-align:center;font-family:inherit}
 .trow.L .ptile::after,.trow.R .ptile::after{content:"";position:absolute;top:1.78rem;width:1.15rem;height:1.5px;background:rgba(0,104,99,0.16)}
 .trow.L .ptile::after{inset-inline-end:-1.15rem}
 .trow.R .ptile::after{inset-inline-start:-1.15rem}
@@ -70,8 +70,9 @@ body{background:transparent;color:var(--ink);font-family:DM Sans,system-ui,sans-
 .ptile .meta{font-size:.62rem;color:rgba(72,96,103,1);margin-top:.2rem;line-height:1.45}
 .ptile .mns{display:inline-block;margin-top:.4rem;font-size:.56rem;font-weight:700;letter-spacing:.06em;color:#006863;background:#FFFFFF;border:1px solid rgba(0,104,99,0.35);border-radius:999px;padding:.12rem .5rem}
 .ptile .hint{display:block;margin-top:.4rem;font-size:.58rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:rgba(0,104,99,1)}
-.ptile .azm{position:absolute;top:.45rem;right:.55rem;font-size:.5rem;font-weight:800;letter-spacing:.08em;color:#486067;border:1px solid rgba(12,50,59,0.4);border-radius:999px;padding:.1rem .35rem}
-@media (min-width:640px){.ptile{padding:1.15rem .9rem}.ptile .ar{font-size:1.9rem}.ptile .en{font-size:.95rem}.ptile .meta{font-size:.66rem}}
+.ptile:has(.azm){padding-top:3.6rem}
+.ptile .azm{position:absolute;top:2.3rem;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.5rem;font-weight:800;letter-spacing:.08em;color:#486067;border:1px solid rgba(12,50,59,0.4);border-radius:999px;padding:.1rem .35rem}
+@media (min-width:640px){.ptile{padding:1.95rem .9rem 1.15rem}.ptile .ar{font-size:1.9rem}.ptile .en{font-size:.95rem}.ptile .meta{font-size:.66rem}}
 /* ===== the article ===== */
 .art{display:none;position:relative;z-index:3;margin:.1rem 0 1.5rem}
 .art.open{display:block;animation:artin .45s ease}
@@ -170,7 +171,7 @@ color:rgba(12,50,59,0.85);font-weight:600;border-top:1px solid rgba(180,210,245,
 <link rel="canonical" href="https://noorcodex.com/prophets"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "The 25 Prophets of the Qur'an", "url": "https://noorcodex.com/prophets", "numberOfItems": 25, "description": "Complete sourced articles on every prophet named in the Qur'an, with recitation audio for every verse reference and authentic hadith, from Adam to Muhammad ﷺ.", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Adam", "url": "https://noorcodex.com/prophets#adam"}, {"@type": "ListItem", "position": 2, "name": "Idris", "url": "https://noorcodex.com/prophets#idris"}, {"@type": "ListItem", "position": 3, "name": "Nuh", "url": "https://noorcodex.com/prophets#nuh"}, {"@type": "ListItem", "position": 4, "name": "Hud", "url": "https://noorcodex.com/prophets#hud"}, {"@type": "ListItem", "position": 5, "name": "Salih", "url": "https://noorcodex.com/prophets#salih"}, {"@type": "ListItem", "position": 6, "name": "Ibrahim", "url": "https://noorcodex.com/prophets#ibrahim"}, {"@type": "ListItem", "position": 7, "name": "Lut", "url": "https://noorcodex.com/prophets#lut"}, {"@type": "ListItem", "position": 8, "name": "Ismail", "url": "https://noorcodex.com/prophets#ismail"}, {"@type": "ListItem", "position": 9, "name": "Ishaq", "url": "https://noorcodex.com/prophets#ishaq"}, {"@type": "ListItem", "position": 10, "name": "Yaqub", "url": "https://noorcodex.com/prophets#yaqub"}, {"@type": "ListItem", "position": 11, "name": "Yusuf", "url": "https://noorcodex.com/prophets#yusuf"}, {"@type": "ListItem", "position": 12, "name": "Ayyub", "url": "https://noorcodex.com/prophets#ayyub"}, {"@type": "ListItem", "position": 13, "name": "Shuayb", "url": "https://noorcodex.com/prophets#shuayb"}, {"@type": "ListItem", "position": 14, "name": "Musa", "url": "https://noorcodex.com/prophets#musa"}, {"@type": "ListItem", "position": 15, "name": "Harun", "url": "https://noorcodex.com/prophets#harun"}, {"@type": "ListItem", "position": 16, "name": "Dhul-Kifl", "url": "https://noorcodex.com/prophets#dhulkifl"}, {"@type": "ListItem", "position": 17, "name": "Dawud", "url": "https://noorcodex.com/prophets#dawud"}, {"@type": "ListItem", "position": 18, "name": "Sulayman", "url": "https://noorcodex.com/prophets#sulayman"}, {"@type": "ListItem", "position": 19, "name": "Ilyas", "url": "https://noorcodex.com/prophets#ilyas"}, {"@type": "ListItem", "position": 20, "name": "Alyasa", "url": "https://noorcodex.com/prophets#alyasa"}, {"@type": "ListItem", "position": 21, "name": "Yunus", "url": "https://noorcodex.com/prophets#yunus"}, {"@type": "ListItem", "position": 22, "name": "Zakariyya", "url": "https://noorcodex.com/prophets#zakariyya"}, {"@type": "ListItem", "position": 23, "name": "Yahya", "url": "https://noorcodex.com/prophets#yahya"}, {"@type": "ListItem", "position": 24, "name": "Isa", "url": "https://noorcodex.com/prophets#isa"}, {"@type": "ListItem", "position": 25, "name": "Muhammad ﷺ", "url": "https://noorcodex.com/prophets#muhammad"}]}</script>
 <script src="/assets/noor-overrides.js?v=1" defer></script>
-<script src="/assets/noor-text.js?v=86" defer></script>
+<script src="/assets/noor-text.js?v=87" defer></script>
 <link rel="stylesheet" href="/assets/noor-rtl.css?v=77"/>
   <link rel="stylesheet" href="/assets/figfit.css?v=107"/>
   <script src="/assets/figfit.js?v=106" defer></script>

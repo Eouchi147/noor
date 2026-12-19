@@ -686,8 +686,8 @@ console.log("\n=== the older rooms' skin ===");
   ok(js.includes('H.classList.add("n2-skin")') && !js.includes("n2-dark") && !js.includes("n2-parch\"") && js.includes("--n2-skin-pad") && js.includes("n2-bar-away") && js.includes("n2lift"),
      "inject() dresses the page as one light skin (no dark or parchment variant), keeps room for the dock, sends it away under a player and lifts a small fixed button above it");
   ok(js.includes('q("[data-noor-social]", foot)') && js.includes('setAttribute("data-n2-share", doc.title)'), "the share sits in the footer, before the social row");
-  ok(skin.includes("html.n2-skin #noor-notice{display:none!important}") && skin.includes("html.n2-skin #noor-translate-hint{bottom:calc(var(--n2-bar-h) + 12px)!important}"), "the skin hides the notice and lifts the language door above the bar");
-  ok(skin.includes("html.n2-skin:not(.n2-bar-away) body{padding-bottom:calc(var(--n2-skin-pad,0px) + var(--n2-bar-h))!important}"), "the bar never covers the page's last line, and yields to the page's own padding under its player");
+  ok(skin.includes("html.n2-skin #noor-notice{display:none!important}") && !skin.includes("#noor-translate-hint") && fs.readFileSync("assets/noor2.css", "utf8").includes("#noor-translate-hint{bottom:calc(var(--n2-bar-h) + 12px)!important}"), "the skin hides the notice, and the shell sheet (one rule, every page with a dock) lifts the language door above the bar");
+  ok(skin.includes("html.n2-skin:not(.n2-bar-away) body{padding-bottom:calc(var(--n2-skin-pad,0px) + var(--n2-bar-h) + 2px)!important}"), "the bar never covers the page's last line, and yields to the page's own padding under its player");
   ok(!/#C9A227|#E9C86A|--n2-gold/i.test(skin), "the skin sets no gold on anything");
   ok(skin.includes("html.n2-skin .n2-bar{font-family:var(--n2-sans);z-index:35}"), "under the skin the dock sits above the pages' sticky section navs (z 30) and under their sheets and player (z 60+)");
   ok(!/n2-dark|n2-parch|rgba\(4,\s*6,\s*15|color-scheme:\s*dark/.test(skin.replace(/\/\*[\s\S]*?\*\//g, "")), "the skin has no dark and no parchment variant: no page is ever flipped dark");

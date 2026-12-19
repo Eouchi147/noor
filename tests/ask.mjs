@@ -83,6 +83,16 @@ ok(urls.size === data.q.length, 'no two questions send the reader to the same ro
 ok(data.q.every(r => /\?$/.test(r.q.trim())), 'every question is written as a question');
 ok(data.q.every(r => r.p.length >= 80), 'no answer is a fragment');
 
+/* the page's own two lines under the h1 (restored 19 December 2026 from the old Home's Ask hero): the hero sentence
+   as the body line, the count as the small line, and the count is the number of questions the data holds */
+{
+  const page = fs.readFileSync(path.join(ROOT, 'ask.html'), 'utf8');
+  ok(page.includes('<p class="x-body ask-sub">The whole religion in one library, free and complete, and every answer carries the source it came from. Ask in your own words.</p>'),
+     'the hero line "The whole religion in one library ..." is the body line under the h1');
+  ok(page.includes('<p class="x-small ask-count">' + data.q.length + ' answers to the questions people ask most.</p>'),
+     'and the count line is kept as the small line (' + data.q.length + ')');
+}
+
 /* ------------------------------------------------------------ the fallback */
 console.log('\n=== it works with no JavaScript at all ===');
 let srv = null;

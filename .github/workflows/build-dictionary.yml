@@ -50,7 +50,7 @@ jobs:
       # is fixed, and this step makes sure that class of result never opens a
       # pull request again: it compares what was built with what is on main
       # and fails the run if the index lost a key, a group, or more than five
-      # percent of any group's rows, or if the hub lost data-n2, the More door
+      # percent of any group's rows, or if the hub lost data-n2, the whole-library door, the dock's five doors
       # or the shell version api/page.js carries.
       - name: refuse a result that lost something
         run: |
@@ -75,12 +75,19 @@ jobs:
           }
           for (const g of before.g || []) if (!(after.g || []).some(x => x.k === g.k)) bad.push("the index lost the group " + g.k);
           if (!/<html [^>]*data-n2=/.test(hub)) bad.push("dictionary.html lost data-n2: it is not in the shell");
-          if (!/<nav class="n2-bar"[^>]*>[\s\S]*<a href="\/#search" data-n2-more>/.test(hub)) bad.push("dictionary.html lost the More door (data-n2-more)");
+          // The Atlas shell draws the dock in assets/noor2.js (five doors, one markup everywhere), so the hub
+          // carries no bar of its own. The guard holds the two halves: the hub still links the shell script and
+          // still has the whole-library door, and the script still draws Home, Ask, Qur'an, Path, Kids in order.
+          const dockJs = fs.readFileSync("assets/noor2.js", "utf8");
+          if (!/<a [^>]*href="\/#search"[^>]*data-n2-more[^>]*>/.test(hub)) bad.push("dictionary.html lost the whole-library door (data-n2-more)");
+          if (!/<script[^>]*src="\/assets\/noor2\.js\?v=\d+"/.test(hub)) bad.push("dictionary.html no longer loads the shell script that draws the dock");
+          if (/class="n2-bar"/.test(hub)) bad.push("dictionary.html carries the old bar again (n2-bar)");
+          if (!/var LINKS = \[\["Home", "\/", "home"\], \["Ask", "\/ask", "ask"\], \["Qur'an", "\/quran", "quran"\], \["Path", "\/path", "path"\], \["Kids", "\/kids", "kids"\]\];/.test(dockJs)) bad.push("assets/noor2.js no longer draws the five doors (Home, Ask, Qur'an, Path, Kids) in order");
           if (!V) bad.push("api/page.js carries no shell version to compare with");
           else if (!hub.includes("/assets/noor2.css?v=" + V) || !hub.includes("/assets/noor2.js?v=" + V)) bad.push("dictionary.html links the shell at a version other than api/page.js's v" + V);
           console.log("search index before:", JSON.stringify(b));
           console.log("search index after: ", JSON.stringify(a));
-          console.log("hub: shell v" + V + ", More door " + (/data-n2-more/.test(hub) ? "present" : "missing"));
+          console.log("hub: shell v" + V + ", whole-library door " + (/data-n2-more/.test(hub) ? "present" : "missing"));
           if (bad.length) { for (const m of bad) console.log("FAIL " + m); process.exit(1); }
           console.log("nothing was lost");
           EOF

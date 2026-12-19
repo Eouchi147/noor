@@ -44,7 +44,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&family=DM+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap"/>
-<link rel="stylesheet" href="/assets/noor2.css?v=16"/>
+<link rel="stylesheet" href="/assets/noor2.css?v=17"/>
 <link rel="stylesheet" href="/assets/noor-rtl.css?v=77"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://noorcodex.com/#org", "name": "NOOR · Codex of Light", "url": "https://noorcodex.com/", "logo": "https://noorcodex.com/assets/brand/mark-512.png", "description": "A free illuminated library of Islam: no ads, no trackers, carried by reader gifts.", "sameAs": ["https://www.instagram.com/noorcodexoflight", "https://www.facebook.com/profile.php?id=61592864417863", "https://www.youtube.com/@noorcodex", "https://www.pinterest.com/noorcodex", "https://t.me/noorcodex", "https://www.threads.com/@noorcodexoflight"]}, {"@type": "WebSite", "@id": "https://noorcodex.com/#site", "url": "https://noorcodex.com/", "name": "NOOR · Codex of Light", "publisher": {"@id": "https://noorcodex.com/#org"}, "inLanguage": "en", "about": {"@type": "Thing", "name": "Islam", "sameAs": ["https://www.wikidata.org/wiki/Q432", "https://en.wikipedia.org/wiki/Islam"]}}]}</script>
 <!-- The front page is the library, in the Atlas design (assets/atlas.css):
@@ -55,17 +55,17 @@
      the service worker, noor-text.js for the prose in other languages, the
      search, the menu dial, the dials (the notice and the journal switch)
      and the corrections layer. -->
-<script src="/assets/noor2.js?v=16" defer></script>
+<script src="/assets/noor2.js?v=17" defer></script>
 <script src="/nodes-index.js?v=101" defer></script>
-<script src="/noor-fx.js?v=16" defer></script>
-<script src="/assets/noor-text.js?v=86" defer></script>
+<script src="/noor-fx.js?v=17" defer></script>
+<script src="/assets/noor-text.js?v=87" defer></script>
 <script src="/assets/noor-search.js?v=79" defer></script>
 <script src="/assets/noor-dials.js?v=112" defer></script>
-<link rel="stylesheet" href="/assets/noor-ask.css?v=3"/>
-<link rel="stylesheet" href="/assets/atlas.css?v=16"/>
+<link rel="stylesheet" href="/assets/noor-ask.css?v=4"/>
+<link rel="stylesheet" href="/assets/atlas.css?v=17"/>
 <script>document.documentElement.classList.add("hm-js")</script>
 <script src="/assets/noor-overrides.js?v=1" defer></script>
-<script src="/assets/noor-ask.js?v=3" defer></script>
+<script src="/assets/noor-ask.js?v=4" defer></script>
 <style>
 /* what is particular to the home page. The library itself (tiles, banner,
    pop up, search field) is assets/atlas.css; what is left here is the two
@@ -76,8 +76,16 @@
 .hm-sheet .n2-h3{margin:4px 0 8px;font-size:1.25rem}
 .hm-sheet .n2-title-ar{text-align:left;margin:0 0 4px;font-size:24px}
 [dir="rtl"] .hm-sheet .n2-title-ar{text-align:right}
-/* the language door noor-fx.js opens sits above the dock, not under it */
-#noor-translate-hint{bottom:calc(var(--n2-bar-h) + 12px)!important}
+/* the "No catch" card: a white card, the six facts as hairline rows with the answer at the end of each */
+.hm-free{margin-top:32px}
+.hm-free .x-cb{gap:4px;padding:20px 18px 20px}
+.hm-truths{list-style:none;margin:10px 0 14px;padding:0}
+.hm-truths li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.35}
+.hm-truths span{flex:none;color:var(--muted)}
+.hm-truths b{font-weight:600;color:var(--ink);text-align:end}
+.hm-free .x-h3{margin:4px 0 2px}
+.hm-free .x-p{margin:0}
+@media (min-width:900px){.hm-free{max-width:560px;margin-inline:auto}}
 </style>
 </head>
 <body>
@@ -121,12 +129,12 @@
 <a class="cv" href="#hm-qur" data-sec="qur"><img class="cv-art" src="/assets/atlas/cover-quran.webp" alt="" width="900" height="900" decoding="async"/><span class="lbl"><b>The Qur'an</b><small>3 rooms</small></span></a>
 <a class="cv" href="#hm-bel" data-sec="bel"><img class="cv-art" src="/assets/atlas/cover-belief.webp" alt="" width="900" height="900" decoding="async"/><span class="lbl"><b>Belief</b><small>6 rooms</small></span></a>
 <a class="pbanner" href="/path" aria-label="Path of Creation, 71 chapters in 7 periods"><img class="pano" src="/assets/atlas/path-panorama.webp" alt="" width="1536" height="1024" decoding="async"/><span class="pb-shade"></span><span class="pb-t"><b>Path of Creation</b><small>71 chapters · 7 periods</small></span><span class="pb-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.2 5.5l6.5 6.5-6.5 6.5"/></svg></span></a>
-<a class="cv" href="#hm-wor" data-sec="wor"><img class="cv-art" src="/assets/atlas/cover-worship.webp" alt="" width="900" height="900" decoding="async"/><span class="lbl"><b>Worship</b><small>6 rooms</small></span></a>
+<a class="cv" href="#hm-wor" data-sec="wor"><img class="cv-art" src="/assets/atlas/cover-worship.webp" alt="" width="900" height="900" decoding="async"/><span class="lbl"><b>Worship</b><small>7 rooms</small></span></a>
 <a class="cv" href="#hm-sto" data-sec="sto"><img class="cv-art" src="/assets/atlas/cover-story.webp" alt="" width="900" height="900" decoding="async"/><span class="lbl"><b>The Story</b><small>10 rooms</small></span></a>
 <a class="cv" href="#hm-day" data-sec="day"><img class="cv-art" src="/assets/atlas/cover-daily.webp" alt="" width="900" height="900" decoding="async" loading="lazy"/><span class="lbl"><b>Daily Life</b><small>8 rooms</small></span></a>
 <a class="cv" href="#hm-look" data-sec="look"><img class="cv-art" src="/assets/atlas/cover-lookup.webp" alt="" width="900" height="900" decoding="async" loading="lazy"/><span class="lbl"><b>Look It Up</b><small>3 rooms</small></span></a>
-<a class="cv" href="#hm-kid" data-sec="kid"><img class="cv-art" src="/assets/atlas/cover-children.webp" alt="" width="900" height="900" decoding="async" loading="lazy"/><span class="lbl"><b>Children</b><small>3 rooms</small></span></a>
-<a class="cv" href="#hm-house" data-sec="house"><img class="cv-art" src="/assets/atlas/cover-house.webp" alt="" width="900" height="900" decoding="async" loading="lazy"/><span class="lbl"><b>The House</b><small>4 rooms</small></span></a>
+<a class="cv" href="#hm-kid" data-sec="kid"><img class="cv-art" src="/assets/atlas/cover-children.webp" alt="" width="900" height="900" decoding="async" loading="lazy"/><span class="lbl"><b>Children</b><small>4 rooms</small></span></a>
+<a class="cv" href="#hm-house" data-sec="house"><img class="cv-art" src="/assets/atlas/cover-house.webp" alt="" width="900" height="900" decoding="async" loading="lazy"/><span class="lbl"><b>The House</b><small>5 rooms</small></span></a>
 </div>
 
 <div class="hm-all" id="rooms">
@@ -200,7 +208,7 @@
 <div class="hm-sec" id="hm-kid" data-sec="kid" data-cover="cover-children">
 <div class="x-sect"><div><h2 class="x-h2">Children</h2><small>4 rooms</small></div></div>
 <ul class="x-list">
-<li><a class="x-row" href="/kids"><span class="x-rt"><b>The Little Codex</b><small>Fifteen games and stories</small></span><span class="x-end" aria-hidden="true"></span></a></li>
+<li><a class="x-row" href="/kids"><span class="x-rt"><b>The Kids' Codex</b></span><span class="x-end" aria-hidden="true"></span></a></li>
 <li><a class="x-row" href="/kids/greatest"><span class="x-rt"><b>The Greatest Game</b><small>Seven questions, seven champions, and the Name that is greater than all of them</small></span><span class="x-end" aria-hidden="true"></span></a></li>
 <li><a class="x-row" href="/stories"><span class="x-rt"><b>The Hall of Stories</b><small>His names, told as stories</small></span><span class="x-end" aria-hidden="true"></span></a></li>
 <li><a class="x-row" href="/kids/lanterns"><span class="x-rt"><b>The Lantern Sky</b><small>Light the whole day with prayer</small></span><span class="x-end" aria-hidden="true"></span></a></li>
@@ -217,6 +225,24 @@
 </ul>
 </div>
 </div>
+
+<!-- No catch. The old Home's "Free means free" block, in its own words: the
+     six plain facts, how the Codex is paid for, and the door of giving. -->
+<section class="x-card hm-free" id="free" aria-labelledby="free-h"><div class="x-cb">
+<span class="x-kicker">No catch</span>
+<h2 class="x-h2" id="free-h">Free means free</h2>
+<ul class="hm-truths">
+<li><span>Ads</span><b>None</b></li>
+<li><span>Account</span><b>None needed</b></li>
+<li><span>Paywall</span><b>None</b></li>
+<li><span>Tracking</span><b>None: visits counted in aggregate, cookie-free</b></li>
+<li><span>The library</span><b>All of it, on this site</b></li>
+<li><span>For how long</span><b>Forever</b></li>
+</ul>
+<h3 class="x-h3">How it is paid for</h3>
+<p class="x-p">The Codex runs on one thing alone: the quiet gifts of its readers. Nothing here is asked for. The door of giving is open for whoever wishes; nothing is expected.</p>
+<a class="x-btn" href="/donate">Open the door of giving <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div></section>
 
 </main>
 

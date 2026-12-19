@@ -24,11 +24,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&amp;family=Amiri+Quran&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&amp;display=swap"/>
-<link rel="stylesheet" href="/assets/noor2.css?v=16"/>
-<link rel="stylesheet" href="/assets/atlas.css?v=16"/>
-<script src="/assets/noor2.js?v=16" defer></script>
-<script src="/noor-fx.js?v=16" defer></script>
-<script src="/assets/noor-text.js?v=86" defer></script>
+<link rel="stylesheet" href="/assets/noor2.css?v=17"/>
+<link rel="stylesheet" href="/assets/atlas.css?v=17"/>
+<script src="/assets/noor2.js?v=17" defer></script>
+<script src="/noor-fx.js?v=17" defer></script>
+<script src="/assets/noor-text.js?v=87" defer></script>
 <style>
 /* Two Lives in True Scale, in the Atlas light: white cards on the ground, teal
    for the numbers and the bars, mint for the quiet fills. Nothing here is gold
@@ -39,9 +39,9 @@
 .mz-h{margin:0;font-weight:700;font-size:1.25rem;line-height:1.25;letter-spacing:-.01em;color:var(--ink)}
 .mz-quote{font-size:.9375rem;line-height:1.6;color:#1D3A42;margin:.6rem 0 0;padding-inline-start:14px;border-inline-start:3px solid var(--mint)}
 .mz-src{display:inline-block;margin-top:.5rem;font-size:.6875rem;font-weight:700;letter-spacing:.04em;color:var(--teal);background:var(--mint-wash);padding:3px 10px;border-radius:999px}
-.mz-note{font-size:.9375rem;line-height:1.55;color:#4F686F}
+.mz-note{font-size:.9375rem;line-height:1.55;color:#486067}
 .mz-big{font-family:var(--ar);font-size:1.5rem;color:var(--teal)}
-.mz-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.875rem;color:#4F686F;margin-bottom:.4rem}
+.mz-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.875rem;color:#486067;margin-bottom:.4rem}
 .mz-row b{color:var(--ink);font-variant-numeric:tabular-nums}
 .mz-bar{height:10px;border-radius:999px;background:var(--mint-wash);overflow:hidden}
 .mz-bar i{display:block;height:100%;border-radius:999px;background:var(--teal);transform-origin:left;transform:scaleX(0);transition:transform 1.4s var(--ease)}
@@ -49,11 +49,11 @@
 .reveal.visible .mz-bar i{transform:scaleX(1)}
 .mz-mini{background:var(--mint-wash);border-radius:var(--r-m);padding:.8rem .85rem;display:flex;flex-direction:column;gap:.15rem}
 .mz-mini b{color:var(--ink);font-size:1.0625rem;font-variant-numeric:tabular-nums}
-.mz-mini span{font-size:.8125rem;color:#4F686F;line-height:1.4}
+.mz-mini span{font-size:.8125rem;color:#486067;line-height:1.4}
 .mz-mini i{font-style:normal;font-size:.6875rem;font-weight:700;color:var(--teal);margin-top:.2rem}
 .mz-dip{border-radius:var(--r-m);padding:.9rem;font-size:.875rem;line-height:1.55}
 .mz-dip p{color:#1D3A42;margin:.4rem 0 0}
-.mz-dip-k{display:block;font-size:.75rem;color:#4F686F}
+.mz-dip-k{display:block;font-size:.75rem;color:#486067}
 .mz-dip-v{display:block;font-weight:700;margin-top:.2rem;color:var(--ink)}
 .mz-dip-fire{background:#FBEDE7}
 .mz-dip-fire .mz-dip-v{color:#8A3A22}
@@ -61,7 +61,7 @@
 .mz-dip-jannah .mz-dip-v{color:var(--teal)}
 .mz-follow{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
 .mz-f{display:flex;flex-direction:column;align-items:center;gap:.2rem;background:var(--mint-wash);border-radius:var(--r-m);padding:.85rem .4rem;text-align:center;font-size:.8125rem;font-weight:600;color:var(--ink)}
-.mz-f em{font-style:normal;font-size:.75rem;font-weight:400;color:#4F686F}
+.mz-f em{font-style:normal;font-size:.75rem;font-weight:400;color:#486067}
 .mz-f .mz-fi{font-size:1.15rem;color:var(--teal)}
 .mz-f-stay{background:var(--mint)}
 .mz-f-stay em{color:#1D3A42}
@@ -70,12 +70,12 @@
 .mz-debt{display:flex;gap:.65rem;align-items:flex-start;background:#FBF1E8;border-radius:var(--r-m);padding:.8rem .9rem}
 .mz-debt-i{color:#8A4A22;font-size:1.05rem;line-height:1.3}
 .mz-debt b{display:block;font-size:.875rem;color:#6B3A1B;margin-bottom:.15rem}
-.mz-debt em{display:block;font-style:normal;font-size:.8125rem;color:#4F686F;line-height:1.55}
+.mz-debt em{display:block;font-style:normal;font-size:.8125rem;color:#486067;line-height:1.55}
 .mz-debt .mz-src{margin-top:.3rem}
 .mz-cap{background:var(--mint-wash);border-radius:var(--r-m);padding:.9rem .6rem;text-align:center}
 .mz-cap .mzc-i{display:block;font-size:1.3rem;color:var(--teal);margin-bottom:.25rem}
 .mz-cap b{display:block;font-size:.9375rem;color:var(--ink)}
-.mz-cap em{display:block;font-style:normal;font-size:.8125rem;color:#4F686F;margin-top:.15rem}
+.mz-cap em{display:block;font-style:normal;font-size:.8125rem;color:#486067;margin-top:.15rem}
 .mz-leafcard{overflow:hidden}
 .mz-leaves{position:absolute;inset:0;pointer-events:none}
 .mz-leaves i{position:absolute;top:-8%;left:var(--lx);width:9px;height:13px;border-radius:0 11px 0 11px;background:var(--mint);opacity:0;transform:translate3d(0,0,0)}
@@ -134,7 +134,7 @@
 #mizan .font-amiri{font-family:var(--n2-ar)}
 #mizan .text-gold{color:var(--teal)}
 #mizan .text-parchment{color:var(--ink)}
-#mizan .text-parchment\/65{color:#4F686F}
+#mizan .text-parchment\/65{color:#486067}
 @media (min-width:640px){
   #mizan .sm\:px-6{padding-inline:1.5rem}
   #mizan .sm\:py-20{padding-block:0}

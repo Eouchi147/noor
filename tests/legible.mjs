@@ -347,7 +347,7 @@ console.log('  scanned ' + scanned + ' page loads across ' + PAGES.length + ' pa
    never being read.
 
    These are ceilings, not targets. They may only come down. */
-const CEILING = { unreadable: 138, tiny: 532, inks: 76 };
+const CEILING = { unreadable: 138, tiny: 237, inks: 72 };
 const ratchet = (name, got, cap) => {
   if (got > cap) { fail++; console.log('  FAIL ' + name + ' got worse: ' + got + ' (ceiling ' + cap + ')'); }
   else { pass++; console.log('  ✓ ' + name + ': ' + got + (got ? ' left, ceiling ' + cap + (got < cap ? ' -- lower it to ' + got : '') : ' -- clear')); }

@@ -13,9 +13,9 @@
    off). Nothing decorative that carries no meaning. */
 
 /* ------------------------------------------------- room under the thumb */
-html.n2-skin:not(.n2-bar-away) body{padding-bottom:calc(var(--n2-skin-pad,0px) + var(--n2-bar-h))!important}
+/* the 2px: a footer whose lines end on a fraction of a pixel (after the size floor) must still clear the bar, not touch it */
+html.n2-skin:not(.n2-bar-away) body{padding-bottom:calc(var(--n2-skin-pad,0px) + var(--n2-bar-h) + 2px)!important}
 html.n2-skin #noor-notice{display:none!important}
-html.n2-skin #noor-translate-hint{bottom:calc(var(--n2-bar-h) + 12px)!important}
 /* above the pages' sticky furniture (section navs at z 30), under their
    sheets and the Mushaf's player (z 60 and up), which send it away anyway */
 html.n2-skin .n2-bar{font-family:var(--n2-sans);z-index:35}

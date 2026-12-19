@@ -1,5 +1,5 @@
 /* NOOR hub pages (Characters · Places · Words) shared styles */
-:root{--parchment:#FFFFFF;--ink:#0C323B;--gold:#006863;--gold-hi:#006863;--sage:#5A747B;--deep:#0C323B}
+:root{--parchment:#FFFFFF;--ink:#0C323B;--gold:#006863;--gold-hi:#006863;--sage:#486067;--deep:#0C323B}
 html{scroll-behavior:smooth}
 body{background:transparent;color:var(--ink);font-family:DM Sans,system-ui,sans-serif;overflow-x:hidden}
 .font-amiri{font-family:Amiri,serif}

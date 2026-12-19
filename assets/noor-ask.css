@@ -35,15 +35,16 @@
 .ask-a .go:hover{text-decoration:underline;text-underline-offset:3px}
 .ask-r b{display:block;font-size:1rem;font-weight:600;line-height:1.3}
 .ask-r b em{font-style:normal;font-family:var(--ar,'Amiri',serif);font-size:1rem;color:var(--teal,#006863);margin-inline-start:8px}
-.ask-r i{display:block;font-style:normal;font-size:.8125rem;font-weight:400;line-height:1.4;color:#4F686F;margin-top:2px}
-.ask-none{margin:0;padding:16px;font-size:.9375rem;color:#4F686F;list-style:none}
+.ask-r i{display:block;font-style:normal;font-size:.8125rem;font-weight:400;line-height:1.4;color:#486067;margin-top:2px}
+.ask-none{margin:0;padding:16px;font-size:.9375rem;color:#486067;list-style:none}
 .ask-none a{color:var(--teal,#006863);font-weight:600}
 .ask-grp{list-style:none;margin:0;padding:14px 16px 6px;font:700 .75rem/1.2 var(--sans,'DM Sans',sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--teal,#006863)}
 
 /* ---- the Ask page ---- */
 .ask-page{max-width:720px;margin-inline:auto}
 .ask-page .x-display{margin:10px 0 6px}
-.ask-page .ask-sub{margin:0 0 18px}
+.ask-page .ask-sub{margin:0 0 6px}
+.ask-page .ask-count{margin:0 0 18px}
 .ask-top{margin:0 0 16px}
 /* the results are one white list under the field; the browse steps aside */
 .ask-top .ask-list{list-style:none;margin:12px 0 0;padding:4px 0;background:var(--surface,#fff);border-radius:var(--r-l,22px);box-shadow:var(--sh-card);overflow:hidden}
@@ -60,6 +61,7 @@
 .ask-g .x-list{border-radius:0;box-shadow:none;padding:0}
 .ask-g .x-list>li{border-top:1px solid var(--line,rgba(12,50,59,.08))}
 .ask-more-btn{display:block;width:100%;padding:14px 16px;border:0;border-top:1px solid var(--line,rgba(12,50,59,.08));background:none;color:var(--teal,#006863);font:600 .9375rem/1 var(--sans,'DM Sans',sans-serif);text-align:start;cursor:pointer}
+.ask-more-btn[hidden]{display:none}
 html.ask-js .ask-g:not(.open) li.qx{display:none}
 .ask-g[hidden],.ask-browse li[hidden]{display:none}
 .ask-links{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 0}

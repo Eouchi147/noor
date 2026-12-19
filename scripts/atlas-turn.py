@@ -17,7 +17,7 @@
                                   shows); a card -> #FFFFFF; a cream or warm
                                   tint -> the soft mint #F3F9F8
      neutral, dark,  ink          -> the Atlas ink #0C323B, alpha kept; words
-                                  never lighter than #5A747B
+                                  never lighter than #486067
      neutral, dark,  a ground     a dark band, hero, card or footer -> light
                                   (#FFFFFF or the mint tint); the light ink
                                   that sat on it becomes #0C323B. No dark
@@ -35,7 +35,7 @@
    'Inter' becomes 'DM Sans' in every stack and Latin display serifs become DM
    Sans; Amiri, Amiri Quran and the Arabic stacks do not move. Alpha is never
    dropped, except in two places that say so: a word in a translucent ink is
-   held to #5A747B (4.5:1 is a floor, not a taste), and a translucent white
+   held to #486067 (4.5:1 is a floor, not a taste), and a translucent white
    card is lifted to .70 (a veil that was a card on the night is nothing on
    a light page).
 
@@ -111,19 +111,20 @@ def targets():
 # ---------------------------------------------------------------------------
 INK = (12, 50, 59)
 TEAL = (0, 104, 99)
-MUTED = (90, 116, 123)
+MUTED = (72, 96, 103)          # the one muted ink, #486067: 4.5:1 and over on white, on the ground and on the mint
+LEGACY_MUTED = (90, 116, 123)  # the old token #5A747B (4.499:1 on the ground); read as MUTED, never written
 FAINT = (138, 160, 166)
 WHITE = (255, 255, 255)
 #  Words in the muted grey are set a step darker than the token (#5A747B is 4.499:1 on
 #  the page ground, a hair under the floor, and less on a mint tint); the grey of the
 #  Home page is the same grey to the eye and passes.
-TEXT_MUTED = (72, 96, 103)
+TEXT_MUTED = MUTED
 TEAL_DEEP = (0, 88, 84)        # teal words on a tint: 4.5:1 on the mint as well as on white
 MINT_TINT = (243, 249, 248)
 MINT = (186, 230, 222)
 GROUND = (237, 245, 245)
 ATLAS_LIGHT = {WHITE, MINT_TINT, MINT, GROUND, (247, 251, 251), (251, 253, 253), (223, 238, 238)}
-ATLAS_INK = {INK, MUTED, FAINT, TEXT_MUTED, TEAL_DEEP}
+ATLAS_INK = {INK, MUTED, LEGACY_MUTED, FAINT, TEXT_MUTED, TEAL_DEEP}
 
 CHROMA = 0.18          # build-night.py's line between a neutral and a colour
 DARK_N = 0.34          # a neutral at or under this is dark
@@ -321,9 +322,9 @@ def turn_colour(rgb, a, role, prop, ctx):
     r = _turn_colour(rgb, a, role, prop, ctx)
     pl = prop.strip().lower()
     if pl.startswith("--") and token_role(pl) == "text":
-        if r is None and rgb == MUTED:
+        if r is None and rgb in (MUTED, LEGACY_MUTED):
             return TEXT_MUTED, (1.0 if a is None else a), "text_muted"
-        if r is not None and r[0] == MUTED:
+        if r is not None and r[0] in (MUTED, LEGACY_MUTED):
             return TEXT_MUTED, r[1], r[2]
     if role == "text" and pl == "color" and ctx.tinted:
         if r is not None and r[0] == TEAL and r[2] in ("gold_ink", "floor"):
@@ -331,9 +332,9 @@ def turn_colour(rgb, a, role, prop, ctx):
         if r is None and rgb == TEAL:
             return TEAL_DEEP, (1.0 if a is None else a), "teal_on_tint"
     if role == "text" and prop.strip().lower() == "color":
-        if r is None and rgb in (MUTED,):
+        if r is None and rgb in (MUTED, LEGACY_MUTED):
             return TEXT_MUTED, (1.0 if a is None else a), "text_muted"
-        if r is not None and r[0] == MUTED:
+        if r is not None and r[0] in (MUTED, LEGACY_MUTED):
             return TEXT_MUTED, r[1], r[2]
     return r
 
@@ -414,7 +415,7 @@ def _turn_colour(rgb, a, role, prop, ctx):
                 tick("ground_light_to_white" if new == WHITE else "ground_cream_to_mint")
                 return new, na, "ground_light"
             # mid
-            if rgb in (MUTED, FAINT):
+            if rgb in (MUTED, LEGACY_MUTED, FAINT):
                 return None
             new = MUTED if l < 0.5 else FAINT
             tick("ground_mid")
@@ -429,7 +430,7 @@ def _turn_colour(rgb, a, role, prop, ctx):
     if rgb == TEAL and role == "text" and prop.strip().lower() == "color" and A < 0.85 and not ctx.clip_text:
         tick("gold_ink")
         return TEAL, 1.0, "floor"
-    if rgb in (TEAL, INK, MUTED, FAINT, TEXT_MUTED, TEAL_DEEP):
+    if rgb in (TEAL, INK, MUTED, LEGACY_MUTED, FAINT, TEXT_MUTED, TEAL_DEEP):
         return None
     if rgb in (MINT, MINT_TINT, GROUND) and role in ("paint", "pshape"):
         return None          # a mint wash painted on a canvas is already Atlas
@@ -758,6 +759,7 @@ STYLE_ATTR = re.compile(r"""\bstyle\s*=\s*(["'])((?:(?!\1)[^<>])*)\1""", re.I)
 SVG_ATTR = re.compile(
     r"""<(\w+)\b([^<>]*?)\b(fill|stroke|stop-color|flood-color)\s*=\s*(["'])(%s|%s|%s|white|black)\4""" % (HEX, RGBF, HSLF), re.I)
 THEME = re.compile(r"""(<meta[^>]*name=["']theme-color["'][^>]*content=["'])(#[0-9a-fA-F]{3,8})(["'])""", re.I)
+STATUSBAR = re.compile(r"""(apple-mobile-web-app-status-bar-style["'][^>]*content=["'])(black-translucent)(["'])""", re.I)
 JSLIT = re.compile(r"""(?<![\w=])(["'])(%s|%s|%s)\1""" % (HEX, RGBF, HSLF), re.I)
 
 
@@ -798,6 +800,11 @@ def attr_pass(text, base, toks, edits):
         if m.group(2).upper() != "#EDF5F5":
             edits.append((base + m.start(2), base + m.end(2), "#EDF5F5"))
             tick("theme_color")
+    #  the phone's status bar: black-translucent lays white clock and battery over the page, which is
+    #  the light ground now; "default" gives the bar its own dark text on the ground
+    for m in STATUSBAR.finditer(text):
+        edits.append((base + m.start(2), base + m.end(2), "default"))
+        tick("status_bar_default")
 
 
 GROUND_CALL = re.compile(r"(?:fillRect\(\s*0\s*,\s*0|background|\.bg\b|sky|clearRect)", re.I)

@@ -39,7 +39,8 @@ import { manifestHost } from "./_reels.js";
 
 const SITE = "https://noorcodex.com";
 const OG_DEFAULT = SITE + "/assets/brand/og.png";
-const V = "16";                                 /* the shell's cache-buster (noor2.css, noor2.js, atlas.css); batch C raised it from 14 to 15, the cache alignment to 16 */
+const AV = "17";                                /* atlas.css and atlas-rooms.css (check-versions.py holds it equal to the pages) */
+const V = "17";                                 /* the shell's cache-buster (noor2.css, noor2.js, atlas.css); batch C raised it from 14 to 15, the cache alignment to 16 */
 const CACHE = "public, s-maxage=86400, stale-while-revalidate=604800";
 const API = "https://api.alquran.cloud/v1";
 const MANIFEST_URL = SITE + "/reels/index.json";
@@ -602,8 +603,8 @@ const DK = {
     f: '<path d="M11.25 6.5v10.6c-1.95-1.15-4.55-1.55-7.35-1.3a.9.9 0 0 1-.98-.9V5.4c0-.46.35-.85.8-.9 2.95-.3 5.6.1 7.53 1.99Zm1.5 0c1.93-1.9 4.58-2.3 7.53-2a.9.9 0 0 1 .8.9v9.5c0 .53-.45.95-.98.9-2.8-.25-5.4.15-7.35 1.3Z"/><path d="M7.5 21.25 12 18l4.5 3.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' },
   path: { o: '<circle cx="6" cy="18" r="2.25"/><path d="M8.25 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h5.75"/><path d="M18 3.2l2.3 2.8L18 8.8 15.7 6Z"/>',
     f: '<circle cx="6" cy="18" r="2.6" fill="currentColor"/><path d="M8.6 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h5.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M18 2.6l2.8 3.4L18 9.4 15.2 6Z" fill="currentColor"/>' },
-  kids: { o: '<path d="M12 2.9 18.2 9 12 16.6 5.8 9Z"/><path d="M5.8 9h12.4M12 2.9v13.7"/><path d="M12 16.6c-.9 1.4.9 2.2 0 3.6-.6.9-.2 1.4.4 1.6"/>',
-    f: '<path d="M12.6 2.3 18.9 8.5a.75.75 0 0 1 .05 1L12.6 17.2a.75.75 0 0 1-1.2 0L5.05 9.5a.75.75 0 0 1 .05-1L11.4 2.3a.86.86 0 0 1 1.2 0Z"/><path d="M5.8 9h12.4M12 3v13.6" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.2"/><path d="M12 16.6c-.9 1.4.9 2.2 0 3.6-.6.9-.2 1.4.4 1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' }
+  kids: { o: '<path d="M12 2.9 18.2 9 12 16.6 5.8 9Z"/><path d="M12 16.6c-.9 1.4.9 2.2 0 3.6-.6.9-.2 1.4.4 1.6"/><path d="M12 18.1l-1.5-.8v1.6ZM12 18.1l1.5-.8v1.6ZM12.3 20.5l-1.3-.7v1.4ZM12.3 20.5l1.3-.7v1.4Z"/>',
+    f: '<path d="M12.6 2.3 18.9 8.5a.75.75 0 0 1 .05 1L12.6 17.2a.75.75 0 0 1-1.2 0L5.05 9.5a.75.75 0 0 1 .05-1L11.4 2.3a.86.86 0 0 1 1.2 0Z"/><path d="M12 16.6c-.9 1.4.9 2.2 0 3.6-.6.9-.2 1.4.4 1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 18.1l-1.5-.8v1.6ZM12 18.1l1.5-.8v1.6ZM12.3 20.5l-1.3-.7v1.4ZM12.3 20.5l1.3-.7v1.4Z"/>' }
 };
 const dic = n => '<svg class="dic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g class="o" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + DK[n].o + '</g><g class="f" fill="currentColor">' + DK[n].f + "</g></svg>";
 const DOCK = [["Home", "/", "home"], ["Ask", "/ask", "ask"], ["Qur'an", "/quran", "quran"], ["Path", "/path", "path"], ["Kids", "/kids", "kids"]];
@@ -673,9 +674,9 @@ ${o.noindex ? '<meta name="robots" content="noindex"/>' : ""}<meta name="theme-c
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&family=DM+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap"/>
 <link rel="stylesheet" href="/assets/noor2.css?v=${V}"/>
-<link rel="stylesheet" href="/assets/atlas.css?v=16"/>
+<link rel="stylesheet" href="/assets/atlas.css?v=${AV}"/>
 <script src="/assets/noor2.js?v=${V}" defer></script>
-<script src="/noor-fx.js?v=16" defer></script>
+<script src="/noor-fx.js?v=${V}" defer></script>
 ${jsonld(ld)}
 </head>
 <body class="atlas">

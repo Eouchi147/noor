@@ -123,11 +123,24 @@ console.log('\n=== 3. the promises ===');
   ok(have.map(h => h[0]).sort().join(',') === kept.slice().sort().join(','), 'the hreflang list is exactly the kept set (' + have.length + ')');
   ok(have.every(h => h[0] === 'en' || h[0] === 'x-default' ? h[1] === '' : h[1] === h[0]), 'every hreflang points at its own door');
   for (const d of ['ha', 'ja', 'ko', 'ku', 'so', 'sw', 'zh', 'ps']) ok(!new RegExp('hreflang="' + d + '"').test(html), 'hreflang ' + d + ' is dropped');
-  /* The old page carried one door of giving in its body. The Atlas Home does not (the footer is the free, no ads,
-     no account line, the languages and the Busier.ca line); the door of giving is the last room of the menu
-     index, one tap away in the map the masthead opens. At most one link to it on the page, never two. */
-  ok(count(html, /href="\/donate"/g) <= 1, 'the door of giving is at most one link on the page (' + count(html, /href="\/donate"/g) + ')');
+  /* The old page carried one door of giving in its body, in the "No catch / Free means free" block. Atlas keeps
+     that block, in the same words, as one white card after the library and before the footer, with the one pill
+     to /donate: one link to the door of giving on the page, never two, and it stays in the menu index too. */
+  ok(count(html, /href="\/donate"/g) === 1, 'the door of giving is one link on the page (' + count(html, /href="\/donate"/g) + ')');
   ok(MENU.sections.some(s => s.items.some(i => i.u === '/donate')), 'and it stays in the menu index, so the map of the house opens it');
+  {
+    const card = (html.match(/<section class="x-card hm-free" id="free"[\s\S]*?<\/section>/) || [''])[0];
+    const words = card.replace(/<[^>]+>/g, '|').replace(/\|+/g, '|');
+    ok(card && count(html, /id="free"/g) === 1, 'the No catch card is on the page once, as one Atlas content card');
+    ok(html.indexOf('id="free"') > html.indexOf('id="rooms"') && html.indexOf('id="free"') < html.indexOf('<footer class="n2-foot hm-foot">'), 'after the library and before the footer');
+    for (const w of ['No catch', 'Free means free', 'Ads|None', 'Account|None needed', 'Paywall|None', 'Tracking|None: visits counted in aggregate, cookie-free',
+                     'The library|All of it, on this site', 'For how long|Forever', 'How it is paid for',
+                     'The Codex runs on one thing alone: the quiet gifts of its readers. Nothing here is asked for. The door of giving is open for whoever wishes; nothing is expected.',
+                     'Open the door of giving'])
+      ok(words.includes(w), 'the card carries the old words: ' + w.slice(0, 60));
+    ok(/<a class="x-btn" href="\/donate">Open the door of giving/.test(card) && count(card, /<a /g) === 1, 'and one pill button, "Open the door of giving", to /donate');
+    ok(!/<img|<picture|<canvas/.test(card), 'no picture on it');
+  }
   for (const w of ['only today', 'hurry', 'limited', 'urgent', 'last chance', 'countdown', 'don\'t miss', 'act now'])
     ok(!new RegExp(w, 'i').test(html), 'no "' + w + '"');
   const visible = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ');
@@ -146,7 +159,7 @@ console.log('\n=== 3. the promises ===');
     'the one search field is a real form with a named input and a label: without a script it is a GET to /ask');
   ok(count(html, /<form/g) === 1, 'it is the only form on the page');
   /* the old arrival's pieces are gone from Home */
-  for (const gone of ['id="ayah"', 'id="today"', 'id="verse"', 'id="free"', 'class="ask-q"', 'n2-idea', 'hm-names', 'hm-mz-sea'])
+  for (const gone of ['id="ayah"', 'id="today"', 'id="verse"', 'class="ask-q"', 'n2-idea', 'hm-names', 'hm-mz-sea'])
     ok(!html.includes(gone), 'the old arrival\'s ' + gone + ' has left Home (its content lives at /ask, /today and /mizan)');
   ok(count(html, /<p class="x-body hm-sub">/g) === 1, 'the line under the heading is one short line, not a paragraph of prose');
   /* the footer: the free line, the language choices, the Busier.ca link */

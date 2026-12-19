@@ -4,7 +4,8 @@
 # parts that painted it are gone. What this writes now: the baked first paint
 # is the Atlas ground and ink (html,body{background:#EDF5F5;color:#0C323B}),
 # the head links DM Sans and Literata, the shell's two sheets, atlas.css and
-# last atlas-rooms.css; no night sheet and no legibility floor are linked, the
+# atlas-rooms.css and last atlas-legible.css (the generated size and ink floor of
+# scripts/build-legible.mjs, light); no night sheet is linked, the
 # per-room !important ink overrides read back out of noor2-night.css are
 # gone (scripts/atlas-turn.py turns the rooms' own colours in place), and the
 # noscript menu is the slim masthead in the shell's own classes. The run order
@@ -106,7 +107,8 @@ PAGES = [
     "stories/shakur.html", "stories/wadud.html",
 ]
 
-V = "16"  # the shell's cache-buster; must match api/page.js's V and noor-fx.js's V
+AV = "17"  # atlas.css and atlas-rooms.css (one number; check-versions.py holds it equal to the pages)
+V = "17"  # the shell's cache-buster; must match api/page.js's V and noor-fx.js's V
 #  December 2026: Atlas. The head these rooms were given in September painted a
 #  night before any sheet landed and linked the generated night and the
 #  legibility floor over the room's own styles. There is no night now. The
@@ -114,10 +116,11 @@ V = "16"  # the shell's cache-buster; must match api/page.js's V and noor-fx.js'
 #  what the page is: a light ground and the ink on it before the sheets
 #  arrive (no flash), the type (DM Sans for everything, Literata for long
 #  chapter text, Amiri stays in each room's own link), then the shell's own
-#  sheet, Atlas, and last the small adapter that gives an old room the Atlas
-#  page background, the heading scale, the card and the focus ring.
+#  sheet, Atlas, the small adapter that gives an old room the Atlas
+#  page background, the heading scale, the card and the focus ring, and last
+#  atlas-legible.css, the generated floor (nothing under 12px, ink at 4.5:1).
 #  Nothing here is !important: there is no dark left to out-shout.
-SHEETS = [("noor2.css", V), ("noor2-skin.css", V), ("atlas.css", "1"), ("atlas-rooms.css", "1")]
+SHEETS = [("noor2.css", V), ("noor2-skin.css", V), ("atlas.css", AV), ("atlas-rooms.css", AV), ("atlas-legible.css", AV)]
 FONTS = ("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700"
          "&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap")
 MARKER = "<!--oldrooms-v1-->"

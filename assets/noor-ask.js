@@ -194,6 +194,9 @@
   }
 
   function home() {
+    /* an answer opened in the topic groups before the search is shut again when the field is cleared (it was at the
+       old page, where every question lived in this one list; on the Atlas page the groups sit beside it) */
+    [].forEach.call(document.querySelectorAll('button.ask-q[aria-expanded="true"]'), shut);
     list.innerHTML = HOME;
     enhance();
     open = null;
@@ -306,7 +309,8 @@
       if (n > 3) {
         var b = document.createElement("button");
         b.type = "button"; b.className = "ask-more-btn"; b.textContent = "Show all " + n;
-        b.addEventListener("click", function () { g.classList.toggle("open"); b.textContent = g.classList.contains("open") ? "Show fewer" : "Show all " + n; });
+        /* as in the approved preview: the button opens the whole group and is gone; there is no second control to close it */
+        b.addEventListener("click", function () { g.classList.add("open"); b.hidden = true; });
         g.appendChild(b);
       }
     });

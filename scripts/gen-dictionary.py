@@ -18,7 +18,8 @@ ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "dictionary.html")
 SITE = "https://noorcodex.com"
 OG = SITE + "/assets/brand/og.png"
-V = "16"                                  # the shell's cache-buster (noor2.css, noor2.js, atlas.css); api/page.js carries the same
+AV = "17"                                 # atlas.css (check-versions.py holds it equal to the pages)
+V = "17"                                  # the shell's cache-buster (noor2.css, noor2.js, atlas.css); api/page.js carries the same
 CATS = [("aqidah", "Belief", "العَقِيدَة"), ("ibadah", "Worship", "العِبَادَة"),
         ("quran", "The Qur’an", "القُرْآن"), ("hadith", "Hadith", "الحَدِيث"),
         ("fiqh", "Law & life", "الفِقْه"), ("tazkiyah", "The heart", "التَّزْكِيَة"),
@@ -140,11 +141,13 @@ def xsect(title, small=""):
     return '<div class="x-sect"><div><h2 class="x-h2">%s</h2>%s</div></div>' % (title, ("<small>%s</small>" % small) if small else "")
 
 
-def xrow(href, b, small="", ar="", lead=""):
-    return ('<a class="x-row" href="%s">%s<span class="x-rt"><b>%s</b>%s</span>%s<span class="x-end"></span></a>'
+def xrow(href, b, small="", ar="", lead="", body=""):
+    # a row whose words are a body line (body=) carries them in an <i> that atlas.css sets regular, muted and small: the reel captions of the seven word pages
+    # that list verses were set bold as a wall of text; they are body words (regular, muted, small) and stay so
+    return ('<a class="x-row" href="%s">%s<span class="x-rt">%s%s</span>%s<span class="x-end"></span></a>'
             % (esc(href),
                ('<span class="x-lead%s">%s</span>' % (" w" if len(lead) > 3 else "", lead)) if lead else "",
-               b, ("<small>%s</small>" % small) if small else "",
+               ("<b>%s</b>" % b) if b else "", ("<small>%s</small>" % small) if small else (("<i>%s</i>" % body) if body else ""),
                ('<span class="x-arv" lang="ar">%s</span>' % esc(ar)) if ar else ""))
 
 
@@ -184,9 +187,9 @@ def shell(title, path, desc, body, mode="", active="", pill=None, ld=None, og_ty
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>\n'
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap"/>\n'
         '<link rel="stylesheet" href="/assets/noor2.css?v=%s"/>\n'
-        '<link rel="stylesheet" href="/assets/atlas.css?v=16"/>\n'
+        '<link rel="stylesheet" href="/assets/atlas.css?v=%s"/>\n'
         '<script src="/assets/noor2.js?v=%s" defer></script>\n'
-        '<script src="/noor-fx.js?v=16" defer></script>\n'
+        '<script src="/noor-fx.js?v=%s" defer></script>\n'
         '%s%s%s'
         '</head>\n<body class="atlas">\n'
         '<header class="n2-top">\n'
@@ -196,7 +199,7 @@ def shell(title, path, desc, body, mode="", active="", pill=None, ld=None, og_ty
         '%s\n'
         '%s</body>\n</html>\n'
     ) % (esc(mode), esc(title), esc(desc), esc(canonical), esc(og_type), esc(title), esc(desc), esc(canonical), OG,
-         esc(title), esc(desc), OG, V, V,
+         esc(title), esc(desc), OG, V, AV, V, V,
          scripts, (jsonld(ld) + "\n") if ld else "", ("<style>%s</style>\n" % style) if style else "",
          ROSETTE, body, FOOT, tail)
 
@@ -674,7 +677,7 @@ def build_pages(D, shelf=(), rooms=None):
             (xsect("Words that sit beside it") + xlist([row(x) for x in see])) if see else "",
             (xsect("More from %s" % esc(cat)) + xlist([row(x) for x in sib])) if sib else "",
             (xsect("Verses on the shelf that name it") + xlist([
-                xrow("/verse/" + v["id"], esc(v["text"]), "", "", esc(v["ref"])) for v in verses])) if verses else "",
+                xrow("/verse/" + v["id"], "", "", "", esc(v["ref"]), body=esc(v["text"])) for v in verses])) if verses else "",
             '<div class="x-acts">%s%s</div>' % (
                 go("/dictionary#cat-" + e["cat"], "All %d words of %s" % (len(by_cat[e["cat"]]), cat)),
                 go("/dictionary#" + e["id"], "The whole encyclopedia")),

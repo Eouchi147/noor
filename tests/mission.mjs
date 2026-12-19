@@ -384,7 +384,7 @@ console.log('\n4b. the map is noor-fx.js MAP, word for word; never the gift door
   const m = fx.match(/var MAP = (\[[\s\S]*?\]\]\]\]);/);
   const MAPFX = m ? JSON.parse(m[1]) : null;
   ok(MAPFX && JSON.stringify(MAPFX) === JSON.stringify(DOORM.MAP), 'api/_door.js MAP equals noor-fx.js MAP (' + (MAPFX ? MAPFX.reduce((n, s) => n + s[2].length, 0) : 0) + ' rooms)');
-  ok(!DOORM.DOORS.some(x => x.path === '/donate' || /^\/admin/.test(x.path) || x.path === '/today') && DOORM.DOORS.length === 39, 'the doors are the map\'s rooms but the gift door, Today and the house\'s own business: ' + DOORM.DOORS.length);
+  ok(!DOORM.DOORS.some(x => x.path === '/donate' || /^\/admin/.test(x.path) || x.path === '/today') && DOORM.DOORS.length === 40, 'the doors are the map\'s rooms but the gift door, Today and the house\'s own business: ' + DOORM.DOORS.length);
   ok(MP.MISSION_HANDS['feature-door'].describe.includes(DOORM.DOORS.map(x => x.path).join(', ')), 'and the planner is told exactly those rooms');
 }
 

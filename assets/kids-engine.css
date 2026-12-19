@@ -10,7 +10,7 @@ html[dir="rtl"] .nk-sound{right:auto;left:max(12px,env(safe-area-inset-left,0px)
 .nk-sound-btn svg{width:22px;height:22px}
 .nk-sound-btn:hover,.nk-sound-btn:focus-visible{transform:scale(1.06);background:#fff}
 .nk-sound-btn:focus-visible{outline:3px solid #006863;outline-offset:3px}
-.nk-sound.is-muted .nk-sound-btn{color:#5A747B}
+.nk-sound.is-muted .nk-sound-btn{color:#486067}
 .nk-sound-pop{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:#fff;border:0;box-shadow:0 1px 2px rgba(12,50,59,.06),0 10px 28px -16px rgba(12,50,59,.28);color:#0C323B;animation:nkPopIn .28s cubic-bezier(.34,1.56,.64,1) both}
 .nk-sound-pop[hidden]{display:none}
 @keyframes nkPopIn{from{transform:translateY(8px) scale(.9);opacity:0}to{transform:none;opacity:1}}

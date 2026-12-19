@@ -478,15 +478,15 @@ console.log('\n[11b] Friday, once');
   await ctx.close();
 }
 {
-  /* The sponsor page no longer carries an application form for a market
-     program that was retired. What it must still do is open cleanly and point
-     a willing reader at the way to give. */
+  /* There is no sponsor page (there is no sponsor.html, nor was there one at f3141d4, so this opened the
+     404 page and asserted a link it never had). The way to give now lives on Home, in the "No catch" card:
+     it must open cleanly and point a willing reader at /donate, one click away. */
   const { ctx, page, errors } = await newPage();
-  await page.goto(BASE + '/sponsor.html', { waitUntil: 'networkidle' });
+  await page.goto(BASE + '/', { waitUntil: 'networkidle' });
   await page.waitForTimeout(600);
-  ok(errors.length === 0, 'sponsor page: no JS errors' + (errors.length ? ' \u2192 ' + errors.join(' | ') : ''));
-  ok(await page.locator('a[href="/donate"], a[href="donate.html"], a[href*="donate"]').count() >= 1, 'the way to give is one click away');
-  await noDash(page, 'sponsor page');
+  ok(errors.length === 0, 'Home: no JS errors' + (errors.length ? ' \u2192 ' + errors.join(' | ') : ''));
+  ok(await page.locator('#free a[href="/donate"]').count() === 1, 'the way to give is one click away (the "No catch" card on Home)');
+  await noDash(page, 'Home');
   await ctx.close();
 }
 {

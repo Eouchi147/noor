@@ -87,7 +87,8 @@ export const MAP = Object.freeze([
     ["The School", "The full course, for schools and organisations", "/school"]
   ]],
   ["Children", "Built for them, not simplified for them", [
-    ["The Kids' Codex", "The Greatest Game", "/kids"],
+    ["The Kids' Codex", "", "/kids"],
+    ["The Greatest Game", "Seven questions, seven champions, and the Name that is greater than all of them", "/kids/greatest"],
     ["The Hall of Stories", "His names, told as stories", "/stories"],
     ["The Lantern Sky", "Light the whole day with prayer", "/kids/lanterns"]
   ]],

@@ -29,8 +29,8 @@ import html, json, os, re, sys
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/"
 DATA = R + "i18n/landing-pages.json"
-V = "16"          # noor2.css / noor2.js, the shell's number (api/page.js V)
-AV = "16"         # atlas.css
+V = "17"          # noor2.css / noor2.js, the shell's number (api/page.js V)
+AV = "17"         # atlas.css
 ARAB = {"ar", "fa", "prs", "ps", "ur", "pa"}   # languages written in the Arabic script
 CJK = {"zh", "ja", "ko"}
 
@@ -87,7 +87,7 @@ def page(rec, BRAND):
     # the name above the title: the Arabic word is Arabic; 光 and 빛 are the page's own word in its own script
     wl = "ar" if re.search(r"[\u0600-\u06FF]", rec["word"]) else c
     alts = "\n".join('<link rel="alternate" hreflang="%s" href="%s"/>' % (a, h) for a, h in rec["alternates"])
-    sb = '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>\n' if rec["statusbar"] else ""
+    sb = '<meta name="apple-mobile-web-app-status-bar-style" content="default"/>\n' if rec["statusbar"] else ""
     rows = []
     give = ""
     for href, text, is_give in rec["rooms"]:
@@ -124,15 +124,15 @@ def page(rec, BRAND):
 <link rel="stylesheet" href="/assets/noor2.css?v={V}"/>
 <link rel="stylesheet" href="/assets/atlas.css?v={AV}"/>
 <script src="/assets/noor2.js?v={V}" defer></script>
-<script src="/noor-fx.js?v=16" defer></script>
+<script src="/noor-fx.js?v=17" defer></script>
 <link rel="stylesheet" href="/assets/noor-ramadan.css?v=2"/>
 <script src="/assets/noor-hijri.js?v=1" defer></script>
 <script src="/assets/noor-ramadan.js?v=1" defer></script>
 <script src="/assets/noor-overrides.js?v=1" defer></script>
-<script src="/assets/noor-text.js?v=86" defer></script>
+<script src="/assets/noor-text.js?v=87" defer></script>
 <link rel="stylesheet" href="/assets/noor-rtl.css?v=77"/>
 <script src="/assets/noor-search.js?v=79" defer></script>
-<script src="/sponsor.js?v=84" defer></script>
+<script src="/sponsor.js?v=85" defer></script>
 <script src="/assets/noor-anime.js?v=1" defer></script>
 </head>
 <body class="{cls}">

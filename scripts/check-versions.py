@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cache busters: one number per file, the same on every page and every generator.
 
-   A page asks for /assets/atlas.css?v=16 and a service worker keeps what it was
+   A page asks for /assets/atlas.css?v=17 and a service worker keeps what it was
    given under that exact address. When one page asks for ?v=15 and another ?v=16
    the same file is fetched and kept twice, and a visitor can be handed the new
    stylesheet with the old script. This prints every asset that is asked for with
@@ -50,7 +50,8 @@ def main():
     consts = {}
     for f, pat in (("api/page.js", r'const V = "(\d+)"'), ("noor-fx.js", r'var V = "(\d+)"'),
                    ("scripts/gen-langs.py", r'\nV = "(\d+)"'), ("scripts/gen-langs.py", r'\nAV = "(\d+)"'),
-                   ("scripts/gen-dictionary.py", r'\nV = "(\d+)"'), ("scripts/oldrooms.py", r'\nV = "(\d+)"')):
+                   ("scripts/gen-dictionary.py", r'\nV = "(\d+)"'), ("scripts/oldrooms.py", r'\nV = "(\d+)"'),
+                   ("scripts/room.py", r'\nV = "(\d+)"')):
         m = re.search(pat, open(os.path.join(ROOT, f), encoding="utf8").read())
         consts[f + " " + pat.split(" ")[0].strip("\\n")] = m.group(1) if m else None
     shell = set(consts.values())
@@ -58,6 +59,17 @@ def main():
     if len(shell) != 1 or None in shell or page_v != shell:
         bad += 1
         print("THE SHELL NUMBER DISAGREES  constants=%s  noor2.css on pages=%s" % (consts, sorted(page_v)))
+    # atlas.css and atlas-rooms.css have a number of their own (AV), written by api/page.js, gen-langs.py,
+    # gen-dictionary.py and oldrooms.py; it must be the one the pages ask for
+    av = {}
+    for f, pat in (("api/page.js", r'const AV = "(\d+)"'), ("scripts/gen-langs.py", r'\nAV = "(\d+)"'),
+                   ("scripts/gen-dictionary.py", r'\nAV = "(\d+)"'), ("scripts/oldrooms.py", r'\nAV = "(\d+)"')):
+        m = re.search(pat, open(os.path.join(ROOT, f), encoding="utf8").read())
+        av[f] = m.group(1) if m else None
+    atlas_pages = set(ask.get("assets/atlas.css", {}).keys()) | set(ask.get("assets/atlas-rooms.css", {}).keys()) | set(ask.get("assets/atlas-legible.css", {}).keys())
+    if len(set(av.values())) != 1 or None in av.values() or atlas_pages != set(av.values()):
+        bad += 1
+        print("THE ATLAS NUMBER DISAGREES  constants=%s  atlas sheets on pages=%s" % (av, sorted(atlas_pages)))
     # the precache list: each ?v= entry must be an address some page asks for
     sw = open(os.path.join(ROOT, "sw.js"), encoding="utf8").read()
     for u in re.findall(r'"(/[^"]+\?v=\d+)"', sw):

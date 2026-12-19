@@ -11,6 +11,9 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nav49 import nav_html
 
+V = "17"       # noor-fx.js, the shell's number (api/page.js V); scripts/check-versions.py holds it equal
+INKV = "2"     # noor-ink.js
+
 ROOM_CSS = """
 :root{--parchment:#FFFFFF;--ink:#0C323B;--gold:#006863;--gold-hi:#006863;--night:#0C323B}
 body{background:transparent;color:var(--ink);font-family:DM Sans,system-ui,sans-serif;margin:0}
@@ -75,8 +78,8 @@ HEAD = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="{p}assets/tw.css?v=51"/>
-<script src="{p}noor-fx.js" defer></script>
-<script src="{p}noor-ink.js" defer></script>
+<script src="{p}noor-fx.js?v={V}" defer></script>
+<script src="{p}noor-ink.js?v={INKV}" defer></script>
 <script src="/assets/noor-anime.js?v=1" defer></script>
 <link rel="stylesheet" href="/assets/noor-ramadan.css?v=2"/>
 <link rel="stylesheet" href="/assets/figfit.css?v=107"/>
@@ -86,9 +89,9 @@ HEAD = """<!DOCTYPE html>
 <script src="/assets/noor-hijri.js?v=1" defer></script>
 <script src="/assets/noor-ramadan.js?v=1" defer></script>
 <script src="/assets/noor-overrides.js?v=1" defer></script>
-<script src="/assets/noor-text.js?v=86" defer></script>
+<script src="/assets/noor-text.js?v=87" defer></script>
 <script src="/assets/noor-search.js?v=79" defer></script>
-<script src="/sponsor.js?v=84" defer></script>
+<script src="/sponsor.js?v=85" defer></script>
 {jsonld}
 <style>html{{-webkit-text-size-adjust:100%}}html,body{{overflow-x:clip}}*{{-webkit-tap-highlight-color:transparent}}a,button{{touch-action:manipulation}}</style>
 <style>{roomcss}{css}</style>
@@ -111,7 +114,7 @@ FOOT = """
 def shell(slug, title, desc, ar, h1, lead, main, css="", kick="", jsonld="", extra_head="",
           extra_js="", footline="Free forever, like every room in the Codex.", prefix="", canon=None):
     p = prefix
-    head = HEAD.format(desc=desc, title=title, canon=canon or slug, p=p, roomcss=ROOM_CSS, css=css,
+    head = HEAD.format(desc=desc, title=title, canon=canon or slug, p=p, V=V, INKV=INKV, roomcss=ROOM_CSS, css=css,
                        jsonld=jsonld, extra_head=extra_head)
     nav = nav_html(p, slug + ".html")
     hero = ('<section class="rhero" data-ink=soft>\n' +
