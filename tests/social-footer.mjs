@@ -71,7 +71,7 @@ const indexes = fs.readdirSync('.', { withFileTypes: true }).filter(d => d.isDir
    is listed once whichever shape it takes */
 const PAGES = [...new Set([...rooms, ...indexes, 'index.html'])];
 
-const br = await chromium.launch();
+const br = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox'] } : {});
 const pg = await br.newPage({ viewport: { width: 390, height: 844 } });
 const jsErrors = [];
 pg.on('pageerror', e => jsErrors.push(e.message));
@@ -95,6 +95,7 @@ const measure = () => pg.evaluate(() => {
   out.inFooter = !!row.closest('footer');
   out.afterNote = !!(note && row.previousElementSibling === note);
   out.beforeLangs = !!(langs && row.nextElementSibling === langs);
+  out.beforeLinks = !!(row.nextElementSibling && row.nextElementSibling.querySelector('a[href="/school"]'));
   out.lastInFooter = out.inFooter && row.closest('footer').lastElementChild === row;
   out.rowLeft = row.getBoundingClientRect().left;
   out.rowRight = row.getBoundingClientRect().right;
@@ -128,7 +129,8 @@ for (const p of PAGES) {
   if (m.sw > m.cw) bad.scroll.push(p + ' (' + m.sw + '>' + m.cw + ')');
 }
 const say = (k, m) => ok(bad[k].length === 0, m + (bad[k].length ? ' → ' + bad[k].slice(0, 5).join(', ') : ''));
-ok(PAGES.length === 62, PAGES.length + ' pages carry a footer: ' + rooms.filter(f => f !== 'index.html').length +
+/* 62 until 18 December 2026: the Atlas Little Codex hub (kids.html) has no footer, and no card goes near children */
+ok(PAGES.length === 61 && !PAGES.includes('kids.html'), PAGES.length + ' pages carry a footer: ' + rooms.filter(f => f !== 'index.html').length +
    ' rooms, ' + indexes.length + ' language indexes, and the front page');
 say('once', 'the row is drawn exactly once on every page');
 say('five', 'six links on every page');
@@ -148,9 +150,10 @@ await pg.goto(BASE + '/index.html', { waitUntil: 'domcontentloaded' });
 await pg.waitForSelector('[data-noor-social]', { timeout: 8000 });
 const front = await measure();
 ok(front.afterNote, 'the row comes directly after "Qur\'an · authentic Hadith · classical sirah"');
-ok(front.beforeLangs, 'and directly before the languages nav');
+/* Atlas order: languages nav, note, the row, then the links line */
+ok(front.afterNote && front.beforeLinks, 'and directly before the footer\'s own links line (the languages nav now stands above the note)');
 ok(/Follow the light/.test(front.label || ''), 'the line above it reads "Follow the light"');
-ok(/201,\s*162,\s*39/.test(front.color), 'the marks are the house gold, held back: ' + front.color);
+ok(/^rgb\(90,\s*116,\s*123\)$/.test(front.color), 'the marks are the Atlas muted ink, held back: ' + front.color);
 
 /* the gold comes all the way up when a thumb or a keyboard reaches one */
 await pg.hover('.noor-social-link');
@@ -166,7 +169,7 @@ const lit = await pg.evaluate(() => {
     reduced: rules(r => /prefers-reduced-motion/.test(r.conditionText || '') && /noor-social/.test(r.cssText || ''))
   };
 });
-ok(/^rgb\(201,\s*162,\s*39\)$/.test(lit.hovered), 'hover brings it to full gold: ' + lit.hovered);
+ok(/^rgb\(0,\s*104,\s*99\)$/.test(lit.hovered), 'hover brings it to full teal: ' + lit.hovered);
 ok(lit.focusRule, 'a keyboard gets the same rise, and a ring, on :focus-visible');
 ok(lit.reduced, 'and prefers-reduced-motion is answered for the transition');
 

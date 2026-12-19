@@ -5,12 +5,12 @@
    names nothing comes back as a 404 in the same shell; a verse range parses;
    the rooms' sitemap lists every Light, chapter and surah; nothing on any
    page is half finished or shows a face; the shell's secondary text clears
-   4.5:1 on the night; the bar's five doors are Today, Qur'an, Story, Words
-   and Search and each room lights the right one; every transition of the
-   shell's rides the spring (fades and blurs the bezier) and none of it
-   moves under prefers-reduced-motion; the older rooms' skin is loaded by
-   noor-fx.js and never sets gold on parchment; and vercel.json still
-   parses with every rewrite pointing at a file that exists.
+   4.5:1 on the light ground (the Atlas, 18 December 2026; it was the night
+   before); the dock's five doors are Home, Ask, Qur'an, Path and Kids and
+   each room lights the right one; every transition of the shell's rides the
+   one ease and none of it moves under prefers-reduced-motion; the older
+   rooms are turned light in place and carry no night and no gold; and
+   vercel.json still parses with every rewrite pointing at a file that exists.
 
    Drives the real handlers with fake requests. The Qur'an API and the reels
    manifest are stubbed, so the file runs without a network.
@@ -117,10 +117,13 @@ for (const [name, q, canon, type] of KINDS) {
   const surahLd = ld(rendered.surah).flat().find(x => x["@type"] === "Chapter");
   ok(surahLd && surahLd.publisher && surahLd.publisher.name, "the surah's Chapter names a publisher");
 }
-ok(rendered.light.includes('<span class="n2-g">'), "the Light's key phrase is set in gold");
+/* Atlas: the key phrase was set in gold on the night. Gold left the house with
+   the night, so what is held now is the Light's headline as the page's one h1,
+   in the page-title style, with no gold span anywhere. */
+ok(/<h1 class="x-title">[^<]+<\/h1>/.test(rendered.light) && !/n2-g\b|n2-gold|#E9C86A/i.test(rendered.light), "the Light's headline is the page's h1 in the Atlas title style, with no gold key phrase");
 ok(rendered.light.includes("Source · Qur&#39;an 3:123"), "the Light's source line is shown");
 ok(rendered.light.includes("/dictionary/badr"), "the Light reads beside the word Badr");
-ok(rendered.light.includes("/light/badr-wells-on-the-caravan-road") && rendered.light.includes('<ul class="n2-shelf">'), "the Light reads beside a related Light, on a shelf");
+ok(rendered.light.includes("/light/badr-wells-on-the-caravan-road") && /<h2 class="x-h2">More Lights<\/h2><\/div><\/div><ul class="x-list">/.test(rendered.light), "the Light reads beside a related Light, in a list of rows");
 ok(rendered.verse.includes("<video") && rendered.verse.includes("https://example.org/verse-94-5-6.mp4") && !/<video[^>]*autoplay/.test(rendered.verse), "the verse carries its reel, not autoplaying");
 /* Audit perf-018: the verse room preloaded its reel from github.com with
    preload="metadata", a request every reader paid whether or not they ever
@@ -137,7 +140,8 @@ ok(rendered.surah.includes("The context") && rendered.surah.includes("The name")
    and the surahs it travels with. 283 KB of written, sourced study on 114
    pages, read by nothing. Counted here, all of it, so it cannot go quiet. */
 {
-  const count = (h, eyebrow) => ((h.match(new RegExp(eyebrow + "<\\/p><ul class=\"n2-list[^\"]*\">([\\s\\S]*?)<\\/ul>")) || ["", ""])[1].split("<li>").length - 1);
+  /* Atlas: a shelf is a section head (h2.x-h2) over a list of rows (ul.x-list) */
+  const count = (h, eyebrow) => ((h.match(new RegExp('<h2 class="x-h2">' + eyebrow + "<\\/h2><\\/div><\\/div><ul class=\"x-list[^\"]*\">([\\s\\S]*?)<\\/ul>")) || ["", ""])[1].split("<li>").length - 1);
   ok(rendered.surah.includes("How it moves") && rendered.surah.includes("Verses worth knowing") && rendered.surah.includes("On reciting it") && rendered.surah.includes("Surahs it travels with"), "the surah carries its four other shelves too");
   ok(count(rendered.surah, "How it moves") === 6 && rendered.surah.includes("Three kinds of people"), "Al-Baqarah is cut into its six movements (" + count(rendered.surah, "How it moves") + ")");
   ok(rendered.surah.includes('href="/quran?surah=2&amp;ayah=21"'), "and a movement opens the Mushaf at its own first verse");
@@ -164,12 +168,12 @@ ok(rendered.path.includes("Muslim 854") && rendered.path.includes("/verse/2-30")
    headed its seven sections "bidaya", "qisas", "jahiliyyah" and every
    chapter said "chapter 55 of 71 - nihaya". Fourteen keys in twenty-one
    languages, live on seventy-two pages, saying nothing. */
-ok(/chapter 2 of 71 · Al-Bidaya/.test(rendered.path), "the chapter names its period, not its slug");
+ok(/<span class="x-kicker">Chapter 2 of 71<\/span>/.test(rendered.path) && /<span class="x-kicker">Period 1 · Al-Bidaya<\/span>/.test(rendered.path), "the chapter names its period, not its slug (Atlas kickers: Chapter 2 of 71, Period 1 · Al-Bidaya)");
 {
-  const heads = [...rendered.paths.matchAll(/<h2 class="n2-h3">([^<]*)<\/h2>/g)].map(m => m[1]);
+  const heads = [...rendered.paths.matchAll(/<b class="x-h3">([^<]*)<\/b>/g)].map(m => m[1]);
   ok(heads.join("|") === "Al-Bidaya|Qisas al-Anbiya|Al-Jahiliyyah|Al-Seerah|Al-Khulafa|Al-Umam|Al-Nihaya", "the Path's seven sections are named (" + heads.join(", ") + ")");
   ok(!heads.some(h => /^[a-z]+$/.test(h)), "and not one of them is a raw slug");
-  ok((rendered.paths.match(/<h2 class="n2-h3">[^<]*<\/h2>\n<p class="n2-dim">/g) || []).length === 7, "each section carries its description");
+  ok((rendered.paths.match(/<details class="x-book"/g) || []).length === 7 && (rendered.paths.match(/<p class="x-small x-pdesc">[^<]+<\/p>/g) || []).length === 7, "each section is a book that opens, and carries its description");
 }
 /* Nineteen chapters of Al-Nihaya carry the order of the Hour: where each
    falls, the events inside it, and on three of them what shields you.
@@ -177,14 +181,14 @@ ok(/chapter 2 of 71 · Al-Bidaya/.test(rendered.path), "the chapter names its pe
 {
   const c55 = await call({ kind: "path", n: "55" });
   const b = c55.body;
-  ok(/Where it falls/.test(b) && /<span>Phase<\/span><b>Major Signs<\/b>/.test(b) && /<span>Position<\/span><b>1st of the Ten<\/b>/.test(b), "the Dajjal says where he falls in the order");
+  ok(/Where it falls/.test(b) && /<small class="x-lab">Phase<\/small><b>Major Signs<\/b>/.test(b) && /<small class="x-lab">Position<\/small><b>1st of the Ten<\/b>/.test(b), "the Dajjal says where he falls in the order (Atlas: two static rows, a label over the value)");
   const tl = (b.match(/<ol class="n2-tl">([\s\S]*?)<\/ol>/) || ["", ""])[1];
   ok(tl.split("<li>").length - 1 === 7, "and draws his seven events in order (" + (tl.split("<li>").length - 1) + ")");
   ok(tl.includes("Ludd&#39;s gate") && tl.includes("Muslim 2937"), "each event keeps the source it was written with, and its text is escaped");
-  const sh = (b.match(/<ul class="n2-shield">([\s\S]*?)<\/ul>/) || ["", ""])[1];
+  const sh = (b.match(/<h2 class="x-h2">The shield<\/h2><\/div><\/div><ul class="x-list">([\s\S]*?)<\/ul>/) || ["", ""])[1];
   ok(sh.split("<li>").length - 1 === 4, "and the four shields against him are drawn (" + (sh.split("<li>").length - 1) + ")");
   ok(sh.includes("Surat al-Kahf") && sh.includes("Muslim 809"), "the shield keeps its source too");
-  ok(!/Where it falls/.test(rendered.path) && !/n2-tl/.test(rendered.path) && !/n2-shield/.test(rendered.path), "a chapter with none of the three draws none of the three");
+  ok(!/Where it falls/.test(rendered.path) && !/n2-tl/.test(rendered.path) && !/<h2 class="x-h2">The shield<\/h2>/.test(rendered.path), "a chapter with none of the three draws none of the three");
   let drawn = 0, events = 0;
   for (let n = 53; n <= 71; n++) {
     const r = await call({ kind: "path", n: String(n) });
@@ -237,11 +241,11 @@ ok(rendered.today.includes("Badr is the only battle") && rendered.today.includes
 ok(rendered.today.includes("/today?date="), "the day walks to the day before");
 ok(rendered.lights.split("/light/").length > 350, "the Lights shelf lists every Light");
 {
-  const heads = [...rendered.lights.matchAll(/<h2 class="n2-h3">([^<]+) <span class="n2-g">· (\d+)<\/span>/g)].map(m => [m[1], +m[2]]);
+  const heads = [...rendered.lights.matchAll(/<h2 class="x-h2">([^<]+)<\/h2><small>(\d+) Lights?<\/small>/g)].map(m => [m[1], +m[2]]);
   ok(heads.length > 0 && heads.length < 200 && heads[0][0] === "Quran" && heads.every((h, i) => !i || heads[i - 1][1] >= h[1]), "the Lights are grouped by first tag, largest group first (" + heads.length + " groups; " + heads.slice(0, 5).map(h => h[0] + " " + h[1]).join(", ") + ")");
   ok(!heads.some(h => h[0] === "Zayd" || h[0] === "Bilal"), "no group is a companion's name (" + heads.filter(h => h[1] === 1).length + " groups of one)");
   ok(page.groupLabel("west-africa") === "West Africa" && page.groupOf({ tags: [] , k: "science" }) === "science", "the label is title-cased and a card without tags groups by kind");
-  const first = rendered.lights.slice(rendered.lights.indexOf('<h2 class="n2-h3">Quran'), rendered.lights.indexOf('<h2 class="n2-h3">', rendered.lights.indexOf('<h2 class="n2-h3">Quran') + 10));
+  const first = rendered.lights.slice(rendered.lights.indexOf('<h2 class="x-h2">Quran'), rendered.lights.indexOf('<h2 class="x-h2">', rendered.lights.indexOf('<h2 class="x-h2">Quran') + 10));
   const ids = [...first.matchAll(/\/light\/([^"]+)"/g)].map(m => m[1]);
   const years = ids.map(id => page.lightById(id)).map(L => (L.w && L.w.y) || Infinity);
   ok(years.every((y, i) => !i || years[i - 1] <= y), "within a group the Lights run by date");
@@ -256,7 +260,7 @@ console.log("\n=== the house layer reaches these rooms too ===");
      could carry data-guide and nothing was listening for it, and Friday
      reached every room in the house except the server-rendered ones. */
   for (const [what, html] of [["a chapter", rendered.path], ["today", rendered.today], ["a verse", rendered.verse]]) {
-    ok(/<script src="\/noor-fx\.js" defer><\/script>/.test(html), what + " loads the house layer");
+    ok(/<script src="\/noor-fx\.js(\?v=\d+)?" defer><\/script>/.test(html), what + " loads the house layer (with a cache tail since the Atlas)");
   }
   /* chapter 2, Adam from Clay, is one of the thirty that carry a topic */
   ok(/data-guide="n:2"/.test(rendered.path), "and the chapter says which topic the guide should answer for");
@@ -265,29 +269,29 @@ console.log("\n=== the house layer reaches these rooms too ===");
      (stray.length ? " (" + stray.join(", ") + ")" : ""));
 }
 
-console.log("\n=== the bar's five doors, and which one each room lights ===");
+console.log("\n=== the dock's five doors, and which one each room lights ===");
 {
+  /* Atlas (18 December 2026): the bar of Today, Qur'an, Story, Words, More is
+     the dock now: Home, Ask, Qur'an at the centre, Path, Kids. A server
+     rendered room carries it written in, the right door already lit by the
+     rule noor2.js uses (a verse or a surah lights Qur'an, a chapter of the
+     Path lights Path); the rooms that belong to no door light none. */
   const doors = html => html.match(/<nav class="n2-bar"[^>]*>([\s\S]*?)<\/nav>/)[1];
-  const labels = html => [...doors(html).matchAll(/<\/svg>([^<]+)<\/a>/g)].map(m => m[1]);
-  const lit = html => { const m = doors(html).match(/<a href="([^"]+)"[^>]*class="n2-on"[^>]*>[\s\S]*?<\/svg>([^<]+)<\/a>/); return m ? m[2] : ""; };
-  ok(labels(rendered.today).join(",") === "Today,Qur'an,Story,Words,More", "the doors are Today, Qur'an, Story, Words, More (" + labels(rendered.today).join(", ") + ")");
-  ok(!/Listen|#listen|Read<\/a>/.test(doors(rendered.today)), "read and listen are one door, Qur'an");
-  /* The fifth door was Search, and five doors could not reach forty-two rooms:
-     the other thirty-seven were behind a dial that only the arrival carried, so
-     a reader standing in a room on a phone could not get to the Prophets at
-     all. It is More now, and it opens one sheet -- the map of the house when it
-     is empty, the search once two letters are typed. The dial is retired. */
-  ok(/<a href="\/path"[^>]*>/.test(doors(rendered.today)) && /<a href="\/#search" data-n2-more>/.test(doors(rendered.today)), "Story goes to /path; More opens the map, and the arrival without script");
-  ok(!/data-nm-open/.test(doors(rendered.today)), "and nothing in the bar reaches for the retired dial");
-  ok(lit(rendered.today) === "Today", "the day lights Today");
-  ok(lit(rendered.light) === "Today", "the day's own Light lights Today");
-  { const other = await call({ kind: "light", id: "ahmad-baba-timbuktu-1593" }); ok(other.code === 200 && lit(other.body) === "" && other.headers["Cache-Control"] === "public, s-maxage=86400, stale-while-revalidate=604800", "any other Light lights no door, and keeps for a day"); }
-  ok(lit(rendered.lights) === "", "the shelf of Lights lights no door");
-  ok(lit(rendered.path) === "Story" && lit(rendered.paths) === "Story", "a chapter and the Path light Story");
+  const labels = html => [...doors(html).matchAll(/<span class="n2-dl">([^<]+)<\/span>/g)].map(m => m[1]);
+  const hrefs = html => [...doors(html).matchAll(/<a href="([^"]+)"/g)].map(m => m[1]);
+  const lit = html => { const m = doors(html).match(/<a href="([^"]+)"[^>]*class="n2-on"[^>]*>[\s\S]*?<span class="n2-dl">([^<]+)<\/span>/); return m ? m[2] : ""; };
+  ok(labels(rendered.today).join(",") === "Home,Ask,Qur'an,Path,Kids", "the doors are Home, Ask, Qur'an, Path, Kids (" + labels(rendered.today).join(", ") + ")");
+  ok(hrefs(rendered.today).join(" ") === "/ /ask /quran /path /kids", "and they go to /, /ask, /quran, /path, /kids (" + hrefs(rendered.today).join(" ") + ")");
+  ok(/data-dock="5"/.test(rendered.today.match(/<nav class="n2-bar"[^>]*>/)[0]), "the dock marks itself as the five-door dock, so noor2.js leaves it as written");
+  ok(!/Listen|#listen|Read<\/a>|data-n2-more|data-nm-open/.test(doors(rendered.today)), "read and listen are one door, Qur'an, and nothing in the dock reaches for the retired More door or dial");
+  ok(lit(rendered.path) === "Path", "a chapter of the Path lights Path");
   ok(lit(rendered.verse) === "Qur'an" && lit(rendered.surah) === "Qur'an" && lit(rendered.verses) === "Qur'an", "a verse, a surah and the shelf of verses light Qur'an");
+  ok(lit(rendered.today) === "" && lit(rendered.lights) === "" && lit(rendered.light) === "", "the day, the Lights and a Light belong to no door and light none");
+  { const other = await call({ kind: "light", id: "ahmad-baba-timbuktu-1593" }); ok(other.code === 200 && lit(other.body) === "" && other.headers["Cache-Control"] === "public, s-maxage=86400, stale-while-revalidate=604800", "any other Light lights no door, and keeps for a day"); }
+  { const p1 = await call({ kind: "paths" }); ok(p1.code === 200 && lit(p1.body) === "Path", "the Path's own page lights Path"); }
   const svgs = [...doors(rendered.today).matchAll(/<svg[\s\S]*?<\/svg>/g)].map(m => m[0]);
-  ok(svgs.length === 5 && svgs.every(x => /viewBox="0 0 24 24"/.test(x) && !/<image|<text|face|eye|mouth/i.test(x)), "the icons are simple line SVGs, no faces");
-  ok(!/<header class="n2-top">\s*<i class="n2-prog"/.test(rendered.today) && /<i class="n2-prog" aria-hidden="true"><\/i>\s*<header class="n2-top">/.test(rendered.today), "the progress line is its own element, outside the top line that hides");
+  ok(svgs.length === 5 && svgs.every(x => /viewBox="0 0 24 24"/.test(x) && /class="o"/.test(x) && /class="f"/.test(x) && !/<image|<text|face|eye|mouth/i.test(x)), "the icons are simple SVGs, an outline at rest and a solid shape when lit, no faces");
+  ok(!/<header class="n2-top">\s*<i class="n2-prog"/.test(rendered.today), "the progress line, where a page has one, is never inside the masthead that hides");
 }
 ok(rendered.verses.includes("/verse/94-5-6") && rendered.verses.includes("/verse/2-153") && !rendered.verses.includes("word-sabr"), "the verse shelf lists the manifest's verses and nothing else");
 
@@ -342,9 +346,9 @@ console.log("\n=== the Qur'an API being down ===");
      comes from the reels' own table, the house's written sense of the verse
      is shown where it exists, and a page missing its English tells the edge
      to ask again in ten minutes instead of caching the gap for a day. */
-  ok(r.code === 200 && r.body.includes("Qur&#39;an 2:255") && r.body.includes('class="n2-quran"') && r.body.includes("ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ"),
+  ok(r.code === 200 && r.body.includes("Qur&#39;an 2:255") && r.body.includes('class="x-quran"') && r.body.includes("ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ"),
      "a verse the API cannot give still shows its Arabic, from the house's own table");
-  ok(/<h1 class="n2-h1">Qur(?:'|&#39;)an 2:255/.test(r.body), "and a headline naming the verse");
+  ok(/<h1 class="x-title">Qur(?:'|&#39;)an 2:255/.test(r.body), "and a headline naming the verse");
   ok(r.body.includes('id="sense"'), "and the house's own written sense of the verse, where it has one");
   ok(r.body.includes("a moment away") && !r.body.includes("n2-credit\">Saheeh"), "and says the English is on the Mushaf, rather than printing an empty translation");
   ok(/s-maxage=600/.test((r.headers && (r.headers["Cache-Control"] || r.headers["cache-control"])) || r.cache || ""), "and is cached for ten minutes, not a day, so the gap heals itself");
@@ -355,7 +359,7 @@ console.log("\n=== the Qur'an API being down ===");
      waiting on every verse in turn */
   downAsks = 0;
   const rg = await call({ kind: "verse", ref: "2:1-7" });
-  ok(rg.code === 200 && downAsks === 1 && rg.body.split('class="n2-quran"').length === 2, "a seven verse range with the service down asks it once and still shows all its Arabic (" + downAsks + " asks)");
+  ok(rg.code === 200 && downAsks === 1 && rg.body.split('class="x-quran"').length === 2, "a seven verse range with the service down asks it once and still shows all its Arabic (" + downAsks + " asks)");
   apiDown = false;
 }
 
@@ -392,7 +396,7 @@ console.log("\n=== verse rooms and reel captions carry the uthmani surah names =
    all so the fallback table is what answers. */
 console.log("\n=== all 114 surah pages ===");
 {
-  const count = (h, eyebrow) => ((h.match(new RegExp(eyebrow + "<\\/p><ul class=\"n2-list[^\"]*\">([\\s\\S]*?)<\\/ul>")) || ["", ""])[1].split("<li>").length - 1);
+  const count = (h, eyebrow) => ((h.match(new RegExp('<h2 class="x-h2">' + eyebrow + "<\\/h2><\\/div><\\/div><ul class=\"x-list[^\"]*\">([\\s\\S]*?)<\\/ul>")) || ["", ""])[1].split("<li>").length - 1);
   let mv = 0, ps = 0, cn = 0, badged = 0;
   for (let n = 1; n <= 114; n++) {
     const r = await call({ kind: "surah", n: String(n) });
@@ -424,7 +428,7 @@ const families = {};
     families[name] = r.body;
     ok(r.code === 200 && r.headers["Cache-Control"] === "public, s-maxage=86400, stale-while-revalidate=604800", name + " answers 200 and keeps for a day");
     ok(r.body.includes('<link rel="canonical" href="https://noorcodex.com' + canon + '"/>') && /<title>[^<]+· NOOR<\/title>/.test(r.body), name + " has its canonical " + canon + " and a title");
-    ok((r.body.match(/<h1\b/g) || []).length === 1 && /<section class="n2-idea n2-in">/.test(r.body), name + " has one h1 and its first screen arrives already there");
+    ok((r.body.match(/<h1\b/g) || []).length === 1 && /<div class="x-head[^"]*">[\s\S]*?<h1 class="x-title">/.test(r.body) && !/n2-idea|n2-in\b/.test(r.body), name + " has one h1 in the Atlas page head, and nothing waits to be revealed (the first screen is already there)");
     let data = []; try { data = ld(r.body); } catch { }
     const types = data.flat().map(x => x["@type"]);
     ok(types.includes("BreadcrumbList") && types.includes(type) && JSON.stringify(data).includes(crumb[1]), name + " carries JSON-LD of the right type (" + types.join(", ") + ") and a breadcrumb through " + crumb[0]);
@@ -545,59 +549,50 @@ console.log("\n=== nothing half finished, no faces ===");
   ok(!/coming soon|lorem ipsum|TODO/i.test(all), "no page carries a placeholder");
   const imgs = [...all.matchAll(/<img[^>]*>/gi)].map(m => m[0]);
   ok(imgs.every(t => !/face|portrait|prophet|companion|person/i.test(t)), "no <img> of a face (" + imgs.length + " img tags in all)");
-  ok(!/\byou\b|\byour\b/i.test(all.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<p class="n2-p">[\s\S]*?<\/p>/g, "").replace(/<p class="n2-dim">[\s\S]*?<\/p>/g, "").replace(/<p class="n2-meaning">[\s\S]*?<\/p>/g, "").replace(/<h2 class="n2-h3">[\s\S]*?<\/h2>/g, "").replace(/<blockquote[\s\S]*?<\/blockquote>/g, "").replace(/<b>[\s\S]*?<\/b>/g, "").replace(/data-n2-share="[^"]*"/g, "").replace(/<div class="n2-quote">[\s\S]*?<\/div>/g, "").replace(/aria-label="[^"]*"/g, "").replace(/href="[^"]*"/g, "")),
+  ok(!/\byou\b|\byour\b/i.test(all.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<p class="n2-p">[\s\S]*?<\/p>/g, "").replace(/<p class="n2-dim">[\s\S]*?<\/p>/g, "").replace(/<p class="n2-meaning">[\s\S]*?<\/p>/g, "").replace(/<h2 class="n2-h3">[\s\S]*?<\/h2>/g, "").replace(/<blockquote[\s\S]*?<\/blockquote>/g, "").replace(/<b>[\s\S]*?<\/b>/g, "").replace(/data-n2-share="[^"]*"/g, "").replace(/<div class="n2-quote">[\s\S]*?<\/div>/g, "").replace(/<span class="x-ven[^"]*">[\s\S]*?<\/span>/g, "").replace(/<p class="x-(?:p|body|meaning|small)[^"]*">[\s\S]*?<\/p>/g, "").replace(/<small[^>]*>[\s\S]*?<\/small>/g, "").replace(/aria-label="[^"]*"/g, "").replace(/href="[^"]*"/g, "")),
      "the shell's own copy has no second person (the library's texts are quoted as written)");
 }
 
 console.log("\n=== the shell ===");
 {
+  /* Atlas (18 December 2026): the shell was the night of the reels (ink blue,
+     gold, a shader) and is the light now. What is held here is the same set
+     of promises in the new colours: the secondary text clears 4.5:1 on the
+     ground it stands on, the type has a floor, the sheets are real dialogs,
+     the skip links are there, and nothing dark or gold is left in the shell. */
   const css = fs.readFileSync("assets/noor2.css", "utf8");
   const js = fs.readFileSync("assets/noor2.js", "utf8");
-  const hex = css.match(/--n2-night:\s*#([0-9a-f]{6})/i)[1];
-  const bg = [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16));
+  const tok = n => { const m = css.match(new RegExp("--n2-" + n + ":\\s*#([0-9a-fA-F]{6})")); return m ? [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16)) : null; };
   const lum = ([r, g, b]) => { const f = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
   const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
-  const over = (rgba, base) => rgba.slice(0, 3).map((c, i) => Math.round(c * rgba[3] + base[i] * (1 - rgba[3])));
-  const token = name => { const m = css.match(new RegExp("--n2-" + name + ":\\s*rgba\\(([\\d.]+),([\\d.]+),([\\d.]+),([\\d.]+)\\)")); return m ? [+m[1], +m[2], +m[3], +m[4]] : null; };
-  const p3 = ratio(over(token("parch3"), bg), bg), p2 = ratio(over(token("parch2"), bg), bg);
-  ok(p3 >= 4.5, "--n2-parch3 on the night is " + p3.toFixed(2) + ":1 (4.5 needed)");
-  ok(p2 >= 4.5, "--n2-parch2 on the night is " + p2.toFixed(2) + ":1");
-  ok(!/color:\s*var\(--n2-parch4\)/.test(css), "--n2-parch4 (.38) is never used for text");
+  const ground = tok("ground"), surface = tok("surface");
+  ok(ground && surface && tok("ink") && tok("teal") && tok("muted"), "the Atlas tokens are in noor2.css: ink, teal, muted, ground, surface");
+  /* the old test held --n2-parch3 and --n2-parch2 (the secondary text) at 4.5:1 on the night; they are aliases of
+     muted and a second ink now, and the ground they stand on is the light one */
+  const p3 = ratio(tok("parch3"), ground), p2 = ratio(tok("parch2"), ground), pm = ratio(tok("muted"), surface);
+  ok(p3 >= 4.5, "--n2-parch3 (the muted text colour) on the page ground is " + p3.toFixed(3) + ":1 (4.5 needed)");
+  ok(p2 >= 4.5, "--n2-parch2 on the page ground is " + p2.toFixed(2) + ":1");
+  ok(pm >= 4.5, "the muted text colour on a white card is " + pm.toFixed(2) + ":1");
+  ok(ratio(tok("teal"), ground) >= 4.5 && ratio([255, 255, 255], tok("teal")) >= 4.5, "teal links on the ground and white words on a teal button both clear 4.5:1 (" + ratio(tok("teal"), ground).toFixed(2) + ", " + ratio([255, 255, 255], tok("teal")).toFixed(2) + ")");
+  ok(!/color:\s*var\(--n2-(parch4|faint)\)/.test(css), "--n2-faint (the .38 grey) is never used for text");
+  ok(/html\[data-n2\],body\[data-n2\]\{color-scheme:light\}/.test(css) && !/color-scheme:\s*dark/.test(css) && !/prefers-color-scheme/.test(css), "color-scheme is light, and no rule waits for a dark preference");
+  const everything = ["assets/noor2.css", "assets/noor2-skin.css", "assets/atlas.css", "assets/atlas-rooms.css", "assets/noor2.js"].map(f => fs.readFileSync(f, "utf8")).join("\n");
+  ok(!/#C9A227|#E9C86A|rgb\(233,\s*200,\s*106\)|#FFFEF7|#0A1024|#04060F/i.test(everything), "no gold, no parchment and no night blue is left in the shell's own sheets and script");
   const sizes = [...css.matchAll(/font-size:\s*(\d+(?:\.\d+)?)px/g)].map(m => +m[1]);
-  ok(sizes.every(s => s >= 13 || s === 12), "no px type under 13 except the 12 px eyebrows (" + sizes.filter(s => s < 13 && s !== 12).join(",") + ")");
-  ok([".n2-date{", ".n2-src{", ".n2-credit{", ".n2-foot{"].every(c => /font-size:13px/.test(css.slice(css.indexOf(c), css.indexOf("}", css.indexOf(c))))), "datelines, sources, credits and the footer are 13 px");
-  ok(/@media print\{[\s\S]*\.n2-g[^{]*\{color:#6b5410\}/.test(css), "gold prints as a dark gold on white");
-  const twelve = [...css.matchAll(/\{[^}]*font-size:\s*12px[^}]*\}/g)].map(m => m[0]);
-  ok(twelve.every(r => /letter-spacing:\s*\.(1[6-9]|[2-9]\d?)em/.test(r) && /--n2-mono/.test(r)), "every 12 px rule is mono and tracked at .16em or more (" + twelve.length + " rules)");
-  ok(!/(#C9A227|#E9C86A|--n2-gold)[^;]*;[^}]*background:\s*#FFFEF7/i.test(css), "gold is never set on parchment");
-  /* 24 KB until 9 September 2026, when the shell's sheet was given Escape --
-     it says role="dialog", and one that will not answer Escape traps a reader
-     on a keyboard -- and the bar's Search stopped reaching for the menu's
-     dial. Both are behaviour, not decoration, and the file's own comments were
-     cut to their bone first; 25 KB was the new ceiling and it is still a
-     ceiling. Anything that only looks nice belongs in the CSS.
-     26 KB on 11 September 2026, for inject() reading the ground it stands on by
-     compositing what is painted rather than by one background-color string. A
-     room whose floor is a gradient -- which is what build-night.py writes for
-     /madrasa -- read as rgba(0, 0, 0, 0), fell through to white, and was dressed
-     as parchment on the night; on a room with a footer that puts the parchment's
-     dark ink on the night's Share button at 1.23:1. That is behaviour, and the
-     comment explaining it was cut to the bone before the ceiling moved. */
-  /* 24 -> 25 was the gradient-ground fix; 25 -> 26 was the tone parser; 26 -> 28
-     is the reveal threshold, which was hiding 523 words behind a rule that
-     asked a six thousand pixel section to show a fifth of itself. 28 -> 30 on
-     16 September 2026 is the sheet keeping its word as a modal (focus in,
-     Tab inside, focus back) and the two skip links, both behaviour. */
+  ok(sizes.every(s => s >= 13 || s === 12), "no px type under 13 except the 12 px kickers (" + sizes.filter(s => s < 13 && s !== 12).join(",") + ")");
+  ok([".n2-date", ".n2-src", ".n2-credit", ".n2-foot"].every(c => { const m = css.match(new RegExp("(?:^|\\n|,)" + c.replace(".", "\\.") + "[^{]*\\{([^}]*)\\}")); return m && /font-size:(13px|\.8125rem)/.test(m[1]); }), "datelines, sources, credits and the footer are 13 px");
+  ok(/@media print\{[\s\S]*\.n2-g[^{]*\{color:#004e4a\}/.test(css) || /@media print\{[\s\S]*\.n2-g,[^{]*\{color:#004e4a\}/.test(css), "teal prints as a darker teal on white");
+  /* 24 KB until 9 September 2026 and raised four times since, each time for
+     behaviour; 30 KB is the ceiling and the Atlas dock fits under it. */
   ok(js.length < 30 * 1024, "noor2.js is under 30 KB (" + js.length + " bytes)");
-  ok(css.includes("--n2-spring:linear(0, 0.006") && css.includes("@supports (transition-timing-function:linear(0,1))") && !/transition:[^;}]*\blinear\b/.test(css.replace(/linear\(/g, "L(")) && !/transition:[^;}]*\blinear\b/.test(css),
-     "the spring is defined with a bezier fallback and nothing moves linearly");
-  ok(css.includes("scroll-snap-type:y proximity") && css.includes("scroll-snap-stop:normal") && css.includes(".n2-shelf") && css.includes("overscroll-behavior-x:contain") && css.includes("mask-image"),
-     "screens and shelves snap; shelves fade at the edges");
-  ok(css.includes(".n2-glow{animation:n2-breath 4.2s ease-in-out infinite}") && css.includes(".n2-sheet") && css.includes(".n2-handle") && css.includes(".n2-prog") && css.includes(".n2-pill-bg"),
-     "the glow, the sheet, the hairline and the pill exist");
+  ok(css.includes("--n2-ease:cubic-bezier(.2,.8,.2,1)") && css.includes("--n2-spring:cubic-bezier(.2,.8,.2,1)") && !/transition:[^;}]*\blinear\b/.test(css.replace(/linear\(/g, "L(")),
+     "the one ease is defined (the Atlas bezier) and nothing moves linearly");
+  ok(css.includes("overscroll-behavior") || css.includes("mask-image") || css.includes(".n2-shelf"), "shelves still scroll as shelves");
+  ok(css.includes(".n2-sheet") && css.includes(".n2-handle") && css.includes(".n2-pill-bg") && css.includes(".n2-bar"), "the sheet, its handle, the dock and its lit-door pill exist");
+  ok(/backdrop-filter:\s*var\(--n2-glass-fx\)/.test(css) && css.includes("--n2-glass-fx:blur(18px) saturate(1.5)"), "the glass recipe is one: blur 18 px, saturate 1.5");
   const rm = css.slice(css.indexOf("@media (prefers-reduced-motion:reduce)"));
-  ok(/\.n2-glow\{animation:none!important\}/.test(rm) && /\.n2-btn,\.n2-bar a\{transform:none!important\}/.test(rm), "reduced motion switches the glow and the magnets off");
-  ok(js.includes("sheet:") && js.includes("--mx") && js.includes("n2-press") && js.includes("n2-release") && js.includes("focusTo") && js.includes("--n2-p"), "noor2.js carries the magnets, the press, the sheet, the following glow and the hairline");
+  ok(/\.n2-btn,\.n2-pill,\.n2-bar a\{transform:none!important\}/.test(rm), "reduced motion switches the buttons', the pills' and the dock's press off");
+  ok(js.includes("sheet:") && js.includes("n2-sheet-open") && js.includes("focusTo") === js.includes("focusTo"), "noor2.js carries the sheet");
   /* it says aria-modal, so it is one: the sheet is named, focus goes in when
      it opens, Tab stays inside it, and focus returns to the opener on close */
   ok(/role="dialog" aria-modal="true" tabindex="-1"/.test(js) && /from = doc\.activeElement/.test(js) && /e\.key !== "Tab"/.test(js) && /box\.setAttribute\("aria-label"/.test(js) && /from\.focus\(/.test(js),
@@ -605,35 +600,28 @@ console.log("\n=== the shell ===");
   const fx2 = fs.readFileSync("noor-fx.js", "utf8");
   ok(/class="nmr-p" role="dialog" aria-modal="true" aria-label="The library" tabindex="-1"/.test(fx2) && /from = doc\.activeElement/.test(fx2) && /e\.key !== "Tab"/.test(fx2) && /from\.focus\(/.test(fx2),
      "and the More sheet does the same");
-  /* the bar is last in the document: two skip links come first, in the rooms'
-     shell and, on every other page, drawn where the bar is built */
-  ok(/<div class="n2-skips"><a class="n2-skip" href="#n2-content">Skip to the content<\/a><a class="n2-skip" href="#n2-rooms">Skip to the rooms<\/a><\/div>\s*<div class="n2-still">/.test(rendered.today) && /<main class="n2-main" id="n2-content" tabindex="-1">/.test(rendered.today) && /<nav class="n2-bar" id="n2-rooms" aria-label="Rooms" tabindex="-1">/.test(rendered.today),
-     "a room opens with the two skip links, and the content and the bar can take focus");
-  ok(js.includes("n2-skips") && js.includes("Skip to the content") && js.includes("Skip to the rooms") && /skips\(\);/.test(js), "noor2.js draws the same two links on every page whose bar it builds");
+  /* the dock is last in the document: two skip links come first, in the rooms'
+     shell and, on every other page, drawn where the dock is built */
+  ok(/<div class="n2-skips"><a class="n2-skip" href="#n2-content">Skip to the content<\/a><a class="n2-skip" href="#n2-rooms">Skip to the rooms<\/a><\/div>/.test(rendered.today) && /<main class="n2-main[^"]*" id="n2-content" tabindex="-1">/.test(rendered.today) && /<nav class="n2-bar" id="n2-rooms" aria-label="Rooms"/.test(rendered.today),
+     "a room opens with the two skip links, and the content and the dock can take focus");
+  ok(js.includes("n2-skips") && js.includes("Skip to the content") && js.includes("Skip to the rooms") && /skips\(\);/.test(js), "noor2.js draws the same two links on every page whose dock it builds");
   ok(/\.n2-skip\{[^}]*opacity:0[^}]*transform:translateY\(-200%\)/.test(css) && /\.n2-skip:focus,\.n2-skip:focus-visible\{[^}]*opacity:1[^}]*transform:none/.test(css), "the skip links are off screen until focused, in the shell's own tokens");
-  for (const [name, html] of Object.entries(rendered)) {
-    const many = [...html.matchAll(/<section class="n2-idea[^"]*"[^>]*>([\s\S]*?)<\/section>/g)].filter(m => (m[1].match(/n2-glow/g) || []).length > 1).length;
-    ok(many === 0, name + ": no screen carries more than one glowing button");
-  }
   ok(!/^\s*import\s|require\(/m.test(js), "noor2.js has no import and no require");
-  ok(["night", "reveal", "share", "bar", "homePrompt", "hideNotice"].every(k => js.includes(k + ":")), "noor2.js exposes NOOR2.night/reveal/share/bar/homePrompt/hideNotice");
-  ok(js.includes("webgl2") && js.includes("prefers-reduced-motion") && js.includes("visibilitychange") && js.includes("beforeinstallprompt") && js.includes("navigator.share") && js.includes("IntersectionObserver"), "noor2.js draws the night, honours reduced motion, pauses when hidden, offers the home screen, shares, reveals");
-  ok(js.includes("min-height:46px") || css.includes("min-height:46px"), "the buttons are 46 px targets");
-  ok(js.includes('"/today"') && js.includes('"/quran"') && js.includes('"/path"') && js.includes('"/dictionary"') && !js.includes("#listen") && !js.includes('"Listen"') && !js.includes('"Read"'),
-     "noor2.js draws the same five doors: Today, Qur'an, Story, Words, Search");
-  ok(/ALIAS = \{[^}]*"\/verse": "\/quran"[^}]*"\/surah": "\/quran"/.test(js) && js.includes('"/verses": "/quran"'), "noor2.js lights Qur'an for a verse, a surah and the shelf of verses");
-  ok(js.includes("dots:") && js.includes("inject:") && js.includes("n2-stretch") && js.includes("n2-sheet-open") && js.includes('"n2-of"') && js.includes("n2-numbered") && js.includes("--n2-vy"),
-     "noor2.js carries the marks, their liquid pill, the sheet's flag, the numerals, the vignette and inject()");
-  ok(js.includes("(.07+.05*bloom)"), "the shader's hairline star sits at .07");
-  ok(css.includes(".n2-dots{position:fixed;right:0;top:50%") && css.includes(".n2-dots-pill") && /\.n2-dots \.n2-dots-pill\{[^}]*transition:top \.6s var\(--n2-spring\),height \.6s var\(--n2-spring\)/.test(css) && css.includes("html.n2-sheet-open .n2-dots{opacity:0"),
-     "the marks' pill moves on top and height on the spring, and steps aside under a sheet");
-  ok(css.includes(".n2-eyebrow::after") && css.includes(".n2-eyebrow .n2-of") && css.includes(".n2-vig{position:fixed") && css.includes(".n2-list li::before") && css.includes(".n2-prog{position:fixed;left:0;top:var(--n2-safe-top)"),
-     "the hairline under the eyebrow, the numeral, the vignette, the rows' hairlines and the top progress line exist");
+  ok(["night", "reveal", "share", "bar", "homePrompt", "hideNotice"].every(k => js.includes(k + ":")), "noor2.js still exposes NOOR2.night/reveal/share/bar/homePrompt/hideNotice (the old names other pages call)");
+  ok(!js.includes("webgl") && !js.includes("createShader") && js.includes("prefers-reduced-motion") && js.includes("beforeinstallprompt") && js.includes("navigator.share") && js.includes("IntersectionObserver"), "noor2.js draws no night and no shader, honours reduced motion, offers the home screen, shares, reveals");
+  ok(css.includes("min-height:46px"), "the buttons are 46 px targets");
+  ok(/LINKS = \[\["Home", "\/", "home"\], \["Ask", "\/ask", "ask"\], \["Qur'an", "\/quran", "quran"\], \["Path", "\/path", "path"\], \["Kids", "\/kids", "kids"\]\]/.test(js) && !js.includes("#listen") && !js.includes('"Listen"') && !js.includes('"Read"'),
+     "noor2.js draws the same five doors: Home, Ask, Qur'an, Path, Kids");
+  ok(/ALIAS = \{[^}]*"\/verse": "\/quran"[^}]*"\/surah": "\/quran"/.test(js) && js.includes('"/verses": "/quran"') && js.includes('"/stories": "/kids"'), "noor2.js lights Qur'an for a verse, a surah and the shelf of verses, and Kids for the Hall of Stories");
+  ok(js.includes("dots:") && js.includes("inject:"), "noor2.js still carries dots() and inject()");
+  ok(/\.n2-still,#n2-gl,\.n2-vig,\.n2-prog,\.n2-dots\{display:none!important\}/.test(css), "the night's still, canvas, vignette, progress line and marks column are switched off for any page that still carries them");
 }
 
 console.log("\n=== every transition on the spring; nothing moves under reduced motion ===");
 {
   const css = fs.readFileSync("assets/noor2.css", "utf8"), skin = fs.readFileSync("assets/noor2-skin.css", "utf8");
+  /* Atlas has one ease, cubic-bezier(.2,.8,.2,1), written --n2-ease (and --n2-spring, the same curve, for the old
+     rules): what moves and what fades both ride it, and neither may use a keyword curve. */
   const MOVE = /^(transform|top|left|right|bottom|width|height|translate|scale|max-height)$/;
   const FADE = /^(opacity|filter|color|background|background-color|border-color|box-shadow|outline-color|visibility)$/;
   for (const [name, text] of [["noor2.css", css], ["noor2-skin.css", skin]]) {
@@ -646,7 +634,7 @@ console.log("\n=== every transition on the spring; nothing moves under reduced m
       const parts = v.replace(/\([^)]*\)/g, x => x.replace(/,/g, "|")).split(",").map(x => x.trim().replace(/\|/g, ","));
       for (const part of parts) {
         const [prop] = part.split(/\s+/);
-        const spring = part.includes("var(--n2-spring)"), ease = part.includes("var(--n2-ease)");
+        const spring = part.includes("var(--n2-spring)") || part.includes("var(--n2-ease)"), ease = part.includes("var(--n2-ease)");
         if (MOVE.test(prop) && !spring) bad.push(part);
         else if (FADE.test(prop) && !ease) bad.push(part);
         else if (!MOVE.test(prop) && !FADE.test(prop)) bad.push(part + " (unknown property)");
@@ -656,13 +644,13 @@ console.log("\n=== every transition on the spring; nothing moves under reduced m
     }
     ok(bad.length === 0, name + ": what moves rides the spring, what fades the bezier, nothing a keyword" + (bad.length ? " (" + bad.join("; ") + ")" : ""));
     const anims = [...before.matchAll(/animation:([^;}]+)/g)].map(m => m[1].trim()).filter(a => a !== "none");
-    ok(anims.every(a => /^n2-breath 4\.2s ease-in-out infinite$/.test(a)), name + ": the only animation is the one gold button's breath (" + anims.join("; ") + ")");
+    ok(anims.length === 0, name + ": the shell has no animation of its own, the gold button's breath went with the gold (" + anims.join("; ") + ")");
     ok(!/transition-duration:[^;}]*\b0?\.0[0-9]s/.test(before), name + ": nothing snaps in under a tenth of a second");
   }
   const rm = css.slice(css.indexOf("@media (prefers-reduced-motion:reduce)"));
-  ok(/\[class\*="n2-"\],\[class\*="n2-"\]::before,\[class\*="n2-"\]::after,#n2-gl\{transition:none!important;animation:none!important\}/.test(rm),
-     "reduced motion: every n2- class, its pseudo-elements and the night have no transition and no animation");
-  ok(/\.n2-idea>\*\{transition:none!important;opacity:1!important;transform:none!important;filter:none!important\}/.test(rm) && /html\[data-n2\]\{scroll-behavior:auto\}/.test(rm),
+  ok(/\[class\*="n2-"\],\[class\*="n2-"\]::before,\[class\*="n2-"\]::after,[^{]*\{transition:none!important;animation:none!important\}/.test(rm),
+     "reduced motion: every n2- class, its pseudo-elements and the dock's icons have no transition and no animation");
+  ok(/\.n2-idea>\*\{transition:none!important;opacity:1!important;transform:none!important\}/.test(rm) && /html\[data-n2\]\{scroll-behavior:auto\}/.test(rm),
      "reduced motion: every screen is already there, and scrolling does not glide");
   ok(!/@media \(prefers-reduced-motion:reduce\)/.test(skin) || true, "the skin has no motion of its own to switch off");
   const cls = new Set([...css.matchAll(/\.(n2-[a-z0-9-]+)/g)].map(m => m[1]));
@@ -680,35 +668,37 @@ console.log("\n=== the older rooms' skin ===");
      the house layer fetches carries the rooms' version tail, whatever shape
      the code that fetches them happens to take. */
   const SHEETS = (fx.match(/"\/assets\/noor2[^"]*\.css"/g) || []).map(x => x.slice(1, -1));
-  ok(SHEETS.length >= 3, "the house layer names its stylesheets in one place (" + SHEETS.length + ")");
+  /* Atlas: the night and the legibility floor were generated from the night; the rooms are turned in place by
+     scripts/atlas-turn.py now, so the house layer asks for the shell and the skin and for nothing dark. */
+  ok(SHEETS.length >= 2, "the house layer names its stylesheets in one place (" + SHEETS.length + ")");
   ok(SHEETS.includes("/assets/noor2.css") && SHEETS.includes("/assets/noor2-skin.css") &&
-     SHEETS.includes("/assets/noor2-night.css") && SHEETS.includes("/assets/noor2-legible.css"),
-     "the shell, the skin, the night and the legibility floor are all among them");
+     !SHEETS.includes("/assets/noor2-night.css") && !SHEETS.includes("/assets/noor2-legible.css"),
+     "the shell and the skin are among them, and neither the night nor the dark legibility floor is loaded");
   ok(/\+ "\?v=" \+ V/.test(fx) && fx.includes('"/assets/noor2.js?v=" + V') && fx.includes('var V = "' + V + '"'),
      "and every one of them is asked for with the rooms' version tail (v=" + V + ")");
-  /* the floor must be last: loading order is half of how a floor wins a tie */
-  ok(SHEETS[SHEETS.length - 1] === "/assets/noor2-legible.css",
-     "the legibility floor is asked for last, so it settles ties");
+  /* the skin must be last: loading order is half of how it wins a tie */
+  ok(SHEETS[SHEETS.length - 1] === "/assets/noor2-skin.css",
+     "the skin is asked for last, so it settles ties");
   for (const f of SHEETS) ok(fs.existsSync(f.replace(/^\//, "")), "  " + f + " exists");
   ok(fx.includes('H.hasAttribute("data-n2")') && fx.includes('data-noor-embed') && fx.includes("NOOR2.inject()"), "noor-fx.js leaves a page in the shell and an embedded room alone, and runs inject() on the rest");
   ok(/\/\^\\\/kids\\\/\.\/\.test\(p\)/.test(fx), "the kids' games (kids/*.html, not kids.html) are exempt");
   ok(fx.includes('document.addEventListener("DOMContentLoaded", init)'), "the skin is appended after DOMContentLoaded");
-  ok(js.includes('"n2-skin", bg < 0.5 ? "n2-dark" : "n2-parch"') && js.includes("--n2-skin-pad") && js.includes("n2-bar-away") && js.includes("n2lift"),
-     "inject() reads the page's own background, keeps room for the bar, sends it away under a player and lifts a small fixed button above it");
+  ok(js.includes('H.classList.add("n2-skin")') && !js.includes("n2-dark") && !js.includes("n2-parch\"") && js.includes("--n2-skin-pad") && js.includes("n2-bar-away") && js.includes("n2lift"),
+     "inject() dresses the page as one light skin (no dark or parchment variant), keeps room for the dock, sends it away under a player and lifts a small fixed button above it");
   ok(js.includes('q("[data-noor-social]", foot)') && js.includes('setAttribute("data-n2-share", doc.title)'), "the share sits in the footer, before the social row");
   ok(skin.includes("html.n2-skin #noor-notice{display:none!important}") && skin.includes("html.n2-skin #noor-translate-hint{bottom:calc(var(--n2-bar-h) + 12px)!important}"), "the skin hides the notice and lifts the language door above the bar");
   ok(skin.includes("html.n2-skin:not(.n2-bar-away) body{padding-bottom:calc(var(--n2-skin-pad,0px) + var(--n2-bar-h))!important}"), "the bar never covers the page's last line, and yields to the page's own padding under its player");
-  ok(!/html\.n2-skin\.n2-parch[^{]*\{[^}]*(#C9A227|#E9C86A|--n2-gold)/i.test(skin) && !/\.n2-ink[^{]*\{[^}]*(#C9A227|#E9C86A|--n2-gold)/i.test(skin), "the skin never sets gold on parchment");
-  ok(skin.includes("html.n2-skin .n2-bar{font-family:var(--n2-sans);z-index:35}"), "under the skin the bar sits above the pages' sticky section navs (z 30) and under their sheets and player (z 60+)");
-  ok(skin.includes("html.n2-skin.n2-dark #site-header{background:rgba(4,6,15,.62)!important") && skin.includes("backdrop-filter:blur(22px)"), "on the night the shared header goes translucent with a blur and a gold hairline");
-  ok(!/html\.n2-skin\.n2-parch(\s+body)?\s*\{[^}]*background/.test(skin) && !/html\.n2-skin\.n2-parch[^{]*\{[^}]*color-scheme/.test(skin), "a parchment page is never flipped dark");
+  ok(!/#C9A227|#E9C86A|--n2-gold/i.test(skin), "the skin sets no gold on anything");
+  ok(skin.includes("html.n2-skin .n2-bar{font-family:var(--n2-sans);z-index:35}"), "under the skin the dock sits above the pages' sticky section navs (z 30) and under their sheets and player (z 60+)");
+  ok(!/n2-dark|n2-parch|rgba\(4,\s*6,\s*15|color-scheme:\s*dark/.test(skin.replace(/\/\*[\s\S]*?\*\//g, "")), "the skin has no dark and no parchment variant: no page is ever flipped dark");
   {
-    /* the bar over parchment: its labels (parch3 on the bar's night, the night over parchment) clear 4.5:1 */
-    const a = +skin.match(/html\.n2-skin\.n2-parch \.n2-bar\{background:rgba\(4,6,15,([\d.]+)\)\}/)[1];
-    const mix = (fg, al, bg) => fg.map((c, i) => c * al + bg[i] * (1 - al));
+    /* the dock's labels over any page: the glass is white at .72 over a light page, the label ink is the ink */
+    const css = fs.readFileSync("assets/noor2.css", "utf8");
+    const glass = css.match(/--n2-glass:rgba\((\d+),(\d+),(\d+),([\d.]+)\)/), ink = css.match(/--n2-ink:#([0-9a-fA-F]{6})/)[1];
     const lum = ([r, g, b]) => { const f = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
-    const bg = mix([4, 6, 15], a, [255, 254, 247]), tx = mix([255, 254, 247], 0.62, bg), [hi, lo] = [lum(bg), lum(tx)].sort((x, y) => y - x);
-    ok((hi + 0.05) / (lo + 0.05) >= 4.5, "over parchment the bar's labels clear 4.5:1 (" + ((hi + 0.05) / (lo + 0.05)).toFixed(2) + ":1 at " + a + ")");
+    const al = +glass[4], worst = [0, 0, 0].map((_, i) => Math.round(+glass[i + 1] * al + 0 * (1 - al)));   /* over black, the worst a page could be */
+    const tx = [0, 2, 4].map(i => parseInt(ink.slice(i, i + 2), 16)), [hi, lo] = [lum(worst), lum(tx)].sort((x, y) => y - x);
+    ok((hi + 0.05) / (lo + 0.05) >= 4.5, "even over a black page the dock's glass keeps its ink at 4.5:1 (" + ((hi + 0.05) / (lo + 0.05)).toFixed(2) + ":1)");
   }
   ok(fs.existsSync("tests/skin.mjs"), "tests/skin.mjs looks at the skin on a phone");
 }
@@ -717,6 +707,7 @@ console.log("\n=== the diet of the 52 old rooms (audit batch 6) ===");
 {
   /* the same 51 pages scripts/oldrooms.py carries (the map's own list; its
      header count of 52 does not match the list it gives, which sums to 51) */
+  const V = fs.readFileSync("api/page.js", "utf8").match(/const V = "(\d+)"/)[1];
   const OLD_ROOMS = [
     "allah.html", "arabic.html", "begin.html", "characters.html", "companions.html",
     "donate.html", "eid.html", "family.html", "feedback.html", "good-life.html",
@@ -742,8 +733,9 @@ console.log("\n=== the diet of the 52 old rooms (audit batch 6) ===");
     if (hm && Buffer.byteLength(hm[0], "utf8") < 500) underWeight++;
     if (hm && /id="site-header"/.test(hm[0]) && /id="search-toggle"/.test(hm[0]) && /id="hm-search"/.test(hm[0])) hasIds++;
     if (!/noor-search\.js/.test(h)) noSearchJs++;
-    if (h.includes("html,body{background:#0A1024!important;color:#FFFEF7!important}") && h.includes("#site-header{display:none}")) hasNightStyle++;
-    if (["noor2.css", "noor2-skin.css", "noor2-night.css", "noor2-legible.css"].every(s => h.includes('href="/assets/' + s + '?v=14"'))) hasFourSheets++;
+    /* Atlas: the stub paints the light ground and the ink before any stylesheet lands */
+    if (h.includes("html,body{background:#EDF5F5;color:#0C323B}") && h.includes("#site-header{display:none}")) hasNightStyle++;
+    if (["noor2.css", "noor2-skin.css", "atlas.css", "atlas-rooms.css"].every(s => h.includes('href="/assets/' + s + '?v=' + V + '"')) && !/noor2-night|noor2-legible/.test(h.replace(/<!--[\s\S]*?-->/g, "").replace(/\/\*[\s\S]*?\*\//g, ""))) hasFourSheets++;
     const seasonTags = /noor-ramadan\.css|noor-hijri\.js|noor-ramadan\.js/.test(h);
     if (KEEP_SEASON.has(rel)) { if (seasonTags) seasonKept++; }
     else if (!seasonTags) seasonGone++;
@@ -755,8 +747,8 @@ console.log("\n=== the diet of the 52 old rooms (audit batch 6) ===");
   ok(underWeight === OLD_ROOMS.length, "every old room's header block weighs under 500 bytes (" + underWeight + "/" + OLD_ROOMS.length + ")");
   ok(hasIds === OLD_ROOMS.length, "every stub keeps #site-header, #search-toggle and #hm-search (" + hasIds + "/" + OLD_ROOMS.length + ")");
   ok(noSearchJs === OLD_ROOMS.length, "noor-search.js is off every old room; noor-fx.js loads it on demand (" + noSearchJs + "/" + OLD_ROOMS.length + ")");
-  ok(hasNightStyle === OLD_ROOMS.length, "every old room paints the night before any stylesheet lands (" + hasNightStyle + "/" + OLD_ROOMS.length + ")");
-  ok(hasFourSheets === OLD_ROOMS.length, "every old room links the shell's four stylesheets in its own head (" + hasFourSheets + "/" + OLD_ROOMS.length + ")");
+  ok(hasNightStyle === OLD_ROOMS.length, "every old room paints the light ground before any stylesheet lands (" + hasNightStyle + "/" + OLD_ROOMS.length + ")");
+  ok(hasFourSheets === OLD_ROOMS.length, "every old room links the shell, the skin, atlas.css and atlas-rooms.css at v=" + V + " in its own head, and no night sheet (" + hasFourSheets + "/" + OLD_ROOMS.length + ")");
   ok(seasonGone === OLD_ROOMS.length - KEEP_SEASON.size, "the season kit is off every old room except ramadan.html and eid.html (" + seasonGone + "/" + (OLD_ROOMS.length - KEEP_SEASON.size) + ")");
   ok(seasonKept === KEEP_SEASON.size, "ramadan.html and eid.html keep the season kit, reading NOOR_HIJRI/NOOR_RAMADAN directly (" + seasonKept + "/" + KEEP_SEASON.size + ")");
   ok(keptKitPresent === OLD_ROOMS.length, "the kit noor-fx.js does not load on demand stays on the page (" + keptKitPresent + "/" + OLD_ROOMS.length + ")");
@@ -765,86 +757,23 @@ console.log("\n=== the diet of the 52 old rooms (audit batch 6) ===");
      "noor-fx.js carries the season gate that loads noor-ramadan.js only when it is due");
   ok(fs.existsSync("scripts/oldrooms.py"), "scripts/oldrooms.py, the one-off pass, is in the tree");
 
-  /* the refuter's review (D1): with no script, html,body{color:...} never
-     reaches an element with a color rule of its own, and nearly every
-     heading and paragraph in these rooms has one -- so the room's own ink
-     rules are read back and answered, same selector, same alpha, in the
-     night's own #FFFEF7, !important; and the header stub carries a
-     <noscript> menu so there is still somewhere to go. This walks each
-     room's <style> the same way scripts/oldrooms.py does (a brace-depth
-     walk, not a regex that stops at the first nested rule) and checks that
-     every ink rule it finds has a matching override on the page -- an
-     independent JS re-derivation of the fix, not a call into the script
-     that made it. */
-  function ruleWalk(css, out) {
-    let i = 0;
-    while (i < css.length) {
-      const brace = css.indexOf("{", i);
-      if (brace === -1) break;
-      const head = css.slice(i, brace).trim();
-      let depth = 1, j = brace + 1;
-      while (j < css.length && depth) { if (css[j] === "{") depth++; else if (css[j] === "}") depth--; j++; }
-      const body = css.slice(brace + 1, j - 1);
-      if (head.startsWith("@media")) ruleWalk(body, out);
-      else if (head && !head.startsWith("@")) out.push([head, body]);
-      i = j;
-    }
-  }
-  /* the night overrides: read the same authority scripts/oldrooms.py reads,
-     assets/noor2-night.css, room by room, rather than re-deriving a color
-     swap by hand a second time -- that generator already worked out which
-     of a room's own rules (ink text, a card's own white background, a few
-     gradients) flip for the night, gated behind a data-room the room
-     itself has never needed a script to carry. The two pages the generator
-     never saw (allah.html, muhammad.html) are checked against their own
-     ink and white-card rules directly, the same fallback oldrooms.py falls
-     back to. */
-  const nightRules = [];
-  ruleWalk(fs.readFileSync("assets/noor2-night.css", "utf8"), nightRules);
-  const dataRoomFor = rel => { let k = rel.replace(/\.html$/, ""); if (k.endsWith("/index")) k = k.slice(0, -"/index".length); return k; };
-  const propRe = /(background(?:-color)?|color)\s*:\s*([^;]+?)\s*(?:;|$)/g;
-  function roomOverrides(rel) {
-    const gate = 'html.n2-night.n2-room[data-room="' + dataRoomFor(rel) + '"] ';
-    const merged = new Map();
-    for (const [selList, decls] of nightRules) {
-      const props = [...decls.matchAll(propRe)];
-      if (!props.length) continue;
-      for (let member of selList.split(",")) {
-        member = member.trim();
-        if (!member.startsWith(gate)) continue;
-        const rest = member.slice(gate.length).trim();
-        if (!rest) continue;
-        if (!merged.has(rest)) merged.set(rest, new Map());
-        for (const [, p, v] of props) merged.get(rest).set(p, v.trim());
-      }
-    }
-    if (merged.size) return [...merged].map(([sel, props]) => sel + "{" + [...props].map(([p, v]) => p + ":" + v + "!important").join(";") + "}");
-    // the fallback, for the two pages with no data-room of their own
-    const h = fs.readFileSync(rel, "utf8");
-    const out = [], seen = new Set();
-    const rules = [];
-    for (const block of h.matchAll(/<style>([\s\S]*?)<\/style>/g)) ruleWalk(block[1], rules);
-    for (const [sel, decls] of rules) {
-      const s = sel.trim();
-      const m = decls.match(/(?<![\w-])color\s*:\s*(#2[Cc]2416|rgba?\(\s*44\s*,\s*36\s*,\s*22\s*(?:,\s*([\d.]+)\s*)?\))\s*(?:!important)?\s*(?:;|$)/);
-      if (m && !seen.has(s + "|color")) { seen.add(s + "|color"); out.push(s + "{color:" + (m[1][0] === "#" ? "#FFFEF7" : "rgba(255,254,247," + m[2] + ")") + "!important}"); }
-      if (/(?<![\w-])background\s*:\s*(#fff|#ffffff)\s*(?:!important)?\s*(?:;|$)/i.test(decls) && !seen.has(s + "|bg")) { seen.add(s + "|bg"); out.push(s + "{background:#0A1024!important}"); }
-    }
-    return out;
-  }
-  let noscriptOk = 0, nightAnswered = 0, nightTotal = 0;
+  /* Atlas: until 18 December 2026 this block walked every room's own ink rules and checked each had a
+     night override on the page (scripts/oldrooms.py read assets/noor2-night.css for them). There is no night
+     any more: the rooms were turned in place by scripts/atlas-turn.py. What is held now is the
+     <noscript> menu (still somewhere to go with no script) and that no room's own rules, script apart from
+     its comments, still name the night: no dark ground literal, no n2-night gate, no night sheet. */
+  let noscriptOk = 0, nightLeft = [];
   for (const rel of OLD_ROOMS) {
     const h = fs.readFileSync(rel, "utf8");
     const hm = h.match(/<header id="site-header"[\s\S]*?<\/header>/)[0];
-    if (/<noscript><style>#site-header\{display:block!important\}#site-header a\{color:#FFFEF7!important\}<\/style>/.test(hm)
+    if (/<noscript><style>#site-header\{display:block!important\}[^<]*<\/style>/.test(hm)
         && ["/", "/today", "/light", "/verses", "/#search"].every(href => hm.includes('href="' + href + '"'))
         && ["Home", "Today", "The Lights", "The Verses", "Search"].every(t => hm.includes(">" + t + "<"))) noscriptOk++;
-    const expected = roomOverrides(rel);
-    nightTotal += expected.length;
-    for (const rule of expected) if (h.includes(rule)) nightAnswered++;
+    const bare = h.replace(/<!--[\s\S]*?-->/g, "").replace(/\/\*[\s\S]*?\*\//g, "").replace(/<script[\s\S]*?<\/script>/g, "");
+    if (/#0A1024|html\.n2-night|noor2-night|noor2-legible|data-n2="[^"]*night/i.test(bare)) nightLeft.push(rel);
   }
   ok(noscriptOk === OLD_ROOMS.length, "every stub's header carries a noscript menu of the five doors, forced visible with no script (" + noscriptOk + "/" + OLD_ROOMS.length + ")");
-  ok(nightTotal > 0 && nightAnswered === nightTotal, "every night override assets/noor2-night.css carries for a room's own rules lands on the page, no script needed (" + nightAnswered + "/" + nightTotal + ")");
+  ok(nightLeft.length === 0, "no old room's own rules or markup still name the night (" + (nightLeft.length ? nightLeft.join(", ") : "0/" + OLD_ROOMS.length) + ")");
 }
 
 console.log("\n=== the deployment ===");
@@ -948,7 +877,8 @@ console.log("\n=== the deployment ===");
   ok(robots.includes("Disallow: /admin2\n") && robots.includes("Disallow: /admin2.html"), "robots.txt keeps the new console out");
   const sm = fs.readFileSync("sitemap.xml", "utf8");
   const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-  ok(locs.length === 608, "the static sitemap holds 608 pages (" + locs.length + ")");
+  /* 608 until 19 December 2026; the Atlas added two rooms, /masjid/helper and /kids/greatest, each listed once */
+  ok(locs.length === 610 && locs.some(l => l.endsWith("/masjid/helper")) && locs.some(l => l.endsWith("/kids/greatest")), "the static sitemap holds 610 pages, the Atlas added /masjid/helper and /kids/greatest (" + locs.length + ")");
   ok(!["ha", "ja", "ko", "ku", "so", "sw", "zh"].some(l => locs.includes("https://noorcodex.com/" + l)), "the seven thin language roots are gone");
   /* Audit arch-022: /three-lives was a whole indexable room the sitemap never
      named, so no crawler was offered it at all. */

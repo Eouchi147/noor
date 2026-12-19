@@ -3,6 +3,35 @@
 Kept current by the Director after every shipped batch. Dates are UTC. `HANDOFF.md` says how
 to resume; `DECISIONS.md` says what the owner decided; `changes.txt` is the line by line record.
 
+## Built, not released: the Atlas design (19 December 2026)
+
+The owner chose the Atlas design on 18 December and asked for the whole site in it
+(`DECISIONS.md`). It is built on the branch `claude/project-thread-vt14ke`, seven commits after
+`f3141d4`; `main` and the live site still hold the night design. Nothing is released until the
+owner says so.
+
+- **What it is**: a light ground (#EDF5F5), ink #0C323B and teal #006863, DM Sans and Literata.
+  The dock is Home, Ask, Qur'an, Path, Kids. Home is the library: 46 rooms in eight sections,
+  each tile opening a pop-up that lists its rooms. The children's hub, the 21 language front
+  doors, the dictionary and the rooms `api/page.js` renders are rebuilt in Atlas. The 51 old
+  rooms were turned light in place (`scripts/atlas-turn.py`) and keep their own layouts. New:
+  `/masjid/helper` (the session helper) and `/kids/greatest`; the sitemap holds 610 addresses.
+  `assets/noor2-night.css` and `assets/noor2-legible.css` are still on disk and loaded by nothing.
+- **The tests describe it**: `tests/atlas.mjs` (74 assertions) is new, and the rest were rewritten
+  where the design changed on purpose (`/root/audit/handoff/atlas-F-tests.tsv` and
+  `atlas-F-assertions.md`). On 19 December every suite passes or fails only on what is listed
+  below, or on the live Qur'an API, which the Mushaf suites need.
+- **Real defects the tests found, left failing** (none fixed in batch F): the muted ink #5A747B
+  is 4.499:1 on the ground and the quiet guide's placeholder is 2.74:1 (`rooms.mjs`); the Home
+  tiles of Worship, Children and The House state 6, 3 and 4 rooms where the lists hold 7, 4 and 5
+  (`home2.mjs`); Home carries no link to the way to give (`e2e.mjs`); `api/_door.js` lacks
+  `/kids/greatest` (`mission.mjs`); on `/ask` an answer opened before a search stays open after
+  the field is cleared (`ask.mjs`); text under 12 px counts 4082 against a ceiling of 532, mostly
+  in the old rooms (`legible.mjs`).
+- **Waiting on the owner**: the masjid helper's activities (`/root/audit/handoff/helper-content.md`),
+  whether the Mushaf gets a night reading mode back, and art for the two kids entries that sit
+  under "More to play" (The Greatest Game, The Lantern Sky).
+
 ## Live on main (24 September 2026)
 
 - **Experiments** (masterplan step 9, `api/_experiments.js`, `api/experiments.js`): a real A/B

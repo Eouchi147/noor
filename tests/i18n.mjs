@@ -98,22 +98,26 @@ await p.goto(BASE + '/arabic', { waitUntil: 'domcontentloaded' });
 await p.evaluate(() => { try { localStorage.setItem('noor_lang', 'en'); } catch (e) {} });
 await p.reload({ waitUntil: 'domcontentloaded' });
 await p.waitForTimeout(260);
-const tl = await p.evaluate(() =>
-  [...document.querySelectorAll('[data-i18n="m.threelives"]')].map(e => e.textContent.trim()));
-ok(tl.length > 0, 'the Three Lives link is in the menu (' + tl.length + ' places)');
-ok(tl.every(t => /Three Lives/.test(t)), 'and it reads "' + (tl[0] || '') + '"');
+/* The menu rows no longer carry data-i18n keys (the Atlas sheet is drawn from
+   assets/menu-index.json, so the label that was reported cannot be reached
+   there). The key that is still on every page is the footer's "Follow the
+   light", set by noor-fx.js, and it is the same fault if it ever shows a key. */
+const SEL = '[data-i18n="footer.follow"]';
+const tl = await p.evaluate(s => [...document.querySelectorAll(s)].map(e => e.textContent.trim()), SEL);
+ok(tl.length > 0, 'the "Follow the light" label is on the page (' + tl.length + ' places)');
+ok(tl.every(t => /Follow the light/.test(t)), 'and it reads "' + (tl[0] || '') + '"');
 
 /* ---- 4. English survives a round trip through another language ---- */
 console.log('\n=== 4. English survives a round trip ===');
-const trip = await p.evaluate(async () => {
-  const sel = '[data-i18n="m.threelives"]';
+const trip = await p.evaluate(async sel => {
+  /* (sel is the same footer label as above) */
   const before = document.querySelector(sel).textContent.trim();
   await window.NOOR_I18N.setLang('fr');
   await new Promise(r => setTimeout(r, 300));
   await window.NOOR_I18N.setLang('en');
   await new Promise(r => setTimeout(r, 300));
   return { before, after: document.querySelector(sel).textContent.trim() };
-});
+}, SEL);
 ok(trip.after === trip.before, 'en -> fr -> en leaves the label unchanged ("' + trip.after + '")');
 ok(errs.length === 0, 'no page errors' + (errs.length ? ' (' + errs[0] + ')' : ''));
 

@@ -15,10 +15,10 @@
      · the faces. The house should be set in a handful of families, not
        a drift of them, and no text should be sitting on a silent
        fallback because its face never loaded.
-     · the palette. The ink and the gold should be a small set of values,
+     · the palette. The ink and the teal should be a small set of values,
        not sixty near-misses.
 
-   The 76 parchment rooms were turned into the night by a script that
+   The 51 old rooms were turned light, in place, by scripts/atlas-turn.py, which
    classified their colours by chroma. That is exactly the kind of change
    that leaves one label at 2.9:1 on one page and nowhere else, which is
    why this walks real pages instead of reading the stylesheets.
@@ -264,10 +264,9 @@ for (const [w, h, label] of SIZES) {
     const pg = await ctx.newPage();
     try {
       await pg.goto(BASE + path, { waitUntil: 'domcontentloaded', timeout: 20000 });
-      /* wait for the house layer to put the night on, or give up on it */
+      /* wait for the house layer to finish, or give up on it */
       await pg.waitForFunction(
-        () => document.documentElement.classList.contains('n2-night') ||
-              document.documentElement.classList.contains('n2-live') ||
+        () => document.documentElement.classList.contains('n2-live') ||
               document.readyState === 'complete', null, { timeout: 8000 }).catch(() => {});
       await pg.waitForTimeout(2600);
       const r = await pg.evaluate(PROBE);
@@ -348,7 +347,7 @@ console.log('  scanned ' + scanned + ' page loads across ' + PAGES.length + ' pa
    never being read.
 
    These are ceilings, not targets. They may only come down. */
-const CEILING = { unreadable: 138, tiny: 532, inks: 206 };
+const CEILING = { unreadable: 138, tiny: 532, inks: 76 };
 const ratchet = (name, got, cap) => {
   if (got > cap) { fail++; console.log('  FAIL ' + name + ' got worse: ' + got + ' (ceiling ' + cap + ')'); }
   else { pass++; console.log('  ✓ ' + name + ': ' + got + (got ? ' left, ceiling ' + cap + (got < cap ? ' -- lower it to ' + got : '') : ' -- clear')); }
@@ -385,13 +384,14 @@ console.log('\n=== it is set in a few faces, each with a job ===');
    What is worth guarding is that every face the house actually LOADS has a
    stated job, and that a new one cannot appear without someone saying what it
    is for. */
+/* The Atlas design (18 December 2026) set the whole house in four faces and
+   dropped Inter, Cormorant Garamond, Fredoka and IBM Plex Mono. A stale entry
+   here would let one of them come back unseen, so the list is the four. */
 const ROLES = {
-  'Inter': 'the body of the house',
+  'DM Sans': 'the body and the interface of the house',
+  'Literata': 'long chapter text',
   'Amiri': 'Arabic',
-  'Amiri Quran': 'the Qur\'anic text',
-  'IBM Plex Mono': 'numbers and data',
-  'Cormorant Garamond': 'display, on the 99 Names and the Seerah',
-  'Fredoka': 'the children\'s rooms'
+  'Amiri Quran': 'the Qur\'anic text'
 };
 const SYSTEM = /^(system-ui|-apple-system|BlinkMacSystemFont|Segoe UI|Roboto|Helvetica|Arial|sans-serif|serif|monospace|ui-|Iowan|Palatino|Georgia|Times|Courier|Menlo|Monaco|Consolas|SFMono)/i;
 const famList = top(faces, 14);

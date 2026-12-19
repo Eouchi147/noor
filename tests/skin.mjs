@@ -1,4 +1,7 @@
-/* The older rooms, dressed by the second cut's skin, looked at on a phone.
+/* (Atlas, 18 December 2026: there is no night. The older rooms are turned light
+   in place and the skin is one light skin; every night, parchment and bar-of-
+   Today assertion below is rewritten to the Atlas form, listed in the report.)
+   The older rooms, dressed by the second cut's skin, looked at on a phone.
    Serves the working tree with python's http.server, opens the Mushaf, the
    Names, the Kids' Codex and the Prophets at an iPhone 13's size in
    headless Chromium (the dictionary and its words are shell pages now, and
@@ -7,9 +10,8 @@
    and every door can be tapped; nothing of the page's own fixed furniture
    is covered by the bar or covers it (the Kids' sound button is lifted
    above it); nothing scrolls sideways; the page's last line clears the bar;
-   every room is read in the night now and a night page's header goes
-   translucent night; the share sits in the footer (in ink on a light
-   footer); the notice is hidden; the Mushaf's player, when it shows, sends
+   every room stands on the light ground and carries no dark header;
+   the share sits in the footer (in ink on a light footer); the notice is hidden; the Mushaf's player, when it shows, sends
    the bar away and is usable, and the bar returns when it hides; a kids'
    game is left untouched; and no script throws. Screenshots go to
    tests/shots (or NOOR_SHOTS).
@@ -40,10 +42,9 @@ const PAGES = [
      for it in "How you read", so the skin correctly reads its ground as
      parch rather than folding it into the house's otherwise universal
      night -- it is not "was parchment, forced to night" like the rest. */
-  ["quran", "/quran.html", "parch"],
-  ["allah", "/allah.html", "dark"],
-  ["kids", "/kids.html", "dark"],
-  ["prophets", "/prophets.html", "dark", "was parchment"]
+  ["quran", "/quran.html", "none"],
+  ["allah", "/allah.html", "none"],
+  ["prophets", "/prophets.html", "none", "was parchment"]
 ];
 /* A night sheet answers what a room painted; it does not re-lay foundations.
    scripts/build-night.py reads assets/tw.css among the rooms' shared styles,
@@ -63,7 +64,7 @@ const PAGES = [
   ok(!/border\s*:\s*0/.test(night), "and it never resets a border to nothing");
 }
 
-const br = await chromium.launch();
+const br = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH, args: ["--no-sandbox"] } : {});
 const ctx = await br.newContext({ ...devices["iPhone 13"], locale: "en-GB" });
 /* nothing leaves the machine: fonts and any other host are refused */
 await ctx.route("**/*", route => { const u = new URL(route.request().url()); return u.hostname === "127.0.0.1" ? route.continue() : route.abort(); });
@@ -102,10 +103,10 @@ for (const [name, p, tone, was] of PAGES) {
   const m = await page.evaluate(measure);
   console.log("\n=== " + p + " at " + m.vw + "x" + m.vh + " (" + m.body + ") ===");
   ok(errors.length === 0, "no script threw" + (errors.length ? " (" + errors[0] + ")" : ""));
-  ok(m.skin && m.tone === tone, "the skin reads the page as " + tone + " (" + m.tone + ")");
-  ok(m.bar && m.doors.map(d => d.t).join(",") === "Today,Qur'an,Story,Words,More", "the bar of five doors is there (" + m.doors.map(d => d.t).join(", ") + ")");
+  ok(m.skin && m.tone === tone, "the skin dresses the page as the one light skin, no dark and no parchment variant (" + m.tone + ")");
+  ok(m.bar && m.doors.map(d => d.t).join(",") === "Home,Ask,Qur'an,Path,Kids", "the dock of five doors is there (" + m.doors.map(d => d.t).join(", ") + ")");
   ok(m.doors.length === 5 && m.doors.every(d => d.reach && d.h >= 46), "every door can be tapped, at 46 px or more");
-  ok(Math.abs(m.barBottom - m.vh) < 1, "the bar sits on the bottom edge");
+  ok(m.vh - m.barBottom >= 8 && m.vh - m.barBottom <= 28, "the dock floats a hand above the bottom edge (" + Math.round(m.vh - m.barBottom) + " px)");
   ok(!m.sideways, "nothing scrolls sideways");
   ok(m.overlap.length === 0, "nothing of the page's own fixed furniture sits under the bar" + (m.overlap.length ? " (" + m.overlap.join(", ") + ")" : "") + (m.lifted.length ? " · lifted: " + m.lifted.join(", ") : ""));
   ok(m.pad >= m.vh - m.barTop - 1, "the page keeps room for the bar at its foot (" + Math.round(m.pad) + " px)");
@@ -113,22 +114,16 @@ for (const [name, p, tone, was] of PAGES) {
   ok(m.notice === "none", "the notice is hidden");
   ok(/linear\(|cubic-bezier/.test(m.ease), "the bar moves on the spring");
   if (was) {
-    /* This used to hold the opposite -- "a parchment page stays parchment" --
-       because the shell's night went to the arrival, the words and the
-       generated rooms and left every room a person had written in the first
-       cut's light, with a dark bar bolted underneath it. Two lights on one
-       site, and the older one was on the rooms people came for. Now
-       assets/noor2-night.css turns their own palette over (generated from
-       their own styles by scripts/build-night.py), so the skin reads them as
-       night pages of their own accord and there is one light in the house. */
-    ok(/rgb\(10, 16, 36\)|rgb\(4, 6, 15\)/.test(m.body), "a room that was parchment is read in the night (" + m.body + ")");
-    if (m.share) ok(/rgb\(255, 254, 247\)/.test(m.shareInk), "and the share in its footer wears parchment (" + m.shareInk + ")");
+    /* Until 18 December 2026 this held "a room that was parchment is read in the night": the generated night turned
+       every room dark. The Atlas turns the same rooms light in place (scripts/atlas-turn.py), so the same rooms
+       must now stand on the light ground, with their share in ink, and no dark header. */
+    const lum = c => { const q = (c.match(/[\d.]+/g) || []).map(Number); return q.length < 3 ? 1 : (.2126 * q[0] + .7152 * q[1] + .0722 * q[2]) / 255; };
+    ok(lum(m.body) > .8 || m.body === "rgba(0, 0, 0, 0)", "a room that was parchment, then night, stands on the light ground (" + m.body + ")");
+    if (m.share) ok(lum(m.shareInk) < .35, "and the share in its footer wears ink, not parchment (" + m.shareInk + ")");
   }
   {
-    /* a parch-toned room (only the Mushaf, by its own day/night toggle) may
-       hide the shared #site-header entirely and read its own navigator
-       instead -- transparent is that room saying so, not a broken header */
-    if (m.headerBg && m.headerBg !== "rgba(0, 0, 0, 0)") ok(/rgba\(4, 6, 15/.test(m.headerBg) && /blur/.test(m.headerBlur), "the night page's header is translucent night with a blur (" + m.headerBg + ")");
+    /* a room may hide the shared #site-header entirely; a header that shows is never a dark one */
+    if (m.headerBg && m.headerBg !== "rgba(0, 0, 0, 0)") { const q = (m.headerBg.match(/[\d.]+/g) || []).map(Number); ok((.2126 * q[0] + .7152 * q[1] + .0722 * q[2]) / 255 > .6 || (q[3] !== undefined && q[3] < .3), "the room's header is not a dark one (" + m.headerBg + ")"); }
   }
   await page.screenshot({ path: path.join(OUT, "skin-" + name + ".png") });
   /* to the end, in steps: the long rooms grow as they are scrolled */
@@ -167,28 +162,29 @@ for (const [name, p, tone, was] of PAGES) {
     await page.screenshot({ path: path.join(OUT, "skin-quran-player.png") });
     await page.evaluate(() => { document.getElementById("player").classList.remove("show"); document.body.classList.remove("has-player"); document.documentElement.style.setProperty("--ph", "0px"); });
     await page.waitForTimeout(900);
-    const back = await page.evaluate(() => { const nav = document.querySelector(".n2-bar"); return !nav.classList.contains("n2-away") && Math.abs(nav.getBoundingClientRect().bottom - innerHeight) < 1; });
+    const back = await page.evaluate(() => { const nav = document.querySelector(".n2-bar"); const g = innerHeight - nav.getBoundingClientRect().bottom; return !nav.classList.contains("n2-away") && g >= 8 && g <= 28; });
     ok(back, "and comes back when the player hides");
   }
-  if (name === "kids") ok(m.lifted.some(c => /nk-sound/.test(c)), "the Kids' sound button is lifted above the bar");
   await page.close();
 }
 
-console.log("\n=== a kids' game keeps its own screen ===");
+console.log("\n=== a kids' game keeps its own screen, and wears the dock ===");
 {
   const page = await ctx.newPage();
   const errors = []; page.on("pageerror", e => errors.push(String(e)));
   await page.goto(BASE + "/kids/lanterns.html", { waitUntil: "load" });
   await page.waitForTimeout(1200);
-  const g = await page.evaluate(() => ({ bar: !!document.querySelector(".n2-bar"), skin: document.documentElement.classList.contains("n2-skin"), css: !![...document.styleSheets].find(s => /noor2/.test(s.href || "")), pad: getComputedStyle(document.body).paddingBottom }));
-  ok(!g.bar && !g.skin && !g.css, "the Lantern Sky carries no bar, no skin, no shell stylesheet");
+  const g = await page.evaluate(() => ({ bars: document.querySelectorAll(".n2-bar").length, lit: [...document.querySelectorAll(".n2-bar a.n2-on")].map(a => a.textContent.trim()).join(), sideways: document.documentElement.scrollWidth > innerWidth + 1, bar: !!document.querySelector(".n2-bar"), skin: document.documentElement.classList.contains("n2-skin"), css: !![...document.styleSheets].find(s => /noor2-skin/.test(s.href || "")), pad: getComputedStyle(document.body).paddingBottom }));
+  /* Atlas: the dock is on every public page, the kids' games included (it draws itself from noor2.js), lit on Kids; the game is still not dressed by the skin */
+  ok(g.bars === 1 && g.lit === "Kids" && !g.skin && !g.css && !g.sideways, "the Lantern Sky carries one dock lit on Kids, no skin and no skin stylesheet, and nothing scrolls sideways (" + g.bars + " dock, lit " + g.lit + ")");
   ok(errors.length === 0, "no script threw" + (errors.length ? " (" + errors[0] + ")" : ""));
   await page.screenshot({ path: path.join(OUT, "skin-kids-game.png") });
   await page.close();
 }
 
 console.log("\n=== a page with its own shell is left to it ===");
-for (const p of ["/index.html", "/dictionary.html", "/dictionary/salah.html"]) {
+/* kids.html joined them on 18 December 2026: the Little Codex hub is a shell page (painted cards, no sound button to lift) */
+for (const p of ["/index.html", "/dictionary.html", "/dictionary/salah.html", "/kids.html"]) {
   const page = await ctx.newPage();
   const errors = []; page.on("pageerror", e => errors.push(String(e)));
   await page.goto(BASE + p, { waitUntil: "load" });
@@ -197,7 +193,7 @@ for (const p of ["/index.html", "/dictionary.html", "/dictionary/salah.html"]) {
     skinCss: !![...document.styleSheets].find(s => /noor2-skin/.test(s.href || "")), shells: [...document.querySelectorAll('link[href*="noor2.css"],script[src*="noor2.js"]')].length,
     sideways: document.documentElement.scrollWidth > innerWidth + 1, doors: [...document.querySelectorAll(".n2-bar a")].map(a => a.textContent.trim()).join(",") }));
   ok(h.n2 && h.bars === 1 && !h.skin && !h.skinCss && h.shells === 2, p + ": one bar, no skin, the shell loaded once (" + h.bars + " bar, " + h.shells + " shell files)");
-  ok(h.doors === "Today,Qur'an,Story,Words,More" && !h.sideways && errors.length === 0, p + ": the five doors, nothing sideways, no script threw" + (errors.length ? " (" + errors[0] + ")" : ""));
+  ok(h.doors === "Home,Ask,Qur'an,Path,Kids" && !h.sideways && errors.length === 0, p + ": the five doors, nothing sideways, no script threw" + (errors.length ? " (" + errors[0] + ")" : ""));
   await page.close();
 }
 

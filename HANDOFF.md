@@ -67,6 +67,47 @@ claude-haiku-4-5, claude-sonnet-5, claude-opus-5 and claude-fable-5-1.
   `publish-shorts.sh` reads) to put a film on the shelf. `node tests/films-workflow.mjs`
   checks the workflow file itself.
 
+## The Atlas pipeline (December 2026)
+
+The public site is light, in the Atlas design (`DECISIONS.md`, 18 December 2026); the work is
+on the branch `claude/project-thread-vt14ke` and is not released. The binding spec and each
+builder's report are in `/root/audit/handoff/` (`atlas-spec.md`, `atlas-A.md` to `atlas-F.md`).
+
+- **An old room** (51 pages, marked `<!--oldrooms-v1-->`) is its generator, then
+  `scripts/nav49.py` (the masthead), `scripts/oldrooms.py` (the diet and the head), then
+  `scripts/atlas-turn.py` (its colours turned light in place; `--check` prints how many files
+  it would still change, and must say 0). Any generator rerun on an old room undoes the turn
+  until the last two are run again. `gen-good-life.py`, `gen-journal.py`, `gen-simulation.py`
+  and `gen-three-lives.py` need `oldrooms.py` and `atlas-turn.py` after them.
+- **`npm run css`** builds `assets/tw.css` and ends with `atlas-turn.py`.
+- **Cache numbers**: `python3 scripts/check-versions.py` must pass (one `?v=` per asset, the
+  shell's number the same in `api/page.js`, `noor-fx.js` and the generators, every `sw.js`
+  precache address asked for by that exact address).
+- **Other generated pages**: the 21 language front doors from `scripts/gen-langs.py` (its words
+  live in `i18n/landing-pages.json`), `ask.html` from `scripts/gen-ask.py`, the dictionary
+  from `scripts/gen-dictionary.py`. The scheduled workflow `build-dictionary.yml` runs the last
+  and opens a pull request; it already writes Atlas (checked 19 December in a scratch copy:
+  the generator reproduces `dictionary.html`, `dictionary/`, `assets/dict-index.json` and
+  `lights/` as committed). `generators.yml` is the weekly drift guard and only reports.
+- **The tests**: `node tests/atlas.mjs` is the Atlas guard (no page loads the night sheets, the
+  dock, no dark surface on a sample, the prayer-time arc, the masjid helper, `check-versions.py`
+  and `atlas-turn.py --check`). The browser suites read `NOOR_BASE` (and `CHROMIUM_PATH` for
+  the browser) and some still expect the ports 8123, 8231, 8310 and 8433.
+  The two Mushaf suites (`mushaf`, `mushaf-reading`) need the live Qur'an API and audio hosts.
+  `atlas-F-tests.tsv` and `atlas-F-assertions.md` (in `/root/audit/handoff/`) say what each
+  suite did before and after, and what is still failing.
+
+### Open items
+
+- Two kids entries, The Greatest Game and The Lantern Sky, have no painted tile and sit under
+  "More to play" on `kids.html` until art is made.
+- The masjid helper's activity content (`/root/audit/handoff/helper-content.md`) awaits the
+  owner's review before release.
+- The Mushaf's night reading mode was removed; ask the owner whether he wants one back.
+- The old rooms keep their own layouts and were turned in colour and type, not rebuilt.
+- `scripts/harvest-kids.mjs` was run dry on 19 December: 793 strings of the children's wing are
+  new to the translation corpus; nothing was written.
+
 ## The films
 
 `VIDEO_ENGINE.md` is the map. In a session: `cd tools/films`, `python3 film.py all

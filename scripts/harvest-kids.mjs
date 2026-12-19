@@ -1,5 +1,5 @@
 /* NOOR · harvest the children's wing into the translation corpus.
-   The hub and the fifteen rooms build most of their text in JavaScript, so a
+   The hub (kids.html, painted tiles and "More to play" since 18 December 2026) and the sixteen rooms build most of their text in JavaScript, so a
    static read of the HTML misses it, and a child reading in Turkish met English.
    This opens each room in a real browser, plays it enough to render what a
    child would see, folds in the sidecar lists each room's build left behind,

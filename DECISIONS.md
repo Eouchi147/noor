@@ -3,6 +3,27 @@
 Dated, newest first, in his words where the words matter. A decision here binds every
 agent. `NOOR.md` holds the standing rules; this file holds the calls made along the way.
 
+## 18 December 2026, the Atlas design
+
+- **The owner chose the Atlas design and asked for the whole site to be redone in it.** Light
+  ground, ink and teal, DM Sans and Literata. It replaces the night theme of 16 September; the
+  five doors of that evening (Today, Qur'an, Story, Words, Search) are superseded.
+- **The dock is Home, Ask, Qur'an, Path, Kids.** Home is the library: all 46 rooms in eight
+  sections, a search, and a pop-up on each section that lists its rooms.
+- **Every picture is painted art; code draws only interface.** The figures of the old rooms are
+  the next item, not an exception to it.
+- **No dark surfaces.** The site is light; `tests/atlas.mjs` measures a sample of 18 pages.
+  The painted night scenes inside four children's games (the cradle, ark pairs, letters, strong)
+  are art, not surfaces, and were left as they were; they sit above that line and are the owner's
+  to rule on.
+- **Infographics are restyled faithfully, with no controls added.**
+- **The Mushaf's Day and Night toggle was removed with the night theme.** Awaiting the owner's
+  word if he wants a night reading mode back.
+- **The masjid session helper's content awaits the owner's review.** The page and its plan
+  builder are built; what each activity says is not to be released unread.
+- **Nothing is released until the owner says so.** The work sits on the branch
+  `claude/project-thread-vt14ke`, seven commits after `f3141d4`; `main` still holds the old design.
+
 ## 16 September 2026, the evening
 
 - **The words**: "you need to step it up with the videos story telling ... the text is
