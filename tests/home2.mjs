@@ -134,10 +134,10 @@ console.log('\n=== 3. the promises ===');
     ok(card && count(html, /id="free"/g) === 1, 'the No catch card is on the page once, as one Atlas content card');
     ok(html.indexOf('id="free"') > html.indexOf('id="rooms"') && html.indexOf('id="free"') < html.indexOf('<footer class="n2-foot hm-foot">'), 'after the library and before the footer');
     for (const w of ['No catch', 'Free means free', 'Ads|None', 'Account|None needed', 'Paywall|None', 'Tracking|None: visits counted in aggregate, cookie-free',
-                     'The library|All of it, on this site', 'For how long|Forever', 'How it is paid for',
-                     'The Codex runs on one thing alone: the quiet gifts of its readers. Nothing here is asked for. The door of giving is open for whoever wishes; nothing is expected.',
+                     'The library|All of it, on this site', 'For how long|As long as it can be paid for', 'How it is paid for',
+                     'One person builds this library and pays for it alone, with very little means, to share Islam. It will stay open for as long as that can be afforded, and God willing that will be a long time. Nothing here is asked for. The door of giving is open for whoever wishes to help it last; nothing is expected.',
                      'Open the door of giving'])
-      ok(words.includes(w), 'the card carries the old words: ' + w.slice(0, 60));
+      ok(words.includes(w), 'the card carries its words: ' + w.slice(0, 60));
     ok(/<a class="x-btn" href="\/donate">Open the door of giving/.test(card) && count(card, /<a /g) === 1, 'and one pill button, "Open the door of giving", to /donate');
     ok(!/<img|<picture|<canvas/.test(card), 'no picture on it');
   }
