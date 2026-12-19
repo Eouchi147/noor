@@ -239,7 +239,7 @@ const multi = slopCheck('I hope this email finds you well ' + EM + ' we wanted t
 ok(!multi.ok && multi.hits.length >= 4, 'several faults in one draft are each named (' + multi.hits.length + ')');
 
 const HOUSE = [
-  'Assalamu alaykum,', 'Assalamu alaykum Amina,', 'Wa alaykum assalam, and thank you.', 'A gift of sadaqa keeps the library free.',
+  'Assalamu alaykum,', 'Assalamu alaykum Amina,', 'Wa alaykum assalam, and thank you.', 'A gift of sadaqa helps the library last.',
   'The library has the verse at 2:255, Ayat al-Kursi.', 'On the Night Journey the Prophet was taken to Jerusalem.',
   'The journey to Madinah took eight days.', 'The Hajj journey begins at the miqat.', 'Our journey to Makkah was long.',
   'In English, Arabic and Turkish.', 'Boards, timetables and printables, all free.', 'A child in foster care is welcome.',

@@ -608,7 +608,7 @@ def build():
         main=main,
         css=CSS,
         extra_js=JS,
-        footline="The Family Room is free forever, like every room in the Codex.",
+        footline="The Family Room is free, like every room in the Codex.",
     )
 
     open(OUT, "w", encoding="utf-8").write(html)

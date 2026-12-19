@@ -1,7 +1,7 @@
 {
   "name": "NOOR · Codex of Light",
   "short_name": "NOOR",
-  "description": "A free illuminated library of Islam: the Qur'an with recitation, the 25 prophets, learn Arabic, the Five Pillars, and a codex for kids. No ads, no trackers, free forever.",
+  "description": "A free illuminated library of Islam: the Qur'an with recitation, the 25 prophets, learn Arabic, the Five Pillars, and a codex for kids. No ads, no trackers, free.",
   "start_url": "/?app=1",
   "scope": "/",
   "display": "standalone",

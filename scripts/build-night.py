@@ -109,7 +109,7 @@ HOUSE = re.compile(r"#[0-9a-fA-F]{3,8}\b|rgba?\(", re.I)
 #  across the house: 59 declarations use it as a ground and 126 use it as ink.
 #  It is used as writing more than twice as often as it is used as paper, and
 #  flipping it painted every one of those 126 dark-on-dark. That is what put
-#  "FREE FOREVER · NO ADS · NO TRACKERS · NO ACCOUNT" on the gift page in near
+#  "FREE · NO ADS · NO TRACKERS · NO ACCOUNT" on the gift page in near
 #  black on near black: the chips say color:color-mix(in srgb,var(--parchment)
 #  60%,transparent), which is exactly right on parchment and exactly wrong once
 #  the token means navy.

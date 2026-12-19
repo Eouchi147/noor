@@ -548,7 +548,7 @@ room("masjid/start.html", "</main>",
          ("/school", "For schools and organizations",
           "When the house is ready to teach a class, the whole course is free to use directly, no subscription."),
          ("/donate", "Keep the lamp lit",
-          "Nothing in this toolbox is sold. Gifts are what keep it free for the next house with nothing."),
+          "Nothing in this toolbox is sold. Gifts help it last for the next house with nothing."),
      ])
 
 room("masjid/khutba.html", '<p class="kmark">', kit=True,
@@ -634,7 +634,7 @@ room("feedback.html", "</main>",
          ("/school", "For schools and organizations",
           "If you are writing on behalf of a masjid, a school or an app, this is where their course lives."),
          ("/donate", "Keep the lamp lit",
-          "Corrections cost nothing and always will. Gifts are what keep the rooms they fix open."),
+          "Corrections cost nothing. Gifts help keep the rooms they fix open."),
      ])
 
 

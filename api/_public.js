@@ -41,11 +41,11 @@ export const PUB_KEYS = Object.freeze({ line: "nsoul:pub:line", note: "nsoul:pub
    "Keep it lit →" link beside the line is sponsor.js's own and never
    changes. */
 export const LINES = Object.freeze({
-  "everyday": "This library is free for everyone, forever · no ads, no trackers · it runs on the gifts of its readers",
-  "ramadan": "Ramadan Mubarak · this library is free for everyone, forever · no ads, no trackers · it runs on the gifts of its readers",
-  "last-ten": "The last ten nights of Ramadan · this library is free for everyone, forever · no ads, no trackers · it runs on the gifts of its readers",
-  "dhul-hijjah": "The first ten days of Dhul Hijjah · this library is free for everyone, forever · no ads, no trackers · it runs on the gifts of its readers",
-  "thanks": "Thank you · last month the gifts of readers covered this library's running costs · free for everyone, forever · no ads, no trackers"
+  "everyday": "This library is free for everyone · no ads, no trackers · one person pays for it",
+  "ramadan": "Ramadan Mubarak · this library is free for everyone · no ads, no trackers · one person pays for it",
+  "last-ten": "The last ten nights of Ramadan · this library is free for everyone · no ads, no trackers · one person pays for it",
+  "dhul-hijjah": "The first ten days of Dhul Hijjah · this library is free for everyone · no ads, no trackers · one person pays for it",
+  "thanks": "Thank you · last month the gifts of readers covered this library's running costs · free for everyone · no ads, no trackers"
 });
 export const LINE_IDS = Object.freeze(Object.keys(LINES));
 export const LINE_LABELS = Object.freeze({

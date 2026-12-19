@@ -1077,7 +1077,7 @@ def build():
         css=CSS,
         jsonld=JSONLD,
         extra_js=JS,
-        footline="The Golden Room is free forever, like every room in the Codex.",
+        footline="The Golden Room is free, like every room in the Codex.",
     )
 
     open(OUT, "w", encoding="utf-8").write(html)

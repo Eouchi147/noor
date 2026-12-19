@@ -1755,7 +1755,7 @@ def build():
         css=CSS,
         jsonld=JSONLD,
         extra_js=data + "\n" + js,
-        footline="The planner is free forever, like every room in the Codex.",
+        footline="The planner is free, like every room in the Codex.",
     )
     open(OUT, "w", encoding="utf-8").write(html)
 

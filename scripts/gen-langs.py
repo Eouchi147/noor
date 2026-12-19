@@ -29,8 +29,8 @@ import html, json, os, re, sys
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/"
 DATA = R + "i18n/landing-pages.json"
-V = "17"          # noor2.css / noor2.js, the shell's number (api/page.js V)
-AV = "17"         # atlas.css
+V = "18"          # noor2.css / noor2.js, the shell's number (api/page.js V)
+AV = "18"         # atlas.css
 ARAB = {"ar", "fa", "prs", "ps", "ur", "pa"}   # languages written in the Arabic script
 CJK = {"zh", "ja", "ko"}
 
@@ -96,6 +96,15 @@ def page(rec, BRAND):
         else:
             rows.append('<li><a class="x-row" href="%s"><span class="x-rt"><b>%s</b></span><i class="x-end" aria-hidden="true"></i></a></li>' % (attr(href), esc(text)))
     paras = "\n".join('<p class="x-p">%s</p>' % esc(p) for p in rec["paras"])
+    # 19 December 2026 (batch H): the door's old tagline and its sentence about
+    # who carries the house made two claims the owner has said are untrue (a
+    # promise of no end, and that the readers' gifts carry the house). Until a true
+    # translation exists those sentences are the corrected English, marked
+    # lang="en" dir="ltr" so a right to left page sets them cleanly on the left
+    # and a screen reader switches voice. sub_en and paras_en in the record
+    # say which lines are English; the rest stay in the page's own language.
+    paras += "".join('\n<p class="x-p" lang="en" dir="ltr">%s</p>' % esc(p) for p in rec.get("paras_en", []))
+    sub_att = ' lang="en" dir="ltr"' if rec.get("sub_en") else ""
     return f'''<!DOCTYPE html>
 <html lang="{c}" dir="{rec["dir"]}" data-n2="">
 <head>
@@ -124,7 +133,7 @@ def page(rec, BRAND):
 <link rel="stylesheet" href="/assets/noor2.css?v={V}"/>
 <link rel="stylesheet" href="/assets/atlas.css?v={AV}"/>
 <script src="/assets/noor2.js?v={V}" defer></script>
-<script src="/noor-fx.js?v=17" defer></script>
+<script src="/noor-fx.js?v=18" defer></script>
 <link rel="stylesheet" href="/assets/noor-ramadan.css?v=2"/>
 <script src="/assets/noor-hijri.js?v=1" defer></script>
 <script src="/assets/noor-ramadan.js?v=1" defer></script>
@@ -132,7 +141,7 @@ def page(rec, BRAND):
 <script src="/assets/noor-text.js?v=87" defer></script>
 <link rel="stylesheet" href="/assets/noor-rtl.css?v=77"/>
 <script src="/assets/noor-search.js?v=79" defer></script>
-<script src="/sponsor.js?v=85" defer></script>
+<script src="/sponsor.js?v=86" defer></script>
 <script src="/assets/noor-anime.js?v=1" defer></script>
 </head>
 <body class="{cls}">
@@ -146,7 +155,7 @@ def page(rec, BRAND):
 <div class="x-cb">
 <p class="lg-name" lang="{wl}" translate="no">{esc(rec["word"])}</p>
 <h1 class="x-title">{esc(rec["h1"])}</h1>
-<p class="x-body lg-sub">{esc(rec["sub"])}</p>
+<p class="x-body lg-sub"{sub_att}>{esc(rec["sub"])}</p>
 {paras}
 </div>
 </article>

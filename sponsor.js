@@ -1,6 +1,6 @@
 /* The mission line. Once this file ran the regional sponsorship system;
    that program is retired. What remains is the one sentence every page
-   carries: the library is free, forever, on the gifts of its readers.
+   carries: the library is free, and one person pays for it.
 
    Friday used to take this strip from maghrib on Thursday until maghrib on
    Friday. It has moved to a card in noor-fx.js, which reaches every page --
@@ -33,11 +33,11 @@
      on the server ({lantern: {line}}); anything else, or no answer at all,
      is the everyday line. The places the band appears do not change. */
   var LINES = {
-    "everyday": "This library is free for everyone, forever · no ads, no trackers · it runs on the gifts of its readers",
-    "ramadan": "Ramadan Mubarak · this library is free for everyone, forever · no ads, no trackers · it runs on the gifts of its readers",
-    "last-ten": "The last ten nights of Ramadan · this library is free for everyone, forever · no ads, no trackers · it runs on the gifts of its readers",
-    "dhul-hijjah": "The first ten days of Dhul Hijjah · this library is free for everyone, forever · no ads, no trackers · it runs on the gifts of its readers",
-    "thanks": "Thank you · last month the gifts of readers covered this library's running costs · free for everyone, forever · no ads, no trackers"
+    "everyday": "This library is free for everyone · no ads, no trackers · one person pays for it",
+    "ramadan": "Ramadan Mubarak · this library is free for everyone · no ads, no trackers · one person pays for it",
+    "last-ten": "The last ten nights of Ramadan · this library is free for everyone · no ads, no trackers · one person pays for it",
+    "dhul-hijjah": "The first ten days of Dhul Hijjah · this library is free for everyone · no ads, no trackers · one person pays for it",
+    "thanks": "Thank you · last month the gifts of readers covered this library's running costs · free for everyone · no ads, no trackers"
   };
   var LINE = "everyday";
   function lineText() { return Object.prototype.hasOwnProperty.call(LINES, LINE) ? LINES[LINE] : LINES.everyday; }

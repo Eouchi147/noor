@@ -1834,7 +1834,7 @@ def build():
         main=main,
         css=CSS,
         extra_js=JS,
-        footline="Thirty lives and thirty gifts, free forever, like every room in the Codex.",
+        footline="Thirty lives and thirty gifts, free, like every room in the Codex.",
         canon="heroes",
     )
     out = os.path.join(ROOT, "heroes.html")

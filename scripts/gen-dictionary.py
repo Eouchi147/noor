@@ -18,8 +18,8 @@ ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "dictionary.html")
 SITE = "https://noorcodex.com"
 OG = SITE + "/assets/brand/og.png"
-AV = "17"                                 # atlas.css (check-versions.py holds it equal to the pages)
-V = "17"                                  # the shell's cache-buster (noor2.css, noor2.js, atlas.css); api/page.js carries the same
+AV = "18"                                 # atlas.css (check-versions.py holds it equal to the pages)
+V = "18"                                  # the shell's cache-buster (noor2.css, noor2.js, atlas.css); api/page.js carries the same
 CATS = [("aqidah", "Belief", "العَقِيدَة"), ("ibadah", "Worship", "العِبَادَة"),
         ("quran", "The Qur’an", "القُرْآن"), ("hadith", "Hadith", "الحَدِيث"),
         ("fiqh", "Law & life", "الفِقْه"), ("tazkiyah", "The heart", "التَّزْكِيَة"),

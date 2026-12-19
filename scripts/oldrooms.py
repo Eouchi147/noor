@@ -107,8 +107,8 @@ PAGES = [
     "stories/shakur.html", "stories/wadud.html",
 ]
 
-AV = "17"  # atlas.css and atlas-rooms.css (one number; check-versions.py holds it equal to the pages)
-V = "17"  # the shell's cache-buster; must match api/page.js's V and noor-fx.js's V
+AV = "18"  # atlas.css and atlas-rooms.css (one number; check-versions.py holds it equal to the pages)
+V = "18"  # the shell's cache-buster; must match api/page.js's V and noor-fx.js's V
 #  December 2026: Atlas. The head these rooms were given in September painted a
 #  night before any sheet landed and linked the generated night and the
 #  legibility floor over the room's own styles. There is no night now. The
@@ -194,7 +194,7 @@ KEEP_SEASON_PAGES = {"ramadan.html", "eid.html"}
 
 KIT_KEPT_EXPLAIN = [
     ("noor-ink.js", "the hero's living ink texture (data-ink=soft); paints once at load, noor-fx.js has no equivalent"),
-    ("sponsor.js", "the free-forever line every page carries; small and unconditional, not seasonal"),
+    ("sponsor.js", "the mission line every page carries; small and unconditional, not seasonal"),
     ("noor-anime.js", "the .mo/.mo-pop/.mo-draw reveal language the room's own markup calls for"),
     ("noor-overrides.js", "the correction layer; reads /api/overrides once a session, walks text nodes at load"),
     ("noor-text.js", "the deep translation layer; must run before a non-English reader sees English prose"),

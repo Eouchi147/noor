@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cache busters: one number per file, the same on every page and every generator.
 
-   A page asks for /assets/atlas.css?v=17 and a service worker keeps what it was
+   A page asks for /assets/atlas.css?v=18 and a service worker keeps what it was
    given under that exact address. When one page asks for ?v=15 and another ?v=16
    the same file is fetched and kept twice, and a visitor can be handed the new
    stylesheet with the old script. This prints every asset that is asked for with

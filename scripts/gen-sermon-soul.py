@@ -441,7 +441,7 @@ def sermon_page(data):
         css=CSS_BASE + CSS_SERMON,
         extra_js=JS,
         jsonld=jsonld,
-        footline="The Last Sermon is free forever, like every room in the Codex.",
+        footline="The Last Sermon is free, like every room in the Codex.",
     )
 
 
@@ -976,7 +976,7 @@ def soul_page(data):
         css=CSS_BASE + CSS_SOUL,
         extra_js=JS,
         jsonld=jsonld,
-        footline="The Journey of the Soul is free forever, like every room in the Codex.",
+        footline="The Journey of the Soul is free, like every room in the Codex.",
     )
 
 

@@ -9,9 +9,9 @@ var CORE = [
   /* the entries name the files as the pages ask for them, query string and all:
      the cache is matched on the whole address, so a ?v= that moves on a page and
      not here is a miss, and a miss is a fetch on a dark road */
-  "/assets/tw.css?v=51", "/assets/atlas.css?v=17", "/assets/atlas-rooms.css?v=17", "/assets/atlas-legible.css?v=17",
-  "/assets/noor2.css?v=17", "/assets/noor2.js?v=17",
-  "/noor-fx.js?v=17", "/noor-ink.js?v=2", "/sponsor.js?v=85", "/prophets-data.js", "/madrasa-data.js",
+  "/assets/tw.css?v=51", "/assets/atlas.css?v=18", "/assets/atlas-rooms.css?v=18", "/assets/atlas-legible.css?v=18",
+  "/assets/noor2.css?v=18", "/assets/noor2.js?v=18",
+  "/noor-fx.js?v=18", "/noor-ink.js?v=2", "/sponsor.js?v=86", "/prophets-data.js", "/madrasa-data.js",
   /* The motion libraries and their loader are no longer deployed (see
      .vercelignore): no page called them, and a precache entry for a file
      that is not there is a failed fetch on every install. */

@@ -51,11 +51,11 @@ function page({ title, desc, canonical, body, status }) {
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap"/>
-<link rel="stylesheet" href="/assets/noor2.css?v=17"/>
+<link rel="stylesheet" href="/assets/noor2.css?v=18"/>
 <link rel="stylesheet" href="/assets/journal.css?v=90"/>
-<link rel="stylesheet" href="/assets/atlas.css?v=17"/>
-<script src="/assets/noor2.js?v=17" defer></script>
-<script src="/noor-fx.js?v=17" defer></script>
+<link rel="stylesheet" href="/assets/atlas.css?v=18"/>
+<script src="/assets/noor2.js?v=18" defer></script>
+<script src="/noor-fx.js?v=18" defer></script>
 </head>
 <body class="atlas jpub">
 <header class="n2-top">

@@ -522,7 +522,7 @@
   }
   function kxDock() {
     if (!doc.documentElement.classList.contains("kx") || window.NOOR2 || doc.querySelector('script[src*="noor2.js"]')) return;
-    var s = doc.createElement("script"); s.src = "/assets/noor2.js?v=17";
+    var s = doc.createElement("script"); s.src = "/assets/noor2.js?v=18";
     s.onload = function () { try { window.NOOR2.bar(); } catch (e) {} };
     doc.head.appendChild(s);
   }

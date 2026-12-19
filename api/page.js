@@ -39,8 +39,8 @@ import { manifestHost } from "./_reels.js";
 
 const SITE = "https://noorcodex.com";
 const OG_DEFAULT = SITE + "/assets/brand/og.png";
-const AV = "17";                                /* atlas.css and atlas-rooms.css (check-versions.py holds it equal to the pages) */
-const V = "17";                                 /* the shell's cache-buster (noor2.css, noor2.js, atlas.css); batch C raised it from 14 to 15, the cache alignment to 16 */
+const AV = "18";                                /* atlas.css and atlas-rooms.css (check-versions.py holds it equal to the pages) */
+const V = "18";                                 /* the shell's cache-buster (noor2.css, noor2.js, atlas.css); batch C raised it from 14 to 15, the cache alignment to 16 */
 const CACHE = "public, s-maxage=86400, stale-while-revalidate=604800";
 const API = "https://api.alquran.cloud/v1";
 const MANIFEST_URL = SITE + "/reels/index.json";

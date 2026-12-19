@@ -11,7 +11,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nav49 import nav_html
 
-V = "17"       # noor-fx.js, the shell's number (api/page.js V); scripts/check-versions.py holds it equal
+V = "18"       # noor-fx.js, the shell's number (api/page.js V); scripts/check-versions.py holds it equal
 INKV = "2"     # noor-ink.js
 
 ROOM_CSS = """
@@ -91,7 +91,7 @@ HEAD = """<!DOCTYPE html>
 <script src="/assets/noor-overrides.js?v=1" defer></script>
 <script src="/assets/noor-text.js?v=87" defer></script>
 <script src="/assets/noor-search.js?v=79" defer></script>
-<script src="/sponsor.js?v=85" defer></script>
+<script src="/sponsor.js?v=86" defer></script>
 {jsonld}
 <style>html{{-webkit-text-size-adjust:100%}}html,body{{overflow-x:clip}}*{{-webkit-tap-highlight-color:transparent}}a,button{{touch-action:manipulation}}</style>
 <style>{roomcss}{css}</style>
@@ -112,7 +112,7 @@ FOOT = """
 
 
 def shell(slug, title, desc, ar, h1, lead, main, css="", kick="", jsonld="", extra_head="",
-          extra_js="", footline="Free forever, like every room in the Codex.", prefix="", canon=None):
+          extra_js="", footline="Free, like every room in the Codex.", prefix="", canon=None):
     p = prefix
     head = HEAD.format(desc=desc, title=title, canon=canon or slug, p=p, V=V, INKV=INKV, roomcss=ROOM_CSS, css=css,
                        jsonld=jsonld, extra_head=extra_head)

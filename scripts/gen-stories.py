@@ -253,7 +253,7 @@ def build_hub(stories, latif):
               "Name they meet is real, and so is every verse they are given."),
         main=main,
         css=HUB_CSS,
-        footline="The Hall of Stories is free forever, like every room in the Codex.",
+        footline="The Hall of Stories is free, like every room in the Codex.",
         prefix="../",
         canon="stories",
     )

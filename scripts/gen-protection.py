@@ -153,7 +153,7 @@ def build():
 
     html = shell(slug="protection", title=m["title"], desc=m["desc"], ar=m["ar"], kick=m["kick"],
                  h1=m["h1"], lead=m["lead"], css=CSS, main="".join(body), jsonld=jsonld, extra_js=JS,
-                 footline="Free forever, and it will never sell you a cure.")
+                 footline="Free, and it will never sell you a cure.")
     open(OUT, "w", encoding="utf-8").write(html)
     figs = html.count('class="fig mo-pop mo-draw')
     print("protection.html written · %d KB · %d figures · %d cards"

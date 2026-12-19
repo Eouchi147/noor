@@ -3,9 +3,9 @@
   "lang": "ar",
   "dir": "rtl",
   "title": "نُور · مصحف النور",
-  "desc": "مكتبة إسلامية مُنيرة، مجانية للجميع، إلى الأبد",
+  "desc": "An illuminated library of Islam, free for everyone",
   "ogtitle": "نُور · مصحف النور",
-  "ogdesc": "مكتبة إسلامية مُنيرة، مجانية للجميع، إلى الأبد",
+  "ogdesc": "An illuminated library of Islam, free for everyone",
   "canonical": "https://noorcodex.com/ar",
   "alternates": [
    [
@@ -92,10 +92,10 @@
   "statusbar": true,
   "word": "نُور",
   "h1": "نُور · مصحف النور",
-  "sub": "مكتبة إسلامية مُنيرة، مجانية للجميع، إلى الأبد",
+  "sub": "An illuminated library of Islam, free for everyone",
   "paras": [
    "نُور مكتبة إسلامية حرة: القرآن الكريم كاملاً بالرسم العثماني مع تلاوة الشيخ مشاري العفاسي لكل آية، وقصص الأنبياء الخمسة والعشرين كاملة بمصادرها، وقسم للأطفال، وطريق لمن يريد أن يبدأ.",
-   "لا إعلانات، ولا تتبّع، ولا مقابل. يحمل هذا البيت قارئوه بهداياهم، صدقةً جاريةً تبقيه مفتوحاً لكل الناس."
+   "لا إعلانات، ولا تتبّع، ولا مقابل."
   ],
   "rooms": [
    [
@@ -134,15 +134,19 @@
     true
    ]
   ],
-  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>"
+  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>",
+  "sub_en": true,
+  "paras_en": [
+   "One person pays for this library, and it will stay open for as long as that can be afforded. Nothing here is asked for."
+  ]
  },
  "bn": {
   "lang": "bn",
   "dir": "ltr",
   "title": "NOOR · আলোর কিতাব",
-  "desc": "ইসলামের এক আলোকিত পাঠাগার, সবার জন্য বিনামূল্যে, চিরকাল",
+  "desc": "An illuminated library of Islam, free for everyone",
   "ogtitle": "NOOR · আলোর কিতাব",
-  "ogdesc": "ইসলামের এক আলোকিত পাঠাগার, সবার জন্য বিনামূল্যে, চিরকাল",
+  "ogdesc": "An illuminated library of Islam, free for everyone",
   "canonical": "https://noorcodex.com/bn",
   "alternates": [
    [
@@ -229,10 +233,10 @@
   "statusbar": true,
   "word": "نُور",
   "h1": "NOOR · আলোর কিতাব",
-  "sub": "ইসলামের এক আলোকিত পাঠাগার, সবার জন্য বিনামূল্যে, চিরকাল",
+  "sub": "An illuminated library of Islam, free for everyone",
   "paras": [
    "NOOR একটি মুক্ত ইসলামি পাঠাগার: উসমানি লিপিতে সম্পূর্ণ কুরআন, প্রতিটি আয়াতে মিশারি আল-আফাসির তিলাওয়াতসহ, সূত্রসহ ২৫ জন নবীর পূর্ণ কাহিনি, শিশুদের কোণ, আর যারা শুরু করতে চান তাদের জন্য একটি পথ।",
-   "কোনো বিজ্ঞাপন নেই, নজরদারি নেই, শর্ত নেই। এই ঘরটি চলে পাঠকদের উপহারে, এক সদকায়ে জারিয়া, যা একে সবার জন্য খোলা রাখে।"
+   "কোনো বিজ্ঞাপন নেই, নজরদারি নেই, শর্ত নেই।"
   ],
   "rooms": [
    [
@@ -271,15 +275,19 @@
     true
    ]
   ],
-  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>"
+  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>",
+  "sub_en": true,
+  "paras_en": [
+   "One person pays for this library, and it will stay open for as long as that can be afforded. Nothing here is asked for."
+  ]
  },
  "de": {
   "lang": "de",
   "dir": "ltr",
   "title": "NOOR · Kodex des Lichts",
-  "desc": "Eine illuminierte Bibliothek des Islam, kostenlos für alle, für immer",
+  "desc": "An illuminated library of Islam, free for everyone",
   "ogtitle": "NOOR · Kodex des Lichts",
-  "ogdesc": "Eine illuminierte Bibliothek des Islam, kostenlos für alle, für immer",
+  "ogdesc": "An illuminated library of Islam, free for everyone",
   "canonical": "https://noorcodex.com/de",
   "alternates": [
    [
@@ -366,10 +374,10 @@
   "statusbar": true,
   "word": "نُور",
   "h1": "NOOR · Kodex des Lichts",
-  "sub": "Eine illuminierte Bibliothek des Islam, kostenlos für alle, für immer",
+  "sub": "An illuminated library of Islam, free for everyone",
   "paras": [
    "NOOR ist eine freie islamische Bibliothek: der vollständige Koran in uthmanischer Schrift mit der Rezitation von Mishary Alafasy zu jedem Vers, die vollständigen Geschichten der 25 Propheten mit Quellen, ein Bereich für Kinder und ein Weg für alle, die beginnen möchten.",
-   "Ohne Werbung, ohne Tracker, ohne Gegenleistung. Dieses Haus tragen die Geschenke seiner Leser, eine fortlaufende Sadaqa, die es für alle offen hält."
+   "Ohne Werbung, ohne Tracker, ohne Gegenleistung."
   ],
   "rooms": [
    [
@@ -408,15 +416,19 @@
     true
    ]
   ],
-  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>"
+  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>",
+  "sub_en": true,
+  "paras_en": [
+   "One person pays for this library, and it will stay open for as long as that can be afforded. Nothing here is asked for."
+  ]
  },
  "es": {
   "lang": "es",
   "dir": "ltr",
   "title": "NOOR · Códice de Luz",
-  "desc": "Una biblioteca iluminada del Islam, gratuita para todos, para siempre",
+  "desc": "An illuminated library of Islam, free for everyone",
   "ogtitle": "NOOR · Códice de Luz",
-  "ogdesc": "Una biblioteca iluminada del Islam, gratuita para todos, para siempre",
+  "ogdesc": "An illuminated library of Islam, free for everyone",
   "canonical": "https://noorcodex.com/es",
   "alternates": [
    [
@@ -503,10 +515,10 @@
   "statusbar": true,
   "word": "نُور",
   "h1": "NOOR · Códice de Luz",
-  "sub": "Una biblioteca iluminada del Islam, gratuita para todos, para siempre",
+  "sub": "An illuminated library of Islam, free for everyone",
   "paras": [
    "NOOR es una biblioteca islámica libre: el Corán completo en escritura uzmaní con la recitación de Mishary Alafasy verso a verso, las historias completas de los 25 profetas con sus fuentes, un rincón para niños y un camino para quien quiera comenzar.",
-   "Sin anuncios, sin rastreadores, sin condiciones. Esta casa la sostienen los regalos de sus lectores, una sadaqa continua que la mantiene abierta para todos."
+   "Sin anuncios, sin rastreadores, sin condiciones."
   ],
   "rooms": [
    [
@@ -545,15 +557,19 @@
     true
    ]
   ],
-  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>"
+  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>",
+  "sub_en": true,
+  "paras_en": [
+   "One person pays for this library, and it will stay open for as long as that can be afforded. Nothing here is asked for."
+  ]
  },
  "fa": {
   "lang": "fa",
   "dir": "rtl",
   "title": "نور · کتاب روشنایی",
-  "desc": "کتابخانهٔ روشن اسلام، برای همه رایگان، برای همیشه",
+  "desc": "An illuminated library of Islam, free for everyone",
   "ogtitle": "نور · کتاب روشنایی",
-  "ogdesc": "کتابخانهٔ روشن اسلام، برای همه رایگان، برای همیشه",
+  "ogdesc": "An illuminated library of Islam, free for everyone",
   "canonical": "https://noorcodex.com/fa",
   "alternates": [
    [
@@ -640,10 +656,10 @@
   "statusbar": true,
   "word": "نُور",
   "h1": "نور · کتاب روشنایی",
-  "sub": "کتابخانهٔ روشن اسلام، برای همه رایگان، برای همیشه",
+  "sub": "An illuminated library of Islam, free for everyone",
   "paras": [
    "نور کتابخانه‌ای اسلامی و آزاد است: متن کامل قرآن کریم به رسم‌الخط عثمانی با تلاوت آیه‌به‌آیهٔ مشاری العفاسی، داستان‌های کامل و مستند بیست‌وپنج پیامبر، گوشه‌ای برای کودکان، و راهی برای آنان که می‌خواهند آغاز کنند.",
-   "نه آگهی، نه ردیابی، نه هیچ بهایی. این خانه بر هدیه‌های خوانندگانش استوار است، صدقهٔ جاریه‌ای که درِ آن را به روی همه گشوده نگاه می‌دارد."
+   "نه آگهی، نه ردیابی، نه هیچ بهایی."
   ],
   "rooms": [
    [
@@ -682,15 +698,19 @@
     true
    ]
   ],
-  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>"
+  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>",
+  "sub_en": true,
+  "paras_en": [
+   "One person pays for this library, and it will stay open for as long as that can be afforded. Nothing here is asked for."
+  ]
  },
  "fr": {
   "lang": "fr",
   "dir": "ltr",
   "title": "NOOR · Codex de Lumière",
-  "desc": "Une bibliothèque illuminée de l'Islam, gratuite pour tous, pour toujours",
+  "desc": "An illuminated library of Islam, free for everyone",
   "ogtitle": "NOOR · Codex de Lumière",
-  "ogdesc": "Une bibliothèque illuminée de l'Islam, gratuite pour tous, pour toujours",
+  "ogdesc": "An illuminated library of Islam, free for everyone",
   "canonical": "https://noorcodex.com/fr",
   "alternates": [
    [
@@ -777,10 +797,10 @@
   "statusbar": true,
   "word": "نُور",
   "h1": "NOOR · Codex de Lumière",
-  "sub": "Une bibliothèque illuminée de l'Islam, gratuite pour tous, pour toujours",
+  "sub": "An illuminated library of Islam, free for everyone",
   "paras": [
    "NOOR est une bibliothèque islamique libre : le Coran complet en écriture othmanienne avec la récitation de Mishary Alafasy verset par verset, les histoires complètes des 25 prophètes avec leurs sources, un espace pour les enfants et un chemin pour celles et ceux qui veulent commencer.",
-   "Sans publicité, sans traceurs, sans contrepartie. Cette maison est portée par les dons de ses lecteurs, une sadaqa jariya qui la garde ouverte à tous."
+   "Sans publicité, sans traceurs, sans contrepartie."
   ],
   "rooms": [
    [
@@ -819,15 +839,19 @@
     true
    ]
   ],
-  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>"
+  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>",
+  "sub_en": true,
+  "paras_en": [
+   "One person pays for this library, and it will stay open for as long as that can be afforded. Nothing here is asked for."
+  ]
  },
  "ha": {
   "lang": "ha",
   "dir": "ltr",
   "title": "NOOR · Littafin Haske",
-  "desc": "Laburaren Musulunci mai haske, kyauta ga kowa, har abada",
+  "desc": "An illuminated library of Islam, free for everyone",
   "ogtitle": "NOOR · Littafin Haske",
-  "ogdesc": "Laburaren Musulunci mai haske, kyauta ga kowa, har abada",
+  "ogdesc": "An illuminated library of Islam, free for everyone",
   "canonical": "https://noorcodex.com/ha",
   "alternates": [
    [
@@ -914,10 +938,10 @@
   "statusbar": true,
   "word": "نُور",
   "h1": "NOOR · Littafin Haske",
-  "sub": "Laburaren Musulunci mai haske, kyauta ga kowa, har abada",
+  "sub": "An illuminated library of Islam, free for everyone",
   "paras": [
    "NOOR laburaren Musulunci ne na kyauta: cikakken Alƙur'ani mai girma cikin rubutun Usmani, tare da tilawar Mishary Alafasy aya bayan aya, cikakkun labaran Annabawa ashirin da biyar tare da madogararsu, sashen yara, da kuma hanya ga masu son farawa.",
-   "Babu talla, babu leƙen asiri, babu wani kuɗi. Wannan gida yana tsaye ne a kan kyautar masu karatunsa, sadaka mai gudana da ke riƙe shi a buɗe ga kowa."
+   "Babu talla, babu leƙen asiri, babu wani kuɗi."
   ],
   "rooms": [
    [
@@ -956,15 +980,19 @@
     true
    ]
   ],
-  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>"
+  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>",
+  "sub_en": true,
+  "paras_en": [
+   "One person pays for this library, and it will stay open for as long as that can be afforded. Nothing here is asked for."
+  ]
  },
  "hi": {
   "lang": "hi",
   "dir": "ltr",
   "title": "NOOR · प्रकाश की किताब",
-  "desc": "इस्लाम की एक रोशन लाइब्रेरी, सबके लिए मुफ़्त, हमेशा के लिए",
+  "desc": "An illuminated library of Islam, free for everyone",
   "ogtitle": "NOOR · प्रकाश की किताब",
-  "ogdesc": "इस्लाम की एक रोशन लाइब्रेरी, सबके लिए मुफ़्त, हमेशा के लिए",
+  "ogdesc": "An illuminated library of Islam, free for everyone",
   "canonical": "https://noorcodex.com/hi",
   "alternates": [
    [
@@ -1051,10 +1079,10 @@
   "statusbar": true,
   "word": "نُور",
   "h1": "NOOR · प्रकाश की किताब",
-  "sub": "इस्लाम की एक रोशन लाइब्रेरी, सबके लिए मुफ़्त, हमेशा के लिए",
+  "sub": "An illuminated library of Islam, free for everyone",
   "paras": [
    "NOOR एक स्वतंत्र इस्लामी लाइब्रेरी है: पूरा क़ुरआन उस्मानी लिपि में, हर आयत पर मिशारी अल-अफ़ासी की तिलावत के साथ, 25 पैग़म्बरों की सन्दर्भों समेत पूरी कहानियाँ, बच्चों का कोना, और शुरुआत करने वालों के लिए एक राह।",
-   "न विज्ञापन, न ट्रैकिंग, न कोई शर्त। यह घर अपने पाठकों के उपहारों पर चलता है, एक सदक़ा-ए-जारिया जो इसे सबके लिए खुला रखता है।"
+   "न विज्ञापन, न ट्रैकिंग, न कोई शर्त।"
   ],
   "rooms": [
    [
@@ -1093,15 +1121,19 @@
     true
    ]
   ],
-  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>"
+  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>",
+  "sub_en": true,
+  "paras_en": [
+   "One person pays for this library, and it will stay open for as long as that can be afforded. Nothing here is asked for."
+  ]
  },
  "id": {
   "lang": "id",
   "dir": "ltr",
   "title": "NOOR · Kitab Cahaya",
-  "desc": "Perpustakaan Islam yang bercahaya, gratis untuk semua, selamanya",
+  "desc": "An illuminated library of Islam, free for everyone",
   "ogtitle": "NOOR · Kitab Cahaya",
-  "ogdesc": "Perpustakaan Islam yang bercahaya, gratis untuk semua, selamanya",
+  "ogdesc": "An illuminated library of Islam, free for everyone",
   "canonical": "https://noorcodex.com/id",
   "alternates": [
    [
@@ -1188,10 +1220,10 @@
   "statusbar": true,
   "word": "نُور",
   "h1": "NOOR · Kitab Cahaya",
-  "sub": "Perpustakaan Islam yang bercahaya, gratis untuk semua, selamanya",
+  "sub": "An illuminated library of Islam, free for everyone",
   "paras": [
    "NOOR adalah perpustakaan Islam yang bebas: Al-Qur'an lengkap dalam rasm Utsmani dengan tilawah Mishary Alafasy pada setiap ayat, kisah lengkap 25 nabi beserta sumbernya, ruang anak-anak, dan jalan bagi siapa pun yang ingin memulai.",
-   "Tanpa iklan, tanpa pelacak, tanpa syarat. Rumah ini ditopang oleh hadiah para pembacanya, sedekah jariyah yang menjaganya tetap terbuka untuk semua."
+   "Tanpa iklan, tanpa pelacak, tanpa syarat."
   ],
   "rooms": [
    [
@@ -1230,15 +1262,19 @@
     true
    ]
   ],
-  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>"
+  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>",
+  "sub_en": true,
+  "paras_en": [
+   "One person pays for this library, and it will stay open for as long as that can be afforded. Nothing here is asked for."
+  ]
  },
  "ja": {
   "lang": "ja",
   "dir": "ltr",
   "title": "ヌール · 光の写本",
-  "desc": "すべての人に、いつまでも無料のイスラーム図書館",
+  "desc": "An illuminated library of Islam, free for everyone",
   "ogtitle": "ヌール · 光の写本",
-  "ogdesc": "すべての人に、いつまでも無料のイスラーム図書館",
+  "ogdesc": "An illuminated library of Islam, free for everyone",
   "canonical": "https://noorcodex.com/ja",
   "alternates": [
    [
@@ -1337,10 +1373,10 @@
   "statusbar": false,
   "word": "光",
   "h1": "ヌール · 光の写本",
-  "sub": "すべての人に、いつまでも無料のイスラーム図書館",
+  "sub": "An illuminated library of Islam, free for everyone",
   "paras": [
    "ヌールは無料のイスラーム図書館です。ウスマーン写本の全文クルアーンと各節の朗誦、出典を添えた二十五人の預言者の物語、子どものための一角、そして初めての方のための道があります。",
-   "広告はなく、追跡もなく、料金もありません。この家は読者の贈り物によって支えられ、すべての人に開かれたままでいるための、絶えることのない施しです。"
+   "広告はなく、追跡もなく、料金もありません。"
   ],
   "rooms": [
    [
@@ -1379,15 +1415,19 @@
     true
    ]
   ],
-  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>"
+  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>",
+  "sub_en": true,
+  "paras_en": [
+   "One person pays for this library, and it will stay open for as long as that can be afforded. Nothing here is asked for."
+  ]
  },
  "ko": {
   "lang": "ko",
   "dir": "ltr",
   "title": "누르 · 빛의 서고",
-  "desc": "모든 사람에게, 언제까지나 무료인 이슬람 도서관",
+  "desc": "An illuminated library of Islam, free for everyone",
   "ogtitle": "누르 · 빛의 서고",
-  "ogdesc": "모든 사람에게, 언제까지나 무료인 이슬람 도서관",
+  "ogdesc": "An illuminated library of Islam, free for everyone",
   "canonical": "https://noorcodex.com/ko",
   "alternates": [
    [
@@ -1486,10 +1526,10 @@
   "statusbar": false,
   "word": "빛",
   "h1": "누르 · 빛의 서고",
-  "sub": "모든 사람에게, 언제까지나 무료인 이슬람 도서관",
+  "sub": "An illuminated library of Islam, free for everyone",
   "paras": [
    "누르는 무료 이슬람 도서관입니다. 우스만 서체의 꾸란 전문과 각 절의 낭송, 출처를 밝힌 스물다섯 선지자의 이야기, 아이들을 위한 공간, 그리고 처음 시작하는 이를 위한 길이 있습니다.",
-   "광고도, 추적도, 비용도 없습니다. 이 집은 독자들의 선물로 지탱되며, 모두에게 열려 있도록 이어지는 자선입니다."
+   "광고도, 추적도, 비용도 없습니다."
   ],
   "rooms": [
    [
@@ -1528,15 +1568,19 @@
     true
    ]
   ],
-  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>"
+  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>",
+  "sub_en": true,
+  "paras_en": [
+   "One person pays for this library, and it will stay open for as long as that can be afforded. Nothing here is asked for."
+  ]
  },
  "ku": {
   "lang": "ku",
   "dir": "ltr",
   "title": "NOOR · Pirtûka Ronahiyê",
-  "desc": "Pirtûkxaneyeke ronak a Îslamê, ji bo her kesî belaş, her û her",
+  "desc": "An illuminated library of Islam, free for everyone",
   "ogtitle": "NOOR · Pirtûka Ronahiyê",
-  "ogdesc": "Pirtûkxaneyeke ronak a Îslamê, ji bo her kesî belaş, her û her",
+  "ogdesc": "An illuminated library of Islam, free for everyone",
   "canonical": "https://noorcodex.com/ku",
   "alternates": [
    [
@@ -1623,10 +1667,10 @@
   "statusbar": true,
   "word": "نُور",
   "h1": "NOOR · Pirtûka Ronahiyê",
-  "sub": "Pirtûkxaneyeke ronak a Îslamê, ji bo her kesî belaş, her û her",
+  "sub": "An illuminated library of Islam, free for everyone",
   "paras": [
    "NOOR pirtûkxaneyeke Îslamî ya azad e: Qur'ana pîroz bi temamî û bi xeta Osmanî, her ayet bi dengê Mishary Alafasy, çîrokên bîst û pênc pêxemberan temam û bi çavkaniyên xwe, quncikek ji bo zarokan, û rêyek ji bo wan ên ku dixwazin dest pê bikin.",
-   "Ne reklam, ne şopandin, ne tu biha. Ev mal bi diyariyên xwendevanên xwe ava dimîne, sedeqeyeke berdewam ku vê derê ji her kesî re vekirî dihêle."
+   "Ne reklam, ne şopandin, ne tu biha."
   ],
   "rooms": [
    [
@@ -1665,15 +1709,19 @@
     true
    ]
   ],
-  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>"
+  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>",
+  "sub_en": true,
+  "paras_en": [
+   "One person pays for this library, and it will stay open for as long as that can be afforded. Nothing here is asked for."
+  ]
  },
  "pa": {
   "lang": "pa",
   "dir": "rtl",
   "title": "نور · چانن دی کتاب",
-  "desc": "اسلام دا چانن بھریا کتب خانہ، سبھناں لئی مفت، سدا لئی",
+  "desc": "An illuminated library of Islam, free for everyone",
   "ogtitle": "نور · چانن دی کتاب",
-  "ogdesc": "اسلام دا چانن بھریا کتب خانہ، سبھناں لئی مفت، سدا لئی",
+  "ogdesc": "An illuminated library of Islam, free for everyone",
   "canonical": "https://noorcodex.com/pa",
   "alternates": [
    [
@@ -1760,10 +1808,10 @@
   "statusbar": true,
   "word": "نُور",
   "h1": "نور · چانن دی کتاب",
-  "sub": "اسلام دا چانن بھریا کتب خانہ، سبھناں لئی مفت، سدا لئی",
+  "sub": "An illuminated library of Islam, free for everyone",
   "paras": [
    "نور اک آزاد اسلامی کتب خانہ اے: مکمل قرآنِ کریم عثمانی رسم الخط وچ، ہر آیت اُتے مشاری العفاسی دی تلاوت نال، پنجھی نبیاں دیاں پوریاں تے باحوالہ کہانیاں، بالاں دا کونا، تے اوہناں لئی اک راہ جیہڑے شروع کرنا چاہندے نیں۔",
-   "نہ اشتہار، نہ نگرانی، نہ کوئی مُل۔ ایہ گھر اپنے پڑھن والیاں دے ہدیاں اُتے قائم اے، اک صدقہ جاریہ جیہڑا ایہنوں سبھناں لئی کھلا رکھدا اے۔"
+   "نہ اشتہار، نہ نگرانی، نہ کوئی مُل۔"
   ],
   "rooms": [
    [
@@ -1802,15 +1850,19 @@
     true
    ]
   ],
-  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>"
+  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>",
+  "sub_en": true,
+  "paras_en": [
+   "One person pays for this library, and it will stay open for as long as that can be afforded. Nothing here is asked for."
+  ]
  },
  "prs": {
   "lang": "prs",
   "dir": "rtl",
   "title": "نور · کتاب روشنی",
-  "desc": "کتابخانهٔ منور اسلام، برای همه رایگان، برای همیشه",
+  "desc": "An illuminated library of Islam, free for everyone",
   "ogtitle": "نور · کتاب روشنی",
-  "ogdesc": "کتابخانهٔ منور اسلام، برای همه رایگان، برای همیشه",
+  "ogdesc": "An illuminated library of Islam, free for everyone",
   "canonical": "https://noorcodex.com/prs",
   "alternates": [
    [
@@ -1897,10 +1949,10 @@
   "statusbar": true,
   "word": "نُور",
   "h1": "نور · کتاب روشنی",
-  "sub": "کتابخانهٔ منور اسلام، برای همه رایگان، برای همیشه",
+  "sub": "An illuminated library of Islam, free for everyone",
   "paras": [
    "نور یک کتابخانهٔ آزاد اسلامی است: قرآن عظیم‌الشان به گونهٔ مکمل با رسم الخط عثمانی، همراه با تلاوت آیه به آیهٔ قاری مشاری العفاسی، قصه‌های مکمل بیست‌وپنج پیغمبر با منابع آن، گوشه‌ای برای اطفال، و راهی برای آنانی که می‌خواهند آغاز کنند.",
-   "نه اعلان، نه ردیابی، نه کدام قیمتی. این خانه بر هدیه‌های خوانندگان خود استوار است، یک صدقهٔ جاریه که دروازهٔ آن را به روی همه باز نگه می‌دارد."
+   "نه اعلان، نه ردیابی، نه کدام قیمتی."
   ],
   "rooms": [
    [
@@ -1939,15 +1991,19 @@
     true
    ]
   ],
-  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>"
+  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>",
+  "sub_en": true,
+  "paras_en": [
+   "One person pays for this library, and it will stay open for as long as that can be afforded. Nothing here is asked for."
+  ]
  },
  "ps": {
   "lang": "ps",
   "dir": "rtl",
   "title": "نور · د رڼا کتاب",
-  "desc": "د اسلام روښانه کتابتون، د ټولو لپاره وړیا، د تل لپاره",
+  "desc": "An illuminated library of Islam, free for everyone",
   "ogtitle": "نور · د رڼا کتاب",
-  "ogdesc": "د اسلام روښانه کتابتون، د ټولو لپاره وړیا، د تل لپاره",
+  "ogdesc": "An illuminated library of Islam, free for everyone",
   "canonical": "https://noorcodex.com/ps",
   "alternates": [
    [
@@ -2034,10 +2090,10 @@
   "statusbar": true,
   "word": "نُور",
   "h1": "نور · د رڼا کتاب",
-  "sub": "د اسلام روښانه کتابتون، د ټولو لپاره وړیا، د تل لپاره",
+  "sub": "An illuminated library of Islam, free for everyone",
   "paras": [
    "نور یو آزاد اسلامي کتابتون دی: بشپړ قرآن کریم په عثماني رسم الخط کې، له هر آیت سره د مشاري العفاسي تلاوت، د پنځه ویشتو پېغمبرانو بشپړې کیسې له سرچینو سره، د ماشومانو ګوټ، او د هغو لپاره یوه لار چې غواړي پیل وکړي.",
-   "نه اعلانونه، نه څارنه، نه کومه بیه. دا کور د خپلو لوستونکو په ډالیو ولاړ دی، یوه جاري صدقه چې یې د ټولو لپاره پرانیستی ساتي."
+   "نه اعلانونه، نه څارنه، نه کومه بیه."
   ],
   "rooms": [
    [
@@ -2076,15 +2132,19 @@
     true
    ]
   ],
-  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>"
+  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>",
+  "sub_en": true,
+  "paras_en": [
+   "One person pays for this library, and it will stay open for as long as that can be afforded. Nothing here is asked for."
+  ]
  },
  "ru": {
   "lang": "ru",
   "dir": "ltr",
   "title": "NOOR · Кодекс Света",
-  "desc": "Озарённая библиотека ислама, бесплатная для всех, навсегда",
+  "desc": "An illuminated library of Islam, free for everyone",
   "ogtitle": "NOOR · Кодекс Света",
-  "ogdesc": "Озарённая библиотека ислама, бесплатная для всех, навсегда",
+  "ogdesc": "An illuminated library of Islam, free for everyone",
   "canonical": "https://noorcodex.com/ru",
   "alternates": [
    [
@@ -2171,10 +2231,10 @@
   "statusbar": true,
   "word": "نُور",
   "h1": "NOOR · Кодекс Света",
-  "sub": "Озарённая библиотека ислама, бесплатная для всех, навсегда",
+  "sub": "An illuminated library of Islam, free for everyone",
   "paras": [
    "NOOR · свободная исламская библиотека: полный Коран в османском начертании с чтением Мишари Алафаси к каждому аяту, полные истории 25 пророков с источниками, детский раздел и путь для тех, кто хочет начать.",
-   "Без рекламы, без слежки, без условий. Этот дом держится на дарах читателей · непрерывной садаке, которая хранит его открытым для всех."
+   "Без рекламы, без слежки, без условий."
   ],
   "rooms": [
    [
@@ -2213,15 +2273,19 @@
     true
    ]
   ],
-  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>"
+  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>",
+  "sub_en": true,
+  "paras_en": [
+   "One person pays for this library, and it will stay open for as long as that can be afforded. Nothing here is asked for."
+  ]
  },
  "so": {
   "lang": "so",
   "dir": "ltr",
   "title": "NOOR · Kitaabka Iftiinka",
-  "desc": "Maktabad Islaami ah oo iftiimaysa, qof kasta u bilaash ah, weligeedba",
+  "desc": "An illuminated library of Islam, free for everyone",
   "ogtitle": "NOOR · Kitaabka Iftiinka",
-  "ogdesc": "Maktabad Islaami ah oo iftiimaysa, qof kasta u bilaash ah, weligeedba",
+  "ogdesc": "An illuminated library of Islam, free for everyone",
   "canonical": "https://noorcodex.com/so",
   "alternates": [
    [
@@ -2308,10 +2372,10 @@
   "statusbar": true,
   "word": "نُور",
   "h1": "NOOR · Kitaabka Iftiinka",
-  "sub": "Maktabad Islaami ah oo iftiimaysa, qof kasta u bilaash ah, weligeedba",
+  "sub": "An illuminated library of Islam, free for everyone",
   "paras": [
    "NOOR waa maktabad Islaami ah oo xor ah: Quraanka Kariimka oo dhammaystiran, ku qoran farta Cusmaani, aayad kasta oo ay la socoto tilaawada Mishary Alafasy, sheekooyinka shan iyo labaatanka Nabi oo dhammaystiran oo xigasho leh, qayb u gaar ah carruurta, iyo waddo loogu talagalay kuwa doonaya inay bilaabaan.",
-   "Ma jiro xayaysiis, ma jiro dabagal, ma jiro qiimo. Gurigan wuxuu ku taagan yahay deeqaha akhristayaashiisa, waana sadaqo jaariya ah oo albaabkiisu qof kasta u furan yahay."
+   "Ma jiro xayaysiis, ma jiro dabagal, ma jiro qiimo."
   ],
   "rooms": [
    [
@@ -2350,15 +2414,19 @@
     true
    ]
   ],
-  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>"
+  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>",
+  "sub_en": true,
+  "paras_en": [
+   "One person pays for this library, and it will stay open for as long as that can be afforded. Nothing here is asked for."
+  ]
  },
  "sw": {
   "lang": "sw",
   "dir": "ltr",
   "title": "NOOR · Kitabu cha Nuru",
-  "desc": "Maktaba ya Kiislamu yenye nuru, bure kwa kila mtu, milele",
+  "desc": "An illuminated library of Islam, free for everyone",
   "ogtitle": "NOOR · Kitabu cha Nuru",
-  "ogdesc": "Maktaba ya Kiislamu yenye nuru, bure kwa kila mtu, milele",
+  "ogdesc": "An illuminated library of Islam, free for everyone",
   "canonical": "https://noorcodex.com/sw",
   "alternates": [
    [
@@ -2445,10 +2513,10 @@
   "statusbar": true,
   "word": "نُور",
   "h1": "NOOR · Kitabu cha Nuru",
-  "sub": "Maktaba ya Kiislamu yenye nuru, bure kwa kila mtu, milele",
+  "sub": "An illuminated library of Islam, free for everyone",
   "paras": [
    "NOOR ni maktaba huru ya Kiislamu: Qur'ani Tukufu nzima kwa hati ya Uthmani, kila aya ikisomwa kwa sauti ya Mishary Alafasy, visa kamili vya Mitume ishirini na watano pamoja na vyanzo vyake, kona ya watoto, na njia kwa wale wanaotaka kuanza.",
-   "Hakuna matangazo, hakuna ufuatiliaji, hakuna malipo. Nyumba hii inabebwa na zawadi za wasomaji wake, sadaka ya kuendelea inayoiweka wazi kwa wote."
+   "Hakuna matangazo, hakuna ufuatiliaji, hakuna malipo."
   ],
   "rooms": [
    [
@@ -2487,15 +2555,19 @@
     true
    ]
   ],
-  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>"
+  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>",
+  "sub_en": true,
+  "paras_en": [
+   "One person pays for this library, and it will stay open for as long as that can be afforded. Nothing here is asked for."
+  ]
  },
  "tr": {
   "lang": "tr",
   "dir": "ltr",
   "title": "NOOR · Nur Kitabı",
-  "desc": "İslam'ın aydınlatılmış kütüphanesi, herkes için ücretsiz, sonsuza dek",
+  "desc": "An illuminated library of Islam, free for everyone",
   "ogtitle": "NOOR · Nur Kitabı",
-  "ogdesc": "İslam'ın aydınlatılmış kütüphanesi, herkes için ücretsiz, sonsuza dek",
+  "ogdesc": "An illuminated library of Islam, free for everyone",
   "canonical": "https://noorcodex.com/tr",
   "alternates": [
    [
@@ -2582,10 +2654,10 @@
   "statusbar": true,
   "word": "نُور",
   "h1": "NOOR · Nur Kitabı",
-  "sub": "İslam'ın aydınlatılmış kütüphanesi, herkes için ücretsiz, sonsuza dek",
+  "sub": "An illuminated library of Islam, free for everyone",
   "paras": [
    "NOOR özgür bir İslam kütüphanesidir: Osmanlı hattıyla tam Kur'an ve her ayet için Mişari Alafasi tilaveti, 25 peygamberin kaynaklarıyla tam hikayeleri, çocuklar için bir bölüm ve başlamak isteyenler için bir yol.",
-   "Reklamsız, izleyicisiz, karşılıksız. Bu evi okuyucularının hediyeleri taşır; onu herkese açık tutan kalıcı bir sadakadır."
+   "Reklamsız, izleyicisiz, karşılıksız."
   ],
   "rooms": [
    [
@@ -2624,15 +2696,19 @@
     true
    ]
   ],
-  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>"
+  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>",
+  "sub_en": true,
+  "paras_en": [
+   "One person pays for this library, and it will stay open for as long as that can be afforded. Nothing here is asked for."
+  ]
  },
  "ur": {
   "lang": "ur",
   "dir": "rtl",
   "title": "نور · روشنی کی کتاب",
-  "desc": "اسلام کا روشن کتب خانہ، سب کے لیے مفت، ہمیشہ کے لیے",
+  "desc": "An illuminated library of Islam, free for everyone",
   "ogtitle": "نور · روشنی کی کتاب",
-  "ogdesc": "اسلام کا روشن کتب خانہ، سب کے لیے مفت، ہمیشہ کے لیے",
+  "ogdesc": "An illuminated library of Islam, free for everyone",
   "canonical": "https://noorcodex.com/ur",
   "alternates": [
    [
@@ -2719,10 +2795,10 @@
   "statusbar": true,
   "word": "نُور",
   "h1": "نور · روشنی کی کتاب",
-  "sub": "اسلام کا روشن کتب خانہ، سب کے لیے مفت، ہمیشہ کے لیے",
+  "sub": "An illuminated library of Islam, free for everyone",
   "paras": [
    "نور ایک آزاد اسلامی کتب خانہ ہے: مکمل قرآنِ کریم عثمانی رسم الخط میں، ہر آیت پر مشاری العفاسی کی تلاوت کے ساتھ، پچیس انبیاء کی مکمل اور باحوالہ کہانیاں، بچوں کا گوشہ، اور شروع کرنے والوں کے لیے ایک راستہ۔",
-   "نہ اشتہار، نہ نگرانی، نہ کوئی قیمت۔ یہ گھر اپنے قارئین کے ہدیوں پر قائم ہے، ایک صدقۂ جاریہ جو اسے سب کے لیے کھلا رکھتا ہے۔"
+   "نہ اشتہار، نہ نگرانی، نہ کوئی قیمت۔"
   ],
   "rooms": [
    [
@@ -2761,15 +2837,19 @@
     true
    ]
   ],
-  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>"
+  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>",
+  "sub_en": true,
+  "paras_en": [
+   "One person pays for this library, and it will stay open for as long as that can be afforded. Nothing here is asked for."
+  ]
  },
  "zh": {
   "lang": "zh",
   "dir": "ltr",
   "title": "努尔 · 光之典籍",
-  "desc": "一座免费的伊斯兰图书馆，向所有人开放，永远免费",
+  "desc": "An illuminated library of Islam, free for everyone",
   "ogtitle": "努尔 · 光之典籍",
-  "ogdesc": "一座免费的伊斯兰图书馆，向所有人开放，永远免费",
+  "ogdesc": "An illuminated library of Islam, free for everyone",
   "canonical": "https://noorcodex.com/zh",
   "alternates": [
    [
@@ -2868,10 +2948,10 @@
   "statusbar": false,
   "word": "光",
   "h1": "努尔 · 光之典籍",
-  "sub": "一座免费的伊斯兰图书馆，向所有人开放，永远免费",
+  "sub": "An illuminated library of Islam, free for everyone",
   "paras": [
    "努尔是一座免费的伊斯兰图书馆：完整的《古兰经》奥斯曼体经文，每一节都配有诵读；二十五位先知的完整故事，并注明出处；一个专为孩子设立的角落；以及一条为初学者铺好的路。",
-   "没有广告，没有追踪，不收分文。这座房子由它的读者用馈赠托起，是一份长流的施舍，让它为所有人敞开。"
+   "没有广告，没有追踪，不收分文。"
   ],
   "rooms": [
    [
@@ -2910,6 +2990,10 @@
     true
    ]
   ],
-  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>"
+  "langs": "<a href=\"/ar\">العربية</a> · <a href=\"/fr\">Français</a> · <a href=\"/es\">Español</a> · <a href=\"/de\">Deutsch</a> · <a href=\"/ru\">Русский</a> · <a href=\"/tr\">Türkçe</a> · <a href=\"/ur\">اردو</a> · <a href=\"/hi\">हिन्दी</a> · <a href=\"/bn\">বাংলা</a> · <a href=\"/id\">Bahasa Indonesia</a> · <a href=\"/zh\">中文</a> · <a href=\"/ja\">日本語</a> · <a href=\"/ko\">한국어</a> · <a href=\"/\">English</a>",
+  "sub_en": true,
+  "paras_en": [
+   "One person pays for this library, and it will stay open for as long as that can be afforded. Nothing here is asked for."
+  ]
  }
 }

@@ -102,7 +102,7 @@ console.log('\n1. Article 11\'s guard: a denial covers only what it names; ads a
     && HANDS.withoutDenials('No nagging, paywall the tafsir').includes('paywall'), 'a denial covers only what it names: after a comma or "and", each item needs its own "no"');
   const PROMISE = ['no ads, no trackers', 'readers pay nothing, no ads, no trackers', 'free of ads and free of trackers', 'neither ads nor trackers', 'no ads or trackers',
     'The Ramadan wording is calm, with no guilt, no countdown and no pop up; it invites gifts gently.', 'the library is ad-free and stays that way', 'Nobody pays to read here.',
-    'This library is free for everyone, forever · no ads, no trackers · it runs on the gifts of its readers',
+    'This library is free for everyone · no ads, no trackers · one person pays for it',
     'the gifts read as totals, the one quiet support line in a wording written in code and in its season, the giving page\'s note made from facts; never pressure, never an amount or a number of givers in anything public',
     'The library is free, with no ads and no paywall, and it is never behind a payment.'];
   const flagged = PROMISE.filter(s => !check(s).ok);
@@ -214,7 +214,7 @@ console.log('\n4. a draft letter\'s body is read by the lines about what a lette
   /* ordinary letters: support, a sponsor, a gift, a partnership, a collaboration */
   const ORDINARY = [
     { kind: 'sponsor', to: 'the board of a charitable foundation', purpose: 'Ask the foundation to sponsor the library hosting this year', title: 'A sponsor for the library',
-      text: 'Assalamu alaykum,\n\nNOOR is a free library of Islam, with no ads and no paywall. It is kept open by the gifts of its readers. We are writing to ask whether your foundation would consider supporting the library as a sponsor of its hosting, named on the giving page if you wish. A gift toward the hosting, or a grant of support for new work, would be received with gratitude.\n\nWith thanks,\nNOOR' },
+      text: 'Assalamu alaykum,\n\nNOOR is a free library of Islam, with no ads and no paywall. It is paid for by one person. We are writing to ask whether your foundation would consider supporting the library as a sponsor of its hosting, named on the giving page if you wish. A gift toward the hosting, or a grant of support for new work, would be received with gratitude.\n\nWith thanks,\nNOOR' },
     { kind: 'mosque', to: 'the imam of a local mosque', purpose: 'Invite the mosque into a partnership around the Ramadan room',
       title: 'A partnership for Ramadan',
       text: 'Assalamu alaykum,\n\nWe would love a partnership with your mosque this Ramadan: the Ramadan room is free to share with your community, with no account and no ads, and the team would be glad to hear what your community needs from it.\n\nWith salaam,\nNOOR' },
@@ -226,7 +226,7 @@ console.log('\n4. a draft letter\'s body is read by the lines about what a lette
       text: 'Assalamu alaykum,\n\nWould you consider an Instagram Collab with NOOR: one reel on a verse, from the house\'s own shelf, shared from both accounts? Your audience and ours would both see it, and the library stays free, with no ads.\n\nWith salaam,\nNOOR' },
     { kind: 'press', to: 'the editor of a community newspaper', purpose: 'Offer a short piece about NOOR for its readers',
       title: 'A free library of Islam',
-      text: 'Dear editor,\n\nA short note for your readers about NOOR: a free library of Islam, with no ads, no trackers and no paywall, kept open by the gifts of its readers. We would be glad to send more about it if it would serve your readers.\n\nWith thanks,\nNOOR' }
+      text: 'Dear editor,\n\nA short note for your readers about NOOR: a free library of Islam, with no ads, no trackers and no paywall, paid for by one person. We would be glad to send more about it if it would serve your readers.\n\nWith thanks,\nNOOR' }
   ];
   const written = [];
   for (const a of ORDINARY) {
